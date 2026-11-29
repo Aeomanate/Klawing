@@ -343,6 +343,8 @@ def run() -> None:
         first_table.locator(".table-row-read-control input").first.uncheck()
         require(not first_table_label.locator("input").is_checked(),
                 "Unchecking one row must clear the table-level checkbox")
+        first_table.locator(".table-row-read-control input").first.check()
+        page.wait_for_timeout(100)
         saved_reading = reading_saves[-1]
         require(saved_reading.get("schemaVersion") == 3 and "readBlocks" in saved_reading
                 and any(saved_reading["readBlocks"].values()),
