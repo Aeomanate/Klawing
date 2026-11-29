@@ -337,11 +337,11 @@ def run() -> None:
         require(page.locator(".chapter-read-control input:checked").count() < 6, "Chapters changed since revision 2.43.87 must be unchecked automatically")
         require(reading_saves, "Changes to read status must be persisted to the project")
         first_table = page.locator(".doc-table").first
-        first_table.locator(".table-read-control input").check()
+        page.locator(".table-read-control input").first.check()
         require(first_table.locator(".table-row-read-control input:checked").count()
                 == first_table.locator("tr").count(), "Table checkbox must confirm every row")
         first_table.locator(".table-row-read-control input").first.uncheck()
-        require(not first_table.locator(".table-read-control input").is_checked(),
+        require(not page.locator(".table-read-control input").first.is_checked(),
                 "Unchecking one row must clear the table-level checkbox")
         saved_reading = reading_saves[-1]
         require(saved_reading.get("schemaVersion") == 3 and "readBlocks" in saved_reading
