@@ -11,7 +11,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.90 · 29 ноября 2026 · Русская исходная версия
+Ревизия 0.91 · 29 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -21,7 +21,7 @@ format: designdocs-markdown
 
 |  **Термин / поле** | **Определение** |
 | --- | --- |
-|  **Canvas** | холст с независимым накоплением цветов и закреплением пикселя. |
+|  **Canvas** | холст с двумя независимыми картами непрозрачности; незакреплённый пиксель перекрашивается, а при первом достижении 100% закрепляется за игроком. |
 |  **Territory** | территория игрока с вытесняющей перекраской. |
 |  **PlatformSurface** | игровая поверхность внутри окна персонажа. В прототипе это осевой прямоугольник, геометрия которого задаётся PlatformRectState. |
 |  **PlatformMesh** | прямоугольная структурированная сетка будущей эластичной PlatformSurface. Первая реализация использует фиксированную топологию четырёхугольных ячеек, каждая разбита на два треугольника; адаптивное деление отложено. |
@@ -249,7 +249,7 @@ IServerBootstrap отвечает за жизненный цикл сервер�
 |  **InputMappingStrategy** | • Колёсико и +/−.; две сенсорные половины прицела. | Независимые FuelShotUnits и осевое отведение; основной и дополнительный указатели имеют разные роли. |
 |  **OverloadCueStrategy** | • Пунктир по `OverloadDragRatio`; цвет всей стрелки. | Радиус прицела и порог `OverloadDragRatio` берутся из одной RuleVersion; метка не выбирает количество краски. |
 |  **IPaintAllocationPolicy** | Контакты пути и единый запас краски. | Делит выбранную порцию между каплями и финальными пятнами. Не создаёт краску повторным отражением. |
-|  **ICanvasOwnershipPolicy** | • Первое достижение 100%.; ничейное закрепление. | Фиксирует владельца пикселя и запрет чужого роста. Политика ничьей объявлена в профиле. |
+|  **ICanvasOwnershipPolicy** | • Первое достижение 100%.; запрет роста второго цвета после закрепления. | Фиксирует владельца пикселя при первом достижении полной непрозрачности. Ничейного закрепления нет. |
 |  **IScorePolicy** | Эффективные доли независимых карт. | Не нормализует хранимую краску; отдельно рассчитывает результат и серый остаток. |
 |  **ISoilingDecayPolicy** | • Уменьшение 1%/с.; срок без попаданий. | Отдельна от расхода топлива и от стадий яда. |
 |  **IInfectionPolicy** | • RepaintBlocked — блокировка замены чужого цвета на первой стадии заражения.; EnemyPaintRemovalOnly — только снятие чужого цвета на второй стадии заражения.; None — эффект заражения отсутствует. | Контакт тела с ядом PlatformSurface или попадание отравленной основной кляксой запускает первую стадию. Повторное отравленное попадание перезапускает её таймер; обычное чужое попадание увеличивает SoilingFraction, но не перезапускает стадию. Territory только показывает яд; Canvas не применяет его эффект. |
@@ -487,48 +487,39 @@ DeterministicGridPolicy задаёт одинаковые индексы игр�
 
 # Накопительная покраска и закрепление холста
 
-CanvasPaintPolicy добавляет каждому цвету непрозрачность принесённого слоя до полной непрозрачности и не вычитает другую карту. Для Territory и PlatformSurface действует дополнительное правило: если EnemyOpacity игрового пикселя достигла 1, перекраска этого пикселя в свой цвет блокируется. Проход кисти по такому пикселю по-прежнему учитывается как работа по чужому цвету и расходует топливо. CanvasPixelOwner — владелец закрепления игрового пикселя. Его значения:
+CanvasPaintPolicy хранит две независимые карты непрозрачности — OpacityPlayerA и OpacityPlayerB. Их сумма не используется для определения владельца или нормирования игрового результата; смешивание карт для RGB-изображения остаётся задачей материала/шейдера.
 
-|  **Состояние** | **Условие / значение** |
+На незакреплённом пикселе шаг кисти q_pnt при наличии противоположного цвета делится через `OppositePaintSplitFraction` из GDD. Доля параметра уменьшает непрозрачность чужого цвета, оставшаяся часть увеличивает собственную непрозрачность. При значении 0.50 шаг 0.10 снимает 0.05 чужой непрозрачности и добавляет 0.05 своей. Если противоположного цвета нет, весь шаг добавляется в собственную карту. Ограничения непрозрачности применяются к каждой карте отдельно.
+
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δα</mi><mo>_</mo><mi>enemy</mi><mo>=</mo><mi>min</mi><mo>(</mo><msub><mi>α</mi><mi>enemy</mi></msub><mo>;</mo><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>13</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{enemy}=\min(\alpha_{enemy};q_{pnt}\cdot\text{OppositePaintSplitFraction})</annotation></semantics></math>
+
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δα</mi><mo>_</mo><mi>own</mi><mo>=</mo><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>14</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{own}=q_{pnt}\cdot(1-\text{OppositePaintSplitFraction})</annotation></semantics></math>
+
+CanvasPixelOwner имеет состояния:
+
+| **Состояние** | **Условие / значение** |
 | --- | --- |
-|  **None** | пиксель ещё не закреплён; оба цвета накапливаются независимо. |
-|  **PlayerA** | пиксель закреплён за первым игроком. |
-|  **PlayerB** | пиксель закреплён за вторым игроком. |
-|  **Draw** | предложенное ничейное закрепление при одновременном насыщении. |
+| **None** | ни одна карта не достигла 100%; пиксель нейтрален, обе карты могут изменяться по правилам перекраски. |
+| **PlayerA** | непрозрачность A первой достигла 100%; A получает всю площадь пикселя, рост B запрещён до конца матча. |
+| **PlayerB** | непрозрачность B первой достигла 100%; B получает всю площадь пикселя, рост A запрещён до конца матча. |
 
-До закрепления сумма непрозрачностей двух карт может превышать единицу.
+Операции покраски одного SimulationTick применяются сервером в детерминированном порядке. Как только одна операция доводит свою карту до 1, CanvasPixelOwner устанавливается немедленно; последующие операции этого пикселя видят закреплённого владельца и не увеличивают карту соперника. Одновременное ничейное закрепление не моделируется.
 
-Все компоненты одного слоя применяются атомарно. Если только один цвет впервые достиг 1, назначить владельца и запретить дальнейший рост соперника в этом пикселе до конца матча. При 1 своего и 0,6 чужого пиксель принадлежит своему игроку, а не делится в пропорции 1:0,6. Предлагаемое одновременное достижение 1 обоими цветами даёт Draw с половиной площади каждому.
+Доля площади игрока определяется только состоянием CanvasPixelOwner:
 
-Доли результата описывают площадь холста. Значения карт непрозрачности хранятся независимо. Для закреплённого пикселя используются следующие доли:
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>A</mi></msub><mo>=</mo><mi>I</mi><mo>(</mo><mi mathvariant="normal">CanvasPixelOwner</mi><mo>=</mo><mi>PlayerA</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>15</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_A=I(CanvasPixelOwner=PlayerA)</annotation></semantics></math>
 
-|  **Категория** | **Правило учёта площади** |
-| --- | --- |
-|  **Владелец закрепления** | получает всю площадь пикселя. |
-|  **Другой игрок** | не получает площадь этого пикселя. |
-|  **Нейтральная часть** | отсутствует. |
-|  **Ничейное закрепление пикселя** | даёт каждому игроку половину площади; нейтральной части нет. Это отдельное правило пикселя, не `MatchTiePolicy`. |
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>B</mi></msub><mo>=</mo><mi>I</mi><mo>(</mo><mi mathvariant="normal">CanvasPixelOwner</mi><mo>=</mo><mi>PlayerB</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>16</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_B=I(CanvasPixelOwner=PlayerB)</annotation></semantics></math>
 
-Для незакреплённого пикселя предлагается расчёт по формулам нормирования двух цветовых долей. Пока суммарная непрозрачность меньше единицы, остаток серый. При превышении единицы нормируются доли результата, а исходные карты сохраняются.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>neut</mi></msub><mo>=</mo><mi>I</mi><mo>(</mo><mi mathvariant="normal">CanvasPixelOwner</mi><mo>=</mo><mi>None</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>17</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_{neut}=I(CanvasPixelOwner=None)</annotation></semantics></math>
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> sum </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> A </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> + </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> B </mtext> </msub><mspace width="1em"/><mo>(</mo><mn>13</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{\alpha}_{\text{sum}}\text{ = }\mathit{\alpha}_{\text{A}}\text{ + }\mathit{\alpha}_{\text{B}} </annotation> </semantics> </math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>A</mi></msub><mo>+</mo><msub><mi>s</mi><mi>B</mi></msub><mo>+</mo><msub><mi>s</mi><mi>neut</mi></msub><mo>=</mo><mn>1</mn><mspace width="1em"/><mo>(</mo><mn>18</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_A+s_B+s_{neut}=1</annotation></semantics></math>
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑠 </mi> <mtext mathvariant="normal"> A </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <mfrac> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> A </mtext> </msub> <mrow> <mtext mathvariant="normal"> max </mtext> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mtext mathvariant="normal"> 1 </mtext> <mrow> <mtext mathvariant="normal"> ; </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> sum </mtext> </msub> <mo form="postfix" stretchy="true"> ) </mo> </mrow> </mrow> </mfrac><mspace width="1em"/><mo>(</mo><mn>14</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{s}_{\text{A}}\text{ = }\frac{\mathit{\alpha}_{\text{A}}}{\text{max}\left( \text{1}\text{; }\mathit{\alpha}_{\text{sum}} \right)} </annotation> </semantics> </math>
-
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑠 </mi> <mtext mathvariant="normal"> B </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <mfrac> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> B </mtext> </msub> <mrow> <mtext mathvariant="normal"> max </mtext> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mtext mathvariant="normal"> 1 </mtext> <mrow> <mtext mathvariant="normal"> ; </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> sum </mtext> </msub> <mo form="postfix" stretchy="true"> ) </mo> </mrow> </mrow> </mfrac><mspace width="1em"/><mo>(</mo><mn>15</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{s}_{\text{B}}\text{ = }\frac{\mathit{\alpha}_{\text{B}}}{\text{max}\left( \text{1}\text{; }\mathit{\alpha}_{\text{sum}} \right)} </annotation> </semantics> </math>
-
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑠 </mi> <mtext mathvariant="normal"> neut </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <mtext mathvariant="normal"> max </mtext> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mtext mathvariant="normal"> 0 </mtext> <mrow> <mtext mathvariant="normal"> ; </mtext> <mspace width="0.333em"> </mspace> </mrow> <mrow> <mtext mathvariant="normal"> 1 − </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> sum </mtext> </msub> <mo form="postfix" stretchy="true"> ) </mo> </mrow><mspace width="1em"/><mo>(</mo><mn>16</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{s}_{\text{neut}}\text{ = }\text{max}\left( \text{0}\text{; }\text{1 − }\mathit{\alpha}_{\text{sum}} \right) </annotation> </semantics> </math>
-
-|  **Обозначение / поле программы** | **Смысл** |
-| --- | --- |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> A </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{\alpha}_{\text{A}} </annotation> </semantics> </math> **OpacityPlayerA** | непрозрачность цвета игрока A |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> B </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{\alpha}_{\text{B}} </annotation> </semantics> </math> **OpacityPlayerB** | непрозрачность цвета игрока B |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> sum </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{\alpha}_{\text{sum}} </annotation> </semantics> </math> **OpacitySum** | сумма двух непрозрачностей |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑠 </mi> <mtext mathvariant="normal"> A </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{s}_{\text{A}} </annotation> </semantics> </math> **ScoreSharePlayerA** | доля площади для игрока A |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑠 </mi> <mtext mathvariant="normal"> B </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{s}_{\text{B}} </annotation> </semantics> </math> **ScoreSharePlayerB** | доля площади для игрока B |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑠 </mi> <mtext mathvariant="normal"> neut </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{s}_{\text{neut}} </annotation> </semantics> </math> **ScoreShareNeutral** | нейтральная доля площади |
-
-Базовая внутренняя политика `CanvasPixelTiePolicy=Draw`: спорный пиксель становится ничейным и его площадь делится поровну. Изменение этого принципа остаётся принципиальным вопросом GDD #29.
+| **Пиксель** | **Доля A** | **Нейтрально** | **Доля B** |
+| --- | ---: | ---: | ---: |
+| A 35%, B 40%, ещё не закреплён | 0% | 100% | 0% |
+| A 100%, B 60%, владелец A | 100% | 0% | 0% |
+| A 45%, B 100%, владелец B | 0% | 0% | 100% |
 
 Общий результат учитывает площадь каждого игрового пикселя. При неодинаковых образцах используются их реальные веса.
 
@@ -559,15 +550,13 @@ CanvasPaintPolicy добавляет каждому цвету непрозра�
 |  **MedianCharacterColor** | медианный цвет персонажа: отдельно вычисленная медиана каждой линейной RGB компоненты по равномерным выборкам палитры. Предлагается девять выборок. |
 |  **GoldColor** | золотой цвет второй стороны градиента сияния. |
 
-Шейдеры и корона не изменяют счёт.
+Шейдеры могут смешивать две карты для отображения, но не изменяют владельца пикселя или счёт.
 
-|  **Пиксель** | **Доля левого** | **Серый остаток** | **Доля правого** |
-| --- | --- | --- | --- |
-|  Нет цвета | 0% | 100% | 0% |
-|  40% слева и 30% справа | 40% | 30% | 30% |
-|  80% слева и 60% справа | 57,14% | 0% | 42,86% |
+|  **Пиксель** | **Доля левого** | **Нейтральный остаток** | **Доля правого** |
+| --- | ---: | ---: | ---: |
+|  Нет закрепления: 40% слева и 30% справа | 0% | 100% | 0% |
 |  Закреплён: 100% слева и 60% справа | 100% | 0% | 0% |
-|  Ничейное закрепление (предложение) | 50% | 0% | 50% |
+|  Закреплён: 45% слева и 100% справа | 0% | 0% | 100% |
 
 # Раунды, ресурс и независимые выстрелы
 
