@@ -224,6 +224,17 @@ def run() -> None:
         require(index.find("a", href="data/GDD.html") is not None, "Root index.html needs a fallback GDD link")
 
         page.set_content(inline_document("GDD.html"), wait_until="domcontentloaded")
+        for document_name in ("GDD.html", "TDD.html"):
+            document_soup = BeautifulSoup((DATA / document_name).read_text(encoding="utf-8"), "html.parser")
+            misplaced_figures = []
+            for figure in document_soup.select("#doc-content p.figure-image"):
+                wrapper = figure.find_parent("div", class_="reviewable-wrap")
+                previous = wrapper.find_previous_sibling() if wrapper else None
+                if previous is None or previous.select_one("p") is None:
+                    image = figure.find("img")
+                    misplaced_figures.append(image.get("src", "(unknown image)") if image else "(missing image)")
+            require(not misplaced_figures,
+                    f"{document_name} illustrations must follow an explanatory paragraph, not a table or heading: {misplaced_figures}")
         version_label = page.locator("#workspace-version").inner_text()
         require(f'Release {PROJECT["releaseVersion"]}' in version_label
                 and f'Solution {PROJECT["solutionVersion"]}' in version_label

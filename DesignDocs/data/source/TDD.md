@@ -4,14 +4,13 @@ source_language: ru
 format: designdocs-markdown
 ---
 
-
 # Klawing
 
 Технический дизайн (TDD)
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.93 · 29 ноября 2026 · Русская исходная версия
+Ревизия 0.94 · 29 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -273,8 +272,6 @@ IServerBootstrap отвечает за жизненный цикл сервер�
 |  **Профиль диагностики** | • Ручные часы — управляемое игровое время.; Записанный ввод — одинаковые команды.; Модель канала — воспроизводимые обрывы и задержки. | Повторяемый сценарий подтверждает одинаковую последовательность принятых результатов. |
 
 ## Вопросы по разделу
-
-
 
 ### Проблема #80 · Действия после срока восстановления · Частично
 
@@ -833,7 +830,6 @@ SpinAimMaterial в прототипе рисует восемь пунктирн
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <mi> 𝜌 </mi> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <mfrac> <mrow> <mo form="prefix" stretchy="true"> ∥ </mo> <mi> 𝑝 </mi> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> − </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑐 </mi> <mtext mathvariant="normal"> spot </mtext> </msub> <mo form="postfix" stretchy="true"> ∥ </mo> </mrow> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> pnt </mtext> </msub> </mfrac><mspace width="1em"/><mo>(</mo><mn>44</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{\rho}\text{ = }\frac{\left\| \mathit{p}\text{ − }\mathit{c}_{\text{spot}} \right\|}{\mathit{r}_{\text{pnt}}} </annotation> </semantics> </math>
 
-
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mtext>rad</mtext></msub><mo>(</mo><mi>ρ</mi><mo>)</mo><mo>=</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><msub><mi>k</mi><mtext>fall</mtext></msub><msup><mi>ρ</mi><mn>2</mn></msup></mrow></msup><mspace width="1em"/><mo>(</mo><mn>45</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">f_{\text{rad}}(\rho)=e^{-k_{\text{fall}}\rho^2}</annotation></semantics></math>
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mtext>fall</mtext></msub><mo>=</mo><mi mathvariant="normal">RadialFalloffExponent</mi><mspace width="1em"/><mo>(</mo><mn>46</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">k_{\text{fall}}=\text{RadialFalloffExponent}</annotation></semantics></math>
@@ -1017,7 +1013,6 @@ PaintAllocationPolicy распределяет одну выбранную по�
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑤 </mi> <mtext mathvariant="normal"> i </mtext> </msub> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mtext mathvariant="normal"> θ </mtext> <mo form="postfix" stretchy="true"> ) </mo> </mrow> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><mi>M</mi></munderover> <mrow> <msub> <mi> 𝑎 </mi> <mtext mathvariant="normal"> i,m </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <mtext mathvariant="normal"> sin </mtext> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mrow> <mtext mathvariant="normal"> mθ + </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝜓 </mi> <mtext mathvariant="normal"> i,m </mtext> </msub> <mo form="postfix" stretchy="true"> ) </mo> </mrow> </mrow> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> + </mtext> <mspace width="0.333em"> </mspace> </mrow> <munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover> <mrow> <msub> <mi> 𝑏 </mi> <mtext mathvariant="normal"> i,n </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <mtext mathvariant="normal"> cos </mtext> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mrow> <mtext mathvariant="normal"> nθ + </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝜒 </mi> <mtext mathvariant="normal"> i,n </mtext> </msub> <mo form="postfix" stretchy="true"> ) </mo> </mrow> </mrow><mspace width="1em"/><mo>(</mo><mn>62</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{w}_{\text{i}}\left( \text{θ} \right)\text{ = }\sum_{m=1}^{M}{\mathit{a}_{\text{i,m}}\text{ · }\text{sin}\left( \text{mθ + }\mathit{\psi}_{\text{i,m}} \right)}\text{ + }\sum_{n=1}^{N}{\mathit{b}_{\text{i,n}}\text{ · }\text{cos}\left( \text{nθ + }\mathit{\chi}_{\text{i,n}} \right)} </annotation> </semantics> </math>
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑅 </mi> <mtext mathvariant="normal"> i </mtext> </msub> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mtext mathvariant="normal"> θ </mtext> <mo form="postfix" stretchy="true"> ) </mo> </mrow> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑅 </mi> <mtext mathvariant="normal"> b,i </mtext> </msub> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mrow> <mtext mathvariant="normal"> 1 + </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑤 </mi> <mtext mathvariant="normal"> i </mtext> </msub> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mtext mathvariant="normal"> θ </mtext> <mo form="postfix" stretchy="true"> ) </mo> </mrow> <mo form="postfix" stretchy="true"> ) </mo> </mrow><mspace width="1em"/><mo>(</mo><mn>63</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{R}_{\text{i}}\left( \text{θ} \right)\text{ = }\mathit{R}_{\text{b,i}}\left( \text{1 + }\mathit{w}_{\text{i}}\left( \text{θ} \right) \right) </annotation> </semantics> </math>
-
 
 |  **Обозначение / поле программы** | **Смысл** |
 | --- | --- |
@@ -1258,6 +1253,10 @@ SelfShot начинается, когда первая точка лежит в 
 
 Предварительная модель следующего этапа начинается с прямоугольной PlatformSurface и структурированной сетки, заданной `PlatformMeshResolution`. Первая реализация использует фиксированную топологию: четыре стороны прямоугольного контура, неизменное число узлов и ячеек, без split/merge. Адаптивное деление и слияние рассматриваются как более позднее развитие после проверки базовой деформации и концентрации краски. Ни одна из сеточных механик не используется в прямоугольном прототипе.
 
+![Фиксированная сетка 17 на 17 узлов и игровой пиксель с зафиксированной площадью](../res/media/tdd/next-stage-platform-grid-17x17.svg)
+
+Рисунок ПЛ-01. Фиксированная сетка 17×17 узлов; полностью чужой игровой пиксель сохраняет точную площадь, но не закрепляется в мировой координате.
+
 |  **Параметр будущей сетки** | **Назначение** |
 | --- | --- |
 |  **PlatformMeshResolution** | Размер и количество вершин определяются конфигурацией `PlatformMeshResolution` из GDD. |
@@ -1266,10 +1265,6 @@ SelfShot начинается, когда первая точка лежит в 
 |  **BoundaryOrder** | единый циклический порядок обхода контура. В адаптивной модели BoundaryPointId стабилен для существующих точек; новые точки получают новые идентификаторы, удалённые ID повторно не используются в рамках матча. |
 |  **PlatformUV** | нормализованные локальные координаты (u, v) материала PlatformSurface. В прототипе вычисляются относительно прямоугольного PlatformRectState; в будущем сеточном варианте хранятся в вершинах PlatformMesh и не меняются при деформации. |
 |  **PlatformShapeMask** | в предварительной модели следующего этапа прямоугольная маска. Круглые и пользовательские формы требуют отдельной триангуляции и относятся к последующим этапам. |
-
-![Фиксированная сетка 17 на 17 узлов и игровой пиксель с зафиксированной площадью](../res/media/tdd/next-stage-platform-grid-17x17.svg)
-
-Рисунок ПЛ-01. Фиксированная сетка 17×17 узлов; полностью чужой игровой пиксель сохраняет точную площадь, но не закрепляется в мировой координате.
 
 ## Первая реализация после прототипа: фиксированная сетка и четыре стороны
 
@@ -1408,7 +1403,6 @@ ShrinkStepFraction — временная доля текущего шага а�
 
 `CharacterMask` — неизменяемая геометрия игрового столкновения в координатах решателя; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>A</mi><mtext mathvariant="normal">mask</mtext></msub></math> — её площадь в квадратных игровых пикселях. Эквивалентный диаметр сохраняет площадь маски и используется только как единица масштаба для параметров, заданных в диаметрах тела; фактические столкновения по-прежнему проверяются по исходной форме маски. Маска не масштабируется вместе с размером окна или экранным DPI. Изменение самой геометрии маски создаёт новую версию игрового правила и должно менять `RuleVersion`.
 
-
 PlatformMaxEdgeStretchRatio и PlatformBoundaryMinimumGap являются жёсткими проверками валидности после числа проходов, заданного `PlatformConstraintIterations` в GDD, а не дополнительными мягкими пружинами. Если проверка не пройдена, кандидат целиком откатывается; нельзя оставлять частично применённые поправки. Невалидность проверяется также для каждого интерполированного участка пути перемещения, чтобы нельзя было проскочить сквозь запрещённую конфигурацию.
 
 На каждом фиксированном шаге выполняются: (1) получить принятую CharacterPosition и оценить скорость по предыдущему серверному шагу; (2) построить TargetMesh из RestUV и формулы целевой позиции для всех узлов; (3) для свободных узлов выполнить прогноз с затуханием к TargetPosition; (4) жёстко установить закреплённые граничные узлы в AnchorWorldPosition; (5) выполнить число XPBD-проходов, заданное `PlatformConstraintIterations` в GDD, по фиксированному порядку ограничений; (6) проверить геометрию, зазоры и положение CharacterMask; (7) если кандидат получен из команды движения, ограничить долю команды; если кандидат получен при покое, ограничить только долю автосужения; (8) после успешной проверки зафиксировать узлы и обновить CharacterWindowRect по AABB. Все проверки выполняются сервером до подтверждения перемещения.
@@ -1506,7 +1500,6 @@ CPU сервера решает игровую геометрию и автор�
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> shk </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> base </mtext> </msub> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mrow> <mtext mathvariant="normal"> 1 + </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mtext mathvariant="normal"> Sticky </mtext> <mtext mathvariant="normal"> eff </mtext> </msub> <mo form="postfix" stretchy="true"> ) </mo> </mrow><mspace width="1em"/><mo>(</mo><mn>98</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{v}_{\text{shk}}\text{ = }\mathit{v}_{\text{base}}\left( \text{1 + }\text{Sticky}_{\text{eff}} \right) </annotation> </semantics> </math>
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> tran </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝐺 </mi> <mtext mathvariant="normal"> iner </mtext> </msub> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mrow> <mtext mathvariant="normal"> 1 − </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mtext mathvariant="normal"> Sticky </mtext> <mtext mathvariant="normal"> eff </mtext> </msub> <mo form="postfix" stretchy="true"> ) </mo> </mrow><mspace width="1em"/><mo>(</mo><mn>99</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{k}_{\text{tran}}\text{ = }\mathit{G}_{\text{iner}}\left( \text{1 − }\text{Sticky}_{\text{eff}} \right) </annotation> </semantics> </math>
-
 
 |  **Обозначение / поле программы** | **Смысл** |
 | --- | --- |
@@ -1686,7 +1679,6 @@ ShotCommand — команда подтверждения выстрела. Он
 
 Такой предел площади предотвращает разбавление полностью чужого цвета в фиксированной сетке. В будущем адаптивном варианте к нему добавляется запрет split полностью чужой ячейки. Внутренняя ячейка при этом никогда не становится мировой точкой закрепления.
 
-
 Ожидание запуска блокирует перемещение холста и следующий бросок. Обе платформы продолжают двигаться. Срок раунда не продлевается; уже принятый бросок завершается после него. Предварительный показ входит в профиль правил, поскольку даёт защитнику время на уклонение.
 
 Видимость состояния разделена по получателям:
@@ -1782,7 +1774,6 @@ UDP и BLE требуют собственных гарантий порядка
 Параметры Match применяются на ближайшей безопасной границе SimulationTick. Только после этой границы сервер обновляет активные `RuleVersion` и `ConfigHash` и рассылает `ConfigChanged` с новой активной версией. Уже принятый Shot завершается с той версией правил, с которой был принят; новые действия после границы используют обновлённую версию. Параметры Start также разрешено менять из клиентского интерфейса, но сервер сохраняет их как ожидающий полный набор следующей стартовой конфигурации. Такая запись увеличивает `ConfigRevision` и обновляет `PendingStartConfigHash`, однако не меняет текущие `RuleVersion` и `ConfigHash`; клиентам рассылается уведомление «Параметры сервера изменены — требуется перезапуск». Если ожидающие значения Start возвращены к активным, сервер очищает ожидающее состояние и снимает требование перезапуска. После согласованного мягкого перезапуска по завершении матча ожидающие значения становятся активными до начала следующего матча: сервер публикует новую `RuleVersion` и `ConfigHash`, а `PendingStartConfigHash` очищается. ОС-планировщик Windows или cron может быть выбран реализацией для отложенного запуска, но не является частью сетевого протокола и не должен запускать сервер посреди активного матча.
 
 Клиентские Presentation-параметры не отправляются как серверные ConfigChangeRequest. Они применяются локально и не меняют `RuleVersion` или `ConfigHash`.
-
 
 Изменение Presentation-параметра использует явную политику повторного показа. Она зависит от природы эффекта, а не только от того, что его анимация уже завершилась:
 
