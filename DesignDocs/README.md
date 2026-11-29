@@ -27,7 +27,7 @@ The Markdown files are canonical; `data/GDD.html` and `data/TDD.html` are reprod
 
 ## CI and release archive
 
-GitHub Actions validates every push and pull request using the host project's lint, build, diagram, unit, issue-lifecycle, and Chromium browser checks. To request a ZIP for the exact current commit, run from the repository root:
+GitHub Actions validates every pull request update using the host project's lint, build, diagram, unit, issue-lifecycle, and Chromium browser checks. To request a ZIP for the exact current commit, run from the repository root:
 
 ```bash
 bash DesignDocs/editor/tools/trigger_release_archive.sh
