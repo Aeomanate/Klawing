@@ -697,15 +697,8 @@ def run() -> None:
         require(translation_page.locator(".translation-trigger").count() == translation_page.locator("#doc-content [data-translation-target]").count(), "Every translatable block must have its own translation button")
         require(translation_page.locator(".translation-trigger").first.inner_text() == "T", "Per-block translation action must fit its compact gutter control")
         require(translation_page.locator(".translation-missing").count() == 0, "Untranslated paragraphs must not receive a missing-state outline class")
-        translation_page.locator("#language-switch").select_option("uk")
-        translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('UK ready')")
-        ukrainian_label = translation_page.locator("#translation-all").inner_text()
-        require("UK" in ukrainian_label, "The document-wide translation label did not switch to Ukrainian")
         translation_page.locator("#language-switch").select_option("en")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('EN ready')")
-        english_label = translation_page.locator("#translation-all").inner_text()
-        require("EN" in english_label and english_label != ukrainian_label,
-                "The document-wide translation label did not update when the language changed")
         require(translation_page.locator("#translation-all").is_enabled(), "Selecting a target language should expose the translation action after cache hydration")
         first_button = translation_page.locator(".translation-trigger[data-translation-for='static-cache-fixture']")
         first_button.click()
@@ -755,6 +748,14 @@ def run() -> None:
         require(translation_export["documentVersion"] == PROJECT["documentVersion"], "Translation cache export must retain document provenance")
         require(translation_export["schemaVersion"] == 2, "Translation cache export must use the content-addressed v2 schema")
         translation_export_path.unlink(missing_ok=True)
+        translation_page.locator("#language-switch").select_option("uk")
+        translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('UK ready')")
+        ukrainian_label = translation_page.locator("#translation-all").inner_text()
+        translation_page.locator("#language-switch").select_option("en")
+        translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('EN ready')")
+        english_label = translation_page.locator("#translation-all").inner_text()
+        require("UK" in ukrainian_label and "EN" in english_label and english_label != ukrainian_label,
+                "The document-wide translation label did not update when the language changed")
         print("PASS: sequential per-block translation, immediate source replacement, preserved markup, local-cache export, and translation snapshot versioning")
 
         # The glossary is reference material, not translation payload. Only relevant terms may enter other prompts.
