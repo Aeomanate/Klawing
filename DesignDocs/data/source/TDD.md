@@ -495,7 +495,7 @@ CanvasPaintPolicy хранит две независимые карты непр
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δα</mi><mo>_</mo><mi>own</mi><mo>=</mo><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>14</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{own}=q_{pnt}\cdot(1-\text{OppositePaintSplitFraction})</annotation></semantics></math>
 
-Здесь `α_opp` — текущая непрозрачность противоположного цвета, `q_pnt` — величина шага кисти, а `OppositePaintSplitFraction` — доля шага, направленная на очистку. Для своей карты используется оставшаяся часть шага; если чужой непрозрачности меньше расчётной доли очистки, неиспользованный остаток не переносится в добавление своего цвета.
+Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>α</mi><mi>opp</mi></msub></math> — текущая непрозрачность противоположного цвета, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>q</mi><mi>pnt</mi></msub></math> — величина шага кисти, а `OppositePaintSplitFraction` — доля шага, направленная на очистку. Для своей карты используется оставшаяся часть шага; если чужой непрозрачности меньше расчётной доли очистки, неиспользованный остаток не переносится в добавление своего цвета.
 
 CanvasPixelOwner имеет состояния:
 
@@ -513,7 +513,7 @@ CanvasPixelOwner имеет состояния:
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>B</mi></msub><mo>=</mo><mi>I</mi><mo>(</mo><mi mathvariant="normal">CanvasPixelOwner</mi><mo>=</mo><mi>PlayerB</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>16</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_B=I(CanvasPixelOwner=PlayerB)</annotation></semantics></math>
 
-Здесь `s_A` и `s_B` равны единице только для закреплённого владельца соответствующего игрока. При `CanvasPixelOwner=None` обе доли игроков равны нулю, а весь пиксель остаётся нейтральным.
+Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>s</mi><mi>A</mi></msub></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>s</mi><mi>B</mi></msub></math> равны единице только для закреплённого владельца соответствующего игрока. При `CanvasPixelOwner=None` обе доли игроков равны нулю, а весь пиксель остаётся нейтральным.
 
 | **Пиксель** | **Доля A** | **Нейтрально** | **Доля B** |
 | --- | ---: | ---: | ---: |
