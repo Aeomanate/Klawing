@@ -265,6 +265,49 @@ def run() -> None:
                 "GDD chapter tables must expose table-level reading checkboxes")
         require(page.locator(".table-row-read-control").count() > 0,
                 "GDD chapter tables must expose independent row reading checkboxes")
+        target_table_indexes = page.evaluate("""() => {
+          const root = document.querySelector("#doc-content");
+          const heading = [...root.querySelectorAll("h1")].find(item => item.textContent.trim() === "Покраска холста и результат");
+          if (!heading) return [];
+          let current = heading.closest(".reviewable-wrap")?.nextElementSibling;
+          const wrappers = [];
+          while (current && !current.querySelector("h1")) {
+            if (current.matches(".table-reviewable-wrap")) wrappers.push(current);
+            current = current.nextElementSibling;
+          }
+          return wrappers.map(wrapper => [...root.querySelectorAll(".table-reviewable-wrap")].indexOf(wrapper));
+        }""")
+        require(len(target_table_indexes) == 2,
+                f"Canvas-result chapter must expose both expected tables: {target_table_indexes}")
+        target_table_rows_total = 0
+        for table_index in target_table_indexes:
+            table_wrapper = page.locator("#doc-content .table-reviewable-wrap").nth(table_index)
+            table_label = table_wrapper.locator(":scope > .table-read-control")
+            chapter_table = table_wrapper.locator(":scope > .table-scroll > table")
+            require(table_label.count() == 1 and table_label.is_visible(),
+                    "Each canvas-result table must show a visible table-level read checkbox")
+            row_inputs = chapter_table.locator("tr .table-row-read-control input[type=checkbox]")
+            require(chapter_table.count() == 1 and row_inputs.count() == chapter_table.locator("tr").count(),
+                    "Every row in each canvas-result table must have its own read checkbox")
+            target_table_rows_total += row_inputs.count()
+            require(row_inputs.evaluate_all("nodes => nodes.every(node => { const rect = node.getBoundingClientRect(); const style = getComputedStyle(node); return rect.width > 0 && rect.height > 0 && style.visibility !== \"hidden\" && style.display !== \"none\"; })"),
+                    "Every canvas-result row checkbox must be visibly rendered")
+            table_label.locator("input").check()
+            require(row_inputs.evaluate_all("nodes => nodes.filter(node => node.checked).length") == row_inputs.count(),
+                    "Canvas-result table checkbox must mark every row as read")
+            row_inputs.first.uncheck()
+            require(not table_label.locator("input").is_checked(),
+                    "Unchecking a canvas-result row must clear its table checkbox")
+            row_inputs.first.check()
+            require(table_label.locator("input").is_checked(),
+                    "Restoring the last unread row must restore the table-level checkbox")
+            require(row_inputs.evaluate_all("nodes => nodes.filter(node => node.checked).length") == row_inputs.count(),
+                    "Canvas-result table checkbox must restore all row confirmations")
+        page.wait_for_timeout(100)
+        saved_canvas_rows = reading_saves[-1].get("readBlocks", {}).get("Покраска холста и результат", [])
+        require(len(saved_canvas_rows) == target_table_rows_total,
+                "Canvas-result row confirmations must persist to the canonical reading-state payload")
+        print("PASS: both canvas-result tables expose visible, synchronized, persistent table and row read controls")
         column_widths = parameter_table.locator("colgroup col").evaluate_all(
             "columns => columns.map(column => column.getBoundingClientRect().width)"
         )
