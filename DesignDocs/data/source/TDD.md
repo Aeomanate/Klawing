@@ -2165,7 +2165,7 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S2](https://clang.llvm.org/docs/ClangStaticAnalyzer.html) Clang Static Analyzer.
 
-[S3](https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers?view=msvc-170) Microsoft C++ Core Guidelines checkers. .
+[S3](https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers?view=msvc-170) Microsoft C++ Core Guidelines checkers.
 
 [S4](https://learn.microsoft.com/en-us/cpp/sanitizers/asan) Microsoft AddressSanitizer.
 
@@ -2183,19 +2183,19 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S11](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html) Intel VTune Profiler.
 
-[S12](https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage?view=visualstudio) Visual Studio CPU Usage. .
+[S12](https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage?view=visualstudio) Visual Studio CPU Usage.
 
-[S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio) Visual Studio выбор инструментов производительности. .
+[S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio) Visual Studio выбор инструментов производительности.
 
-[S14](https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio) Visual Studio обзор профилирования. .
+[S14](https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio) Visual Studio обзор профилирования.
 
-[S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio) Clang-Tidy в Visual Studio. .
+[S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio) Clang-Tidy в Visual Studio.
 
 [S16](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) Windows Performance Recorder.
 
 [S17](https://github.com/baldurk/renderdoc) RenderDoc и поддержка API.
 
-[S18](https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio) Visual Studio GPU Usage. .
+[S18](https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio) Visual Studio GPU Usage.
 
 [S19](https://github.com/SFML/imgui-sfml) ImGui-SFML.
 
