@@ -339,7 +339,7 @@ def run() -> None:
         require(first_table.locator(".table-row-read-control input:checked").count()
                 == first_table.locator("tr").count(), "Table checkbox must confirm every row")
         first_table.locator(".table-row-read-control input").first.uncheck()
-        require(not page.locator(".table-read-control input").first.is_checked(),
+        require(not first_table_label.locator("input").is_checked(),
                 "Unchecking one row must clear the table-level checkbox")
         saved_reading = reading_saves[-1]
         require(saved_reading.get("schemaVersion") == 3 and "readBlocks" in saved_reading
