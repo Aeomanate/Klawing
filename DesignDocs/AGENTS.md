@@ -148,4 +148,15 @@ Every GDD tester-facing parameter table has nine columns: human-readable paramet
 - A chapter-title-only rename preserves progress when the remaining content blocks match exactly as a multiset. Migrate the stored baseline and paragraph identities only when the match is unique; otherwise do not guess.
 - Preserve punctuation, case, Unicode text, image paths/alt text, and content beyond 1,200 characters in hashes. Normalize Unicode composition and whitespace only.
 - Do not clear stored reading state merely because a chapter was removed. If it returns, compare it with its retained baseline.
-- Migrate the six existing user-confirmed chapter records to paragraph-level confirmations using their original baseline hashes. Never reset or regenerate those baselines merely because a new document revision is published.
+- Keep paragraph confirmations in `readParagraphs` and table-row confirmations in `readBlocks`; identify rows by content hash plus occurrence index. Preserve both across migrations. Never reset or regenerate existing baseline hashes merely because a new document revision is published.
+
+## Interactive document controls, figures and persistence
+
+- Under each nine-column tester-parameter table, render a local range slider for every numeric parameter with a finite, parseable allowed range and an in-range numeric default. Sliders are preview controls only: they never write the game/server configuration. Persist preview values in browser storage and provide a reset-to-default action.
+- Keep prose readable inside narrow table cells with native language-aware hyphenation and wrapping. JSON-key identifiers in the second column stay on one line; display camelCase boundaries as visual spaces without changing their text content, and let the table's own horizontal scroller contain overflow.
+- Put an illustration immediately after the paragraph it explains. Keep its caption directly below the image, visually smaller and muted, with a clear gap before the next explanatory paragraph or figure.
+- Animated diagrams may use lightweight SVG/CSS shader-style effects. Every animation must have a static fallback and respect `prefers-reduced-motion`; decorative animation must not imply a gameplay state transition that the text does not define.
+- Review edits auto-save to the canonical `data/reviews/GDD.json` or `TDD.json` after each mutation. Keep the asynchronous IndexedDB draft and synchronous localStorage emergency copy. On `pagehide`, attempt a final `sendBeacon`; if the local console/server stops, restore the emergency copy on the next start when its base review hash still matches.
+- Reading progress is written to the canonical `*.reading.json` file as well as a synchronous local recovery copy before the network request. On exit, attempt a final beacon; after an abrupt console stop, restore only when the stored base-state hash still matches the server copy.
+- Translation cache records are committed to the local SQLite store per completed block. Do not rely on page-exit events to save a whole document translation queue.
+- Any connected tester may submit an authoritative server configuration change. The server validates and broadcasts it; Match values apply at a safe simulation boundary, while Start values become pending and require a coordinated graceful server restart after the current match.
