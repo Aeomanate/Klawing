@@ -615,7 +615,7 @@ def _decorate_blocks(soup: BeautifulSoup, main: Tag, doc_id: str, state: dict) -
         wrapper = soup.new_tag('div', attrs={'class': 'reviewable-wrap', 'data-review-anchor': anchor_id})
         element.wrap(wrapper)
         wrapper.append(make_button(soup, anchor_id))
-        if element.name == 'p' and re.match(r'^Рисунок\\s+[A-ZА-ЯЁ0-9-]+', text(element), re.IGNORECASE):
+        if element.name == 'p' and re.match(r'^Рисунок\s+[A-ZА-ЯЁ0-9-]+', text(element), re.IGNORECASE):
             element['class'] = list(dict.fromkeys((element.get('class') or []) + ['figure-caption']))
             previous = element.find_previous_sibling('p')
             if previous and previous.find('img'):
