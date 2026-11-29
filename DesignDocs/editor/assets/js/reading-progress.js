@@ -452,7 +452,10 @@
       if (!response.ok) throw new Error(result.error || 'HTTP ' + response.status);
       if (result.stateHash) {
         document.body.dataset.readingStateHash = result.stateHash;
-        if (JSON.stringify(state) === payload) localStorage.removeItem(emergencyKey);
+        if (JSON.stringify(state) === payload) {
+          try { localStorage.removeItem(emergencyKey); }
+          catch (error) { console.warn('Could not clear local reading recovery copy:', error); }
+        }
       }
       if (statusNode) statusNode.textContent = 'Reading progress saved · ' + result.path;
     }).catch(error => {
