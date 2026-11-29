@@ -117,6 +117,7 @@ def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
     assert "Неперекрашиваемый игровой пиксель" in gdd
     assert "EnemyOpacityBefore == 1" in tdd
     assert "EnemyPixelPaintCostUnits" in tdd
+    assert "стоит одну единицу топлива" not in tdd
     assert "Очистительные выстрелы регулируются отдельно" in tdd
     assert "территориальная краска остаётся на месте" in gdd.lower()
     assert "территориальные капли остаются в мировых координатах" in gdd.lower()
