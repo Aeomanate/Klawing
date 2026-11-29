@@ -128,6 +128,8 @@ def main() -> int:
             errors.append("Every official and technical bibliography entry [1]-[6] and [S1]-[S34] must be a clickable URL.")
         if len(bibliography_entries) != len(bibliography_ids):
             errors.append("Bibliography source IDs must be unique.")
+    if "Проблема #108" not in gdd or "GDD #108" not in tdd or "SpinProjectileDensityMultiplier" not in tdd:
+        errors.append("Spin density and bounce response must remain explicitly cross-linked as unresolved GDD #108.")
     if errors:
         for error in errors:
             print(f"ERROR: {error}")

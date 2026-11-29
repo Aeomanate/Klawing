@@ -10,7 +10,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.106 · 30 ноября 2026 · Русская исходная версия
+Ревизия 0.107 · 30 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -30,7 +30,7 @@ format: designdocs-markdown
 |  **BoundaryAnchor** | закреплённое по команде игрока состояние BoundaryPoint в будущей модели эластичной платформы; в прототипе отсутствует. Непрозрачность чужой краски не включает и не снимает его автоматически. |
 |  **PlatformUV** | нормализованные локальные координаты (u, v) материала PlatformSurface. В прототипе вычисляются относительно прямоугольного PlatformRectState; в будущем сеточном варианте хранятся в вершинах PlatformMesh и не меняются при деформации. |
 |  **Projectile** | летящий игровой объект. Он движется по траектории, отражается от холста и при контакте создаёт отпечатки. |
-|  **TwistedProjectile** | более плотный кручёный снаряд с отдельным лимитом отражений, определённым в GDD. |
+|  **TwistedProjectile** | снаряд с возможностью кручения и отдельным лимитом отражений; эффект плотности и изменение закона отражения остаются открытыми по GDD #108. |
 |  **Blob** | основная клякса, то есть отпечаток краски, который снаряд оставляет на поверхности. |
 |  **Droplet** | отдельная капля-брызга, также являющаяся отпечатком на поверхности. |
 |  **CharacterWindow** | окно или виртуальная панель, содержащая PlatformSurface и Character. |
@@ -821,10 +821,11 @@ SpinAimMaterial в прототипе рисует восемь пунктирн
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> loss </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{k}_{\text{loss}} </annotation> </semantics> </math> **TrailLossExponent** | положительный показатель экспоненты потерь; значение `2.0` и диапазон (0; +∞) задаются параметром GDD. |
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝐿 </mi> <mtext mathvariant="normal"> spn </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{L}_{\text{spn}} </annotation> </semantics> </math>** | дополнительная доля краски в брызгах из-за кручения. |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝐿 </mi> <mtext mathvariant="normal"> s </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{L}_{\text{s}} </annotation> </semantics> </math> **SpinTrailLossMaximum** | верхний предел потерь кручения; значение задаётся в GDD. |
+|  **SpinProjectileDensityMultiplier** | параметр GDD, задающий плотность кручёного снаряда; его влияние на массу/инерцию и отражение не определено, см. GDD #108. |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝜑 </mi> <mtext mathvariant="normal"> max </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{\varphi}_{\text{max}} </annotation> </semantics> </math> **SpinAngleMaximumDegrees** | максимальный модуль угла; значение задаётся в GDD. |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝐿 </mi> <mtext mathvariant="normal"> tot </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{L}_{\text{tot}} </annotation> </semantics> </math> **TotalTrailLossFraction** | общая потеря выбранной порции в след |
 
-Без кручения угол и его дополнительная потеря нулевые. Знак угла определяет направление вращения и изменение отскока; модуль задаёт скорость вращения и разлёт.
+Без кручения угол и его дополнительная потеря нулевые. Знак угла определяет направление визуального вращения; модуль задаёт скорость вращения, дополнительную потерю и разлёт капель. Изменение закона отражения и эффект SpinProjectileDensityMultiplier не определены до решения GDD #108; формулы (34), (41) и (50) не моделируют эти эффекты.
 
 Оставшаяся для приземления краска определяет область поддержки пятна. Потери уже уменьшают её площадь; повторно умножать интенсивность на ту же потерю нельзя.
 
@@ -956,6 +957,8 @@ PaintAllocationPolicy распределяет одну выбранную по�
   — радиус одного обычного круглого пятна.
 -  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝐴 </mi> <mtext mathvariant="normal"> base </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{A}_{\text{base}} </annotation> </semantics> </math>
   — сумма площадей двух обычных пятен.
+
+GDD #108 остаётся открытым: GDD требует более тяжёлый кручёный снаряд и изменение характера отскока, но TDD пока не задаёт модель массы/инерции или spin-dependent reflection. Не следует добавлять предполагаемый коэффициент или считать этот эффект реализованным.
 
 # Четыре слоя и смешанная краска
 

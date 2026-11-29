@@ -161,3 +161,13 @@ def test_flight_and_area_diagrams_match_their_documented_mechanics():
     assert {"INPUT MASKS", "UNION MASK", "INTERSECTION MASK"} <= area_labels
     assert sum(s["type"] == "path" for s in area["shapes"]) == 3
     assert "PaintBlendMode" in area["description"]
+
+def test_spin_direction_figure_maps_each_offset_to_one_outcome():
+    scene_path = ROOT / "data" / "res" / "diagrams" / "gdd" / "upper-and-lower-offsets-set-opposite-spin.json"
+    scene = json.loads(scene_path.read_text(encoding="utf-8"))
+    labels = {shape["text"] for shape in scene["shapes"] if shape["type"] == "text"}
+    assert {"OFFSET ABOVE AXIS", "COUNTERCLOCKWISE", "ZERO OFFSET", "NO SPIN", "OFFSET BELOW AXIS", "CLOCKWISE"} <= labels
+    arrows = [shape for shape in scene["shapes"] if shape["type"] == "arrow"]
+    assert len(arrows) == 3
+    assert all(shape["y1"] == shape["y2"] for shape in arrows)
+    assert [shape["y1"] for shape in arrows] == sorted(shape["y1"] for shape in arrows)
