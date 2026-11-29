@@ -334,8 +334,10 @@ def run() -> None:
         require(page.locator(".revision-marker--n").count() > 0, "New paragraphs or table rows in previously read chapters must receive N markers")
         require(page.locator(".chapter-read-control input:checked").count() < 6, "Chapters changed since revision 2.43.87 must be unchecked automatically")
         require(reading_saves, "Changes to read status must be persisted to the project")
-        first_table = page.locator(".doc-table").first
-        page.locator(".table-read-control input").first.check()
+        first_table_label = page.locator(".table-read-control").first
+        first_table = first_table_label.locator("xpath=..").locator(".doc-table")
+        require(first_table.count() == 1, "Table-level reading control must wrap its table")
+        first_table_label.locator("input").check()
         require(first_table.locator(".table-row-read-control input:checked").count()
                 == first_table.locator("tr").count(), "Table checkbox must confirm every row")
         first_table.locator(".table-row-read-control input").first.uncheck()
