@@ -490,7 +490,7 @@ DeterministicGridPolicy задаёт одинаковые индексы игр�
 
 CanvasPaintPolicy хранит две независимые карты непрозрачности — OpacityPlayerA и OpacityPlayerB. Их сумма не используется для определения владельца или нормирования игрового результата; смешивание карт для RGB-изображения остаётся задачей материала/шейдера.
 
-На незакреплённом пикселе шаг кисти `q_pnt` при наличии противоположного цвета делится через `OppositePaintSplitFraction` из GDD. Доля параметра уменьшает непрозрачность чужого цвета; собственная карта получает `q_pnt·k(α_opp)` по функции `k` из формулы (6). При значении 0.50 шаг 0.10 снимает 0.05 чужой непрозрачности и добавляет 0.05 своей. Если противоположного цвета нет, `k=1` и весь шаг добавляется в собственную карту. Ограничения непрозрачности применяются к каждой карте отдельно. Если доля очистки превышает оставшуюся чужую непрозрачность, неиспользованный остаток шага не переносится в добавление своего цвета.
+На незакреплённом пикселе шаг кисти <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>pnt</mi></msub><annotation encoding="application/x-tex">q_{pnt}</annotation></semantics></math> при наличии противоположного цвета делится через `OppositePaintSplitFraction` из GDD. Доля параметра уменьшает непрозрачность чужого цвета; собственная карта получает <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mi>k</mi><mo>(</mo><msub><mi>α</mi><mi>opp</mi></msub><mo>)</mo></mrow><annotation encoding="application/x-tex">q_{pnt}\cdot k(\alpha_{opp})</annotation></semantics></math> по функции <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> из формулы (6). При значении 0.50 шаг 0.10 снимает 0.05 чужой непрозрачности и добавляет 0.05 своей. Если противоположного цвета нет, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math> и весь шаг добавляется в собственную карту. Ограничения непрозрачности применяются к каждой карте отдельно. Если доля очистки превышает оставшуюся чужую непрозрачность, неиспользованный остаток шага не переносится в добавление своего цвета.
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δα</mi><mo>_</mo><mi>opp</mi><mo>=</mo><mi>min</mi><mo>(</mo><msub><mi>α</mi><mi>opp</mi></msub><mo>;</mo><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>13</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{opp}=\min(\alpha_{opp};q_{pnt}\cdot\text{OppositePaintSplitFraction})</annotation></semantics></math>
 
@@ -849,7 +849,7 @@ SpinAimMaterial в прототипе рисует восемь пунктирн
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>f</mi><mtext>rad</mtext></msub></math> **RadialOpacityFactor** | пространственное ослабление интенсивности в зависимости от нормированного радиуса |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> fall </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{k}_{\text{fall}} </annotation> </semantics> </math> **RadialFalloffExponent** | показатель радиального затухания; напрямую соответствует одноимённому параметру GDD. |
 
-Функция радиального затухания применяется внутри области поддержки. За её пределами вклад нулевой. У самовыстрела нет полёта и потери в след. Материал экрана не меняет эту функцию. Если вычисленный `PaintSupportRadius ≤ 0`, растеризация пропускается, а формулы (44)–(46) для этого контакта не вычисляются. `ImpactOpacityFactor = 0` не обнуляет радиус: по формуле (29) он задаёт `α_tgt = 0`; при нулевой целевой непрозрачности покраска пропускается отдельно, но физический контакт, `ContactId` и связанные события сохраняются. При положительном радиусе формула (44) применяется только внутри области поддержки; за её пределами непрозрачность равна нулю.
+Функция радиального затухания применяется внутри области поддержки. За её пределами вклад нулевой. У самовыстрела нет полёта и потери в след. Материал экрана не меняет эту функцию. Если вычисленный радиус поддержки неположителен, растеризация пропускается, а формулы (44)–(46) для этого контакта не вычисляются. `ImpactOpacityFactor` равен нулю — это не обнуляет радиус: по формуле (29) целевая непрозрачность равна <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>tgt</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha_{tgt}=0</annotation></semantics></math>; при нулевой целевой непрозрачности покраска пропускается отдельно, но физический контакт, `ContactId` и связанные события сохраняются. При положительном радиусе формула (44) применяется только внутри области поддержки; за её пределами непрозрачность равна нулю.
 
 Для каждой капли выбираются две независимые равномерные случайные величины от нуля до единицы. По ним строится равномерное рассеяние по кругу вокруг текущей точки кляксы.
 
@@ -1519,7 +1519,7 @@ CPU сервера решает игровую геометрию и автор�
 | --- | --- |
 |  **AreaFatigueFraction** | накопленное ослабление площади из-за вынужденного пути и ударов. |
 |  **OpacityFatigueFraction** | ослабление непрозрачности из-за ударов. |
-|  **ImpactAreaFactor** | строго положительный коэффициент площади из GDD, зафиксированный при принятии выстрела и применяемый в формуле (43) через `k_area`. |
+|  **ImpactAreaFactor** | строго положительный коэффициент площади из GDD, зафиксированный при принятии выстрела и применяемый в формуле (43) через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mi>area</mi></msub><annotation encoding="application/x-tex">k_{area}</annotation></semantics></math>. |
 |  **ImpactOpacityFactor** | доля оставшейся интенсивности, зафиксированная у того же выстрела. |
 
 При принятии броска накопленные штрафы расходуются один раз. Новые удары относятся к следующему броску.
@@ -1799,7 +1799,7 @@ UDP и BLE требуют собственных гарантий порядка
 |  **Размеры и периоды** | конечные значения в диапазонах GDD; ноль допустим там, где диапазон включает 0, строгая положительность требуется только для диапазонов, исключающих 0. |
 |  **Непрозрачность** | значения в разрешённом диапазоне. |
 |  **Состав слоя** | согласованность долей цвета. |
-|  **Потери** | `L_frc + L_spn ≤ TotalTrailLossMaximumFraction` (0.50 в базовом профиле); применяется настроенный предел, а не жёсткая константа 50%. |
+|  **Потери** | <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>frc</mi></msub><mo>+</mo><msub><mi>L</mi><mi>spn</mi></msub><mo>≤</mo></mrow><annotation encoding="application/x-tex">L_{frc}+L_{spn}\le</annotation></semantics></math> `TotalTrailLossMaximumFraction` (0.50 в базовом профиле); применяется настроенный предел, а не жёсткая константа 50%. |
 |  **Ввод** | допустимые отведение и угол. |
 |  **Цена пикселя** | согласованность расхода с ёмкостью топлива. |
 |  **Выражения** | ограниченная грамматика без файлового и системного доступа. |
@@ -2223,6 +2223,6 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S31] W3C. Compositing and Blending Level 1. https://www.w3.org/TR/compositing-1/
 
-[S32] muParser — C++ expression parser. https://github.com/beltoforion/muparser
-[S33] ExprTk — C++ mathematical expression toolkit. https://github.com/ArashPartow/exprtk
-[S34] Clang AddressSanitizer documentation. https://clang.llvm.org/docs/AddressSanitizer.html
+[S32](https://github.com/beltoforion/muparser) muParser — C++ expression parser.
+[S33](https://github.com/ArashPartow/exprtk) ExprTk — C++ mathematical expression toolkit.
+[S34](https://clang.llvm.org/docs/AddressSanitizer.html) Clang AddressSanitizer documentation.
