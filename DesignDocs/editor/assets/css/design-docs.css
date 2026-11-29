@@ -588,3 +588,15 @@ body.review-sidebar-open .document-layout {
 @media (max-width: 680px) {
   html { overflow-x: clip; }
 }
+
+/* Read-state controls for individual table rows and complete tables. */
+.table-read-control { display:flex; align-items:center; gap:7px; width:max-content; margin:0 0 7px auto; color:#64748b; font-size:11px; cursor:pointer; }
+.table-read-control input, .table-row-read-control input { accent-color:#43845d; }
+.table-row-read-control { display:inline-flex; align-items:center; justify-content:center; margin:0 7px 0 0; vertical-align:middle; }
+.table-row-read-control input { width:14px; height:14px; margin:0; cursor:pointer; }
+.table-read-control:focus-within, .table-row-read-control:focus-within { outline:2px solid rgba(49,92,139,.25); outline-offset:2px; }
+.doc-table th, .doc-table td { hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
+.doc-table code { white-space:normal; overflow-wrap:normal; word-break:normal; }
+.doc-content p.figure-image { margin-bottom:2px; }
+.doc-content p.figure-caption { margin-top:0; margin-bottom:1.5em; color:#778596; font-size:.86em; line-height:1.35; }
+@media print { .table-read-control, .table-row-read-control { display:none !important; } }

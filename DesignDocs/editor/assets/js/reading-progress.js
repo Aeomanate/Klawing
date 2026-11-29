@@ -16,6 +16,7 @@
   state.baselineBlocks ||= {};
   state.baselineRevisions ||= {};
   state.readParagraphs ||= {};
+  state.readBlocks ||= {};
   let saveQueue = Promise.resolve();
 
   function normalise(value) {
@@ -96,11 +97,17 @@
     for (const chapter of chapters) {
       const keys = paragraphKeys(chapter);
       let paragraphIndex = 0;
+      const rowOccurrences = new Map();
       for (const block of chapter.blocks) {
-        if (block.kind !== 'paragraph') continue;
-        block.paragraphIndex = paragraphIndex;
-        block.paragraphKey = keys[paragraphIndex];
-        paragraphIndex += 1;
+        if (block.kind === 'paragraph') {
+          block.paragraphIndex = paragraphIndex;
+          block.paragraphKey = keys[paragraphIndex];
+          paragraphIndex += 1;
+        } else if (block.kind === 'table-row') {
+          const occurrence = (rowOccurrences.get(block.hash) || 0) + 1;
+          rowOccurrences.set(block.hash, occurrence);
+          block.blockKey = block.hash + ':' + occurrence;
+        }
       }
     }
     return chapters;
@@ -268,10 +275,12 @@
           state.baselineBlocks[chapter.title] = current.blocks.map(({ kind, hash }) => ({ kind, hash }));
           state.baselineRevisions[chapter.title] = documentVersion;
           state.readParagraphs[chapter.title] = paragraphKeys(current);
+          state.readBlocks[chapter.title] = current.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
           readSet.add(chapter.title);
         } else {
           readSet.delete(chapter.title);
           state.readParagraphs[chapter.title] = [];
+          state.readBlocks[chapter.title] = [];
         }
         if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
         state.readChapters = [...readSet];
@@ -318,7 +327,10 @@
             keys.slice(block.paragraphIndex).forEach(key => read.delete(key));
           }
           state.readParagraphs[chapter.title] = [...read];
-          readSet.delete(chapter.title);
+          const rowKeys = current.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
+          const readRows = new Set(state.readBlocks[chapter.title] || []);
+          if (keys.every(key => read.has(key)) && rowKeys.every(key => readRows.has(key))) readSet.add(chapter.title);
+          else readSet.delete(chapter.title);
           if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
           state.readChapters = [...readSet];
           if (!applyMarkers()) saveState();
@@ -334,9 +346,91 @@
     });
   }
 
+  function installTableToggles(chapter) {
+    const tables = [...new Set(chapter.blocks.filter(item => item.kind === 'table-row')
+      .map(item => item.node.closest('table')).filter(Boolean))];
+    for (const table of tables) {
+      const rows = chapter.blocks.filter(item => item.kind === 'table-row' && item.node.closest('table') === table);
+      const keys = rows.map(item => item.blockKey);
+      const confirmed = new Set(state.readBlocks[chapter.title] || []);
+      const wrapper = table.closest('.table-reviewable-wrap');
+      if (wrapper) {
+        let tableLabel = wrapper.querySelector(':scope > .table-read-control');
+        if (!tableLabel) {
+          tableLabel = document.createElement('label');
+          tableLabel.className = 'table-read-control';
+          const input = document.createElement('input');
+          input.type = 'checkbox';
+          const caption = document.createElement('span');
+          caption.textContent = 'Read table';
+          tableLabel.append(input, caption);
+          const scroll = wrapper.querySelector(':scope > .table-scroll');
+          wrapper.insertBefore(tableLabel, scroll || wrapper.firstChild);
+          input.addEventListener('change', () => {
+            const current = currentSnapshot().find(item => item.title === chapter.title);
+            if (!current) return;
+            const currentRows = current.blocks.filter(item => item.kind === 'table-row' && item.node.closest('table') === table);
+            const read = new Set(state.readBlocks[chapter.title] || []);
+            for (const row of currentRows) {
+              if (input.checked) read.add(row.blockKey);
+              else read.delete(row.blockKey);
+            }
+            state.readBlocks[chapter.title] = [...read];
+            const paragraphs = paragraphKeys(current);
+            const paragraphsRead = new Set(state.readParagraphs[chapter.title] || []);
+            const allRows = current.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
+            if (paragraphs.every(key => paragraphsRead.has(key)) && allRows.every(key => read.has(key))) readSet.add(chapter.title);
+            else readSet.delete(chapter.title);
+            state.readChapters = [...readSet];
+            saveState();
+            applyMarkers();
+          });
+        }
+        const input = tableLabel.querySelector('input');
+        input.checked = keys.length > 0 && keys.every(key => confirmed.has(key));
+        input.setAttribute('aria-label', 'Read table in ' + chapter.title);
+      }
+      rows.forEach((block, index) => {
+        const cell = block.node.querySelector('th,td');
+        if (!cell) return;
+        let label = cell.querySelector(':scope > .table-row-read-control');
+        if (!label) {
+          label = document.createElement('label');
+          label.className = 'table-row-read-control';
+          const input = document.createElement('input');
+          input.type = 'checkbox';
+          input.setAttribute('aria-label', 'Read table row ' + (index + 1) + ' of ' + chapter.title);
+          label.append(input);
+          cell.insertBefore(label, cell.firstChild);
+          input.addEventListener('change', () => {
+            const current = currentSnapshot().find(item => item.title === chapter.title);
+            if (!current) return;
+            const currentBlock = current.blocks.find(item => item.node === block.node);
+            if (!currentBlock) return;
+            const read = new Set(state.readBlocks[chapter.title] || []);
+            if (input.checked) read.add(currentBlock.blockKey);
+            else read.delete(currentBlock.blockKey);
+            state.readBlocks[chapter.title] = [...read];
+            const paragraphs = paragraphKeys(current);
+            const paragraphsRead = new Set(state.readParagraphs[chapter.title] || []);
+            const allRows = current.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
+            if (paragraphs.every(key => paragraphsRead.has(key)) && allRows.every(key => read.has(key))) readSet.add(chapter.title);
+            else readSet.delete(chapter.title);
+            state.readChapters = [...readSet];
+            saveState();
+            applyMarkers();
+          });
+        }
+        const input = label.querySelector('input');
+        input.checked = confirmed.has(block.blockKey);
+        input.title = input.checked ? 'Mark this row unread' : 'Mark this row as read';
+      });
+    }
+  }
+
   function saveState() {
     state.format = 'designdocs-reading-progress';
-    state.schemaVersion = 2;
+    state.schemaVersion = 3;
     state.projectId = document.body.dataset.projectId;
     state.documentId = documentId;
     state.documentVersion = documentVersion;
@@ -375,13 +469,16 @@
       } else if (!changed && known && chapter.blocks.some(item => item.kind === 'paragraph')) {
         const keys = paragraphKeys(chapter);
         const confirmed = new Set(state.readParagraphs[chapter.title] || []);
-        if (keys.every(key => confirmed.has(key)) && !readSet.has(chapter.title)) {
+        const rowKeys = chapter.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
+        const confirmedRows = new Set(state.readBlocks[chapter.title] || []);
+        if (keys.every(key => confirmed.has(key)) && rowKeys.every(key => confirmedRows.has(key)) && !readSet.has(chapter.title)) {
           readSet.add(chapter.title);
           stateChanged = true;
         }
       }
       installChapterToggle(chapter);
       installParagraphToggles(chapter);
+      installTableToggles(chapter);
     }
     if (stateChanged) {
       state.readChapters = [...readSet];
@@ -399,8 +496,8 @@
   }
 
   applyMarkers();
-  if (state.schemaVersion !== 2 || !state.knownChapters.length) {
-    state.schemaVersion = 2;
+  if (state.schemaVersion !== 3 || !state.knownChapters.length) {
+    state.schemaVersion = 3;
     saveState();
   }
 })();
