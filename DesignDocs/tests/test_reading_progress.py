@@ -12,6 +12,10 @@ GDD_SOURCE = ROOT / "data" / "source" / "GDD.md"
 TDD_SOURCE = ROOT / "data" / "source" / "TDD.md"
 PAINT_DIAGRAM_SOURCE = ROOT / "data" / "res" / "diagrams" / "gdd" / "platform-movement-does-not-move-territory-drops.json"
 PAINT_DIAGRAM_SVG = ROOT / "data" / "res" / "media" / "gdd" / "platform-movement-does-not-move-territory-drops.svg"
+CROWN_SCENE = ROOT / "data" / "res" / "diagrams" / "gdd" / "crown-appears-above-configured-canvas-share.json"
+CROWN_SVG = ROOT / "data" / "res" / "media" / "gdd" / "crown-appears-above-configured-canvas-share.svg"
+ACCUMULATION_SCENE = ROOT / "data" / "res" / "diagrams" / "gdd" / "paint-accumulation-anchoring-and-tie-pixel-handling.json"
+ACCUMULATION_SVG = ROOT / "data" / "res" / "media" / "gdd" / "paint-accumulation-anchoring-and-tie-pixel-handling.svg"
 
 
 def _hash(text: str) -> str:
@@ -151,3 +155,21 @@ def test_renaming_a_chapter_removes_its_stale_read_checkbox_state():
     assert not checked
     assert heading_marked_new
     assert saves and saves[-1]["readChapters"] == []
+
+
+def test_crown_diagram_uses_the_strict_threshold_condition():
+    scene = json.loads(CROWN_SCENE.read_text(encoding="utf-8"))
+    svg = CROWN_SVG.read_text(encoding="utf-8")
+    first_panel = next(
+        shape for shape in scene["shapes"]
+        if shape.get("type") == "text" and shape.get("x") == 220 and shape.get("y") == 390
+    )
+    assert first_panel["text"] == "AT OR BELOW THRESHOLD"
+    assert '<text x="220" y="390"' in svg and ">AT OR BELOW THRESHOLD</text>" in svg
+
+
+def test_accumulation_diagram_description_matches_its_layer_examples():
+    scene = json.loads(ACCUMULATION_SCENE.read_text(encoding="utf-8"))
+    svg = ACCUMULATION_SVG.read_text(encoding="utf-8")
+    assert "without removing earlier paint" in scene["description"]
+    assert "without removing earlier paint" in svg
