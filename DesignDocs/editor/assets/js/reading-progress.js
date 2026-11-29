@@ -133,21 +133,39 @@
   }
 
   function sameChapterContent(baseline, chapter, oldTitle) {
-    const content = blocks => blocks
-      .filter((item, index) => !(index === 0 && item.kind === 'heading') && item.kind !== 'paragraph')
-      .map(item => item.kind + ':' + item.hash)
-      .sort();
-    const previous = content(Array.isArray(baseline) ? baseline : []);
-    const current = content(chapter.blocks);
-    if (previous.length !== current.length || !previous.every((item, index) => item === current[index])) return false;
+    const oldNonParagraph = (Array.isArray(baseline) ? baseline : [])
+      .filter(item => item.kind !== 'heading' && item.kind !== 'paragraph')
+      .map(item => item.kind + ':' + item.hash);
+    const nonParagraphCounts = new Map();
+    oldNonParagraph.forEach(key => nonParagraphCounts.set(key, (nonParagraphCounts.get(key) || 0) + 1));
+    for (const item of chapter.blocks) {
+      if (item.kind === 'heading' || item.kind === 'paragraph') continue;
+      const key = item.kind + ':' + item.hash;
+      const count = nonParagraphCounts.get(key) || 0;
+      if (!count) return false;
+      nonParagraphCounts.set(key, count - 1);
+    }
+
+    const oldParagraphCounts = new Map();
+    (Array.isArray(baseline) ? baseline : [])
+      .filter(item => item.kind === 'paragraph')
+      .forEach(item => oldParagraphCounts.set(item.hash, (oldParagraphCounts.get(item.hash) || 0) + 1));
     const confirmed = new Set(state.readParagraphs[oldTitle] || []);
-    return paragraphKeys(chapter).every(key => confirmed.has(key));
+    const keys = paragraphKeys(chapter);
+    const paragraphs = chapter.blocks.filter(item => item.kind === 'paragraph');
+    for (let index = 0; index < paragraphs.length; index += 1) {
+      if (confirmed.has(keys[index])) continue;
+      const count = oldParagraphCounts.get(paragraphs[index].hash) || 0;
+      if (!count) return false;
+      oldParagraphCounts.set(paragraphs[index].hash, count - 1);
+    }
+    return true;
   }
 
   function migrateRenamedReadChapters(chapters) {
     const currentTitles = new Set(chapters.map(chapter => chapter.title));
     let changed = false;
-    for (const oldTitle of [...readSet]) {
+    for (const oldTitle of [...state.knownChapters]) {
       if (currentTitles.has(oldTitle)) continue;
       const baseline = state.baselineBlocks[oldTitle];
       if (!Array.isArray(baseline)) continue;
@@ -157,14 +175,11 @@
       if (candidates.length !== 1) continue;
 
       const chapter = candidates[0];
-      state.baselineBlocks[chapter.title] = [
-        { kind: 'heading', hash: hash(chapter.title) },
-        ...chapter.blocks.filter(item => item.kind === 'paragraph').map(item => ({
-          kind: 'paragraph', hash: item.hash
-        })),
-        ...baseline.filter(item => item.kind !== 'heading' && item.kind !== 'paragraph')
-          .map(item => ({ kind: item.kind, hash: item.hash })),
-      ];
+      state.baselineBlocks[chapter.title] = chapter.blocks.map(item =>
+        item.kind === 'heading'
+          ? { kind: 'heading', hash: hash(chapter.title) }
+          : { kind: item.kind, hash: item.hash }
+      );
       delete state.baselineBlocks[oldTitle];
       if (Object.prototype.hasOwnProperty.call(state.baselineRevisions, oldTitle)) {
         state.baselineRevisions[chapter.title] = state.baselineRevisions[oldTitle];
@@ -176,8 +191,7 @@
       }
       const knownIndex = state.knownChapters.indexOf(oldTitle);
       if (knownIndex >= 0) state.knownChapters[knownIndex] = chapter.title;
-      readSet.delete(oldTitle);
-      readSet.add(chapter.title);
+      if (readSet.delete(oldTitle)) readSet.add(chapter.title);
       changed = true;
     }
     if (changed) state.readChapters = [...readSet];
