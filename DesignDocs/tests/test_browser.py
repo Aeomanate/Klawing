@@ -235,6 +235,42 @@ def run() -> None:
         require(page.locator("#translation-toolbar").is_visible(), "Translation menu button did not reveal the controls")
         page.locator("#translation-menu-toggle").click()
         require(page.locator("#translation-toolbar").is_hidden(), "Translation menu button did not collapse the controls")
+
+        parameter_table = page.locator(".doc-table.table-parameters").first
+        require(parameter_table.count() > 0, "GDD tester-parameter tables are missing")
+        column_widths = parameter_table.locator("colgroup col").evaluate_all(
+            "columns => columns.map(column => column.getBoundingClientRect().width)"
+        )
+        require(len(column_widths) == 9, "Tester-parameter tables must have nine columns")
+        require(column_widths[7] > column_widths[2] * 2
+                and column_widths[8] > column_widths[3] * 2,
+                "Effect and tuning columns must be wider than compact metadata columns")
+        desktop_table_metrics = parameter_table.evaluate("""table => {
+            const wrapper = table.closest(".table-scroll");
+            return wrapper && {
+                clientWidth: wrapper.clientWidth,
+                scrollWidth: wrapper.scrollWidth,
+                tableWidth: table.getBoundingClientRect().width
+            };
+        }""")
+        require(desktop_table_metrics is not None
+                and desktop_table_metrics["scrollWidth"] >= desktop_table_metrics["clientWidth"],
+                "Parameter tables must use their own horizontal scroll container")
+        page.set_viewport_size({"width": 390, "height": 1100})
+        mobile_table_metrics = parameter_table.evaluate("""table => {
+            const wrapper = table.closest(".table-scroll");
+            return wrapper && {
+                clientWidth: wrapper.clientWidth,
+                scrollWidth: wrapper.scrollWidth,
+                documentWidth: document.documentElement.scrollWidth
+            };
+        }""")
+        require(mobile_table_metrics is not None
+                and mobile_table_metrics["scrollWidth"] > mobile_table_metrics["clientWidth"],
+                "Narrow screens must scroll the parameter table inside its wrapper")
+        require(mobile_table_metrics["documentWidth"] <= 390,
+                "A wide parameter table must not create page-wide mobile overflow")
+        page.set_viewport_size({"width": 1440, "height": 1100})
         require(page.locator(".chapter-read-control").count() == page.locator("#doc-content h1").count(), "Every chapter must have a read checkbox")
         require(page.locator(".revision-marker--e").count() > 0, "Edited blocks in previously read chapters must receive E markers")
         require(page.locator(".revision-marker--n").count() > 0, "New paragraphs or table rows in previously read chapters must receive N markers")
