@@ -2,7 +2,7 @@
 
 **Collaborative design-document review and AI-assisted revision workspace.** Aeo DesignFlow helps teams collect feedback against evolving documents, preserve discussion history, resolve comments against current chapters, and prepare consistent document revisions with AI assistance.
 
-The current implementation supports Markdown-based GDD/TDD workspaces, MathML formulas, generated HTML presentation, structured discussions with chapter and cumulative paragraph reading progress and automatic E/N revision markers, multi-language local translation with revision-aware SQLite/LRU caching, and Git-backed history. New projects use English as their source language and Ukrainian as their default translation target; existing projects retain the language direction declared in `data/project.json`. The product is designed to support other structured design documents and multi-user review workflows over time.
+The current implementation supports Markdown-based GDD/TDD workspaces, MathML formulas, generated HTML presentation, structured discussions with chapter, cumulative paragraph, table, and row reading progress plus automatic E/N revision markers, multi-language local translation with revision-aware SQLite/LRU caching, and Git-backed history. New projects use English as their source language and Ukrainian as their default translation target; existing projects retain the language direction declared in `data/project.json`. The product is designed to support other structured design documents and multi-user review workflows over time.
 
 ## Product positioning
 

@@ -40,7 +40,7 @@ In the GDD, each chapter heading has a chapter checkbox and every paragraph has 
 - Uncheck paragraph N to clear N and all following paragraphs; earlier paragraphs stay checked.
 - Use the chapter checkbox to mark the whole chapter read at once, including paragraphs and table rows, or clear the whole chapter. Each table also has a table-level checkbox and every row has an independent checkbox.
 - A changed or newly added paragraph remains unread until checked. Its earlier confirmed paragraphs remain checked; later paragraphs are not shown as read across the gap.
-- Existing chapter confirmations migrate automatically to paragraph checkboxes. Their saved reading baselines are preserved.
+- Existing chapter confirmations migrate automatically to paragraph and table-row checkboxes. Their saved reading baselines are preserved; an explicitly unchecked row also clears the chapter-level confirmation.
 
 Reading progress is stored in `data/reviews/GDD.reading.json` (schema v3) and is separate from discussion/review state. Each change is written to the project file and synchronously mirrored to browser recovery storage before the request; page exit attempts a final beacon. If the console closes before the request completes, restart the workspace to restore the matching emergency copy.
 

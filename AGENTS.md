@@ -32,13 +32,13 @@ The script has no network client and never receives Connector credentials. Keep 
 
 ## Reading progress
 
-Each chapter has a chapter-level checkbox and an independent checkbox beside every paragraph. Checking paragraph N confirms the contiguous prefix 1…N automatically; unchecking paragraph N clears N and every later paragraph. The chapter checkbox confirms or clears the entire chapter, including its non-paragraph blocks.
+Each chapter has a chapter-level checkbox and an independent checkbox beside every paragraph. Checking paragraph N confirms the contiguous prefix 1…N automatically; unchecking paragraph N clears N and every later paragraph. Each table has a table-level checkbox and an independent checkbox for every row; the table checkbox toggles all its rows. The chapter checkbox confirms or clears the entire chapter, including all table rows and other non-paragraph blocks. A chapter is checked only when every paragraph and table row is confirmed.
 
 - A changed or newly added paragraph is unread until explicitly checked; earlier confirmed paragraphs remain checked. Later progress is not shown as read across an unread gap.
-- Changes to non-paragraph blocks invalidate the chapter checkbox but do not erase paragraph confirmations.
+- Changes to non-paragraph blocks invalidate the chapter checkbox but do not erase paragraph confirmations or explicit row confirmations for unchanged rows.
 - Pure deletion of complete blocks and reordering unchanged blocks do not invalidate confirmed content.
 - A chapter-title-only rename preserves progress when the remaining content is identical; do not guess when more than one chapter could match.
-- Preserve the user's existing chapter confirmations and baseline hashes. Migrate legacy chapter confirmations to all their saved paragraph identities; never refresh a baseline merely because a new document revision is published.
+- Preserve the user's existing chapter confirmations and baseline hashes. Migrate legacy chapter confirmations to all saved paragraph and table-row identities; if a tracked row is explicitly unchecked, clear the chapter confirmation. Never refresh a baseline merely because a new document revision is published.
 
 Implementation details and regression cases belong with the reading-progress editor code and the host tests.
 
