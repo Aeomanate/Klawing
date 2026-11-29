@@ -14,7 +14,7 @@ The workspace can still be used for editing and review when llama.cpp is stopped
 - Use native Markdown for headings, paragraphs, emphasis, links, images, tables, and lists. Semantic MathML is the only raw markup retained in canonical document content.
 - Keep generated HTML, paragraph numbers, table indexes, review anchors, CSS widths, and wrappers out of Markdown. The build generates them.
 - Check dependent documents and reciprocal chapter relations after changing a section. Documents listed in `releaseDocumentIds` share one release revision.
-- Follow the host project's root `AGENTS.md` for terminology, formulas, indexes, table layout, cross-document consistency, and the required editing/release workflow.
+- Follow `../../AGENTS.md` for repository-wide snapshot, branch, and CI workflow; follow `../../AGENTS.md`?
 
 The host manifest may declare a GDD/TDD pair or another document set. The editor follows `documents` and `releaseDocumentIds` rather than assuming fixed document names.
 
