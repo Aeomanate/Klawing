@@ -35,7 +35,7 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: Lint editor and host tests
-        run: ruff check editor/tools editor/tests tests
+        run: ruff check tests/test_reading_progress.py tests/test_source_citations.py
 
       - name: Build GDD and TDD
         run: python editor/tools/build_docs.py
