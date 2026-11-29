@@ -118,7 +118,7 @@ format: designdocs-markdown
 | --- | --- | --- |
 |  **SFML 3.1.0** | окна и ввод [2](https://www.sfml-dev.org/tutorials/3.1/window/events/); графика и звук | https://github.com/SFML/SFML.git |
 |  **GTest v1.18.0** | Google Test: модульные и интеграционные проверки | https://github.com/google/googletest.git |
-|  **reflect-cpp v0.26.2** | чтение и проверка конфигурации через отражение структур | https://github.com/munich-data-engineering/reflect-cpp |
+|  **reflect-cpp v0.26.2** | чтение и проверка конфигурации через отражение структур | https://github.com/getml/reflect-cpp |
 |  **Protobuf v36.2** | Protocol Buffers: схема и сериализация сообщений общего игрового протокола | https://github.com/protocolbuffers/protobuf.git |
 |  **spdlog v1.17.0** | журналы клиента и сервера с понятными идентификаторами событий | https://github.com/gabime/spdlog.git |
 |  **CLI11 v2.7.2** | параметры запуска клиента и серверного процесса | https://github.com/CLIUtils/CLI11.git |
@@ -138,7 +138,7 @@ format: designdocs-markdown
 |  **xxHash** | контрольные суммы канонически записанного состояния при проверке повторов и синхронизации. Кандидат для диагностики | [S21](https://github.com/Cyan4973/xxHash) |
 |  **zstd** | сжатие снимков карт и записей матчей при заметном объёме данных. Кандидат для следующего этапа | [S22](https://github.com/meta/zstd) |
 
-Конфигурацию предлагается читать через reflect-cpp. Его модуль TOML использует соответствующую зависимость; отдельный параллельный слой конфигурации не требуется [S23](https://github.com/munich-data-engineering/reflect-cpp). Boost.Asio может обслуживать и именованные каналы Windows через windows::stream\_handle [S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html).
+Конфигурацию предлагается читать через reflect-cpp. Его модуль TOML использует соответствующую зависимость; отдельный параллельный слой конфигурации не требуется [S23](https://github.com/getml/reflect-cpp). Boost.Asio может обслуживать и именованные каналы Windows через windows::stream\_handle [S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html).
 
 ## Стратегия рендеринга и возможный Vulkan
 
@@ -1926,7 +1926,7 @@ UDP и BLE требуют собственных гарантий порядка
 - **Memory Usage.** Снимает и сравнивает состояние памяти до и после сценария. Проверять повторные подключения и освобождение завершённых полётов. Источник [S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio).
 - **File I/O.** Показывает файловые операции. Проверять запись логов и повторную загрузку конфигурации. Источник [S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio).
 - **PerfTips и Diagnostic Tools.** Дают быструю оценку исследуемого участка во время отладки. Отдельные измерения выполнять без остановок отладчика. Источник [S14](https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio).
-- **Встроенный clang-tidy.** Выполняет единые проверки в редакторе и сборке; Visual Studio поддерживает проекты CMake. Источник [S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio).
+- **Встроенный clang-tidy.** Выполняет единые проверки в редакторе и сборке; Visual Studio поддерживает проекты CMake. Источник [S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy).
 - **CMake Presets.** Сохраняют профили MSVC для обычной отладки и AddressSanitizer. Профиль производительности держать отдельно; инструментам передавать символы именно той сборки, которую исследуют.
 - **Windows Performance Recorder и Windows Performance Analyzer.** Записывают события Windows и показывают ожидания потоков между клиентом и сервером. Подходят для системного исследования задержек IPC. Источник [S16](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder).
 
@@ -2189,7 +2189,7 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S14](https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio) Visual Studio обзор профилирования.
 
-[S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio) Clang-Tidy в Visual Studio.
+[S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy) Clang-Tidy в Visual Studio.
 
 [S16](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) Windows Performance Recorder.
 
@@ -2205,7 +2205,7 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S22](https://github.com/meta/zstd) zstd.
 
-[S23](https://github.com/munich-data-engineering/reflect-cpp) reflect-cpp и поддерживаемые форматы.
+[S23](https://github.com/getml/reflect-cpp) reflect-cpp и поддерживаемые форматы.
 
 [S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html) Boost.Asio Windows stream handles.
 
