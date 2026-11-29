@@ -80,9 +80,11 @@ def run() -> None:
     gdd_numeric_refs = {int(value) for value in re.findall(r"(?i)GDD\s+#?(\d+)\b", gdd + "\n" + tdd)}
     assert not (gdd_numeric_refs - active_gdd), f"References to missing GDD issue cards: {sorted(gdd_numeric_refs - active_gdd)}"
 
-    # Tester-facing nine-column GDD rows must always carry an actual default value.
+    # Every tester-facing parameter table must share the same nine-column schema.
     in_config = False
-    for line in gdd.splitlines():
+    parameter_header = None
+    parameter_table_count = 0
+    for line_number, line in enumerate(gdd.splitlines(), start=1):
         if line.startswith("## Параметры игры"):
             in_config = True
         elif line.startswith("#") and not line.startswith("## Параметры игры"):
@@ -90,7 +92,17 @@ def run() -> None:
         if not in_config or not line.strip().startswith("|"):
             continue
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) != 9 or cells[1] in {"JSON key", "`JSON key`"}:
+        assert len(cells) == 9, (
+            f"GDD tester-parameter row {line_number} has {len(cells)} columns; expected 9."
+        )
+        if cells[0].strip("* ") == "Параметр" and cells[1].strip("* ") == "JSON key":
+            if parameter_header is None:
+                parameter_header = cells
+            else:
+                assert cells == parameter_header, (
+                    f"GDD tester-parameter table at line {line_number} uses a different schema."
+                )
+            parameter_table_count += 1
             continue
         if not re.search(r"`[^`]+`", cells[1]):
             continue
@@ -100,6 +112,7 @@ def run() -> None:
         assert cells[6] in {"Старт", "Матч"}, f"Missing parameter lifecycle for {cells[1]}"
         assert not any(token in value for token in PLACEHOLDERS), \
             f"Unassigned GDD parameter default for {cells[1]}: {cells[3]}"
+    assert parameter_table_count > 0, "GDD must contain tester-facing nine-column parameter tables."
 
     # TDD's implementation-only parameter table may not defer numeric defaults.
     in_dictionary = False
