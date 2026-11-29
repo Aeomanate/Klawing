@@ -2,7 +2,7 @@
 
 **A two-player paint duel where desktop windows become part of the arena.**
 
-Klawing combines alternating 30-second rounds with real-time window movement. Throw paint across a shared canvas, use ricochets to threaten a hidden opponent, and drag your own window to dodge incoming blots. Every shot also changes the arena: paint builds up on the canvas, stains platforms, and makes routes through enemy-colored territory more expensive.
+Klawing combines alternating 60-second rounds (two 30-second player turns) with real-time window movement. Throw paint across a shared canvas, use ricochets to threaten a hidden opponent, and drag your own window to dodge incoming blots. Every shot also changes the arena: paint builds up on the canvas, stains platforms, and makes routes through enemy-colored territory more expensive.
 
 The project explores network programming and deterministic game simulation in modern C++. Its multi-window presentation is inspired by [Windowkill](https://torcado.itch.io/windowkill) by torcado. The name combines *клякса* (an ink blot), *Windows*, and *ping-pong*.
 
@@ -27,9 +27,9 @@ Changing the canvas height changes the direction of shots and their subsequent r
 1. **Position.** Move your character and platform, and adjust the canvas vertically to choose a useful firing angle.
 2. **Aim.** Select a target and pull back to set throw strength. Choose the amount of paint independently; the trajectory preview follows the selected shot.
 3. **Fire and react.** A confirmed shot is sent immediately. The opponent sees the permitted shot presentation and can dodge by dragging their own window. Movement remains available during either player's round.
-4. **Finish.** End the round with the button below the canvas or let the 30-second timer expire. The proposed resolution order completes an accepted shot before handing shooting control to the opponent.
+4. **Finish the turn.** A turn ends after its allowed shot count or when its 30-second timer expires. There is no early-end button. An accepted projectile and its presentation finish before control passes to the opponent; the next round waits for all accepted projectiles to resolve.
 
-A normal round allows one shot. The **all-in** mode allows two within the same time limit.
+A normal turn allows one shot. The **all-in** mode allows two within the same turn time limit.
 
 ### Paint, fuel, and consequences
 
