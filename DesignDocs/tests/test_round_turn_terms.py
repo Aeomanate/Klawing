@@ -2,6 +2,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GDD = (ROOT / "data" / "source" / "GDD.md").read_text(encoding="utf-8")
+TDD = (ROOT / "data" / "source" / "TDD.md").read_text(encoding="utf-8")
 
 
 def test_player_turns_are_not_described_as_personal_rounds() -> None:
@@ -23,3 +24,5 @@ def test_player_turns_are_not_described_as_personal_rounds() -> None:
         "в начале собственного хода",
     )
     assert all(term in gdd for term in required)
+    assert "Обе кисти работают от начала собственного хода до следующего собственного хода" in TDD
+    assert "Обе кисти работают от начала собственного раунда" not in TDD
