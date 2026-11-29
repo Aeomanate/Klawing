@@ -489,7 +489,7 @@ DeterministicGridPolicy задаёт одинаковые индексы игр�
 
 CanvasPaintPolicy хранит две независимые карты непрозрачности — OpacityPlayerA и OpacityPlayerB. Их сумма не используется для определения владельца или нормирования игрового результата; смешивание карт для RGB-изображения остаётся задачей материала/шейдера.
 
-На незакреплённом пикселе шаг кисти q_pnt при наличии противоположного цвета делится через `OppositePaintSplitFraction` из GDD. Доля параметра уменьшает непрозрачность чужого цвета, оставшаяся часть увеличивает собственную непрозрачность. При значении 0.50 шаг 0.10 снимает 0.05 чужой непрозрачности и добавляет 0.05 своей. Если противоположного цвета нет, весь шаг добавляется в собственную карту. Ограничения непрозрачности применяются к каждой карте отдельно.
+На незакреплённом пикселе шаг кисти q_pnt при наличии противоположного цвета делится через `OppositePaintSplitFraction` из GDD. Доля параметра уменьшает непрозрачность чужого цвета, оставшаяся часть увеличивает собственную непрозрачность. При значении 0.50 шаг 0.10 снимает 0.05 чужой непрозрачности и добавляет 0.05 своей. Если противоположного цвета нет, весь шаг добавляется в собственную карту. Ограничения непрозрачности применяются к каждой карте отдельно. Если доля очистки превышает оставшуюся чужую непрозрачность, неиспользованный остаток шага не переносится в добавление своего цвета.
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δα</mi><mo>_</mo><mi>enemy</mi><mo>=</mo><mi>min</mi><mo>(</mo><msub><mi>α</mi><mi>enemy</mi></msub><mo>;</mo><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>13</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{enemy}=\min(\alpha_{enemy};q_{pnt}\cdot\text{OppositePaintSplitFraction})</annotation></semantics></math>
 
@@ -511,10 +511,6 @@ CanvasPixelOwner имеет состояния:
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>B</mi></msub><mo>=</mo><mi>I</mi><mo>(</mo><mi mathvariant="normal">CanvasPixelOwner</mi><mo>=</mo><mi>PlayerB</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>16</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_B=I(CanvasPixelOwner=PlayerB)</annotation></semantics></math>
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>neut</mi></msub><mo>=</mo><mi>I</mi><mo>(</mo><mi mathvariant="normal">CanvasPixelOwner</mi><mo>=</mo><mi>None</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>17</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_{neut}=I(CanvasPixelOwner=None)</annotation></semantics></math>
-
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>A</mi></msub><mo>+</mo><msub><mi>s</mi><mi>B</mi></msub><mo>+</mo><msub><mi>s</mi><mi>neut</mi></msub><mo>=</mo><mn>1</mn><mspace width="1em"/><mo>(</mo><mn>18</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_A+s_B+s_{neut}=1</annotation></semantics></math>
-
 | **Пиксель** | **Доля A** | **Нейтрально** | **Доля B** |
 | --- | ---: | ---: | ---: |
 | A 35%, B 40%, ещё не закреплён | 0% | 100% | 0% |
@@ -533,15 +529,15 @@ CanvasPixelOwner имеет состояния:
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝐴 </mi> <mtext mathvariant="normal"> canv </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{A}_{\text{canv}} </annotation> </semantics> </math>** | полная площадь холста. |
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="N sub pix"><msub><mi>N</mi><mtext mathvariant="normal">pix</mtext></msub></math>** | количество игровых пикселей холста; сумма проходит по индексам от 0 до <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="N sub pix minus 1"><mrow><msub><mi>N</mi><mtext mathvariant="normal">pix</mtext></msub><mo>−</mo><mn>1</mn></mrow></math>. |
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑠 </mi> <mtext mathvariant="normal"> p,i </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{s}_{\text{p,i}} </annotation> </semantics> </math>** | доля данного пикселя для игрока <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math>; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math> принимает A или B, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="i"><mi>i</mi></math> — от 0 до <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="N sub pix minus 1"><mrow><msub><mi>N</mi><mtext mathvariant="normal">pix</mtext></msub><mo>−</mo><mn>1</mn></mrow></math>. |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mtext mathvariant="normal"> Score </mtext> <mtext mathvariant="normal"> p </mtext> </msub> <annotation encoding="application/x-tex"> \text{Score}_{\text{p}} </annotation> </semantics> </math> **ScorePercent** | процент всего холста, принадлежащий игроку с учётом интенсивности |
+|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mtext mathvariant="normal"> Score </mtext> <mtext mathvariant="normal"> p </mtext> </msub> <annotation encoding="application/x-tex"> \text{Score}_{\text{p}} </annotation> </semantics> </math> **ScorePercent** | процент всего холста, принадлежащий игроку по площади закреплённых пикселей |
 
-Физические блики не меняют результат. Умножение готовых RGB цветов и яркие включения также не участвуют в сумме.
+Физические блики и смешивание готовых RGB-цветов не меняют владельца пикселя или игровой результат. Нейтральная доля равна единице для CanvasPixelOwner=None и нулю для закреплённого пикселя.
 
 Полоса результата получает рассчитанные доли обоих игроков и нейтральный остаток. Корона доступна на стадии улучшения графики и при полировке. Условие её показа:
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mtext mathvariant="normal"> Score </mtext> <mtext mathvariant="normal"> p </mtext> </msub> <mo>&gt;</mo><mn>100</mn><mo>·</mo><mi mathvariant="normal">CrownThresholdFraction</mi><mspace width="1em"/><mo>(</mo><mn>19</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \text{Score}_{\text{p}} > 100\cdot\text{CrownThresholdFraction} </annotation> </semantics> </math>
 
-Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Score sub p"><msub><mi>Score</mi><mi>p</mi></msub></math> — процент холста, принадлежащий игроку <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math> с учётом интенсивности; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math> принимает A или B; `CrownThresholdFraction` — настраиваемая в GDD доля холста из диапазона [0; 1), переводимая в проценты множителем 100 в формуле. Верхняя граница исключена, поскольку строгое сравнение с 100% не может выполниться. Условие проверяется после завершения раунда. При доле, равной порогу или меньшей него, корона скрыта. В прототипе она отсутствует. Сравнение двух малых результатов корону не создаёт.
+Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Score sub p"><msub><mi>Score</mi><mi>p</mi></msub></math> — процент холста, принадлежащий игроку <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math> по площади закреплённых пикселей; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math> принимает A или B; `CrownThresholdFraction` — настраиваемая в GDD доля холста из диапазона [0; 1), переводимая в проценты множителем 100 в формуле. Верхняя граница исключена, поскольку строгое сравнение с 100% не может выполниться. Условие проверяется после завершения раунда. При доле, равной порогу или меньшей него, корона скрыта. В прототипе она отсутствует. Сравнение двух малых результатов корону не создаёт.
 
 |  **Поле / параметр** | **Значение и назначение** |
 | --- | --- |
@@ -1773,6 +1769,25 @@ UDP и BLE требуют собственных гарантий порядка
 
 При описании параметра явно указывается его область: авторитетная игра, клиентское представление, локальный профиль игрока или отдельная команда. Нельзя помещать личную настройку в серверный балансировочный конфиг либо трактовать выбранное игроком значение выстрела как постоянный параметр матча.
 
+Любой подключённый тестировщик может отправить серверу `ConfigChangeRequest` для авторитетного параметра, включая значения с жизненным циклом Start. Клиент не записывает серверный файл напрямую: запрос содержит ключ, новое значение, ожидаемые `RuleVersion` и `ConfigHash`, а сервер проверяет права сессии, тип, диапазон, зависимости и актуальность версии. При устаревшем хеше сервер отклоняет запрос и возвращает текущую версию; при успехе атомарно сохраняет проверенную конфигурацию и рассылает всем участникам `ConfigChanged` с новым значением, `RuleVersion`, `ConfigHash` и признаком необходимости перезапуска.
+
+Параметры Match применяются на ближайшей безопасной границе SimulationTick. Уже принятый Shot завершается с той версией правил, с которой был принят; новые действия используют обновлённую версию. Параметры Start также разрешено менять из клиентского интерфейса, но они записываются как ожидающая конфигурация и не меняют текущий матч. Все клиенты получают уведомление «Параметры сервера изменены — требуется перезапуск» и могут запросить согласованный мягкий перезапуск после завершения матча. ОС-планировщик Windows или cron может быть выбран реализацией для отложенного запуска, но не является частью сетевого протокола и не должен запускать сервер посреди активного матча.
+
+Клиентские Presentation-параметры не отправляются как серверные ConfigChangeRequest. Они применяются локально и не меняют `RuleVersion` или `ConfigHash`.
+
+
+Изменение Presentation-параметра использует явную политику повторного показа. Она зависит от природы эффекта, а не только от того, что его анимация уже завершилась:
+
+| **Класс анимации** | **Примеры** | **Поведение после изменения параметра** |
+| --- | --- | --- |
+| Состояние сохраняется, эффект должен оставаться видимым | падение короны при всё ещё выполненном условии `CrownThresholdFraction` | Повторно запустить локальное падение короны с новой `CrownFallDurationSeconds` для каждого игрока, который всё ещё удовлетворяет условию. Матч не перезапускается. |
+| Состояние сохраняется, эффект показывает текущую геометрию | волна натяжения и рябь закреплённой дуги | Если соответствующая дуга всё ещё закреплена, пересоздать локальную волну/рябь с новыми `PlatformAnchorWaveSpeed`, `PlatformAnchorWaveFrequencyHz`, `PlatformAnchorWaveDecaySeconds` и `PlatformAnchorImpactRippleDurationSeconds`. Физические маски не меняются. |
+| Непрерывный материал или шейдер | движение градиента/жидкости, смешивание двух карт непрозрачности | Обновить uniforms/параметры материала без сброса MatchState. Если цикл уже завершён, следующий цикл использует новые значения; историческое игровое событие не воспроизводится. |
+| Транзиентное UI-перемещение | возврат окна по `WindowReturnDurationSeconds` | Если переход ещё идёт, пересчитать оставшееся время от текущей позиции. Завершённый возврат не повторять: для него больше нет активного события. |
+| Однократное событие матча | запуск/попадание Shot, заражение, расход топлива, передача хода | Не воспроизводить завершённую анимацию повторно при изменении параметра. Новое значение действует только на следующие события; повтор не должен повторно применять игровые последствия. |
+
+Все повторные показы локальны и не рассылаются как новые игровые события. При `ReducedMotion` сохраняется статичный результат без повторного движения. При восстановлении снимка состояние отображается сразу; завершённые исторические анимации не проигрываются повторно, кроме явного локального изменения параметра для сохраняющегося состояния, описанного выше.
+
 Перед применением конфига проверяются:
 
 |  **Проверка конфига** | **Критерий** |
@@ -1865,7 +1880,6 @@ UDP и BLE требуют собственных гарантий порядка
 | **FirstReleaseNetworkScope** | `FirstReleaseNetworkScope` | `LANAndDirectAddress` | `LANAndDirectAddress` в текущем базовом профиле | Определяет, какие способы сетевого подключения доступны в первом выпуске. Текущий профиль поддерживает локальную сеть и прямое подключение по адресу. |
 | **SessionSwitchPolicy** | `SessionSwitchPolicy` | `ExplicitLeaveBeforeJoin` | `ExplicitLeaveBeforeJoin` в текущем базовом профиле | Определяет порядок перехода между сетевыми матчами. В текущем профиле игрок сначала явно покидает текущую сессию и только затем подключается к другой. |
 | **PoisonAppearanceMode** | `PoisonAppearanceMode` | `RGBInversion` | `RGBInversion` в текущем базовом профиле | Определяет внешний вид ядовитой краски. Текущий вариант инвертирует её цвет, сохраняя владельца и количество краски. |
-| **Правило спорного пикселя** | `CanvasPixelTiePolicy` | `Draw` | только `Draw` в текущем базовом профиле; изменение требует отдельного решения GDD #29 | При одновременном достижении полной непрозрачности обоими игроками пиксель становится ничейным и делится поровну. |
 # Инструменты анализа и профилирования
 
 Инструменты выбираются по вопросу исследования. Статический анализ проверяет исходный код без запуска. Динамическая диагностика наблюдает работающую программу. Профилирование измеряет затраты времени и памяти. Ниже приведены рекомендации для разработки Klawing; эти инструменты не добавляются автоматически в зависимости готовой игры.
