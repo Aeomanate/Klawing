@@ -296,6 +296,10 @@
           const keys = paragraphKeys(current);
           const read = new Set(state.readParagraphs[chapter.title] || []);
           if (input.checked) {
+            if (!Array.isArray(state.baselineBlocks[chapter.title])) {
+              state.baselineBlocks[chapter.title] = [{ kind: 'heading', hash: hash(current.title) }];
+              state.baselineRevisions[chapter.title] = documentVersion;
+            }
             keys.slice(0, block.paragraphIndex + 1).forEach(key => read.add(key));
           } else {
             keys.slice(block.paragraphIndex).forEach(key => read.delete(key));
