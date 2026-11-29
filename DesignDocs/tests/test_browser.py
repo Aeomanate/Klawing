@@ -869,12 +869,14 @@ def run() -> None:
         first_button.click()
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture\"]:not([hidden])') && document.querySelector('[data-anchor-id=\"static-cache-fixture\"]').classList.contains('translation-source-hidden')")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('Translation complete:')")
+        translation_page.wait_for_function("document.querySelector('#translation-cancel')?.hidden === true")
         require("Translated EN text" in translation_page.locator(".translation-result-host[data-translation-for='static-cache-fixture'][data-language='en']").inner_text(),
                 "The first English paragraph translation must contain its translated text before switching languages")
         second_button = translation_page.locator(".translation-trigger[data-translation-for='static-cache-fixture-next']")
         second_button.click()
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture-next\"]:not([hidden])') && document.querySelector('[data-anchor-id=\"static-cache-fixture-next\"]').classList.contains('translation-source-hidden')")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('Translation complete:')")
+        translation_page.wait_for_function("document.querySelector('#translation-cancel')?.hidden === true")
         translation_page.evaluate("""() => {
           const main = document.querySelector('#doc-content');
           [...main.children].forEach(node => { if (!node.querySelector('[data-anchor-id=\"static-cache-fixture\"]') && !node.querySelector('[data-anchor-id=\"static-cache-fixture-next\"]')) node.remove(); });
@@ -898,6 +900,7 @@ def run() -> None:
                 "Dynamically inserted translation targets must receive an individual translate control")
         translation_page.locator("#translation-all").click()
         translation_page.wait_for_function("document.querySelector('#translation-status').textContent.includes('Translation complete:')", timeout=60000)
+        translation_page.wait_for_function("document.querySelector('#translation-cancel')?.hidden === true")
         require(translation_page.locator(".translation-result-host").count() == 4, "Sequentially translated paragraphs, translated paragraph and translated table should all be rendered")
         translated_paragraph = translation_page.locator(".translation-result-host[data-translation-for='translation-preservation-test'] > p")
         require(translated_paragraph.count() == 1 and translated_paragraph.evaluate("el => el.tagName === 'P'"),
@@ -948,12 +951,14 @@ def run() -> None:
         first_button.click()
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\\\"static-cache-fixture\\\"][data-language=\\\"uk\\\"]:not([hidden])')?.innerText.includes('Translated UK text')")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('Translation complete:')")
+        translation_page.wait_for_function("document.querySelector('#translation-cancel')?.hidden === true")
         require(translation_page.locator("[data-anchor-id='static-cache-fixture']").is_hidden(),
                 "The source paragraph remained visible after its Ukrainian translation was rendered")
         table_button = translation_page.locator(".translation-trigger[data-translation-for='translation-table-fixture']")
         table_button.click()
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\\\"translation-table-fixture\\\"][data-language=\\\"uk\\\"]:not([hidden])')?.innerText.includes('Translated UK cell')")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('Translation complete:')")
+        translation_page.wait_for_function("document.querySelector('#translation-cancel')?.hidden === true")
         translation_page.locator("#language-switch").select_option("en")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('EN ready')")
         english_label = translation_page.locator("#translation-all").inner_text()
