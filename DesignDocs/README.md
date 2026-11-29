@@ -6,7 +6,7 @@ The workspace uses [Aeo DesignFlow](editor/README.md), a reusable documentation 
 
 ## Start here
 
-1. Read the project-wide [AI rules and document workflow](AGENTS.md).
+1. Read the repository-wide [workflow rules](../AGENTS.md) and the local [Klawing document rules](AGENTS.md).
 2. Start the local workspace with [`Start_DesignDocs.bat`](Start_DesignDocs.bat).
 3. Follow the [daily usage guide](editor/docs/USAGE.md) for editing, discussions, translation, and Git.
 4. For the current workstation setup, use the [Klawing environment guides](docs/README.md).
