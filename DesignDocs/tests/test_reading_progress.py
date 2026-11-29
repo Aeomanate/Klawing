@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 READING_SCRIPT = ROOT / "editor" / "assets" / "js" / "reading-progress.js"
 GDD_SOURCE = ROOT / "data" / "source" / "GDD.md"
 TDD_SOURCE = ROOT / "data" / "source" / "TDD.md"
+PAINT_DIAGRAM_SOURCE = ROOT / "data" / "res" / "diagrams" / "gdd" / "platform-movement-does-not-move-territory-drops.json"
+PAINT_DIAGRAM_SVG = ROOT / "data" / "res" / "media" / "gdd" / "platform-movement-does-not-move-territory-drops.svg"
 
 
 def _hash(text: str) -> str:
@@ -108,3 +110,23 @@ def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
     assert "EnemyOpacityBefore == 1" in tdd
     assert "EnemyPixelPaintCostUnits" in tdd
     assert "Очистительные выстрелы регулируются отдельно" in tdd
+
+
+def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
+    scene = json.loads(PAINT_DIAGRAM_SOURCE.read_text(encoding="utf-8"))
+    svg = PAINT_DIAGRAM_SVG.read_text(encoding="utf-8")
+    platforms = [
+        shape for shape in scene["shapes"]
+        if shape.get("type") == "rect" and shape.get("y") == 190 and shape.get("w") == 220
+    ]
+    territory_marks = [
+        shape for shape in scene["shapes"]
+        if shape.get("type") == "circle" and shape.get("fill") == "teal" and shape.get("y") == 385
+    ]
+    assert "territorial paint stays fixed" in scene["description"].lower()
+    assert sorted(shape["x"] for shape in platforms) == [145, 865]
+    assert sorted(shape["x"] for shape in territory_marks) == [255, 945]
+    assert '<circle cx="255" cy="385"' in svg
+    assert '<circle cx="945" cy="385"' in svg
+    assert '<rect x="145" y="190"' in svg
+    assert '<rect x="865" y="190"' in svg
