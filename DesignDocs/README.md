@@ -29,13 +29,13 @@ The Markdown files are canonical; `data/GDD.html` and `data/TDD.html` are reprod
 
 ## CI and release archive
 
-GitHub Actions validates every pull request update using the host project's lint, build, diagram, unit, issue-lifecycle, and Chromium browser checks. To request a ZIP for the exact current commit, run from the repository root:
+GitHub Actions does not run on ordinary pull request updates. To run the full lint, build, diagram, unit, issue-lifecycle, and Chromium browser checks and package the exact snapshot, run this from a clean worktree on a non-main branch:
 
 ```bash
 bash DesignDocs/editor/tools/trigger_release_archive.sh
 ```
 
-The script requires a clean worktree on a non-main branch. It pushes a one-shot trigger commit, then removes the trigger in a follow-up commit. Download the ZIP from the artifact attached to the first GitHub Actions run; the cleanup run validates but does not package again.
+The script pushes a one-shot `.ci/BUILD_RELEASE_ARCHIVE` marker commit, then removes the marker in a follow-up commit. The first run validates and packages the marker commit; the cleanup push skips the job before a runner is allocated. Download the ZIP from the artifact attached to the first GitHub Actions run.
 
 ## Aeo DesignFlow
 
