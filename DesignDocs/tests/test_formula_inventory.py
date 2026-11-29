@@ -25,5 +25,6 @@ def test_character_scale_and_adaptive_cell_scale_are_defined_once():
     source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
     assert 'CellScaleRatio_c=\\sqrt{A_{cur,c}/A_{rest,c}}' in source
     assert 'D_{cpx}=2\\sqrt{A_{mask}/\\pi}' in source
-    assert 'TensionVisualIntensity_i=clamp' in source
+    assert 'TensionVisualIntensity=clamp' in source
+    assert 'TensionVisualIntensity_i' not in source
     assert 'Эквивалентный диаметр сохраняет площадь маски' in source

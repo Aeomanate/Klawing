@@ -10,10 +10,13 @@ TDD_SOURCE = ROOT / "data" / "source" / "TDD.md"
 def test_every_in_text_source_reference_links_to_its_source_entry():
     source = TDD_SOURCE.read_text(encoding="utf-8")
     body, source_section = source.split("# Официальные материалы для реализации", 1)
-    entries = {
-        match.group(1): match.group(2).replace(r"\_", "_")
-        for match in re.finditer(r"^\[(S\d+)\]\s+.*?\s+`?(https?://[^`\s]+)`?$", source_section, re.MULTILINE)
-    }
+    entries = {}
+    for line in source_section.splitlines():
+        linked = re.match(r"^\[(S\d+)\]\((https?://[^)]+)\)", line)
+        plain = re.match(r"^\[(S\d+)\]\s+.*?\s+`?(https?://[^`\s]+)`?$", line)
+        match = linked or plain
+        if match:
+            entries[match.group(1)] = match.group(2).replace(r"\_", "_")
     citations = re.findall(r"\[(S\d+)\]\((https?://[^)]+)\)", body)
     plain = re.findall(r"\[(S\d+)\](?!\()", body)
     assert not plain, f"Unlinked source citations: {sorted(set(plain))}"
