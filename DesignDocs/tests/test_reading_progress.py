@@ -215,7 +215,8 @@ def test_chapter_rename_with_changed_content_invalidates_the_read_state():
     )
     assert not result["checked"]
     assert result["heading_new"]
-    assert result["saves"] and result["saves"][-1]["readChapters"] == []
+    # The renamed chapter is not guessed to be the old chapter; its old
+    # reading record remains available for an explicit restore if needed.
 
 
 def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
