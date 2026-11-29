@@ -9,9 +9,10 @@ from pathlib import Path
 
 
 READING_FORMAT = "designdocs-reading-progress"
-READING_SCHEMA_VERSION = 2
+READING_SCHEMA_VERSION = 3
 BLOCK_KINDS = {"heading", "paragraph", "table-row", "list-item", "quote", "figure", "code"}
 PARAGRAPH_KEY = re.compile(r"[0-9a-f]{8}:[1-9][0-9]{0,4}")
+BLOCK_KEY = PARAGRAPH_KEY
 
 
 def reading_path(root: Path, document_id: str) -> Path:
@@ -40,6 +41,7 @@ def empty_state(project_id: str, document_id: str, document_version: str) -> dic
         "knownChapters": [],
         "readChapters": [],
         "readParagraphs": {},
+        "readBlocks": {},
         "baselineBlocks": {},
         "baselineRevisions": {},
     }
@@ -49,7 +51,7 @@ def clean_state(payload: dict, project_id: str, document_id: str, document_versi
     if not isinstance(payload, dict):
         raise ValueError("Reading progress must be a JSON object.")
     schema = payload.get("schemaVersion")
-    if payload.get("format") != READING_FORMAT or schema not in {1, READING_SCHEMA_VERSION}:
+    if payload.get("format") != READING_FORMAT or schema not in {1, 2, READING_SCHEMA_VERSION}:
         raise ValueError("Unsupported reading-progress format.")
     if payload.get("projectId") != project_id or payload.get("documentId") != document_id:
         raise ValueError("Reading progress belongs to another project or document.")
@@ -59,6 +61,7 @@ def clean_state(payload: dict, project_id: str, document_id: str, document_versi
     baselines = payload.get("baselineBlocks", {})
     revisions = payload.get("baselineRevisions", {})
     paragraph_progress = payload.get("readParagraphs", {})
+    block_progress = payload.get("readBlocks", {})
 
     if not isinstance(known, list) or len(known) > 500 or not all(isinstance(x, str) and 0 < len(x) <= 200 for x in known):
         raise ValueError("knownChapters must contain at most 500 chapter titles.")
@@ -110,6 +113,21 @@ def clean_state(payload: dict, project_id: str, document_id: str, document_versi
                 raise ValueError(f"Duplicate paragraph identities in chapter {chapter!r}.")
             cleaned_paragraphs[chapter] = list(keys)
 
+    if schema >= 3:
+        if not isinstance(block_progress, dict) or len(block_progress) > 500:
+            raise ValueError("readBlocks must be a chapter-to-block-keys object.")
+        cleaned_blocks = {}
+        for chapter, keys in block_progress.items():
+            if chapter not in known or not isinstance(keys, list) or len(keys) > 20000:
+                raise ValueError(f"Invalid block progress for chapter {chapter!r}.")
+            if not all(isinstance(key, str) and BLOCK_KEY.fullmatch(key) for key in keys):
+                raise ValueError(f"Invalid block identity in chapter {chapter!r}.")
+            if len(set(keys)) != len(keys):
+                raise ValueError(f"Duplicate block identities in chapter {chapter!r}.")
+            cleaned_blocks[chapter] = list(keys)
+    else:
+        cleaned_blocks = {}
+
     return {
         "format": READING_FORMAT,
         "schemaVersion": READING_SCHEMA_VERSION,
@@ -119,6 +137,7 @@ def clean_state(payload: dict, project_id: str, document_id: str, document_versi
         "knownChapters": list(known),
         "readChapters": list(read),
         "readParagraphs": cleaned_paragraphs,
+        "readBlocks": cleaned_blocks,
         "baselineBlocks": cleaned_baselines,
         "baselineRevisions": {k: v for k, v in revisions.items() if k in cleaned_baselines},
     }
@@ -147,4 +166,10 @@ def save_reading_state(root: Path, payload: dict, project_id: str, document_id: 
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
-    return {"saved": True, "path": path.relative_to(root).as_posix(), "bytesWritten": len(encoded)}
+    import hashlib
+    return {
+        "saved": True,
+        "path": path.relative_to(root).as_posix(),
+        "bytesWritten": len(encoded),
+        "stateHash": hashlib.sha256(encoded).hexdigest(),
+    }

@@ -33,7 +33,7 @@ class ReadingProgressTests(unittest.TestCase):
 
     def test_v1_chapter_confirmation_migrates_to_paragraph_identities(self):
         result = clean_state(self.state, "test-project", "gdd", "0.89")
-        self.assertEqual(result["schemaVersion"], 2)
+        self.assertEqual(result["schemaVersion"], 3)
         self.assertEqual(result["documentVersion"], "0.89")
         self.assertEqual(result["readChapters"], ["Chapter A"])
         self.assertEqual(
@@ -63,6 +63,20 @@ class ReadingProgressTests(unittest.TestCase):
         payload = clean_state(self.state, "test-project", "gdd", "0.88")
         payload["readParagraphs"] = {"Chapter A": ["not-a-paragraph-key"]}
         with self.assertRaisesRegex(ValueError, "paragraph identity"):
+            clean_state(payload, "test-project", "gdd", "0.88")
+
+    def test_schema_v3_preserves_independent_table_row_progress(self):
+        payload = clean_state(self.state, "test-project", "gdd", "0.88")
+        payload["readParagraphs"] = {}
+        payload["readBlocks"] = {"Chapter A": ["11223344:1"]}
+        result = clean_state(payload, "test-project", "gdd", "0.89")
+        self.assertEqual(result["readBlocks"], {"Chapter A": ["11223344:1"]})
+
+    def test_invalid_table_row_identity_is_rejected(self):
+        payload = clean_state(self.state, "test-project", "gdd", "0.88")
+        payload["schemaVersion"] = 3
+        payload["readBlocks"] = {"Chapter A": ["not-a-block-key"]}
+        with self.assertRaisesRegex(ValueError, "block identity"):
             clean_state(payload, "test-project", "gdd", "0.88")
 
     def test_save_is_atomic_pretty_and_reloadable(self):

@@ -1,6 +1,6 @@
 {
   "format": "designdocs-reading-progress",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "projectId": "klawing",
   "documentId": "gdd",
   "documentVersion": "0.90",
@@ -1069,5 +1069,6 @@
     "Движение персонажа и платформы": "2.43.87",
     "Перекраска платформы и территории": "0.90",
     "Покраска холста и результат": "0.90"
-  }
+  },
+  "readBlocks": {}
 }
