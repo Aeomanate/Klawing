@@ -550,6 +550,18 @@ def _decorate_tables(soup: BeautifulSoup, main: Tag, doc_id: str, state: dict) -
             table['style'] = f'--table-min-width: {min_width_ch}ch'
             table['data-content-widths'] = 'true'
             table['data-column-widths'] = ','.join(f'{width:.3f}' for width in widths)
+        # CamelCase identifiers receive optional line-break opportunities without changing text content.
+        for code in table.find_all('code'):
+            identifier = code.get_text()
+            if re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', identifier):
+                parts = re.split(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])', identifier)
+                if len(parts) > 1:
+                    code.clear()
+                    for part_index, part in enumerate(parts):
+                        if part_index:
+                            code.append(soup.new_tag('wbr'))
+                        code.append(NavigableString(part))
+
         for row_index, row in enumerate(rows, start=1):
             add_anchor(row, doc_id, 'table-row', state)
             row['data-row-index'] = str(row_index)
@@ -603,6 +615,14 @@ def _decorate_blocks(soup: BeautifulSoup, main: Tag, doc_id: str, state: dict) -
         wrapper = soup.new_tag('div', attrs={'class': 'reviewable-wrap', 'data-review-anchor': anchor_id})
         element.wrap(wrapper)
         wrapper.append(make_button(soup, anchor_id))
+        if element.name == 'p' and re.match(r'^Рисунок\\s+[A-ZА-ЯЁ0-9-]+', text(element), re.IGNORECASE):
+            element['class'] = list(dict.fromkeys((element.get('class') or []) + ['figure-caption']))
+            previous = element.find_previous_sibling('p')
+            if previous and previous.find('img'):
+                previous['class'] = list(dict.fromkeys((previous.get('class') or []) + ['figure-image']))
+        elif element.name == 'p' and element.find('img') and not text(element):
+            element['class'] = list(dict.fromkeys((element.get('class') or []) + ['figure-image']))
+
         source_reference_entry = (
             element.name == 'p'
             and re.match(r'^\[S\d+\]', text(element)) is not None
