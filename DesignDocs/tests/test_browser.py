@@ -295,7 +295,8 @@ def run() -> None:
                 open: open.length,
                 closed: (seed.patches || []).length - open.length,
                 linked: results.filter(result => result?.linked).length,
-                unlinked: results.filter(result => !result?.linked).length
+                unlinked: results.filter(result => !result?.linked).length,
+                unlinkedIds: open.filter((patch, index) => !results[index]?.linked).map(patch => patch.id)
             };
         }""")
         require(gdd_binding_summary["total"] == gdd_open_count + gdd_closed_count
