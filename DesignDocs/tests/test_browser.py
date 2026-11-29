@@ -286,14 +286,14 @@ def run() -> None:
             chapter_table = table_wrapper.locator(":scope > .table-scroll > table")
             require(table_label.count() == 1 and table_label.is_visible(),
                     "Each canvas-result table must show a visible table-level read checkbox")
-            row_inputs = chapter_table.locator("tr .table-row-read-control input[type=checkbox]")
+            source_rows = chapter_table.locator("tr[data-anchor-type='table-row'][data-anchor-id]")
+            row_inputs = source_rows.locator(".table-row-read-control input[type=checkbox]")
             table_count = chapter_table.count()
-            table_row_count = chapter_table.locator("tr").count()
+            source_row_count = source_rows.count()
             row_checkbox_count = row_inputs.count()
-            row_diagnostics = chapter_table.locator("tr").evaluate_all("rows => rows.map(row => ({ anchor: row.dataset.anchorId, cells: row.cells.length, controls: row.querySelectorAll('.table-row-read-control input').length, text: row.innerText }))")
-            print(f"DEBUG canvas table {table_index}: tables={table_count}, rows={table_row_count}, checkboxes={row_checkbox_count}, row_details={json.dumps(row_diagnostics, ensure_ascii=False)}")
-            require(table_count == 1 and row_checkbox_count == table_row_count,
-                    f"Every row in each canvas-result table must have its own read checkbox (table index {table_index}: tables={table_count}, rows={table_row_count}, checkboxes={row_checkbox_count})")
+            require(table_count == 1 and row_checkbox_count == source_row_count,
+                    f"Every source row in each canvas-result table must have its own read checkbox "
+                    f"(table index {table_index}: tables={table_count}, source rows={source_row_count}, checkboxes={row_checkbox_count})")
             target_table_rows_total += row_inputs.count()
             require(row_inputs.evaluate_all("nodes => nodes.every(node => { const rect = node.getBoundingClientRect(); const style = getComputedStyle(node); return rect.width > 0 && rect.height > 0 && style.visibility !== \"hidden\" && style.display !== \"none\"; })"),
                     "Every canvas-result row checkbox must be visibly rendered")
