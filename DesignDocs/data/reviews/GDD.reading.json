@@ -34,8 +34,7 @@
     "Концепция игры",
     "Холст, территория и окна",
     "Раунд и действия игрока",
-    "Движение персонажа и платформы",
-    "Перекраска платформы и территории"
+    "Движение персонажа и платформы"
   ],
   "readParagraphs": {
     "Klawing": [
@@ -103,18 +102,6 @@
       "ca2cb4d6:1",
       "6d57d0f6:1",
       "e59e7266:1"
-    ],
-    "Перекраска платформы и территории": [
-      "a1c9ca86:1",
-      "598a63a8:1",
-      "9199c450:1",
-      "8f92fbbf:1",
-      "c08a1911:1",
-      "fb925c30:1",
-      "48d490a0:1",
-      "2cff2b14:1",
-      "370d5de9:1",
-      "e621ec12:1"
     ]
   },
   "baselineBlocks": {
@@ -953,96 +940,6 @@
         "kind": "table-row",
         "hash": "0cafc83b"
       }
-    ],
-    "Перекраска платформы и территории": [
-      {
-        "kind": "heading",
-        "hash": "5a7d6ecb"
-      },
-      {
-        "kind": "paragraph",
-        "hash": "a1c9ca86"
-      },
-      {
-        "kind": "paragraph",
-        "hash": "598a63a8"
-      },
-      {
-        "kind": "paragraph",
-        "hash": "9199c450"
-      },
-      {
-        "kind": "paragraph",
-        "hash": "8f92fbbf"
-      },
-      {
-        "kind": "paragraph",
-        "hash": "c08a1911"
-      },
-      {
-        "kind": "paragraph",
-        "hash": "fb925c30"
-      },
-      {
-        "kind": "paragraph",
-        "hash": "48d490a0"
-      },
-      {
-        "kind": "table-row",
-        "hash": "8b7e8fe5"
-      },
-      {
-        "kind": "table-row",
-        "hash": "10cbfed7"
-      },
-      {
-        "kind": "table-row",
-        "hash": "69553831"
-      },
-      {
-        "kind": "table-row",
-        "hash": "eb45fba0"
-      },
-      {
-        "kind": "table-row",
-        "hash": "b886a71d"
-      },
-      {
-        "kind": "paragraph",
-        "hash": "2cff2b14"
-      },
-      {
-        "kind": "heading",
-        "hash": "5a5c123a"
-      },
-      {
-        "kind": "table-row",
-        "hash": "212d2bf4"
-      },
-      {
-        "kind": "table-row",
-        "hash": "cab7aace"
-      },
-      {
-        "kind": "table-row",
-        "hash": "f340c9ec"
-      },
-      {
-        "kind": "table-row",
-        "hash": "56dcc4d0"
-      },
-      {
-        "kind": "table-row",
-        "hash": "85b742e3"
-      },
-      {
-        "kind": "paragraph",
-        "hash": "370d5de9"
-      },
-      {
-        "kind": "paragraph",
-        "hash": "e621ec12"
-      }
     ]
   },
   "baselineRevisions": {
@@ -1051,7 +948,6 @@
     "Концепция игры": "2.43.87",
     "Холст, территория и окна": "2.43.87",
     "Раунд и действия игрока": "2.43.87",
-    "Движение персонажа и платформы": "2.43.87",
-    "Перекраска платформы и территории": "0.90"
+    "Движение персонажа и платформы": "2.43.87"
   }
 }
