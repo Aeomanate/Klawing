@@ -871,6 +871,8 @@ def run() -> None:
         ukrainian_label = translation_page.locator("#translation-all").inner_text()
         require(translation_page.locator("[data-anchor-id='static-cache-fixture']").is_visible(),
                 "A block without a Ukrainian cache entry must fall back to its visible source text")
+        require(translation_page.locator("table[data-anchor-id='translation-table-fixture']").is_visible(),
+                "A table without a Ukrainian cache entry must fall back to its visible source table")
         first_button.click()
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture\"][data-language=\"uk\"]:not([hidden])')?.innerText.includes('Translated UK text')")
         require(translation_page.locator("[data-anchor-id='static-cache-fixture']").is_hidden(),
@@ -886,14 +888,18 @@ def run() -> None:
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture\"][data-language=\"en\"]:not([hidden])')?.innerText.includes('Translated EN text')")
         require(translation_page.locator(".translation-result-host[data-translation-for='static-cache-fixture'][data-language='uk']").is_hidden(),
                 "The Ukrainian translation remained visible in the English view")
+        require(translation_page.locator(".translation-result-host[data-translation-for='translation-table-fixture'][data-language='uk']").is_hidden(),
+                "The Ukrainian table translation remained visible in the English view")
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"translation-table-fixture\"][data-language=\"en\"]:not([hidden])')?.innerText.includes('Translated EN cell')")
         translation_page.locator("#language-switch").select_option("uk")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('UK ready')")
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture\"][data-language=\"uk\"]:not([hidden])')?.innerText.includes('Translated UK text')")
         require(translation_page.locator(".translation-result-host[data-translation-for='static-cache-fixture'][data-language='en']").is_hidden(),
                 "The English translation remained visible after switching back to Ukrainian")
+        require(translation_page.locator(".translation-result-host[data-translation-for='translation-table-fixture'][data-language='en']").is_hidden(),
+                "The English table translation remained visible after switching back to Ukrainian")
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"translation-table-fixture\"][data-language=\"uk\"]:not([hidden])')?.innerText.includes('Translated UK cell')")
-        print("PASS: sequential per-block translation, immediate source replacement, preserved markup, local-cache export, and translation snapshot versioning")
+        print("PASS: delayed model discovery, per-language paragraph/table rendering, language switching, preserved markup, and cache snapshots")
 
         # The glossary is reference material, not translation payload. Only relevant terms may enter other prompts.
         context_page = context.new_page()
