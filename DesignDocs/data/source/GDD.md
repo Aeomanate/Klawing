@@ -417,9 +417,9 @@ Klawing — сетевая дуэль для Windows. Игроки красят 
 
 Доступные значения `PaintBlendMode`: `Normal`, `Dissolve`, `Darken`, `Multiply`, `ColorBurn`, `LinearBurn`, `DarkerColor`, `Lighten`, `Screen`, `ColorDodge`, `LinearDodge`, `LighterColor`, `Overlay`, `SoftLight`, `HardLight`, `VividLight`, `LinearLight`, `PinLight`, `HardMix`, `Difference`, `Exclusion`, `Subtract`, `Divide`, `Hue`, `Saturation`, `Color`, `Luminosity`. Режим `Normal` выбран по умолчанию.
 
-![Накопление краски и закрепление игрового пикселя](../res/media/gdd/paint-accumulation-anchoring-and-tie-pixel-handling.svg)
+![Независимое накопление слоёв краски в одном игровом пикселе](../res/media/gdd/paint-accumulation-anchoring-and-tie-pixel-handling.svg)
 
-Рисунок ХР-01. Накопление, закрепление и предложенная обработка ничейного пикселя.
+Рисунок ХР-01. Слои краски накапливаются независимо; закрепление и ничейный исход описаны в тексте.
 
 ![Числовой пример полосы захвата](../res/media/gdd/capture-band-numeric-example.svg)
 
