@@ -10,6 +10,8 @@ def test_gdd_distinguishes_projectile_from_impact_blob() -> None:
     assert "В полёте клякса не существует как отдельный летящий объект." in GDD
     assert "**Снаряд**" in GDD
     assert "игровой объект, который летит" in GDD
+    assert "На стадии полировки вращается визуальный рисунок кляксы на снаряде" in GDD
+    assert "В полёте отравленный снаряд отличается" in GDD
 
 
 def test_tdd_uses_projectile_for_flight_and_blob_for_impact() -> None:
