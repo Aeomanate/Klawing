@@ -363,7 +363,7 @@
           const input = document.createElement('input');
           input.type = 'checkbox';
           const caption = document.createElement('span');
-          caption.textContent = 'Read table';
+          caption.textContent = 'Прочитать таблицу';
           tableLabel.append(input, caption);
           const scroll = wrapper.querySelector(':scope > .table-scroll');
           wrapper.insertBefore(tableLabel, scroll || wrapper.firstChild);
@@ -389,7 +389,7 @@
         }
         const input = tableLabel.querySelector('input');
         input.checked = keys.length > 0 && keys.every(key => confirmed.has(key));
-        input.setAttribute('aria-label', 'Read table in ' + chapter.title);
+        input.setAttribute('aria-label', 'Прочитать таблицу в ' + chapter.title);
       }
       rows.forEach((block, index) => {
         const cell = block.node.querySelector('th,td');
@@ -400,7 +400,7 @@
           label.className = 'table-row-read-control';
           const input = document.createElement('input');
           input.type = 'checkbox';
-          input.setAttribute('aria-label', 'Read table row ' + (index + 1) + ' of ' + chapter.title);
+          input.setAttribute('aria-label', 'Прочитать строку таблицы ' + (index + 1) + ' в главе ' + chapter.title);
           label.append(input);
           cell.insertBefore(label, cell.firstChild);
           input.addEventListener('change', () => {
@@ -424,7 +424,7 @@
         }
         const input = label.querySelector('input');
         input.checked = confirmed.has(block.blockKey);
-        input.title = input.checked ? 'Mark this row unread' : 'Mark this row as read';
+        input.title = input.checked ? 'Отметить строку непрочитанной' : 'Отметить строку прочитанной';
       });
     }
   }

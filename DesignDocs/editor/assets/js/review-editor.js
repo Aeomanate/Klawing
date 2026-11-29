@@ -332,9 +332,16 @@
         const database = await openDraftDatabase();
         const transaction = database.transaction('drafts', 'readwrite');
         transaction.objectStore('drafts').delete(storageKey);
+        const matchesProject = JSON.stringify(parsed.patches) === JSON.stringify(patches);
+        if (matchesProject) {
+          localStorage.removeItem(storageKey + ':emergency');
+          if (ui.draftStatus) ui.draftStatus.textContent = 'Browser recovery copy already matches the saved project file.';
+        } else {
+          try { localStorage.setItem(storageKey + ':emergency', JSON.stringify(parsed)); }
+          catch (error) { console.error('Could not retain stale review recovery copy:', error); }
+          if (ui.draftStatus) ui.draftStatus.textContent = 'Project history changed; local recovery copy retained for manual reconciliation.';
+        }
         localStorage.removeItem(storageKey);
-        localStorage.removeItem(storageKey + ':emergency');
-        if (ui.draftStatus) ui.draftStatus.textContent = 'Outdated browser draft discarded because project review history changed.';
         return null;
       }
       if (parsed.format === 'designdocs-review-draft' && parsed.schemaVersion === 1) return parsed;

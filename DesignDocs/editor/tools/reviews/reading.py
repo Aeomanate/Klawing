@@ -1,6 +1,7 @@
 """Git-tracked chapter and cumulative paragraph reading progress."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -166,7 +167,6 @@ def save_reading_state(root: Path, payload: dict, project_id: str, document_id: 
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
-    import hashlib
     return {
         "saved": True,
         "path": path.relative_to(root).as_posix(),
