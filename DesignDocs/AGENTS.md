@@ -140,4 +140,12 @@ Every GDD tester-facing parameter table has nine columns: human-readable paramet
 
 ## GDD reading progress
 
-`data/reviews/GDD.reading.json` is the canonical per-chapter reading state. Baselines are hashes of paragraphs, table rows, and headings at the last user-confirmed read. Do not reset or regenerate these hashes when editing documents. New or edited blocks must remain marked relative to the user's last read baseline; only the user's chapter checkbox advances that chapter's baseline.
+`data/reviews/GDD.reading.json` is the canonical per-chapter reading state. Baselines are hashes of paragraphs, table rows, headings, list items, quotes, figures, and code blocks at the last user-confirmed read. Do not reset or regenerate these hashes when editing documents. Only the user's chapter checkbox advances that chapter's baseline.
+
+- A changed existing content block or a newly added content block marks the chapter unread and displays `E` or `N` on the affected block.
+- A pure deletion of complete paragraphs, table rows, list items, figures, or other complete blocks does not mark the chapter unread. Deleted content cannot be reread, so it does not invalidate the remaining material.
+- Reordering blocks with unchanged content does not mark the chapter unread. Matching is by block kind and normalized full content, not by position.
+- A chapter-title-only rename preserves the checkbox when the remaining content blocks match exactly as a multiset. Migrate the stored baseline and read state to the new title only when the match is unique; otherwise do not guess.
+- Preserve punctuation, case, Unicode text, image paths/alt text, and content beyond 1,200 characters in hashes. Normalize Unicode composition and whitespace only.
+- Do not clear stored reading state merely because a chapter was removed. If it returns, compare it with its retained baseline.
+- Keep the six existing user-confirmed chapters and their original baseline hashes unless the user explicitly checks a chapter again.
