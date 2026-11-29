@@ -351,6 +351,21 @@ def run() -> None:
             "cell => ({ language: document.documentElement.lang, hyphens: getComputedStyle(cell).hyphens })")
         require(unit_hyphenation["language"] == "ru" and unit_hyphenation["hyphens"] == "auto",
                 f"Russian parameter units must use browser hyphenation: {unit_hyphenation}")
+        effect_cell = parameter_table.locator("tbody tr").first.locator("td").nth(7)
+        effect_wrapping = effect_cell.evaluate("""cell => ({
+            language: document.documentElement.lang,
+            hyphens: getComputedStyle(cell).hyphens,
+            overflowWrap: getComputedStyle(cell).overflowWrap,
+            clientWidth: cell.clientWidth,
+            scrollWidth: cell.scrollWidth,
+            textLength: cell.textContent.trim().length
+        })""")
+        require(effect_wrapping["language"] == "ru"
+                and effect_wrapping["hyphens"] == "auto"
+                and effect_wrapping["overflowWrap"] in ("break-word", "anywhere")
+                and effect_wrapping["textLength"] > 30
+                and effect_wrapping["scrollWidth"] <= effect_wrapping["clientWidth"] + 1,
+                f"Long Russian tester-effect descriptions must wrap inside their cells: {effect_wrapping}")
         figure_layout = page.evaluate("""() => {
           const image = [...document.querySelectorAll("#doc-content p.figure-image")].find(candidate => {
             const wrapper = candidate.closest(".reviewable-wrap");

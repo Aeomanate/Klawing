@@ -35,6 +35,20 @@ def test_every_scene_has_a_generated_svg_and_is_reproducible():
     assert result.returncode == 0, result.stdout + result.stderr
 
 
+def test_canvas_pixel_diagram_explains_unowned_state_and_locking():
+    scene_path = ROOT / "data" / "res" / "diagrams" / "gdd" / "paint-accumulation-anchoring-and-tie-pixel-handling.json"
+    scene = json.loads(scene_path.read_text(encoding="utf-8"))
+    labels = [shape["text"] for shape in scene["shapes"] if shape["type"] == "text"]
+    assert labels.count("Unowned for score") == 2
+    assert "After repeated A steps" in labels
+    assert "A reaches 100% first -> owner A; B is blocked" in labels
+    assert "repeated steps can make the first colour reach 100%" in scene["description"]
+    svg = (ROOT / scene["output"]).read_text(encoding="utf-8")
+    assert svg.count("Unowned for score") == 2
+    assert "After repeated A steps" in svg
+    assert "A reaches 100% first -&gt; owner A; B is blocked" in svg
+
+
 def test_all_generated_schematics_are_referenced_by_canonical_documents():
     sources = "\n".join((ROOT / "data" / "source" / name).read_text(encoding="utf-8") for name in ("GDD.md", "TDD.md"))
     for scene_path in (ROOT / "data" / "res" / "diagrams").rglob("*.json"):

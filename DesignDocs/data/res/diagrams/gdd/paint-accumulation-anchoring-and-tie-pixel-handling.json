@@ -1,6 +1,6 @@
 {
   "title": "How an unowned pixel is repainted and locked",
-  "description": "Two independent opacity maps. A brush step removes opposing colour and increases the player's own colour; the first opacity to reach 100 percent locks the pixel. Opacity sums do not determine ownership.",
+  "description": "Two independent opacity maps. An unowned pixel stays neutral for scoring while neither colour has reached 100%. A brush step removes opposing colour and increases the player's own colour; repeated steps can make the first colour reach 100%, locking the pixel. Opacity sums do not determine ownership.",
   "width": 1200,
   "height": 590,
   "output": "data/res/media/gdd/paint-accumulation-anchoring-and-tie-pixel-handling.svg",
@@ -110,7 +110,7 @@
       "type": "text",
       "x": 215,
       "y": 365,
-      "text": "Still neutral",
+      "text": "Unowned for score",
       "size": 17,
       "fill": "muted"
     },
@@ -273,7 +273,7 @@
       "type": "text",
       "x": 985,
       "y": 365,
-      "text": "Still neutral",
+      "text": "Unowned for score",
       "size": 15,
       "fill": "muted"
     },
@@ -292,7 +292,7 @@
       "type": "text",
       "x": 600,
       "y": 462,
-      "text": "Locking",
+      "text": "After repeated A steps",
       "size": 20,
       "fill": "ink"
     },
@@ -300,7 +300,7 @@
       "type": "text",
       "x": 600,
       "y": 495,
-      "text": "A reaches 100% first -> owner A; B cannot grow",
+      "text": "A reaches 100% first -> owner A; B is blocked",
       "size": 17,
       "fill": "green"
     }

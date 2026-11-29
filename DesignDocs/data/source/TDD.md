@@ -132,11 +132,11 @@ format: designdocs-markdown
 
 |  **Кандидат** | **Возможное применение** | **Репозиторий** |
 | --- | --- | --- |
-|  **Dear ImGui и ImGui-SFML** | панель редактирования настроек и просмотра состояния симуляции. Подбирать совместимую пару версий. Кандидат для инструментов разработчика | https://github.com/SFML/imgui-sfml [S19](https://github.com/SFML/imgui-sfml) |
-|  **efsw** | уведомления об изменениях файла конфига. Кандидат для наблюдения и горячей перезагрузки | https://github.com/SpartanJ/efsw [S20](https://github.com/SpartanJ/efsw) |
+|  **Dear ImGui и ImGui-SFML** | панель редактирования настроек и просмотра состояния симуляции. Подбирать совместимую пару версий. Кандидат для инструментов разработчика | [S19](https://github.com/SFML/imgui-sfml) |
+|  **efsw** | уведомления об изменениях файла конфига. Кандидат для наблюдения и горячей перезагрузки | [S20](https://github.com/SpartanJ/efsw) |
 |  **Tracy** | профилирование процессора и графики; помогает измерять стоимость покраски и отрисовки. Кандидат по мере появления проблем производительности | https://github.com/wolfpld/tracy |
-|  **xxHash** | контрольные суммы канонически записанного состояния при проверке повторов и синхронизации. Кандидат для диагностики | https://github.com/Cyan4973/xxHash [S21](https://github.com/Cyan4973/xxHash) |
-|  **zstd** | сжатие снимков карт и записей матчей при заметном объёме данных. Кандидат для следующего этапа | https://github.com/meta/zstd [S22](https://github.com/meta/zstd) |
+|  **xxHash** | контрольные суммы канонически записанного состояния при проверке повторов и синхронизации. Кандидат для диагностики | [S21](https://github.com/Cyan4973/xxHash) |
+|  **zstd** | сжатие снимков карт и записей матчей при заметном объёме данных. Кандидат для следующего этапа | [S22](https://github.com/meta/zstd) |
 
 Конфигурацию предлагается читать через reflect-cpp. Его модуль TOML использует соответствующую зависимость; отдельный параллельный слой конфигурации не требуется [S23](https://github.com/munich-data-engineering/reflect-cpp). Boost.Asio может обслуживать и именованные каналы Windows через windows::stream\_handle [S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html).
 
@@ -2147,81 +2147,81 @@ UDP и BLE требуют собственных гарантий порядка
 Нумерация общая для GDD и TDD. Здесь оставлены вопросы, затрагивающие несколько глав или систем; локальные технические вопросы находятся после соответствующих глав и подглав. Нумерация не менялась.
 # Официальные материалы для реализации
 
-[1] Microsoft Learn. Interprocess communications. https://learn.microsoft.com/en-us/windows/win32/ipc/interprocess-communications
+[1](https://learn.microsoft.com/en-us/windows/win32/ipc/interprocess-communications) Microsoft Learn. Interprocess communications.
 
-[2] SFML. Events explained. https://www.sfml-dev.org/tutorials/3.1/window/events/
+[2](https://www.sfml-dev.org/tutorials/3.1/window/events/) SFML. Events explained.
 
-[3] Android Developers. Bluetooth overview. https://developer.android.com/develop/connectivity/bluetooth
+[3](https://developer.android.com/develop/connectivity/bluetooth) Android Developers. Bluetooth overview.
 
-[4] Android Developers. Wi-Fi Direct. https://developer.android.com/develop/connectivity/wifi/wifip2p
+[4](https://developer.android.com/develop/connectivity/wifi/wifip2p) Android Developers. Wi-Fi Direct.
 
-[5] Android Developers. NFC и HCE. https://developer.android.com/develop/connectivity/nfc ; https://developer.android.com/develop/connectivity/nfc/hce
+[5](https://developer.android.com/develop/connectivity/nfc) Android Developers. NFC и HCE. [HCE](https://developer.android.com/develop/connectivity/nfc/hce)
 
-[6] Apple Developer. Network framework; Multipeer Connectivity is deprecated, so new Apple implementations should use Network framework. TN3213 describes the migration. https://developer.apple.com/documentation/technotes/tn3213-moving-from-multipeer-connectivity-to-network-framework ; https://developer.apple.com/documentation/multipeerconnectivity
+[6](https://developer.apple.com/documentation/technotes/tn3213-moving-from-multipeer-connectivity-to-network-framework) Apple Developer. Network framework; Multipeer Connectivity is deprecated, so new Apple implementations should use Network framework. TN3213 describes the migration. [Multipeer Connectivity](https://developer.apple.com/documentation/multipeerconnectivity)
 
 ## Источники по стеку и диагностике
 
-[S1] Clang-Tidy. https://clang.llvm.org/extra/clang-tidy/
+[S1](https://clang.llvm.org/extra/clang-tidy/) Clang-Tidy.
 
-[S2] Clang Static Analyzer. https://clang.llvm.org/docs/ClangStaticAnalyzer.html
+[S2](https://clang.llvm.org/docs/ClangStaticAnalyzer.html) Clang Static Analyzer.
 
-[S3] Microsoft C++ Core Guidelines checkers. `https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers?view=msvc-170`
+[S3](https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers?view=msvc-170) Microsoft C++ Core Guidelines checkers. .
 
-[S4] Microsoft AddressSanitizer. https://learn.microsoft.com/en-us/cpp/sanitizers/asan
+[S4](https://learn.microsoft.com/en-us/cpp/sanitizers/asan) Microsoft AddressSanitizer.
 
-[S5] Clang UndefinedBehaviorSanitizer. https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html
+[S5](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html) Clang UndefinedBehaviorSanitizer.
 
-[S6] Clang ThreadSanitizer. https://clang.llvm.org/docs/ThreadSanitizer.html
+[S6](https://clang.llvm.org/docs/ThreadSanitizer.html) Clang ThreadSanitizer.
 
-[S7] Valgrind Tool Suite. https://valgrind.org/info/tools.html
+[S7](https://valgrind.org/info/tools.html) Valgrind Tool Suite.
 
-[S8] Tracy Profiler. https://github.com/wolfpld/tracy
+[S8](https://github.com/wolfpld/tracy) Tracy Profiler.
 
-[S9] perf record — руководство проекта. https://man7.org/linux/man-pages/man1/perf-record.1.html
+[S9](https://man7.org/linux/man-pages/man1/perf-record.1.html) perf record — руководство проекта.
 
-[S10] KDE heaptrack. https://github.com/KDE/heaptrack
+[S10](https://github.com/KDE/heaptrack) KDE heaptrack.
 
-[S11] Intel VTune Profiler. https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html
+[S11](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html) Intel VTune Profiler.
 
-[S12] Visual Studio CPU Usage. `https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage?view=visualstudio`
+[S12](https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage?view=visualstudio) Visual Studio CPU Usage. .
 
-[S13] Visual Studio выбор инструментов производительности. `https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio`
+[S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio) Visual Studio выбор инструментов производительности. .
 
-[S14] Visual Studio обзор профилирования. `https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio`
+[S14](https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio) Visual Studio обзор профилирования. .
 
-[S15] Clang-Tidy в Visual Studio. `https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio`
+[S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio) Clang-Tidy в Visual Studio. .
 
-[S16] Windows Performance Recorder. https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder
+[S16](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) Windows Performance Recorder.
 
-[S17] RenderDoc и поддержка API. https://github.com/baldurk/renderdoc
+[S17](https://github.com/baldurk/renderdoc) RenderDoc и поддержка API.
 
-[S18] Visual Studio GPU Usage. `https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio`
+[S18](https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio) Visual Studio GPU Usage. .
 
-[S19] ImGui-SFML. https://github.com/SFML/imgui-sfml
+[S19](https://github.com/SFML/imgui-sfml) ImGui-SFML.
 
-[S20] efsw. https://github.com/SpartanJ/efsw
+[S20](https://github.com/SpartanJ/efsw) efsw.
 
-[S21] xxHash. https://github.com/Cyan4973/xxHash
+[S21](https://github.com/Cyan4973/xxHash) xxHash.
 
-[S22] zstd. https://github.com/meta/zstd
+[S22](https://github.com/meta/zstd) zstd.
 
-[S23] reflect-cpp и поддерживаемые форматы. https://github.com/munich-data-engineering/reflect-cpp
+[S23](https://github.com/munich-data-engineering/reflect-cpp) reflect-cpp и поддерживаемые форматы.
 
-[S24] Boost.Asio Windows stream handles. https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html
+[S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html) Boost.Asio Windows stream handles.
 
-[S25] SFML 3.1 WindowBase. https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1WindowBase.html
+[S25](https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1WindowBase.html) SFML 3.1 WindowBase.
 
-[S26] SFML 3.1 RenderWindow. https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1RenderWindow.html
+[S26](https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1RenderWindow.html) SFML 3.1 RenderWindow.
 
-[S27] Vulkan Guide: IDE. https://docs.vulkan.org/guide/latest/ide.html
+[S27](https://docs.vulkan.org/guide/latest/ide.html) Vulkan Guide: IDE.
 
-[S28] CMake FindVulkan. https://cmake.org/cmake/help/latest/module/FindVulkan.html
+[S28](https://cmake.org/cmake/help/latest/module/FindVulkan.html) CMake FindVulkan.
 
-[S29] Macklin, Müller, Chentanez. XPBD: Position-Based Simulation of Compliant Constrained Dynamics. MIG 2016. https://doi.org/10.1145/2994258.2994272
+[S29](https://doi.org/10.1145/2994258.2994272) Macklin, Müller, Chentanez. XPBD: Position-Based Simulation of Compliant Constrained Dynamics. MIG 2016.
 
-[S30] Adobe. Blending mode descriptions in Photoshop. https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html
+[S30](https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html) Adobe. Blending mode descriptions in Photoshop.
 
-[S31] W3C. Compositing and Blending Level 1. https://www.w3.org/TR/compositing-1/
+[S31](https://www.w3.org/TR/compositing-1/) W3C. Compositing and Blending Level 1.
 
 [S32](https://github.com/beltoforion/muparser) muParser — C++ expression parser.
 [S33](https://github.com/ArashPartow/exprtk) ExprTk — C++ mathematical expression toolkit.

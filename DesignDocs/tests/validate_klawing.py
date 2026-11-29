@@ -110,6 +110,22 @@ def main() -> int:
             errors.append(f"Open TDD review target has no chapter anchor: {title}")
     if "steps.release.outputs.version" not in workflow or "GITHUB_SHA}.zip" in workflow:
         errors.append("Release archive name must use project.json releaseVersion, not the triggering commit SHA.")
+    if "В первом прототипе значение 0.50" in gdd or "В прототипе значение 0.50" not in gdd:
+        errors.append("The OppositePaintSplitFraction example must use the document-wide prototype wording.")
+    bibliography_heading = "# Официальные материалы для реализации"
+    if bibliography_heading not in source:
+        errors.append("TDD must retain its official and technical bibliography.")
+    else:
+        bibliography_body, bibliography = source.split(bibliography_heading, 1)
+        if re.search(r"\[(?:S\d+|\d+)\](?!\()", bibliography_body):
+            errors.append("Every in-text TDD source citation must be a clickable link.")
+        bibliography_entries = re.findall(r"^\[(S\d+|\d+)\]\((https?://[^)]+)\)", bibliography, re.MULTILINE)
+        bibliography_ids = {source_id for source_id, _ in bibliography_entries}
+        required_sources = {"1", "2", "3", "4", "5", "6", *(f"S{number}" for number in range(1, 35))}
+        if not required_sources.issubset(bibliography_ids):
+            errors.append("Every official and technical bibliography entry [1]-[6] and [S1]-[S34] must be a clickable URL.")
+        if len(bibliography_entries) != len(bibliography_ids):
+            errors.append("Bibliography source IDs must be unique.")
     if errors:
         for error in errors:
             print(f"ERROR: {error}")
