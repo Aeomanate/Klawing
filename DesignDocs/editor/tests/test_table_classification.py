@@ -52,3 +52,22 @@ def test_parameter_tables_use_compact_metadata_widths():
     assert abs(sum(widths) - 100) < 0.05
     assert max(widths) - min(widths) > 5
     assert widths[7] > widths[2] and widths[8] > widths[2]
+
+
+
+def test_parameter_widths_follow_each_table_content():
+    short_key = make_table("""<table>
+      <tr><th>Параметр</th><th>JSON key</th><th>Ед.</th><th>Значение</th><th>Диапазон изменения</th><th>Сторона</th><th>Изменение</th><th>Эффект для игрока</th><th>Зачем менять / какое ощущение искать</th></tr>
+      <tr><td>Длительность раунда</td><td>RoundSeconds</td><td>сек</td><td>60</td><td>1–120</td><td>Сервер</td><td>Старт</td><td>Ограничивает длительность полного раунда.</td><td>Проверять темп матча.</td></tr>
+    </table>""")
+    long_key = make_table("""<table>
+      <tr><th>Параметр</th><th>JSON key</th><th>Ед.</th><th>Значение</th><th>Диапазон изменения</th><th>Сторона</th><th>Изменение</th><th>Эффект для игрока</th><th>Зачем менять / какое ощущение искать</th></tr>
+      <tr><td>Длительность раунда</td><td>VeryLongRoundDurationConfigurationIdentifier</td><td>сек</td><td>60</td><td>1–120</td><td>Сервер</td><td>Старт</td><td>Ограничивает длительность полного раунда.</td><td>Проверять темп матча.</td></tr>
+    </table>""")
+    short_widths = calculate_column_widths(short_key, 9)
+    long_widths = calculate_column_widths(long_key, 9)
+    assert long_widths[1] > short_widths[1]
+    assert short_widths[7] > short_widths[2] * 2
+    assert short_widths[8] > short_widths[3] * 2
+    assert abs(sum(short_widths) - 100) < 0.05
+    assert abs(sum(long_widths) - 100) < 0.05
