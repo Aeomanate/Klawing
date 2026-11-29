@@ -11,7 +11,7 @@ def test_every_in_text_source_reference_links_to_its_source_entry():
     source = TDD_SOURCE.read_text(encoding="utf-8")
     body, source_section = source.split("# Официальные материалы для реализации", 1)
     entries = {
-        match.group(1): match.group(2).replace(r"\\_", "_")
+        match.group(1): match.group(2).replace(r"\_", "_")
         for match in re.finditer(r"^\[(S\d+)\]\s+.*?\s+(https?://\S+)$", source_section, re.MULTILINE)
     }
     citations = re.findall(r"\[(S\d+)\]\((https?://[^)]+)\)", body)
