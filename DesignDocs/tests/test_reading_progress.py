@@ -23,8 +23,10 @@ ACCUMULATION_SVG = ROOT / "data" / "res" / "media" / "gdd" / "paint-accumulation
 def _hash(text: str) -> str:
     normalized = unicodedata.normalize("NFC", re.sub(r"\s+", " ", text).strip())
     value = 2166136261
-    for char in normalized:
-        value ^= ord(char)
+    encoded = normalized.encode("utf-16-le")
+    for index in range(0, len(encoded), 2):
+        code_unit = encoded[index] | (encoded[index + 1] << 8)
+        value ^= code_unit
         value = (value * 16777619) & 0xFFFFFFFF
     return f"{value:08x}"
 
