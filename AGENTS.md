@@ -32,13 +32,13 @@ The script has no network client and never receives Connector credentials. Keep 
 
 ## Reading progress
 
-The chapter-read checkbox represents whether the user has read the current content, not whether the document structure is identical.
+Each chapter has a chapter-level checkbox and an independent checkbox beside every paragraph. Checking paragraph N confirms the contiguous prefix 1…N automatically; unchecking paragraph N clears N and every later paragraph. The chapter checkbox confirms or clears the entire chapter, including its non-paragraph blocks.
 
-- Any changed existing content block or newly added content block invalidates the chapter's read checkbox.
-- A pure deletion of complete blocks does not invalidate it.
-- Reordering unchanged blocks does not invalidate it.
-- A chapter-title-only rename preserves its read state when the chapter's remaining content is identical; do not guess when more than one chapter could match.
-- Preserve the user's existing reading baseline. Never refresh it merely because a new document revision is published.
+- A changed or newly added paragraph is unread until explicitly checked; earlier confirmed paragraphs remain checked. Later progress is not shown as read across an unread gap.
+- Changes to non-paragraph blocks invalidate the chapter checkbox but do not erase paragraph confirmations.
+- Pure deletion of complete blocks and reordering unchanged blocks do not invalidate confirmed content.
+- A chapter-title-only rename preserves progress when the remaining content is identical; do not guess when more than one chapter could match.
+- Preserve the user's existing chapter confirmations and baseline hashes. Migrate legacy chapter confirmations to all their saved paragraph identities; never refresh a baseline merely because a new document revision is published.
 
 Implementation details and regression cases belong with the reading-progress editor code and the host tests.
 

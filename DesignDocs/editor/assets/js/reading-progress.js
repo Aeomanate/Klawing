@@ -15,6 +15,7 @@
   state.knownChapters ||= [];
   state.baselineBlocks ||= {};
   state.baselineRevisions ||= {};
+  state.readParagraphs ||= {};
   let saveQueue = Promise.resolve();
 
   function normalise(value) {
@@ -29,6 +30,32 @@
       result = Math.imul(result, 16777619) >>> 0;
     }
     return result.toString(16).padStart(8, '0');
+  }
+
+  function paragraphKeysFromHashes(hashes) {
+    const occurrences = new Map();
+    return hashes.map(digest => {
+      const occurrence = (occurrences.get(digest) || 0) + 1;
+      occurrences.set(digest, occurrence);
+      return digest + ':' + occurrence;
+    });
+  }
+
+  function paragraphKeys(chapter) {
+    return paragraphKeysFromHashes(
+      chapter.blocks.filter(item => item.kind === 'paragraph').map(item => item.hash)
+    );
+  }
+
+  // Schema v1 chapter confirmations migrate to all paragraph identities in their saved baseline.
+  if (state.schemaVersion === 1) {
+    for (const title of readSet) {
+      if (Array.isArray(state.readParagraphs[title])) continue;
+      const hashes = (state.baselineBlocks[title] || [])
+        .filter(item => item.kind === 'paragraph')
+        .map(item => item.hash);
+      state.readParagraphs[title] = paragraphKeysFromHashes(hashes);
+    }
   }
 
   function textOf(node) {
@@ -66,6 +93,16 @@
       if (!content) continue;
       current.blocks.push({ kind, hash: hash(content), node });
     }
+    for (const chapter of chapters) {
+      const keys = paragraphKeys(chapter);
+      let paragraphIndex = 0;
+      for (const block of chapter.blocks) {
+        if (block.kind !== 'paragraph') continue;
+        block.paragraphIndex = paragraphIndex;
+        block.paragraphKey = keys[paragraphIndex];
+        paragraphIndex += 1;
+      }
+    }
     return chapters;
   }
 
@@ -86,7 +123,8 @@
     wrapper.querySelector(':scope > .revision-marker')?.remove();
     wrapper.classList.remove('revision-edited', 'revision-new');
     const badge = document.createElement('span');
-    badge.className = `revision-marker revision-marker--${marker.toLowerCase()}${node.tagName === 'H1' ? ' revision-marker--chapter' : ''}`;
+    badge.className = 'revision-marker revision-marker--' + marker.toLowerCase() +
+      (node.tagName === 'H1' ? ' revision-marker--chapter' : '');
     badge.textContent = marker;
     badge.title = marker === 'E' ? 'Edited since your last reading' : 'New since your last reading';
     badge.setAttribute('aria-label', badge.title);
@@ -94,30 +132,50 @@
     wrapper.classList.add(marker === 'E' ? 'revision-edited' : 'revision-new');
   }
 
-  function sameChapterContent(baseline, currentBlocks) {
-    const content = blocks => blocks
-      .filter((item, index) => !(index === 0 && item.kind === 'heading'))
-      .map(item => `${item.kind}:${item.hash}`)
-      .sort();
-    const previous = content(Array.isArray(baseline) ? baseline : []);
-    const current = content(currentBlocks);
-    return previous.length === current.length && previous.every((item, index) => item === current[index]);
+  function sameChapterContent(baseline, chapter, oldTitle) {
+    const oldNonParagraph = (Array.isArray(baseline) ? baseline : [])
+      .filter((item, index) => !(index === 0 && item.kind === 'heading') && item.kind !== 'paragraph')
+      .map(item => item.kind + ':' + item.hash);
+    const nonParagraphCounts = new Map();
+    oldNonParagraph.forEach(key => nonParagraphCounts.set(key, (nonParagraphCounts.get(key) || 0) + 1));
+    for (const item of chapter.blocks) {
+      if (item.node === chapter.heading || item.kind === 'paragraph') continue;
+      const key = item.kind + ':' + item.hash;
+      const count = nonParagraphCounts.get(key) || 0;
+      if (!count) return false;
+      nonParagraphCounts.set(key, count - 1);
+    }
+
+    const oldParagraphCounts = new Map();
+    (Array.isArray(baseline) ? baseline : [])
+      .filter(item => item.kind === 'paragraph')
+      .forEach(item => oldParagraphCounts.set(item.hash, (oldParagraphCounts.get(item.hash) || 0) + 1));
+    const confirmed = new Set(state.readParagraphs[oldTitle] || []);
+    const keys = paragraphKeys(chapter);
+    const paragraphs = chapter.blocks.filter(item => item.kind === 'paragraph');
+    for (let index = 0; index < paragraphs.length; index += 1) {
+      if (confirmed.has(keys[index])) continue;
+      const count = oldParagraphCounts.get(paragraphs[index].hash) || 0;
+      if (!count) return false;
+      oldParagraphCounts.set(paragraphs[index].hash, count - 1);
+    }
+    return true;
   }
 
   function migrateRenamedReadChapters(chapters) {
     const currentTitles = new Set(chapters.map(chapter => chapter.title));
     let changed = false;
-    for (const oldTitle of [...readSet]) {
+    for (const oldTitle of [...state.knownChapters]) {
       if (currentTitles.has(oldTitle)) continue;
       const baseline = state.baselineBlocks[oldTitle];
       if (!Array.isArray(baseline)) continue;
       const candidates = chapters.filter(chapter =>
-        !state.knownChapters.includes(chapter.title) && sameChapterContent(baseline, chapter.blocks)
+        !state.knownChapters.includes(chapter.title) && sameChapterContent(baseline, chapter, oldTitle)
       );
       if (candidates.length !== 1) continue;
 
       const chapter = candidates[0];
-      state.baselineBlocks[chapter.title] = baseline.map((item, index) =>
+      state.baselineBlocks[chapter.title] = chapter.blocks.map((item, index) =>
         index === 0 && item.kind === 'heading'
           ? { kind: 'heading', hash: hash(chapter.title) }
           : { kind: item.kind, hash: item.hash }
@@ -127,10 +185,13 @@
         state.baselineRevisions[chapter.title] = state.baselineRevisions[oldTitle];
         delete state.baselineRevisions[oldTitle];
       }
+      if (Object.prototype.hasOwnProperty.call(state.readParagraphs, oldTitle)) {
+        state.readParagraphs[chapter.title] = state.readParagraphs[oldTitle];
+        delete state.readParagraphs[oldTitle];
+      }
       const knownIndex = state.knownChapters.indexOf(oldTitle);
       if (knownIndex >= 0) state.knownChapters[knownIndex] = chapter.title;
-      readSet.delete(oldTitle);
-      readSet.add(chapter.title);
+      if (readSet.delete(oldTitle)) readSet.add(chapter.title);
       changed = true;
     }
     if (changed) state.readChapters = [...readSet];
@@ -142,18 +203,29 @@
     const current = chapter.blocks.map(item => ({ ...item, matched: false }));
     const queues = new Map();
     for (const item of old) {
-      const key = `${item.kind}:${item.hash}`;
+      const key = item.kind + ':' + item.hash;
       if (!queues.has(key)) queues.set(key, []);
       queues.get(key).push(item);
     }
     for (const item of current) {
-      const queue = queues.get(`${item.kind}:${item.hash}`);
+      const queue = queues.get(item.kind + ':' + item.hash);
       const match = queue?.shift();
       if (match) {
         item.matched = true;
         match.matched = true;
       }
     }
+
+    // A paragraph explicitly marked read is confirmed even when its text differs
+    // from the original chapter baseline. Consume one old paragraph occurrence too.
+    const confirmed = new Set(state.readParagraphs[chapter.title] || []);
+    for (const item of current) {
+      if (item.kind !== 'paragraph' || item.matched || !confirmed.has(item.paragraphKey)) continue;
+      item.matched = true;
+      const previous = old.find(candidate => !candidate.matched && candidate.kind === 'paragraph');
+      if (previous) previous.matched = true;
+    }
+
     const oldRemaining = old.filter(item => !item.matched);
     const currentRemaining = current.filter(item => !item.matched);
     const usedOld = new Set();
@@ -164,43 +236,107 @@
         addMarker(item.node, 'E');
       } else addMarker(item.node, 'N');
     }
-    // Deletions and reordering of unchanged blocks do not invalidate a chapter.
+    // Deletions and reordering of unchanged blocks do not invalidate read progress.
     return currentRemaining.length > 0;
+  }
+
+  function prefixReadCount(chapter) {
+    const keys = paragraphKeys(chapter);
+    const confirmed = new Set(state.readParagraphs[chapter.title] || []);
+    let count = 0;
+    while (count < keys.length && confirmed.has(keys[count])) count += 1;
+    return count;
   }
 
   function installChapterToggle(chapter) {
     const wrapper = chapter.heading.closest('.reviewable-wrap');
-    if (!wrapper || wrapper.querySelector(':scope > .chapter-read-control')) return;
-    const label = document.createElement('label');
-    label.className = 'chapter-read-control';
-    label.title = `Mark “${chapter.title}” as read`;
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.checked = readSet.has(chapter.title);
-    input.setAttribute('aria-label', `Read: ${chapter.title}`);
-    const caption = document.createElement('span');
-    caption.textContent = '✓';
-    label.append(input, caption);
-    wrapper.append(label);
-    input.addEventListener('change', () => {
-      if (input.checked) {
+    if (!wrapper) return;
+    let label = wrapper.querySelector(':scope > .chapter-read-control');
+    if (!label) {
+      label = document.createElement('label');
+      label.className = 'chapter-read-control';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      const caption = document.createElement('span');
+      caption.textContent = '✓';
+      label.append(input, caption);
+      wrapper.append(label);
+      input.addEventListener('change', () => {
         const current = currentSnapshot().find(item => item.title === chapter.title);
-        if (current) {
+        if (!current) return;
+        if (input.checked) {
           state.baselineBlocks[chapter.title] = current.blocks.map(({ kind, hash }) => ({ kind, hash }));
           state.baselineRevisions[chapter.title] = documentVersion;
-          if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
+          state.readParagraphs[chapter.title] = paragraphKeys(current);
           readSet.add(chapter.title);
+        } else {
+          readSet.delete(chapter.title);
+          state.readParagraphs[chapter.title] = [];
         }
-      } else readSet.delete(chapter.title);
-      state.readChapters = [...readSet];
-      saveState();
-      applyMarkers();
+        if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
+        state.readChapters = [...readSet];
+        if (!applyMarkers()) saveState();
+      });
+    }
+    const input = label.querySelector('input');
+    input.checked = readSet.has(chapter.title);
+    input.setAttribute('aria-label', 'Read chapter: ' + chapter.title);
+    label.title = readSet.has(chapter.title)
+      ? 'Mark “' + chapter.title + '” as unread'
+      : 'Mark “' + chapter.title + '” and all its paragraphs as read';
+  }
+
+  function installParagraphToggles(chapter) {
+    const paragraphs = chapter.blocks.filter(item => item.kind === 'paragraph');
+    const confirmed = new Set(state.readParagraphs[chapter.title] || []);
+    const prefix = prefixReadCount(chapter);
+    paragraphs.forEach((block, index) => {
+      const wrapper = block.node.closest('.reviewable-wrap');
+      if (!wrapper) return;
+      let label = wrapper.querySelector(':scope > .paragraph-read-control');
+      if (!label) {
+        label = document.createElement('label');
+        label.className = 'paragraph-read-control';
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        const caption = document.createElement('span');
+        caption.textContent = '✓';
+        label.append(input, caption);
+        wrapper.append(label);
+        input.addEventListener('change', () => {
+          const current = currentSnapshot().find(item => item.title === chapter.title);
+          if (!current) return;
+          const keys = paragraphKeys(current);
+          const read = new Set(state.readParagraphs[chapter.title] || []);
+          if (input.checked) {
+            if (!Array.isArray(state.baselineBlocks[chapter.title])) {
+              state.baselineBlocks[chapter.title] = [{ kind: 'heading', hash: hash(current.title) }];
+              state.baselineRevisions[chapter.title] = documentVersion;
+            }
+            keys.slice(0, block.paragraphIndex + 1).forEach(key => read.add(key));
+          } else {
+            keys.slice(block.paragraphIndex).forEach(key => read.delete(key));
+          }
+          state.readParagraphs[chapter.title] = [...read];
+          readSet.delete(chapter.title);
+          if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
+          state.readChapters = [...readSet];
+          if (!applyMarkers()) saveState();
+        });
+      }
+      const input = label.querySelector('input');
+      input.checked = index < prefix && confirmed.has(block.paragraphKey);
+      input.setAttribute('aria-label', 'Read paragraph ' + (index + 1) + ' of ' + chapter.title);
+      label.title = input.checked
+        ? 'Mark paragraph ' + (index + 1) + ' and all following paragraphs as unread'
+        : 'Mark paragraphs 1–' + (index + 1) + ' of “' + chapter.title + '” as read';
+      label.dataset.paragraphIndex = String(index + 1);
     });
   }
 
   function saveState() {
     state.format = 'designdocs-reading-progress';
-    state.schemaVersion = 1;
+    state.schemaVersion = 2;
     state.projectId = document.body.dataset.projectId;
     state.documentId = documentId;
     state.documentVersion = documentVersion;
@@ -212,10 +348,10 @@
         body: JSON.stringify(state),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
-      if (statusNode) statusNode.textContent = `Reading progress saved · ${result.path}`;
+      if (!response.ok) throw new Error(result.error || 'HTTP ' + response.status);
+      if (statusNode) statusNode.textContent = 'Reading progress saved · ' + result.path;
     }).catch(error => {
-      if (statusNode) statusNode.textContent = `Could not save reading progress: ${error.message}`;
+      if (statusNode) statusNode.textContent = 'Could not save reading progress: ' + error.message;
       console.error(error);
     });
     return saveQueue;
@@ -232,27 +368,39 @@
         for (const block of chapter.blocks) if (block.node !== chapter.heading) addMarker(block.node, 'N');
       }
       const baseline = state.baselineBlocks[chapter.title];
-      let changed = false;
-      if (Array.isArray(baseline)) changed = compareBlocks(chapter, baseline);
+      const changed = compareBlocks(chapter, baseline);
       if (changed && readSet.has(chapter.title)) {
         readSet.delete(chapter.title);
-        state.readChapters = [...readSet];
         stateChanged = true;
-        const checkbox = chapter.heading.closest('.reviewable-wrap')?.querySelector('.chapter-read-control input');
-        if (checkbox) checkbox.checked = false;
+      } else if (!changed && known && chapter.blocks.some(item => item.kind === 'paragraph')) {
+        const keys = paragraphKeys(chapter);
+        const confirmed = new Set(state.readParagraphs[chapter.title] || []);
+        if (keys.every(key => confirmed.has(key)) && !readSet.has(chapter.title)) {
+          readSet.add(chapter.title);
+          stateChanged = true;
+        }
       }
       installChapterToggle(chapter);
+      installParagraphToggles(chapter);
     }
-    if (stateChanged) saveState();
+    if (stateChanged) {
+      state.readChapters = [...readSet];
+      saveState();
+    }
     if (statusNode && !statusNode.textContent.includes('Could not save')) {
-      const unread = chapters.filter(item => !readSet.has(item.title)).length;
-      statusNode.textContent = `Reading progress · ${readSet.size}/${chapters.length} chapters read · ${unread} unread`;
+      const chaptersRead = chapters.filter(item => readSet.has(item.title)).length;
+      const paragraphsTotal = chapters.reduce((sum, item) =>
+        sum + item.blocks.filter(block => block.kind === 'paragraph').length, 0);
+      const paragraphsRead = chapters.reduce((sum, item) => sum + prefixReadCount(item), 0);
+      statusNode.textContent = 'Reading progress · ' + paragraphsRead + '/' + paragraphsTotal +
+        ' paragraphs · ' + chaptersRead + '/' + chapters.length + ' chapters read';
     }
+    return stateChanged;
   }
 
   applyMarkers();
-  if (state.documentVersion !== documentVersion || !state.knownChapters.length) {
-    state.documentVersion = documentVersion;
+  if (state.schemaVersion !== 2 || !state.knownChapters.length) {
+    state.schemaVersion = 2;
     saveState();
   }
 })();

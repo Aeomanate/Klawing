@@ -140,12 +140,12 @@ Every GDD tester-facing parameter table has nine columns: human-readable paramet
 
 ## GDD reading progress
 
-`data/reviews/GDD.reading.json` is the canonical per-chapter reading state. Baselines are hashes of paragraphs, table rows, headings, list items, quotes, figures, and code blocks at the last user-confirmed read. Do not reset or regenerate these hashes when editing documents. Only the user's chapter checkbox advances that chapter's baseline.
+`data/reviews/GDD.reading.json` is the canonical reading state. Each H1 chapter has a chapter checkbox and each paragraph has its own checkbox. Checking paragraph N automatically confirms paragraphs 1…N; unchecking N clears N and every later paragraph. Checking a chapter confirms all its paragraphs and non-paragraph blocks; unchecking it clears the chapter and all paragraph confirmations.
 
-- A changed existing content block or a newly added content block marks the chapter unread and displays `E` or `N` on the affected block.
-- A pure deletion of complete paragraphs, table rows, list items, figures, or other complete blocks does not mark the chapter unread. Deleted content cannot be reread, so it does not invalidate the remaining material.
-- Reordering blocks with unchanged content does not mark the chapter unread. Matching is by block kind and normalized full content, not by position.
-- A chapter-title-only rename preserves the checkbox when the remaining content blocks match exactly as a multiset. Migrate the stored baseline and read state to the new title only when the match is unique; otherwise do not guess.
+- Paragraph confirmations are cumulative and remain independent between chapters. A changed or newly added paragraph is unread; earlier confirmed paragraphs stay checked, while later progress is not displayed across an unread gap.
+- A changed or newly added non-paragraph block invalidates the chapter checkbox and displays `E` or `N` on the affected block, but does not erase paragraph confirmations.
+- Pure deletion of complete blocks does not invalidate remaining read content. Reordering unchanged blocks preserves their content identity; paragraph checkmarks still represent a contiguous prefix in the current order.
+- A chapter-title-only rename preserves progress when the remaining content blocks match exactly as a multiset. Migrate the stored baseline and paragraph identities only when the match is unique; otherwise do not guess.
 - Preserve punctuation, case, Unicode text, image paths/alt text, and content beyond 1,200 characters in hashes. Normalize Unicode composition and whitespace only.
 - Do not clear stored reading state merely because a chapter was removed. If it returns, compare it with its retained baseline.
-- Keep the six existing user-confirmed chapters and their original baseline hashes unless the user explicitly checks a chapter again.
+- Migrate the six existing user-confirmed chapter records to paragraph-level confirmations using their original baseline hashes. Never reset or regenerate those baselines merely because a new document revision is published.

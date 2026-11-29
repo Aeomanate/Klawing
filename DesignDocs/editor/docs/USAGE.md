@@ -28,6 +28,18 @@ The persistent review file is `data/reviews/<DOCUMENT_ID>.json`. Temporary brows
 
 For AI review, use **Copy open reviews for AI** and paste the compact JSON into the chat as context. Apply approved corrections directly to canonical Markdown. There is no response-file import step; use **Save to project** only when the discussion history or status itself changes. See [the AI review protocol](../AI_REVIEW_PROTOCOL.md).
 
+## Track reading progress
+
+In the GDD, each chapter heading has a chapter checkbox and every paragraph has its own checkbox in the left margin.
+
+- Check paragraph N to mark paragraphs 1 through N in that chapter as read.
+- Uncheck paragraph N to clear N and all following paragraphs; earlier paragraphs stay checked.
+- Use the chapter checkbox to mark the whole chapter read at once, including its non-paragraph content, or clear the whole chapter.
+- A changed or newly added paragraph remains unread until checked. Its earlier confirmed paragraphs remain checked; later paragraphs are not shown as read across the gap.
+- Existing chapter confirmations migrate automatically to paragraph checkboxes. Their saved reading baselines are preserved.
+
+Reading progress is stored in `data/reviews/GDD.reading.json` and is separate from discussion/review state.
+
 ## Translate a document
 
 Choose a language in the document toolbar, then click **Translate into selected language**. The search field filters language names; the native language selector also supports typing the first letter to jump to a matching language. In the current Klawing workspace, Ukrainian is selected by default, Russian opens the canonical source, and English plus the other registered languages are available as translation targets. New projects use English as their source language and Ukrainian as their default target.
