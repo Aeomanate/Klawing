@@ -1,5 +1,5 @@
 """Browser smoke tests for the offline DesignDocs review editor and section navigation."""
-from __future__ import annotations
+from __future__ import annotations  # noqa: I001
 
 import json
 import os

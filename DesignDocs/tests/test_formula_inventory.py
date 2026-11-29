@@ -1,5 +1,6 @@
 """The technical document must retain a complete, unique numbered formula set."""
 from __future__ import annotations
+
 from pathlib import Path
 
 from bs4 import BeautifulSoup

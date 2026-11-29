@@ -1,10 +1,11 @@
 """Reproducibility and source-coverage checks for code-generated schematics."""
 from __future__ import annotations
+
 import json
 import re
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
