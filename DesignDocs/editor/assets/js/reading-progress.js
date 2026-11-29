@@ -441,17 +441,18 @@
         baseStateHash: document.body.dataset.readingStateHash || '', state, savedAt: Date.now()
       }));
     } catch (error) { console.error('Could not write emergency reading progress:', error); }
+    const payload = JSON.stringify(state);
     saveQueue = saveQueue.then(async () => {
       if (statusNode) statusNode.textContent = 'Saving reading progress…';
       const response = await fetch('/api/reading-progress', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(state),
+        body: payload,
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || 'HTTP ' + response.status);
       if (result.stateHash) {
         document.body.dataset.readingStateHash = result.stateHash;
-        localStorage.removeItem(emergencyKey);
+        if (JSON.stringify(state) === payload) localStorage.removeItem(emergencyKey);
       }
       if (statusNode) statusNode.textContent = 'Reading progress saved · ' + result.path;
     }).catch(error => {

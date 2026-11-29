@@ -740,7 +740,7 @@ def run() -> None:
                 route.continue_()
 
         translation_page.route("**/*", mock_translation_request)
-        translation_page.add_init_script("localStorage.clear()")
+        translation_page.add_init_script("try { localStorage.clear(); } catch (error) { /* set_content may use an opaque origin */ }")
         translation_fixture_html = (
             "<div class='reviewable-wrap' data-review-anchor='static-cache-fixture'><p data-anchor-id='static-cache-fixture' data-anchor-type='paragraph' data-translation-target='true'>"
             + translation_fixture_source + "</p></div>"
