@@ -337,9 +337,11 @@ def run() -> None:
         first_table_label = page.locator(".table-read-control").first
         first_table = first_table_label.locator("xpath=..").locator(".doc-table")
         require(first_table.count() == 1, "Table-level reading control must wrap its table")
+        row_control_count = first_table.locator(".table-row-read-control input").count()
+        require(row_control_count > 0, "Chapter table must expose independent row reading checkboxes")
         first_table_label.locator("input").check()
         require(first_table.locator(".table-row-read-control input:checked").count()
-                == first_table.locator("tr").count(), "Table checkbox must confirm every row")
+                == row_control_count, "Table checkbox must confirm every row control")
         first_table.locator(".table-row-read-control input").first.uncheck()
         require(not first_table_label.locator("input").is_checked(),
                 "Unchecking one row must clear the table-level checkbox")
