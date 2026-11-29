@@ -807,7 +807,9 @@
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
       currentSeedHash = result.stateHash;
-      void saveDraft({ quiet: true, skipProjectSave: true }).then(() => localStorage.removeItem(storageKey + ':emergency'));
+      void saveDraft({ quiet: true, skipProjectSave: true }).then(() => {
+        if (JSON.stringify(projectPayload()) === payloadText) localStorage.removeItem(storageKey + ':emergency');
+      });
       if (!quiet) {
         const elapsed = Number(result.elapsedMs ?? (performance.now() - startedAt));
         showToast(`Saved ${result.patchCount} discussions to ${result.path}.`);

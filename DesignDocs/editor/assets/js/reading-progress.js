@@ -473,6 +473,13 @@
         state.readParagraphs[chapter.title] = retainedParagraphKeys;
         stateChanged = true;
       }
+      const activeRowKeys = chapter.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
+      const savedRowKeys = state.readBlocks[chapter.title] || [];
+      const retainedRowKeys = savedRowKeys.filter(key => activeRowKeys.includes(key));
+      if (retainedRowKeys.length !== savedRowKeys.length) {
+        state.readBlocks[chapter.title] = retainedRowKeys;
+        stateChanged = true;
+      }
       const known = state.knownChapters.includes(chapter.title);
       if (!known) {
         addMarker(chapter.heading, 'N');
@@ -486,15 +493,8 @@
       } else if (!changed && known && chapter.blocks.some(item => item.kind === 'paragraph' || item.kind === 'table-row')) {
         const keys = paragraphKeys(chapter);
         const confirmed = new Set(state.readParagraphs[chapter.title] || []);
-        const rowKeys = chapter.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
-        const confirmedRows = new Set(state.readBlocks[chapter.title] || []);
-        const retainedRows = [...confirmedRows].filter(key => rowKeys.includes(key));
-        if (retainedRows.length !== confirmedRows.size) {
-          state.readBlocks[chapter.title] = retainedRows;
-          confirmedRows.clear();
-          retainedRows.forEach(key => confirmedRows.add(key));
-          stateChanged = true;
-        }
+        const rowKeys = activeRowKeys;
+        const confirmedRows = new Set(retainedRowKeys);
         if (keys.every(key => confirmed.has(key)) && rowKeys.every(key => confirmedRows.has(key)) && !readSet.has(chapter.title)) {
           readSet.add(chapter.title);
           stateChanged = true;
