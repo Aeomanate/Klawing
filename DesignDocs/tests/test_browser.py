@@ -227,6 +227,16 @@ def run() -> None:
                 and f'Aeo DesignFlow {PROJECT["editorVersion"]}' in version_label
                 and f'GDD {docs["gdd"]["version"]}' in version_label,
                 f"Toolbar does not display all release components: {version_label}")
+        require(page.locator(".brand-block #document-nav").count() == 1,
+                "Document navigation should share the compact brand row")
+        require(page.locator("#save-reviews").inner_text().strip() == "Save to project",
+                "The persistent review-save action must be clearly labelled")
+        toolbar_rows = page.evaluate("""() => {
+            const selectors = [".brand-block", ".language-switch-wrap", ".toolbar-actions"];
+            const tops = selectors.map(selector => document.querySelector(selector).getBoundingClientRect().top);
+            return Math.max(...tops) - Math.min(...tops);
+        }""")
+        require(toolbar_rows < 12, "Main desktop toolbar controls should share one compact row")
         require(page.locator("#review-mode-toggle").count() == 0, "Obsolete edit-mode control is still present")
         require(page.locator("#translation-status").is_visible(), "Translation status must remain visible while controls are collapsed")
         require(page.locator("#translation-all").count() == 1, "One document-wide translation action is missing")
