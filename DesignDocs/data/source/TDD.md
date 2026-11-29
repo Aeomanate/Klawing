@@ -2151,7 +2151,7 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S2] Clang Static Analyzer. https://clang.llvm.org/docs/ClangStaticAnalyzer.html
 
-[S3] Microsoft C++ Core Guidelines checkers. [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers?view=msvc-170)
+[S3](https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers?view=msvc-170) Microsoft C++ Core Guidelines checkers.
 
 [S4] Microsoft AddressSanitizer. https://learn.microsoft.com/en-us/cpp/sanitizers/asan
 
@@ -2169,19 +2169,19 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S11] Intel VTune Profiler. https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html
 
-[S12] Visual Studio CPU Usage. [Microsoft Learn](https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage?view=visualstudio)
+[S12](https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage?view=visualstudio) Visual Studio CPU Usage.
 
-[S13] Visual Studio выбор инструментов производительности. [Microsoft Learn](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio)
+[S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio) Visual Studio выбор инструментов производительности.
 
-[S14] Visual Studio обзор профилирования. [Microsoft Learn](https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio)
+[S14](https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio) Visual Studio обзор профилирования.
 
-[S15] Clang-Tidy в Visual Studio. [Microsoft Learn](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio)
+[S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio) Clang-Tidy в Visual Studio.
 
 [S16] Windows Performance Recorder. https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder
 
 [S17] RenderDoc и поддержка API. https://github.com/baldurk/renderdoc
 
-[S18] Visual Studio GPU Usage. [Microsoft Learn](https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio)
+[S18](https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio) Visual Studio GPU Usage.
 
 [S19] ImGui-SFML. https://github.com/SFML/imgui-sfml
 
