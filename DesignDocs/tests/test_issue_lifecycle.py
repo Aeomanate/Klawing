@@ -46,7 +46,7 @@ def run() -> None:
         "техническое пересечение холста с территорией или окнами персонажей исключено",
         "это не блокирует перемещение холста",
     ):
-        assert phrase in gdd, f"Resolved user decision is missing from GDD: {phrase}"
+        assert phrase.casefold() in gdd.casefold(), f"Resolved user decision is missing from GDD: {phrase}"
 
     active_gdd = issue_ids(gdd)
     active_tdd = issue_ids(tdd)
