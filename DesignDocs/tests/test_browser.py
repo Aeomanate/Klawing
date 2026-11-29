@@ -764,7 +764,11 @@ def run() -> None:
                         "blockCount": count, "translatedCount": translated,
                     }))
             elif path.endswith("/api/models"):
-                route.fulfill(status=200, content_type="application/json", body=json.dumps({"models": ["mock-translator"]}))
+                model_discovery_attempts += 1
+                if model_discovery_attempts < 3:
+                    route.fulfill(status=502, content_type="application/json", body=json.dumps({"error": "llama.cpp is still loading"}))
+                else:
+                    route.fulfill(status=200, content_type="application/json", body=json.dumps({"models": ["mock-translator"]}))
             elif path.endswith("/api/translate-table"):
                 translation_request_count += 1
                 payload = json.loads(request.post_data or "{}")
@@ -939,11 +943,7 @@ def run() -> None:
             elif path.endswith("/api/translation-snapshot"):
                 route.fulfill(status=200, content_type="application/json", body=json.dumps({"snapshot": None} if request.method == "GET" else {"translationVersion": "tv2-failure", "status": "incomplete", "blockCount": 2, "translatedCount": 1}))
             elif path.endswith("/api/models"):
-                model_discovery_attempts += 1
-                if model_discovery_attempts < 3:
-                    route.fulfill(status=502, content_type="application/json", body=json.dumps({"error": "llama.cpp is still loading"}))
-                else:
-                    route.fulfill(status=200, content_type="application/json", body=json.dumps({"models": ["mock-translator"]}))
+                route.fulfill(status=200, content_type="application/json", body=json.dumps({"models": ["mock-translator"]}))
             elif path.endswith("/api/translate-table"):
                 route.fulfill(status=422, content_type="application/json", body=json.dumps({
                     "error": "Model copied document context into the translation."
