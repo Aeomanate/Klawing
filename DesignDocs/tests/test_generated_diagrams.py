@@ -22,6 +22,8 @@ def test_every_scene_has_a_generated_svg_and_is_reproducible():
         assert output.is_file(), f"Missing generated output for {scene_path.name}"
         svg = output.read_text(encoding="utf-8")
         assert "<svg " in svg and "<title" in svg and "<desc" in svg
+        if any(shape.get("shaderSweep") for shape in scene["shapes"]):
+            assert 'class="shader-sweep"' in svg and "prefers-reduced-motion" in svg
         assert re.search(r"<text\b", svg), f"Diagram has no readable English labels: {scene_path.name}"
         for shape in scene["shapes"]:
             if shape["type"] == "text":
