@@ -52,7 +52,7 @@ From a clean worktree on a non-main branch, run:
 bash DesignDocs/editor/tools/trigger_release_archive.sh
 ```
 
-The script commits and pushes the trigger file, then removes it in a separate follow-up commit and pushes again. The first run tests and packages the triggering snapshot; the deletion commit runs validation but skips packaging. Download the artifact from that first run under GitHub Actions → Artifacts. Do not leave the trigger file in the repository.
+The script commits and pushes `.ci/BUILD_RELEASE_ARCHIVE`, then removes it in a separate follow-up commit and pushes again. The marker-addition push runs the full validation suite and packages that exact snapshot. Ordinary commits do not start CI; the marker-deletion push may dispatch the path-filtered workflow, but its job-level guard skips the job before a runner is allocated. `workflow_dispatch` remains available for a deliberate manual run. Download the artifact from the marker-addition run under GitHub Actions → Artifacts. Do not leave the trigger file in the repository.
 
 ## Conflict resolution procedure
 

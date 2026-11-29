@@ -19,13 +19,13 @@ TRIGGER=".ci/BUILD_RELEASE_ARCHIVE"
 [[ ! -e "$TRIGGER" ]] || { printf 'ERROR: archive trigger already exists.\n' >&2; exit 2; }
 
 mkdir -p .ci
-printf 'One-shot archive request for %s at %s\n' "$BRANCH" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$TRIGGER"
+printf 'One-shot DesignDocs CI and archive request for %s at %s\n' "$BRANCH" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$TRIGGER"
 git add -- "$TRIGGER"
 git commit -m "ci: request DesignDocs release archive"
 git push -u origin "$BRANCH"
-printf 'Archive request pushed; GitHub Actions is building this commit.\n'
+printf 'Full validation and archive request pushed; GitHub Actions is checking this exact snapshot.\n'
 
 git rm -- "$TRIGGER"
 git commit -m "ci: clear one-shot archive trigger"
 git push origin "$BRANCH"
-printf 'Trigger removed in a follow-up commit. Download the ZIP from the first run in Actions → Artifacts.\n'
+printf 'Trigger removed in a follow-up commit. The deletion push skips the CI job; download the ZIP from the first run in Actions → Artifacts.\n'
