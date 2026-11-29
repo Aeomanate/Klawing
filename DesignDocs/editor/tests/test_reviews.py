@@ -10,7 +10,7 @@ from pathlib import Path
 
 EDITOR_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(EDITOR_ROOT / "tools"))
-from reviews.store import clean_payload, load_reviews, merge_patches, save_reviews
+from reviews.store import clean_payload, load_reviews, merge_patches, save_reviews  # noqa: E402
 
 
 class ReviewStoreTests(unittest.TestCase):

@@ -1,10 +1,8 @@
-#!/usr/bin/env python3
 """Browser smoke tests for the offline DesignDocs review editor and section navigation."""
 from __future__ import annotations
 
 import json
 import os
-import re
 import shutil
 import sys
 import tempfile
@@ -18,7 +16,6 @@ ROOT = Path(__file__).resolve().parents[1]
 EDITOR_ROOT = ROOT / "editor"
 sys.path.insert(0, str(EDITOR_ROOT / "tools"))
 DATA = ROOT / "data"
-from reviews.store import review_state_hash
 
 PROJECT = json.loads((DATA / "project.json").read_text(encoding="utf-8"))
 REVIEW_FILE = DATA / "reviews" / "TDD.json"
@@ -664,7 +661,6 @@ def run() -> None:
         require(translation_page.locator(".translation-trigger").count() == translation_page.locator("#doc-content [data-translation-target]").count(), "Every translatable block must have its own translation button")
         require(translation_page.locator(".translation-trigger").first.inner_text() == "T", "Per-block translation action must fit its compact gutter control")
         require(translation_page.locator(".translation-missing").count() == 0, "Untranslated paragraphs must not receive a missing-state outline class")
-        static_anchor = translation_page.locator("[data-anchor-id='static-cache-fixture']")
         translation_page.locator("#language-switch").select_option("en")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('EN ready')")
         require(translation_page.locator("#translation-all").is_enabled(), "Selecting a target language should expose the translation action after cache hydration")

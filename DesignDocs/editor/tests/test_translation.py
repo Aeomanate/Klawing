@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
 """Unit tests for the Python-owned translation pipeline."""
 from __future__ import annotations
-import unittest
-import json
+
 import hashlib
-import threading
-from http.server import ThreadingHTTPServer
-from urllib.request import Request, urlopen
-from unittest.mock import patch
-from pathlib import Path
+import json
 import sys
+import tempfile
+import threading
+import unittest
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from unittest.mock import patch
+from urllib.request import Request, urlopen
+
+from bs4 import BeautifulSoup
+
 EDITOR_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(EDITOR_ROOT / "tools"))
-import tempfile
-from translation.prompt import build_prompt
-from translation.validation import is_target_language, validate_tokens, validate_translation
-from translation.block import translate_block
-from translation.table import translate_table
-from bs4 import BeautifulSoup
-from build_docs import calculate_column_widths
-from serve_docs import DesignDocsHandler
-import serve_docs
+
+import serve_docs  # noqa: E402
+from build_docs import calculate_column_widths  # noqa: E402
+from serve_docs import DesignDocsHandler  # noqa: E402
+from translation.block import translate_block  # noqa: E402
+from translation.prompt import build_prompt  # noqa: E402
+from translation.table import translate_table  # noqa: E402
+from translation.validation import is_target_language, validate_tokens, validate_translation  # noqa: E402
 
 
 
