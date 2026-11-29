@@ -43,7 +43,7 @@ def _run_reading_fixture(
         "baselineRevisions": {baseline_chapter: "0.88"},
     }
     blocks = [
-        '<div class="reviewable-wrap" id="chapter-heading"><h1 data-anchor-id="chapter-a">{current_chapter}</h1></div>'
+        f'<div class="reviewable-wrap" id="chapter-heading"><h1 data-anchor-id="chapter-a">{current_chapter}</h1></div>'
     ]
     for index, paragraph in enumerate(current_paragraphs):
         blocks.append(
