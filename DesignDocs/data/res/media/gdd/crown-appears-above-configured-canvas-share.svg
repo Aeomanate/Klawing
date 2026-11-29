@@ -25,6 +25,6 @@
 <line x1="1044.8" y1="259.2" x2="1070" y2="255" stroke="#e59b38" stroke-width="4"/>
 <line x1="933.2" y1="208.8" x2="915" y2="185" stroke="#e59b38" stroke-width="4"/>
 <line x1="1026.8" y1="208.8" x2="1045" y2="185" stroke="#e59b38" stroke-width="4"/>
-<line x1="980.0" y1="183.60000000000002" x2="980" y2="150" stroke="#e59b38" stroke-width="4"/>
+<line x1="980" y1="183.60000000000002" x2="980" y2="150" stroke="#e59b38" stroke-width="4"/>
 <text x="980" y="390" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#183247">ABOVE THRESHOLD</text>
 </svg>
