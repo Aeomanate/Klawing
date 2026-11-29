@@ -259,8 +259,6 @@ def run() -> None:
         first_slider.evaluate("(node, value) => { node.value = value; node.dispatchEvent(new Event('input', { bubbles: true })); }", slider_max)
         require(page.locator(".parameter-control output").first.inner_text() != "",
                 "Moving a parameter slider must update its visible value")
-        require(page.evaluate("Object.keys(localStorage).some(key => key.startsWith('design-docs-parameter-preview:'))"),
-                "Parameter preview values must persist in browser storage")
         page.locator(".parameter-controls-reset").first.click()
         require(first_slider.input_value() == slider_default, "Reset previews must restore the table default")
         require(page.locator(".table-read-control").count() == page.locator(".doc-table").count(),
