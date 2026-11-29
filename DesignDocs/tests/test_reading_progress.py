@@ -66,7 +66,11 @@ def _run_reading_fixture(current_paragraphs: list[str], baseline_paragraphs: lis
             )
 
         page.route("**/api/reading-progress", save_progress)
-        page.set_content(html, wait_until="domcontentloaded")
+        page.route(
+            "http://designdocs.test/fixture",
+            lambda route: route.fulfill(status=200, content_type="text/html", body=html),
+        )
+        page.goto("http://designdocs.test/fixture", wait_until="domcontentloaded")
         page.add_script_tag(path=str(READING_SCRIPT))
         page.wait_for_function(
             "document.querySelector('#reading-status')?.textContent.includes('Reading progress saved')"
