@@ -85,7 +85,9 @@ def main() -> int:
         errors.append("Server and presentation configuration-change contracts must remain documented.")
     if any(f"<mn>{number}</mn>" not in source for number in range(1, 112)):
         errors.append("The numbered TDD formula sequence (1)-(111) must remain complete.")
-    if re.search(r'`[^`\n]*(?:[αβγΔΣπρλ≤≥≈∑√∫−×÷]|\\\\(?:alpha|beta|Delta|le|ge|cdot|frac|sqrt|sum)|<math)[^`\n]*`', source):
+    inline_code = re.sub(r"```[\s\S]*?```", "", source)
+    math_code_spans = re.findall(r"`([^`\n]+)`", inline_code)
+    if any(re.search(r"[αβγΔΣπρλ≤≥≈∑√∫−×÷]|\\\\(?:alpha|beta|Delta|le|ge|cdot|frac|sqrt|sum)|<math", span) for span in math_code_spans):
         errors.append("Mathematical notation must use MathML, not code spans.")
     headings = {
         "gdd": set(re.findall(r"^# (.+)$", gdd, re.MULTILINE)),
