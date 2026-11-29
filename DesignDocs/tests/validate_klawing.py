@@ -1,6 +1,7 @@
 """Validate Klawing-only mathematical and presentation invariants."""
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -12,6 +13,8 @@ GDD_SOURCE = ROOT / "data" / "source" / "GDD.md"
 TDD_HTML = ROOT / "data" / "TDD.html"
 CSS = ROOT / "editor" / "assets" / "css" / "design-docs.css"
 WORKFLOW = ROOT.parent / ".github" / "workflows" / "design-docs.yml"
+PROJECT = ROOT / "data" / "project.json"
+TDD_REVIEWS = ROOT / "data" / "reviews" / "TDD.json"
 
 
 def main() -> int:
@@ -21,6 +24,8 @@ def main() -> int:
     html = BeautifulSoup(TDD_HTML.read_text(encoding="utf-8"), "html.parser")
     css = CSS.read_text(encoding="utf-8")
     workflow = WORKFLOW.read_text(encoding="utf-8")
+    project = json.loads(PROJECT.read_text(encoding="utf-8"))
+    tdd_reviews = json.loads(TDD_REVIEWS.read_text(encoding="utf-8"))
     errors: list[str] = []
 
     if "SoilingAfterOwnClean" in source or "SoilingAfterSelfShot" in source:
@@ -62,6 +67,35 @@ def main() -> int:
         errors.append("Canvas cleanup must release ownership without erasing the post-clean opacity maps.")
     if "TotalTrailLossMaximumFraction" not in tdd or "AllInShotMaxFraction" not in gdd or "AllInDesaturatedLiquidFraction" not in gdd:
         errors.append("Configured loss and All-In fractions must remain explicit.")
+    impact_area_row = next((line for line in source.splitlines() if "**ImpactAreaFactor**" in line and "строго положительный коэффициент площади" in line), "")
+    if not impact_area_row or "<math" not in impact_area_row or "TotalTrailLossMaximumFraction" in impact_area_row:
+        errors.append("ImpactAreaFactor must retain its own mathematical definition, separate from the config-validation table.")
+    if "**ImpactOpacityFactor**" not in source:
+        errors.append("ImpactOpacityFactor must remain a distinct captured shot coefficient.")
+    for section in ("# Окна, представление и непрерывная раскладка", "# Протокол, видимость и восстановление", "# Конфиг, наблюдение и применение параметров"):
+        if section not in source:
+            errors.append(f"Required technical section was removed: {section}")
+    if "### Проблема #81" not in source:
+        errors.append("Open match-recovery question #81 must remain in TDD.")
+    if any(f"<mn>{number}</mn>" not in source for number in range(100, 106)):
+        errors.append("TDD equations (100)-(105) must remain present for their documented references.")
+    if not all(term in source for term in ("ConfigChangeRequest", "ExpectedConfigRevision", "ConfigChanged", "PresentationConfigHash")):
+        errors.append("Server and presentation configuration-change contracts must remain documented.")
+    headings = {
+        "gdd": set(re.findall(r"^# (.+)$", gdd, re.MULTILINE)),
+        "tdd": set(re.findall(r"^# (.+)$", source, re.MULTILINE)),
+    }
+    for relation in project.get("sectionRelations", []):
+        for side in ("from", "to"):
+            endpoint = relation.get(side, {})
+            document_id, title = endpoint.get("documentId"), endpoint.get("title")
+            if document_id in headings and title not in headings[document_id]:
+                errors.append(f"Stale cross-document relation: {document_id} / {title}")
+    for document_id, content in (("gdd", gdd), ("tdd", source)):
+        linked = {relation[side]["title"] for relation in project.get("sectionRelations", []) for side in ("from", "to") if relation.get(side, {}).get("documentId") == document_id}
+        for title in headings[document_id]:
+            if title not in linked:
+                errors.append(f"Unlinked H1 chapter: {document_id} / {title}")
     if "steps.release.outputs.version" not in workflow or "GITHUB_SHA}.zip" in workflow:
         errors.append("Release archive name must use project.json releaseVersion, not the triggering commit SHA.")
     if errors:
