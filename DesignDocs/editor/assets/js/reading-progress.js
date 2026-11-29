@@ -134,12 +134,12 @@
 
   function sameChapterContent(baseline, chapter, oldTitle) {
     const oldNonParagraph = (Array.isArray(baseline) ? baseline : [])
-      .filter(item => item.kind !== 'heading' && item.kind !== 'paragraph')
+      .filter((item, index) => !(index === 0 && item.kind === 'heading') && item.kind !== 'paragraph')
       .map(item => item.kind + ':' + item.hash);
     const nonParagraphCounts = new Map();
     oldNonParagraph.forEach(key => nonParagraphCounts.set(key, (nonParagraphCounts.get(key) || 0) + 1));
     for (const item of chapter.blocks) {
-      if (item.kind === 'heading' || item.kind === 'paragraph') continue;
+      if (item.node === chapter.heading || item.kind === 'paragraph') continue;
       const key = item.kind + ':' + item.hash;
       const count = nonParagraphCounts.get(key) || 0;
       if (!count) return false;
@@ -175,8 +175,8 @@
       if (candidates.length !== 1) continue;
 
       const chapter = candidates[0];
-      state.baselineBlocks[chapter.title] = chapter.blocks.map(item =>
-        item.kind === 'heading'
+      state.baselineBlocks[chapter.title] = chapter.blocks.map((item, index) =>
+        index === 0 && item.kind === 'heading'
           ? { kind: 'heading', hash: hash(chapter.title) }
           : { kind: item.kind, hash: item.hash }
       );
