@@ -165,6 +165,7 @@ def test_crown_diagram_uses_the_strict_threshold_condition():
         if shape.get("type") == "text" and shape.get("x") == 220 and shape.get("y") == 390
     )
     assert first_panel["text"] == "AT OR BELOW THRESHOLD"
+    assert first_panel["size"] == 18
     assert '<text x="220" y="390"' in svg and ">AT OR BELOW THRESHOLD</text>" in svg
 
 
