@@ -435,14 +435,26 @@ def run() -> None:
                 and gdd_binding_summary["linked"] == gdd_open_count
                 and gdd_binding_summary["unlinked"] == 0,
                 f"All open GDD discussions must resolve to their block or chapter: {gdd_binding_summary}")
+        page.set_viewport_size({"width": 1920, "height": 1100})
         page.locator("#review-panel-toggle").click()
+        page.locator(".review-sidebar.is-open").wait_for(state="visible")
+        page.wait_for_timeout(220)
         page.locator(".review-card").first.wait_for()
+        sidebar_layout = page.evaluate("""() => {
+            const documentBox = document.querySelector(".document-layout").getBoundingClientRect();
+            const sidebarBox = document.querySelector(".review-sidebar").getBoundingClientRect();
+            return { documentRight: documentBox.right, sidebarLeft: sidebarBox.left,
+                     gap: sidebarBox.left - documentBox.right, documentWidth: documentBox.width };
+        }""")
+        require(sidebar_layout["gap"] <= 26 and sidebar_layout["documentWidth"] > 1120,
+                f"Wide review layout must use available width instead of leaving a large blank gap: {sidebar_layout}")
         require(page.locator("#review-linked-count").inner_text() == str(gdd_open_count)
                 and page.locator("#review-unlinked-count").inner_text() == "0"
                 and page.locator("#review-closed-count").inner_text() == str(gdd_closed_count),
                 "The GDD review panel must preserve every linked, unlinked, and closed discussion")
         print(f"PASS: GDD review bindings: {gdd_open_count} linked; 0 unlinked; {gdd_closed_count} closed")
         page.locator("#review-panel-toggle").click()
+        page.set_viewport_size({"width": 1440, "height": 1100})
         require(page.locator(".chapter-read-control").count() == page.locator("#doc-content h1").count(), "Every chapter must have a read checkbox")
         require(page.locator(".revision-marker--e").count() > 0, "Edited blocks in previously read chapters must receive E markers")
         require(page.locator(".revision-marker--n").count() > 0, "New paragraphs or table rows in previously read chapters must receive N markers")
@@ -611,6 +623,9 @@ def run() -> None:
         form = page.locator(".review-inline-form")
         require(form.count() == 1 and form.locator("textarea").count() == 1,
                 "Inline review form must contain exactly one text input")
+        review_textarea_min_height = form.locator("textarea").evaluate("el => parseFloat(getComputedStyle(el).minHeight)")
+        require(review_textarea_min_height >= 120,
+                f"Inline review field must leave enough room for a detailed description: {review_textarea_min_height}")
         require(page.locator(".review-selection-target").count() == 1,
                 "The last-clicked paragraph must be highlighted while the inline review is open")
         require(form.locator(".review-type-button").count() == 0,

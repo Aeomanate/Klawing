@@ -187,7 +187,7 @@ a:hover { color: var(--accent-ink); }
 .doc-table tbody tr[data-anchor-id] { scroll-margin-top: 100px; }
 
 body.review-sidebar-open .document-layout {
-  width: min(calc(100vw - 488px), var(--content-width));
+  width: min(calc(100vw - 488px), 1680px);
   margin-left: 24px;
   margin-right: 464px;
 }
@@ -367,7 +367,7 @@ body.review-sidebar-open .document-layout {
 .review-kind-question { --kind-color: #8b5cf6; }
 .review-kind-note { --kind-color: #64748b; }
 .review-kind-decision { --kind-color: #16a34a; }
-.review-inline-textarea { width: 100%; min-height: 74px; padding: 9px 10px; border: 1px solid var(--line-strong); border-radius: 7px; background: white; color: var(--ink); font: inherit; font-size: 13px; resize: vertical; }
+.review-inline-textarea { width: 100%; min-height: 140px; padding: 9px 10px; border: 1px solid var(--line-strong); border-radius: 7px; background: white; color: var(--ink); font: inherit; font-size: 13px; resize: vertical; }
 .review-inline-textarea:focus, .review-reply textarea:focus { outline: 3px solid rgba(49,92,139,.15); border-color: #8eaac7; }
 .review-inline-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .review-inline-actions { display: flex; gap: 6px; }
