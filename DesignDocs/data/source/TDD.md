@@ -10,11 +10,13 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.97 · 29 ноября 2026 · Русская исходная версия
+Ревизия 0.98 · 29 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
-![Klawing character and paint material concept art](../res/media/gdd/character-and-paint-material-concept.png)
+![Персонаж с глазами и объёмная материя краски: художественный образ; см. GDD, рисунок ВП-01.](../res/media/gdd/character-and-paint-material-concept.png)
+
+Рисунок ВП-01 (GDD). Художественный ориентир; не задаёт технические размеры или физическую геометрию.
 
 # Термины
 
@@ -114,7 +116,7 @@ format: designdocs-markdown
 
 |  **Библиотека** | **Назначение** | **Репозиторий** |
 | --- | --- | --- |
-|  **SFML 3.1.0** | окна и ввод; графика и звук | https://github.com/SFML/SFML.git |
+|  **SFML 3.1.0** | окна и ввод [2](https://www.sfml-dev.org/tutorials/3.1/window/events/); графика и звук | https://github.com/SFML/SFML.git |
 |  **GTest v1.18.0** | Google Test: модульные и интеграционные проверки | https://github.com/google/googletest.git |
 |  **reflect-cpp v0.26.2** | чтение и проверка конфигурации через отражение структур | https://github.com/munich-data-engineering/reflect-cpp |
 |  **Protobuf v36.2** | Protocol Buffers: схема и сериализация сообщений общего игрового протокола | https://github.com/protocolbuffers/protobuf.git |
@@ -206,14 +208,14 @@ IServerBootstrap отвечает за жизненный цикл сервер�
 
 |  **Стратегия / контракт** | **Варианты** | **Выбор и условия** |
 | --- | --- | --- |
-|  **Локальный IPC** | • Именованный канал.; альтернативный локальный адаптер. | Один клиент и арбитр — два процесса; полная дуэль — два клиента и арбитр, три процесса. Канал ограничен пользовательской сессией [1]. |
+|  **Локальный IPC** | • Именованный канал.; альтернативный локальный адаптер. | Один клиент и арбитр — два процесса; полная дуэль — два клиента и арбитр, три процесса. Канал ограничен пользовательской сессией [1](https://learn.microsoft.com/en-us/windows/win32/ipc/interprocess-communications). |
 |  **Сокеты TCP** | • Loopback — подключение к тому же компьютеру через сетевой стек.; общая Wi-Fi сеть — прямой адрес в общей сети устройств.; локальная точка доступа — соединение через созданную точку доступа.; удалённый адрес — сервер в другой доступной сети. | Базовый сетевой вариант. Обнаружение, IP связь и игровой протокол остаются разными слоями. |
-|  **BluetoothTransport** | • Classic RFCOMM на Android.; BLE как отдельный эксперимент. | Для Classic проверить сопряжение, разрешения и обрыв. Для BLE заранее проверить роли устройств, размер пакетов, фрагментацию и достаточность канала [3]. |
-|  **WiFiDirectLink** | • Обнаружение — поиск доступного устройства.; Согласование группы — создание соединения Wi-Fi Direct.; IP-транспорт — обмен игровыми сообщениями после подключения. | Вариант Android с проверкой аппаратной поддержки. Поставщик соединения не выбирает игровые правила [4]. |
-|  **NfcInvite** | • NDEF метка с приглашением.; исследование reader/HCE между совместимыми Android устройствами. | Передавать ID комнаты и данные присоединения; продолжать матч через BT или Wi-Fi. Возможность конкретного обмена проверяется на паре устройств [5]. |
-|  **PlatformNearby** | • Apple Network framework.; проверка Multipeer Connectivity и совместимости. | Исследовать доступные API и поддержку текущего SDK по официальной документации [6]. Совместимость с Android и работа без Wi-Fi проверяются на целевой паре устройств. |
+|  **BluetoothTransport** | • Classic RFCOMM на Android.; BLE как отдельный эксперимент. | Для Classic проверить сопряжение, разрешения и обрыв. Для BLE заранее проверить роли устройств, размер пакетов, фрагментацию и достаточность канала [3](https://developer.android.com/develop/connectivity/bluetooth). |
+|  **WiFiDirectLink** | • Обнаружение — поиск доступного устройства.; Согласование группы — создание соединения Wi-Fi Direct.; IP-транспорт — обмен игровыми сообщениями после подключения. | Вариант Android с проверкой аппаратной поддержки. Поставщик соединения не выбирает игровые правила [4](https://developer.android.com/develop/connectivity/wifi/wifip2p). |
+|  **NfcInvite** | • NDEF метка с приглашением.; исследование reader/HCE между совместимыми Android устройствами. | Передавать ID комнаты и данные присоединения; продолжать матч через BT или Wi-Fi. Возможность конкретного обмена проверяется на паре устройств [5](https://developer.android.com/develop/connectivity/nfc). |
+|  **PlatformNearby** | • Apple Network framework.; проверка Multipeer Connectivity и совместимости. | Исследовать доступные API и поддержку текущего SDK по официальной документации [6](https://developer.apple.com/documentation/technotes/tn3213-moving-from-multipeer-connectivity-to-network-framework). Совместимость с Android и работа без Wi-Fi проверяются на целевой паре устройств. |
 
-## Окна ввод и представление
+## Окна, ввод и представление
 
 |  **Стратегия / контракт** | **Варианты** | **Выбор и условия** |
 | --- | --- | --- |
@@ -227,7 +229,7 @@ IServerBootstrap отвечает за жизненный цикл сервер�
 |  **13. IFeedbackStrategy** | • Звук и анимация.; уменьшенное движение.; тактильный отклик мобильного устройства. | Показывает одни и те же события попадания, таймера и перегруза, без изменения их результата. |
 
 ### Вопросы по разделу
-## Симуляция ресурсы и правила
+## Симуляция, ресурсы и правила
 
 |  **Стратегия / контракт** | **Варианты** | **Выбор и условия** |
 | --- | --- | --- |
@@ -488,11 +490,11 @@ DeterministicGridPolicy задаёт одинаковые индексы игр�
 
 CanvasPaintPolicy хранит две независимые карты непрозрачности — OpacityPlayerA и OpacityPlayerB. Их сумма не используется для определения владельца или нормирования игрового результата; смешивание карт для RGB-изображения остаётся задачей материала/шейдера.
 
-На незакреплённом пикселе шаг кисти q_pnt при наличии противоположного цвета делится через `OppositePaintSplitFraction` из GDD. Доля параметра уменьшает непрозрачность чужого цвета, оставшаяся часть увеличивает собственную непрозрачность. При значении 0.50 шаг 0.10 снимает 0.05 чужой непрозрачности и добавляет 0.05 своей. Если противоположного цвета нет, весь шаг добавляется в собственную карту. Ограничения непрозрачности применяются к каждой карте отдельно. Если доля очистки превышает оставшуюся чужую непрозрачность, неиспользованный остаток шага не переносится в добавление своего цвета.
+На незакреплённом пикселе шаг кисти `q_pnt` при наличии противоположного цвета делится через `OppositePaintSplitFraction` из GDD. Доля параметра уменьшает непрозрачность чужого цвета; собственная карта получает `q_pnt·k(α_opp)` по функции `k` из формулы (6). При значении 0.50 шаг 0.10 снимает 0.05 чужой непрозрачности и добавляет 0.05 своей. Если противоположного цвета нет, `k=1` и весь шаг добавляется в собственную карту. Ограничения непрозрачности применяются к каждой карте отдельно. Если доля очистки превышает оставшуюся чужую непрозрачность, неиспользованный остаток шага не переносится в добавление своего цвета.
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δα</mi><mo>_</mo><mi>opp</mi><mo>=</mo><mi>min</mi><mo>(</mo><msub><mi>α</mi><mi>opp</mi></msub><mo>;</mo><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>13</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{opp}=\min(\alpha_{opp};q_{pnt}\cdot\text{OppositePaintSplitFraction})</annotation></semantics></math>
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δα</mi><mo>_</mo><mi>own</mi><mo>=</mo><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>14</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{own}=q_{pnt}\cdot(1-\text{OppositePaintSplitFraction})</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δα</mi><mi>own</mi></msub><mo>=</mo><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mi>k</mi><mo>(</mo><msub><mi>α</mi><mi>opp</mi></msub><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>14</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{own}=q_{pnt}\cdot k(\alpha_{opp})</annotation></semantics></math>
 
 Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>α</mi><mi>opp</mi></msub></math> — текущая непрозрачность противоположного цвета, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>q</mi><mi>pnt</mi></msub></math> — величина шага кисти, а `OppositePaintSplitFraction` — доля шага, направленная на очистку. Для своей карты используется оставшаяся часть шага; если чужой непрозрачности меньше расчётной доли очистки, неиспользованный остаток не переносится в добавление своего цвета.
 
@@ -501,10 +503,10 @@ CanvasPixelOwner имеет состояния:
 | **Состояние** | **Условие / значение** |
 | --- | --- |
 | **None** | ни одна карта не достигла 100%; пиксель нейтрален, обе карты могут изменяться по правилам перекраски. |
-| **PlayerA** | непрозрачность A первой достигла 100%; A получает всю площадь пикселя, рост B запрещён до конца матча. |
-| **PlayerB** | непрозрачность B первой достигла 100%; B получает всю площадь пикселя, рост A запрещён до конца матча. |
+| **PlayerA** | непрозрачность A первой достигла 100%; A получает всю площадь пикселя, обычный рост B заблокирован. Если специальная очистка снижает непрозрачность A ниже 1, владелец сбрасывается в `None`; текущая непрозрачность A сохраняется, после чего обычная перекраска снова разрешена по общим правилам. |
+| **PlayerB** | непрозрачность B первой достигла 100%; B получает всю площадь пикселя, обычный рост A заблокирован. Если специальная очистка снижает непрозрачность B ниже 1, владелец сбрасывается в `None`; текущая непрозрачность B сохраняется, после чего обычная перекраска снова разрешена по общим правилам. |
 
-Операции покраски одного SimulationTick применяются сервером в детерминированном порядке. Как только одна операция доводит свою карту до 1, CanvasPixelOwner устанавливается немедленно; последующие операции этого пикселя видят закреплённого владельца и не увеличивают карту соперника. Одновременное ничейное закрепление не моделируется.
+Операции покраски одного `SimulationTick` применяются сервером в детерминированном порядке. Как только одна операция доводит свою карту до 1, `CanvasPixelOwner` устанавливается немедленно; последующие обычные операции соперника блокируются. Исключение — `FullEnemyCellCleanupAvailable`: если специальная очистка снижает непрозрачность владельца ниже 1, `CanvasPixelOwner` немедленно сбрасывается в `None`, при этом текущие значения непрозрачности сохраняются, а дальнейшая перекраска подчиняется обычным правилам. Одновременное ничейное закрепление не моделируется.
 
 Доля площади игрока определяется только состоянием CanvasPixelOwner:
 
@@ -619,7 +621,7 @@ CanvasPixelOwner имеет состояния:
 
 Проверки должны покрывать точное равенство, минимальное преимущество, кратковременное пересечение порога, подтверждённое преимущество, ничью после лимита дополнительных раундов и завершение матча при наличии полёта, принятого до дедлайна.
 
-# Прямая броска и управление прицелом
+# Траектория броска и управление прицелом
 
 Направление обычного броска определяется положением персонажа и выбранной точкой. Оттягивание не поворачивает эту начальную ось.
 
@@ -750,7 +752,7 @@ SpinAvailability — наличие полученной возможности 
 |  **Срок хранения** | определяет, когда полученная возможность перестаёт быть доступна. |
 |  **Расход возможности** | определяет, какой подтверждённый бросок её использует. |
 
-`SpinRewardPolicy` хранит не более одной возможности без срока истечения и накопления; она расходуется при принятии выстрела с ненулевым углом. Отмена прицеливания её не расходует.
+`SpinRewardPolicy` хранит не более одной возможности без срока истечения и накопления; она расходуется при принятии обычного снаряда с ненулевым углом; самовыстрел исключён до решения GDD #107. Отмена прицеливания её не расходует.
 
 Игровые координаты направлены вправо по горизонтали и вверх по вертикали. Обратная ось и составляющие отведения определяются так:
 
@@ -760,7 +762,7 @@ SpinAvailability — наличие полученной возможности 
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑑 </mi> <mtext mathvariant="normal"> up </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑑 </mi> <mtext mathvariant="normal"> ptr </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑛 </mi> <mtext mathvariant="normal"> up </mtext> </msub><mspace width="1em"/><mo>(</mo><mn>33</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{d}_{\text{up}}\text{ = }\mathit{d}_{\text{ptr}}\text{ · }\mathit{n}_{\text{up}} </annotation> </semantics> </math>
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mtext mathvariant="normal">spn</mtext></msub><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mrow><msub><mi>d</mi><mtext mathvariant="normal">back</mtext></msub><mo>=</mo><mn>0</mn><mo>∧</mo><msub><mi>d</mi><mtext mathvariant="normal">up</mtext></msub><mo>=</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mrow><mo>|</mo><mfrac><mn>180</mn><mi>π</mi></mfrac><mo>·</mo><mi mathvariant="normal">atan2</mi><mo>(</mo><msub><mi>d</mi><mtext mathvariant="normal">up</mtext></msub><mo>;</mo><msub><mi>d</mi><mtext mathvariant="normal">back</mtext></msub><mo>)</mo><mo>|</mo><mo>≤</mo><mi mathvariant="normal">SpinAngleDeadZoneDegrees</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi mathvariant="normal">clamp</mi><mo>(</mo><mfrac><mn>180</mn><mi>π</mi></mfrac><mo>·</mo><mi mathvariant="normal">atan2</mi><mo>(</mo><msub><mi>d</mi><mtext mathvariant="normal">up</mtext></msub><mo>;</mo><msub><mi>d</mi><mtext mathvariant="normal">back</mtext></msub><mo>)</mo><mo>;</mo><mo>−</mo><msub><mi>φ</mi><mtext mathvariant="normal">max</mtext></msub><mo>;</mo><msub><mi>φ</mi><mtext mathvariant="normal">max</mtext></msub><mo>)</mo></mrow></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow><mspace width="1em"/><mo>(</mo><mn>34</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\varphi_{\text{spn}}=\begin{cases}0,&amp;d_{\text{back}}=0\land d_{\text{up}}=0\\0,&amp;\left|\frac{180}{\pi}\operatorname{atan2}(d_{\text{up}},d_{\text{back}})\right|\leq\text{SpinAngleDeadZoneDegrees}\\\operatorname{clamp}\left(\frac{180}{\pi}\operatorname{atan2}(d_{\text{up}},d_{\text{back}});-\varphi_{\max};\varphi_{\max}\right),&amp;\text{otherwise}\end{cases}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mtext mathvariant="normal">spn</mtext></msub><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mrow><mrow><mo>|</mo><msub><mi>d</mi><mtext mathvariant="normal">back</mtext></msub><mo>|</mo></mrow><mo>=</mo><mn>0</mn><mo>∧</mo><msub><mi>d</mi><mtext mathvariant="normal">up</mtext></msub><mo>=</mo><mn>0</mn></mrow></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mrow><mo>|</mo><mfrac><mn>180</mn><mi>π</mi></mfrac><mo>·</mo><mi mathvariant="normal">atan2</mi><mo>(</mo><msub><mi>d</mi><mtext mathvariant="normal">up</mtext></msub><mo>;</mo><mrow><mo>|</mo><msub><mi>d</mi><mtext mathvariant="normal">back</mtext></msub><mo>|</mo></mrow><mo>)</mo><mo>|</mo><mo>≤</mo><mi mathvariant="normal">SpinAngleDeadZoneDegrees</mi></mrow></mtd></mtr><mtr><mtd><mrow><mi mathvariant="normal">clamp</mi><mo>(</mo><mfrac><mn>180</mn><mi>π</mi></mfrac><mo>·</mo><mi mathvariant="normal">atan2</mi><mo>(</mo><msub><mi>d</mi><mtext mathvariant="normal">up</mtext></msub><mo>;</mo><mrow><mo>|</mo><msub><mi>d</mi><mtext mathvariant="normal">back</mtext></msub><mo>|</mo></mrow><mo>)</mo><mo>;</mo><mo>−</mo><msub><mi>φ</mi><mtext mathvariant="normal">max</mtext></msub><mo>;</mo><msub><mi>φ</mi><mtext mathvariant="normal">max</mtext></msub><mo>)</mo></mrow></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow><mspace width="1em"/><mo>(</mo><mn>34</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\varphi_{\text{spn}}=\begin{cases}0,&amp;\left|d_{\text{back}}\right|=0\land d_{\text{up}}=0\\0,&amp;\left|\frac{180}{\pi}\operatorname{atan2}(d_{\text{up}};\left|d_{\text{back}}\right|)\right|\leq\text{SpinAngleDeadZoneDegrees}\\\operatorname{clamp}\left(\frac{180}{\pi}\operatorname{atan2}(d_{\text{up}};\left|d_{\text{back}}\right|);-\varphi_{\max};\varphi_{\max}\right),&amp;\text{otherwise}\end{cases}</annotation></semantics></math>
 
 |  **Обозначение / поле программы** | **Смысл** |
 | --- | --- |
@@ -826,7 +828,7 @@ SpinAimMaterial в прототипе рисует восемь пунктирн
 
 Оставшаяся для приземления краска определяет область поддержки пятна. Потери уже уменьшают её площадь; повторно умножать интенсивность на ту же потерю нельзя.
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> pnt </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> base </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> rad </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msqrt> <mrow> <mrow> <mtext mathvariant="normal"> 1 − </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝐿 </mi> <mtext mathvariant="normal"> tot </mtext> </msub> </mrow> </msqrt> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msqrt> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> imp </mtext> </msub> </msqrt><mspace width="1em"/><mo>(</mo><mn>43</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{r}_{\text{pnt}}\text{ = }\mathit{r}_{\text{base}}\text{ · }\mathit{k}_{\text{rad}}\text{ · }\sqrt{\text{1 − }\mathit{L}_{\text{tot}}}\text{ · }\sqrt{\mathit{k}_{\text{imp}}} </annotation> </semantics> </math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> pnt </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> base </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> rad </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msqrt> <mrow> <mrow> <mtext mathvariant="normal"> 1 − </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝐿 </mi> <mtext mathvariant="normal"> tot </mtext> </msub> </mrow> </msqrt> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msqrt> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> area </mtext> </msub> </msqrt><mspace width="1em"/><mo>(</mo><mn>43</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{r}_{\text{pnt}}\text{ = }\mathit{r}_{\text{base}}\text{ · }\mathit{k}_{\text{rad}}\text{ · }\sqrt{\text{1 − }\mathit{L}_{\text{tot}}}\text{ · }\sqrt{\mathit{k}_{\text{area}}} </annotation> </semantics> </math>
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <mi> 𝜌 </mi> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <mfrac> <mrow> <mo form="prefix" stretchy="true"> ∥ </mo> <mi> 𝑝 </mi> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> − </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑐 </mi> <mtext mathvariant="normal"> spot </mtext> </msub> <mo form="postfix" stretchy="true"> ∥ </mo> </mrow> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> pnt </mtext> </msub> </mfrac><mspace width="1em"/><mo>(</mo><mn>44</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{\rho}\text{ = }\frac{\left\| \mathit{p}\text{ − }\mathit{c}_{\text{spot}} \right\|}{\mathit{r}_{\text{pnt}}} </annotation> </semantics> </math>
 
@@ -840,14 +842,14 @@ SpinAimMaterial в прототипе рисует восемь пунктирн
 | --- | --- |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> base </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{r}_{\text{base}} </annotation> </semantics> </math> **BaseLandingRadius** | базовый радиус без силы и потерь |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> pnt </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{r}_{\text{pnt}} </annotation> </semantics> </math> **PaintSupportRadius** | радиус области покраски |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> imp </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{k}_{\text{imp}} </annotation> </semantics> </math> **ImpactAreaFactor** | доля площади после страдания; значение задаётся в GDD и может быть нулевым |
+|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> area </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{k}_{\text{area}} </annotation> </semantics> </math> **ImpactAreaFactor** | доля площади после страдания; значение задаётся в GDD и строго положительное значение; диапазон `(0; 1]` по GDD |
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mi> 𝑝 </mi> <annotation encoding="application/x-tex"> \mathit{p} </annotation> </semantics> </math>** | координата обрабатываемого игрового пикселя. |
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑐 </mi> <mtext mathvariant="normal"> spot </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{c}_{\text{spot}} </annotation> </semantics> </math>** | центр пятна. |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mi> 𝜌 </mi> <annotation encoding="application/x-tex"> \mathit{\rho} </annotation> </semantics> </math> **NormalizedRadius** | расстояние до центра, нормированное на радиус пятна |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>f</mi><mtext>rad</mtext></msub></math> **RadialOpacityFactor** | пространственное ослабление интенсивности в зависимости от нормированного радиуса |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> fall </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{k}_{\text{fall}} </annotation> </semantics> </math> **RadialFalloffExponent** | показатель радиального затухания; напрямую соответствует одноимённому параметру GDD. |
 
-Функция радиального затухания применяется внутри области поддержки. За её пределами вклад нулевой. У самовыстрела нет полёта и потери в след. Материал экрана не меняет эту функцию. Если `PaintSupportRadius` равен нулю (например, при `ImpactOpacityFactor = 0`), контакт не создаёт окрашиваемую область: растеризация пропускается, а формулы (44)–(46) для этого контакта не вычисляются. При положительном радиусе формула (44) применяется только внутри области поддержки; за её пределами непрозрачность равна нулю.
+Функция радиального затухания применяется внутри области поддержки. За её пределами вклад нулевой. У самовыстрела нет полёта и потери в след. Материал экрана не меняет эту функцию. Если вычисленный `PaintSupportRadius ≤ 0`, растеризация пропускается, а формулы (44)–(46) для этого контакта не вычисляются. `ImpactOpacityFactor = 0` не обнуляет радиус: по формуле (29) он задаёт `α_tgt = 0`; при нулевой целевой непрозрачности покраска пропускается отдельно, но физический контакт, `ContactId` и связанные события сохраняются. При положительном радиусе формула (44) применяется только внутри области поддержки; за её пределами непрозрачность равна нулю.
 
 Для каждой капли выбираются две независимые равномерные случайные величины от нуля до единицы. По ним строится равномерное рассеяние по кругу вокруг текущей точки кляксы.
 
@@ -1212,7 +1214,7 @@ SelfShot начинается, когда первая точка лежит в 
 
 Покраска разлива применяется на обеих достигнутых поверхностях в одних игровых координатах. RadialOpacityFactor и ForceOpacityFactor уменьшают интенсивность широкого края; доля работы, снимающая противоположный цвет, задаётся `OppositePaintSplitFraction`, а остаток добавляет собственный цвет. Результат на теле, карты поверхности и таймер яда обрабатываются разными событиями; очистка тела таймер яда не снимает.
 
-Самовыстрел, достигший или превысивший `SelfShotEndTurnFraction` из GDD, применяет весь принятый расход и завершает текущий ход после обработки согласно внутренней политике `SelfShotOverLimitPolicy=ApplyAndEndTurn`. Ва-банк не сохраняет право второго броска после такого завершения. Меньший расход использует обычный счётчик атак.
+Самовыстрел, достигший или превысивший `SelfShotEndTurnFraction` из GDD, применяет весь принятый расход и завершает текущий ход после обработки согласно внутренней политике `SelfShotOverLimitPolicy=ApplyAndEndTurn`. Ва-банк не сохраняет право второго броска после такого завершения. Меньший расход использует обычный счётчик атак. Взаимодействие самовыстрела с накопленным зарядом кручения не определено; см. GDD #107. До решения самовыстрел не получает эффект кручения и не расходует заряд по общей политике обычного снаряда.
 
 # Прямоугольная платформа прототипа
 
@@ -1230,7 +1232,7 @@ SelfShot начинается, когда первая точка лежит в 
 
 Если все четыре бита закреплены, прямоугольник не меняет размер; движение персонажа внутри текущей поверхности разрешено при соблюдении `PlatformSafetyMargin`. Команда движения, требующая выхода за закреплённую сторону, ограничивается до допустимой позиции. Закрепление не влияет на карту краски и не снимается при её очистке.
 
-Если на поверхности есть чужая краска, изменение размера и перемещение не должны оставлять её за пределами PlatformSurface. В прототипе игрок может закреплять четыре стороны прямоугольника; локальное закрепление участка, адаптивная сетка и резиноподобное растяжение относятся к следующему этапу. Самопересечения и их визуальная обработка будут отдельно спроектированы после проверки базовой деформации.
+Если на поверхности есть чужая краска, изменение размера и перемещение не должны оставлять её за пределами `PlatformSurface`. Прямоугольный прототип не содержит сетки и потому не допускает самопересечений. Для следующего этапа с фиксированной сеткой кандидатный шаг, создающий пересечение несоседних сегментов границы, отклоняется без изменения топологии; для будущей адаптивной топологии открыты правила самоконтакта, отверстий, разделения и слияния компонентов (GDD #103).
 
 ## Технические инварианты прототипа
 
@@ -1469,7 +1471,7 @@ CPU сервера решает игровую геометрию и автор�
 
 Нормированная интенсивность визуального натяжения вычисляется так:
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>TensionVisualIntensity</mi><mi>i</mi></msub><mo>=</mo><mi>clamp</mi><mo>(</mo><mfrac><mi>AnchorStrain</mi><mrow><mi>PlatformTensionVisualRange</mi><mo>·</mo><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub></mrow></mfrac><mo>;</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>111</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">TensionVisualIntensity_i=clamp(AnchorStrain/(PlatformTensionVisualRange\cdot D_{cpx});0;1)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>TensionVisualIntensity</mi><mo>=</mo><mi>clamp</mi><mo>(</mo><mfrac><mi>AnchorStrain</mi><mrow><mi>PlatformTensionVisualRange</mi><mo>·</mo><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub></mrow></mfrac><mo>;</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>111</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">TensionVisualIntensity=clamp(AnchorStrain/(PlatformTensionVisualRange\cdot D_{cpx});0;1)</annotation></semantics></math>
 
 Здесь `TensionVisualIntensity` — безразмерная величина от 0 до 1; одинаково задаёт относительную амплитуду и непрозрачность полосы. `AnchorStrain` измеряется в игровых пикселях, а <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>PlatformTensionVisualRange</mi><mo>·</mo><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub></math> переводит настроенный диапазон из диаметров тела в те же пиксели. Ограничение насыщает эффект после достижения заданного диапазона и не влияет на XPBD или физическое закрепление.
 
@@ -1517,7 +1519,7 @@ CPU сервера решает игровую геометрию и автор�
 | --- | --- |
 |  **AreaFatigueFraction** | накопленное ослабление площади из-за вынужденного пути и ударов. |
 |  **OpacityFatigueFraction** | ослабление непрозрачности из-за ударов. |
-|  **ImpactAreaFactor** | доля оставшейся площади, зафиксированная у принятого выстрела. |
+|  **ImpactAreaFactor** | строго положительный коэффициент площади из GDD, зафиксированный при принятии выстрела и применяемый в формуле (43) через `k_area`. |
 |  **ImpactOpacityFactor** | доля оставшейся интенсивности, зафиксированная у того же выстрела. |
 
 При принятии броска накопленные штрафы расходуются один раз. Новые удары относятся к следующему броску.
@@ -1527,7 +1529,7 @@ CPU сервера решает игровую геометрию и автор�
 |  **Идентификатор / состояние** | **Назначение** |
 | --- | --- |
 |  **ContactId** | идентификатор одного удара; повтор не наносит краску снова. |
-|  **ContactNormalSpeed** | нормальная к краю составляющая скорости удара; через ограниченный квадрат скорости задаёт площадь пятна. |
+|  **ContactNormalSpeed** | нормальная к краю составляющая скорости удара в момент контакта. Функция перевода её в площадь контактного пятна, опорная скорость и верхний предел не определены; см. GDD #106. |
 |  **PlatformSurface** | игровая поверхность внутри окна персонажа. В прототипе это осевой прямоугольник, геометрия которого задаётся PlatformRectState. |
 |  **Territory** | принимает открытую территориальную часть. |
 
@@ -1675,7 +1677,7 @@ ShotCommand — команда подтверждения выстрела. Он
 
 Здесь `a`, `b`, `c`, `d` — четыре вершины ячейки в положительном порядке; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>x</mi><mi>a</mi></msub></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>x</mi><mi>b</mi></msub></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>x</mi><mi>c</mi></msub></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>x</mi><mi>d</mi></msub></math> — их мировые координаты; двумерное векторное произведение <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi><mo>×</mo><mi>v</mi></math> равно <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>u</mi><mi>x</mi></msub><msub><mi>v</mi><mi>y</mi></msub><mo>−</mo><msub><mi>u</mi><mi>y</mi></msub><msub><mi>v</mi><mi>x</mi></msub></math>. Площадь измеряется в игровых пикселях². Положительная ориентация обоих треугольников обязательна; она контролируется отдельно ограничениями минимальной площади треугольников.
 
-Ограничение площади разрешает ячейке перемещаться и поворачиваться вместе с платформой, но запрещает изменять её площадь как в сторону растяжения, так и в сторону сжатия; оно не задаёт её мировую координату и не изменяет `BoundaryAnchorMask`. Каждая полностью чужая ячейка добавляет расход топлива при перемещении персонажа: `PlatformFullEnemyCellMovementFuelCost` умножается на число таких ячеек и пройденное расстояние в диаметрах тела. Клиент показывает количество полностью чужих ячеек под платформой. После подтверждённого прямого попадания по сопернику сервер выдаёт владельцу событие `FullEnemyCellCleanupAvailable`; обычная команда очистки может выбрать такие пиксели на собственной платформе, территории или холсте, а сервер применяет к ним общие правила удаления краски. Соседние ячейки без такого предела принимают доступную часть деформации. Если решатель не может найти допустимую конфигурацию, сервер сокращает долю команды движения тем же scratch-клиппингом, который используется для других жёстких ограничений. Если очистка уменьшает <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">EnemyOpacity</mi><mi>c</mi></msub></math> ниже 1, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">FullEnemyAreaTarget</mi><mi>c</mi></msub></math> удаляется и ячейка снова может менять площадь.
+Ограничение площади разрешает ячейке перемещаться и поворачиваться вместе с платформой, но запрещает изменять её площадь как в сторону растяжения, так и в сторону сжатия; оно не задаёт её мировую координату и не изменяет `BoundaryAnchorMask`. Каждая полностью чужая ячейка добавляет расход топлива при перемещении персонажа: `PlatformFullEnemyCellMovementFuelCost` умножается на число таких ячеек и пройденное расстояние в диаметрах тела. Клиент показывает количество полностью чужих ячеек под платформой. После подтверждённого прямого попадания по сопернику сервер выдаёт владельцу событие `FullEnemyCellCleanupAvailable`; обычная команда очистки может выбрать такие пиксели на собственной платформе, территории или холсте, а сервер применяет к ним общие правила удаления краски. Соседние ячейки без такого предела принимают доступную часть деформации. Если решатель не может найти допустимую конфигурацию, сервер сокращает долю команды движения тем же scratch-клиппингом, который используется для других жёстких ограничений. Если очистка уменьшает <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">EnemyOpacity</mi><mi>c</mi></msub></math> ниже 1, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">FullEnemyAreaTarget</mi><mi>c</mi></msub></math> удаляется и ячейка снова может менять площадь. Для холста при снижении непрозрачности закреплённого владельца ниже 1 `CanvasPixelOwner` сбрасывается в `None`.
 
 Такой предел площади предотвращает разбавление полностью чужого цвета в фиксированной сетке. В будущем адаптивном варианте к нему добавляется запрет split полностью чужой ячейки. Внутренняя ячейка при этом никогда не становится мировой точкой закрепления.
 
@@ -1794,13 +1796,14 @@ UDP и BLE требуют собственных гарантий порядка
 |  **Проверка конфига** | **Критерий** |
 | --- | --- |
 |  **Числа** | конечность всех значений. |
-|  **Размеры и периоды** | положительные допустимые значения. |
+|  **Размеры и периоды** | конечные значения в диапазонах GDD; ноль допустим там, где диапазон включает 0, строгая положительность требуется только для диапазонов, исключающих 0. |
 |  **Непрозрачность** | значения в разрешённом диапазоне. |
 |  **Состав слоя** | согласованность долей цвета. |
-|  **Потери** | сумма не больше половины выбранной краски. |
+|  **Потери** | `L_frc + L_spn ≤ TotalTrailLossMaximumFraction` (0.50 в базовом профиле); применяется настроенный предел, а не жёсткая константа 50%. |
 |  **Ввод** | допустимые отведение и угол. |
 |  **Цена пикселя** | согласованность расхода с ёмкостью топлива. |
 |  **Выражения** | ограниченная грамматика без файлового и системного доступа. |
+|  **Межпараметрические зависимости** | `ScatterRadiusMaxDiameters ≥ BaseScatterRadiusDiameters`; `SpinAngleDeadZoneDegrees ≤ SpinAngleMaximumDegrees`; `TotalTrailLossMaximumFraction < 1`. |
 |  **Сложность выражений** | пределы длины и глубины. |
 |  **Ошибочные значения** | отклонение NaN и Inf. |
 
@@ -1835,7 +1838,7 @@ UDP и BLE требуют собственных гарантий порядка
 
 Распределение краски между контактами использует `CanvasContactPaintFraction`, `TerritoryContactPaintFraction`, `CharacterContactPaintFraction`, `flight.ContactPaintShareExpression` и `flight.RemainingPaintExpression`, определённые в GDD, раздел «Полёт, след и взрыв». Преобразование выбранного топлива опирается на `ShotOpacityIntensityMultiplier` и `FuelShotUnits`; базовая геометрия пятна — на `BaseLandingRadiusDiameters` и `RadialFalloffExponent`; отображение пересекающихся цветов — на `PaintBlendMode`. TDD описывает вычисление и проверку инвариантов, но не повторяет базовые выражения и числовые значения. Тестовые профили сравнивают варианты на одинаковых входных данных. Редактор DesignFlow не разбирает и не исполняет формулы.
 
-**Рекомендованная C++-библиотека для прототипа — muParser.** Она предназначена для вычисления математических выражений, позволяет зарегистрировать именованные переменные и функции, а выражение компилируется перед серией вычислений. Для игровых тестов следует создать узкую обёртку `ExpressionEvaluator`, которая регистрирует только разрешённые переменные и функции, проверяет конечность результата и диапазоны, а также не предоставляет формуле доступ к игровым объектам или произвольному коду. Альтернатива ExprTk оправдана, если позднее понадобится более широкий язык выражений; для текущих балансировочных формул его возможности избыточны.
+**Рекомендованная C++-библиотека для прототипа — muParser [S32](https://github.com/beltoforion/muparser).** Она предназначена для вычисления математических выражений, позволяет зарегистрировать именованные переменные и функции, а выражение компилируется перед серией вычислений. Для игровых тестов следует создать узкую обёртку `ExpressionEvaluator`, которая регистрирует только разрешённые переменные и функции, проверяет конечность результата и диапазоны, а также не предоставляет формуле доступ к игровым объектам или произвольному коду. Альтернатива ExprTk [S33](https://github.com/ArashPartow/exprtk) оправдана, если позднее понадобится более широкий язык выражений; для текущих балансировочных формул его возможности избыточны.
 
 Рекомендуемый тестовый цикл: загрузить профиль, скомпилировать каждое выражение один раз, прогнать фиксированные наборы входных значений, записать результат и остаток ресурса, проверить сохранение общей порции краски и повторить прогон с тем же seed. Ошибка компиляции или нарушение инварианта отклоняет новый профиль целиком; последняя корректная конфигурация остаётся активной. Формулы не должны содержать случайных вызовов: seed и любые случайные величины передаются как входные данные.
 
@@ -1850,12 +1853,12 @@ UDP и BLE требуют собственных гарантий порядка
 | **Формула доли краски на контакте** | `flight.ContactPaintShareExpression` | `availablePaint * contactShare` | значения, разрешённые для этого параметра в конфигурации | Вычисляет долю доступной краски, направляемую в текущее контактное пятно; `contactShare` выбирается по типу контакта. Увеличение усиливает или расширяет описанный эффект; уменьшение ослабляет или ограничивает его. Увеличение усиливает или расширяет описанный эффект; уменьшение ослабляет или ограничивает его. |
 | **Формула остатка после контакта** | `flight.RemainingPaintExpression` | `max(0, availablePaint - depositedPaint)` | значения, разрешённые для этого параметра в конфигурации | Вычисляет остаток краски для следующих контактов и брызг; результат не может быть отрицательным. Увеличение усиливает или расширяет описанный эффект; уменьшение ослабляет или ограничивает его. Увеличение усиливает или расширяет описанный эффект; уменьшение ослабляет или ограничивает его. |
 | **MedianPaletteSampleCount** | `MedianPaletteSampleCount` | `9` | целое нечётное число от 1 и выше | Равномерные выборки для медианного цвета Увеличение усиливает или расширяет описанный эффект; уменьшение ослабляет или ограничивает его. Увеличение усиливает или расширяет описанный эффект; уменьшение ослабляет или ограничивает его. |
-| **DisconnectTimeoutPolicy** | `DisconnectTimeoutPolicy` | `ForfeitDisconnectedPlayer` | только `ForfeitDisconnectedPlayer` в текущем базовом профиле | Техническое поражение отключившегося игрока после срока восстановления. Выбор другого варианта меняет описанный способ отображения или обработки события. |
-| **RecoveryHashAlgorithm** | `RecoveryHashAlgorithm` | `SHA-256` | `SHA-256` в текущем базовом профиле | Алгоритм проверки контрольных сумм карт при восстановлении. Выбор другого варианта меняет описанный способ отображения или обработки события. |
+| **DisconnectTimeoutPolicy** | `DisconnectTimeoutPolicy` | `ForfeitDisconnectedPlayer` | только `ForfeitDisconnectedPlayer` в текущем базовом профиле | Техническое поражение отключившегося игрока после срока восстановления. |
+| **RecoveryHashAlgorithm** | `RecoveryHashAlgorithm` | `SHA-256` | `SHA-256` в текущем базовом профиле | Алгоритм проверки контрольных сумм карт при восстановлении. |
 | **RngStateIncluded** | `RngStateIncluded` | `true` | `true` или `false` | Определяет, сохраняется ли состояние случайных событий вместе с данными восстановления матча; на обычное управление игрока не влияет. |
-| **CellDeltaEncoding** | `CellDeltaEncoding` | `OrderedDelta` | `OrderedDelta` в текущем базовом профиле | Упорядоченная передача изменений игровых клеток. Выбор другого варианта меняет описанный способ отображения или обработки события. |
-| **ReplayVerification** | `ReplayVerification` | `ExactHashMatch` | `ExactHashMatch` в текущем базовом профиле | Воспроизведение должно давать точное совпадение контрольной суммы. Выбор другого варианта меняет описанный способ отображения или обработки события. |
-| **PlatformInputMergePolicy** | `PlatformInputMergePolicy` | `LatestAcceptedPositionPerTick` | `LatestAcceptedPositionPerTick` в текущем базовом профиле | Применяется последнее принятое положение каждого типа команды на шаге симуляции. Выбор другого варианта меняет описанный способ отображения или обработки события. |
+| **CellDeltaEncoding** | `CellDeltaEncoding` | `OrderedDelta` | `OrderedDelta` в текущем базовом профиле | Упорядоченная передача изменений игровых клеток. |
+| **ReplayVerification** | `ReplayVerification` | `ExactHashMatch` | `ExactHashMatch` в текущем базовом профиле | Воспроизведение должно давать точное совпадение контрольной суммы. |
+| **PlatformInputMergePolicy** | `PlatformInputMergePolicy` | `LatestAcceptedPositionPerTick` | `LatestAcceptedPositionPerTick` в текущем базовом профиле | Применяется последнее принятое положение каждого типа команды на шаге симуляции. |
 | **PlatformPigmentOpacityModel** | `PlatformPigmentOpacityModel` | `ConservedEquivalentArea` | `ConservedEquivalentArea` в первой реализации | Определяет, как изменение размера ячейки влияет на плотность чужой краски. В первой реализации количество краски сохраняется: сжатие делает её плотнее, растяжение — прозрачнее. |
 | **PlatformArealMassDensity** | `PlatformArealMassDensity` | `1.0` | (0; +∞) | Задаёт общую тяжесть платформы в физической модели. При увеличении платформа сильнее сопротивляется ускорению; при уменьшении легче реагирует на движение. |
 | **PlatformConstraintIterations** | `PlatformConstraintIterations` | `4` | целое число от 1 и выше | Определяет, сколько раз за один шаг игра уточняет форму эластичной платформы. Увеличение обычно делает форму устойчивее, но повышает нагрузку на компьютер; уменьшение снижает нагрузку, но может сделать деформацию менее точной. |
@@ -1873,10 +1876,10 @@ UDP и BLE требуют собственных гарантий порядка
 | **LayerCenterPlacementMode** | `LayerCenterPlacementMode` | `FixedDeterministic` | `FixedDeterministic` в текущем базовом профиле | Определяет способ размещения центров слоёв кляксы. Базовый вариант всегда использует одинаковое расположение, поэтому одинаковые броски дают воспроизводимую форму. |
 | **Проход через частично перекрашенную область** | `PartialPaintTraversalPolicy` | `AllowPaidPrefix` | только `AllowPaidPrefix` в текущем базовом профиле | Определяет, что происходит, если топлива хватает только на часть пути через чужую краску. Базовый вариант останавливает персонажа перед первым участком, который нельзя оплатить; он не позволяет перескочить через него. |
 | **Политика нехватки топлива при ва-банке** | `AllInPaintPassShortagePolicy` | `ScaleWholePassProportionally` | только `ScaleWholePassProportionally` в текущем базовом профиле | Определяет, как распределяется нехватка топлива при специальном проходе ва-банка. Базовый вариант равномерно ослабляет весь проход, поэтому ни один его участок не получает преимущество. |
-| **Хранение и расход** | `SpinRewardPolicy` | `SingleChargeUntilUsed` | только `SingleChargeUntilUsed` в текущем базовом профиле | Одна возможность кручения хранится до использования; повторная награда не накапливается, срок действия не истекает, расход происходит при принятом выстреле с ненулевым углом. Выбор другого варианта меняет описанный способ отображения или обработки события. |
-| **Политика расхода выше порога** | `SelfShotOverLimitPolicy` | `ApplyAndEndTurn` | только `ApplyAndEndTurn` в текущем базовом профиле | Весь принятый расход применяется; при достижении порога ход завершается после обработки. Выбор другого варианта меняет описанный способ отображения или обработки события. |
-| **Повторный контакт с ядом** | `PoisonContactRepeatPolicy` | `NewEventAfterSeparation` | только `NewEventAfterSeparation` в текущем базовом профиле | Один непрерывный контакт создаёт одно событие; после выхода и нового входа создаётся новый контакт. Выбор другого варианта меняет описанный способ отображения или обработки события. |
-| **Порядок обработки контакта с ядом** | `PoisonContactProcessingOrder` | `DetectThenInfectThenRepaint` | только `DetectThenInfectThenRepaint` в текущем базовом профиле | На одном шаге сначала фиксируется контакт, затем применяется заражение, после чего выполняется перекраска. Выбор другого варианта меняет описанный способ отображения или обработки события. |
+| **Хранение и расход** | `SpinRewardPolicy` | `SingleChargeUntilUsed` | только `SingleChargeUntilUsed` в текущем базовом профиле | Одна возможность кручения хранится до использования; повторная награда не накапливается, срок действия не истекает, расход происходит при принятом обычном снаряде с ненулевым углом; самовыстрел исключён до решения GDD #107. |
+| **Политика расхода выше порога** | `SelfShotOverLimitPolicy` | `ApplyAndEndTurn` | только `ApplyAndEndTurn` в текущем базовом профиле | Весь принятый расход применяется; при достижении порога ход завершается после обработки. |
+| **Повторный контакт с ядом** | `PoisonContactRepeatPolicy` | `NewEventAfterSeparation` | только `NewEventAfterSeparation` в текущем базовом профиле | Один непрерывный контакт создаёт одно событие; после выхода и нового входа создаётся новый контакт. |
+| **Порядок обработки контакта с ядом** | `PoisonContactProcessingOrder` | `DetectThenInfectThenRepaint` | только `DetectThenInfectThenRepaint` в текущем базовом профиле | На одном шаге сначала фиксируется контакт, затем применяется заражение, после чего выполняется перекраска. |
 | **SpinGrantHitKind** | `SpinGrantHitKind` | `MainBlob` | только `MainBlob` в текущем базовом профиле | Определяет, какое попадание открывает кручёный снаряд. В текущем профиле награду даёт только попадание основной кляксой по персонажу соперника. |
 | **FirstReleaseNetworkScope** | `FirstReleaseNetworkScope` | `LANAndDirectAddress` | `LANAndDirectAddress` в текущем базовом профиле | Определяет, какие способы сетевого подключения доступны в первом выпуске. Текущий профиль поддерживает локальную сеть и прямое подключение по адресу. |
 | **SessionSwitchPolicy** | `SessionSwitchPolicy` | `ExplicitLeaveBeforeJoin` | `ExplicitLeaveBeforeJoin` в текущем базовом профиле | Определяет порядок перехода между сетевыми матчами. В текущем профиле игрок сначала явно покидает текущую сессию и только затем подключается к другой. |
@@ -1898,7 +1901,7 @@ UDP и BLE требуют собственных гарантий порядка
 
 |  **Инструмент** | **Среда / условия** | **Назначение и применение** |
 | --- | --- | --- |
-|  **AddressSanitizer** | Windows с MSVC и Linux с поддерживающим компилятором | выход за границы памяти и использование освобождённых объектов. Особенно полезен для буферов Protobuf и данных, захваченных асинхронными обработчиками. Для MSVC используется `/fsanitize=address` . Источник [S4](https://learn.microsoft.com/en-us/cpp/sanitizers/asan). |
+|  **AddressSanitizer** | Windows с MSVC и Linux с поддерживающим компилятором | выход за границы памяти и использование освобождённых объектов. Особенно полезен для буферов Protobuf и данных, захваченных асинхронными обработчиками. Для MSVC используется `/fsanitize=address` . Источники: [S4](https://learn.microsoft.com/en-us/cpp/sanitizers/asan), [S34](https://clang.llvm.org/docs/AddressSanitizer.html). |
 |  **UndefinedBehaviorSanitizer** | Linux с Clang | проверки неопределённого поведения, включая знаковое переполнение. Важен для фиксированной арифметики координат и индексов карт. Источник [S5](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html). |
 |  **ThreadSanitizer** | отдельная Linux-сборка | поиск гонок между сетевым потоком, симуляцией и обновлением конфига. Запускать отдельным профилем от AddressSanitizer. Источник [S6](https://clang.llvm.org/docs/ThreadSanitizer.html). |
 |  **Valgrind Memcheck** | Linux | поиск утечек и недопустимых обращений; обнаружение опасного использования неинициализированных значений. Запускать отдельную сборку без санитайзеров. Источник [S7](https://valgrind.org/info/tools.html). |
@@ -1957,6 +1960,13 @@ UDP и BLE требуют собственных гарантий порядка
 
 Порядок введения механик соответствует разделу «Стадии разработки». Визуальное вращение рисунка кляксы на снаряде не меняет принятый угол и расчёт полёта.
 
+## Проверки холста и перекраски
+
+| **Проверка** | **Ожидаемый результат** |
+| --- | --- |
+| **Закрепление владельца** | Первый игрок, доведший свою непрозрачность до 1, становится владельцем; обычная перекраска второго игрока блокируется до конца матча. |
+| **Освобождение владельца после очистки** | Если специальная очистка снижает непрозрачность владельца ниже 1, `CanvasPixelOwner` сбрасывается в `None`; текущие значения непрозрачности сохраняются, а последующая перекраска следует обычным правилам. |
+
 ## Проверки прямоугольной платформы прототипа
 
 |  **Проверка прототипа** | **Ожидаемый результат** |
@@ -1985,6 +1995,7 @@ UDP и BLE требуют собственных гарантий порядка
 |  **Проверка следующего этапа** | **Ожидаемый результат** |
 | --- | --- |
 |  **Базовая форма** | При 17×17 узлах создаются 16×16 четырёхугольных ячеек, 512 треугольников и 64 уникальные граничные точки; четыре стороны и их угловые узлы согласованы. |
+|  **Самопересечение** | На фиксированной сетке кандидатный шаг, создающий пересечение несоседних сегментов границы, отклоняется без изменения состояния и топологии. |
 |  **Прямоугольное закрепление** | ПКМ по стороне без активного прицела переключает только соответствующий бит PlatformRectAnchorMask; при активном прицеле ПКМ отменяет бросок и не меняет маску. |
 |  **Полное закрепление прямоугольника** | четыре закреплённые стороны сохраняют размер; персонаж перемещается внутри с PlatformSafetyMargin, а попытка выйти за край ограничивается. |
 |  **Сброс состояния** | PlatformRectSnapshot восстанавливает четыре бита маски; повтор PlatformRectAnchorChanged с тем же EventId не переключает сторону повторно. Сеточный снимок восстанавливает BoundaryAnchorMask, постоянный TopologyVersion и FullEnemyAreaTarget. |
@@ -1993,6 +2004,7 @@ UDP и BLE требуют собственных гарантий порядка
 |  **Полная чужая внутренняя ячейка** | при первом достижении полного насыщения сохраняется текущая площадь; пока ячейка полностью чужая, её текущая площадь должна оставаться равной `FullEnemyAreaTarget`. Ячейка перемещается и поворачивается вместе с платформой, но не растягивается и не сжимается, не закрепляется в мировой координате и не фиксирует центр платформы; её количество учитывается в расходе движения. |
 |  **Перераспределение деформации** | при попытке изменить площадь полностью чужой ячейки общие узлы передают коррекцию соседним ячейкам; если все соседние варианты исчерпаны, движение клиппится. |
 |  **Освобождение площади после очистки** | при снижении `EnemyOpacity` ниже 1 `FullEnemyAreaTarget` удаляется, и ячейка снова может менять площадь. |
+
 |  **Сжатие полностью чужой ячейки** | запрещено: площадь остаётся равной `FullEnemyAreaTarget`; движение ограничивается или перераспределяется на соседние ячейки. |
 |  **Ручное закрепление** | принятая сервером команда `ToggleBoundaryAnchor` переключает выбранные граничные узлы в текущих мировых координатах; радиус выбора задаётся `PlatformManualAnchorSelectionRadius`; длина участка определяется последовательностью точек, выбранных протягиванием ПКМ. |
 |  **Повторная команда** | повторный ПКМ не перемещает AnchorWorldPosition существующего закрепления; он переключает только выбранные точки между свободным и закреплённым состоянием. |
@@ -2076,13 +2088,15 @@ UDP и BLE требуют собственных гарантий порядка
 
 Для брызг проверить:
 
+Числовые значения ниже относятся к базовому профилю GDD; при изменении конфигурации проверяются настроенные пределы и межпараметрические зависимости, а не фиксированные числа из примеров.
+
 |  **Проверка брызг** | **Ожидаемый результат** |
 | --- | --- |
 |  **Число капель** | обычный бросок сохраняет заданное число за весь путь. |
 |  **Направления** | рассеяние охватывает полный круг. |
-|  **Предельный радиус** | при максимальном кручении достигает трёх диаметров. |
+|  **Предельный радиус** | при максимальном кручении достигает `ScatterRadiusMaxDiameters` (3.0 в базовом профиле); параметр не меньше `BaseScatterRadiusDiameters`. |
 |  **Генератор** | арбитр и клиент используют одно зафиксированное зерно. |
-|  **Потери** | формулы распределения краски ограничивают суммарный расход половиной выбранной порции. |
+|  **Потери** | формулы распределения краски ограничивают суммарный расход значением `TotalTrailLossMaximumFraction` (0.50 в базовом профиле). |
 |  **Расход** | число капель не создаёт дополнительную порцию. |
 |  **Прицел** | до принятия выстрела недоступен сопернику. |
 
@@ -2208,3 +2222,7 @@ UDP и BLE требуют собственных гарантий порядка
 [S30] Adobe. Blending mode descriptions in Photoshop. https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html
 
 [S31] W3C. Compositing and Blending Level 1. https://www.w3.org/TR/compositing-1/
+
+[S32] muParser — C++ expression parser. https://github.com/beltoforion/muparser
+[S33] ExprTk — C++ mathematical expression toolkit. https://github.com/ArashPartow/exprtk
+[S34] Clang AddressSanitizer documentation. https://clang.llvm.org/docs/AddressSanitizer.html

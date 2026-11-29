@@ -68,15 +68,20 @@ jobs:
       - name: Run browser integration tests
         run: python tests/test_browser.py
 
+      - name: Read release version
+        id: release
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        run: echo "version=$(jq -r '.releaseVersion' data/project.json)" >> "$GITHUB_OUTPUT"
+
       - name: Package the exact snapshot
         if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
-        run: python editor/tools/package_release.py --project . --output "$RUNNER_TEMP/DesignDocs_${GITHUB_SHA}.zip"
+        run: python editor/tools/package_release.py --project . --output "$RUNNER_TEMP/DesignDocs_${{ steps.release.outputs.version }}.zip"
 
       - name: Upload release archive
         if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: DesignDocs-${{ github.sha }}
-          path: ${{ runner.temp }}/DesignDocs_${{ github.sha }}.zip
+          name: DesignDocs-${{ steps.release.outputs.version }}
+          path: ${{ runner.temp }}/DesignDocs_${{ steps.release.outputs.version }}.zip
           if-no-files-found: error
           retention-days: 14

@@ -11,6 +11,7 @@ TDD_SOURCE = ROOT / "data" / "source" / "TDD.md"
 GDD_SOURCE = ROOT / "data" / "source" / "GDD.md"
 TDD_HTML = ROOT / "data" / "TDD.html"
 CSS = ROOT / "editor" / "assets" / "css" / "design-docs.css"
+WORKFLOW = ROOT.parent / ".github" / "workflows" / "design-docs.yml"
 
 
 def main() -> int:
@@ -19,6 +20,7 @@ def main() -> int:
     gdd = GDD_SOURCE.read_text(encoding="utf-8")
     html = BeautifulSoup(TDD_HTML.read_text(encoding="utf-8"), "html.parser")
     css = CSS.read_text(encoding="utf-8")
+    workflow = WORKFLOW.read_text(encoding="utf-8")
     errors: list[str] = []
 
     if "SoilingAfterOwnClean" in source or "SoilingAfterSelfShot" in source:
@@ -44,8 +46,24 @@ def main() -> int:
         errors.append("Movement fuel cost for fully enemy-painted cells must be documented.")
     if "PlatformCellSplitStretchRatio" not in gdd or "PlatformCellMergeCompressionRatio" not in gdd:
         errors.append("Adaptive split/merge thresholds must be configurable.")
-    if "TensionVisualIntensity_i=clamp" not in tdd or "<mn>111</mn>" not in tdd:
-        errors.append("Anchor strain must be normalized into a bounded visual intensity.")
+    if "TensionVisualIntensity=clamp" not in tdd or "<mn>111</mn>" not in tdd or "TensionVisualIntensity_i" in tdd:
+        errors.append("Tension visual intensity must be one bounded scalar, not an indexed anchor value.")
+    if r"q_{pnt}\cdot k(\alpha_{opp})" not in tdd:
+        errors.append("Canvas own-paint formula must use the shared k(alpha_opp) rule.")
+    if r"\left|d_{\text{back}}\right|" not in tdd or r"\operatorname{atan2}(d_{\text{up}};" not in tdd:
+        errors.append("Spin angle must use the magnitude of horizontal drag in atan2.")
+    if r"k_{\text{area}}" not in tdd or r"k_{\text{imp}}" not in tdd:
+        errors.append("Impact area and impact opacity must use separate coefficients.")
+    if "GDD #106" not in tdd or "GDD #107" not in tdd or "Проблема #106" not in gdd or "Проблема #107" not in gdd:
+        errors.append("Contact-area and self-shot spin questions must remain linked across GDD/TDD.")
+    if "GDD #103" not in tdd or "несоседних сегментов границы" not in tdd:
+        errors.append("Fixed-grid self-intersection rejection must remain distinct from future adaptive topology.")
+    if "CanvasPixelOwner" not in tdd or "текущие значения непрозрачности сохраняются" not in tdd:
+        errors.append("Canvas cleanup must release ownership without erasing the post-clean opacity maps.")
+    if "TotalTrailLossMaximumFraction" not in tdd or "AllInShotMaxFraction" not in gdd or "AllInDesaturatedLiquidFraction" not in gdd:
+        errors.append("Configured loss and All-In fractions must remain explicit.")
+    if "steps.release.outputs.version" not in workflow or "GITHUB_SHA}.zip" in workflow:
+        errors.append("Release archive name must use project.json releaseVersion, not the triggering commit SHA.")
     if errors:
         for error in errors:
             print(f"ERROR: {error}")
