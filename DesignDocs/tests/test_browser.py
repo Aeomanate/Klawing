@@ -821,6 +821,7 @@ def run() -> None:
         second_button = translation_page.locator(".translation-trigger[data-translation-for='static-cache-fixture-next']")
         second_button.click()
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture-next\"]:not([hidden])') && document.querySelector('[data-anchor-id=\"static-cache-fixture-next\"]').classList.contains('translation-source-hidden')")
+        translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('Translation complete:')")
         translation_page.evaluate("""() => {
           const main = document.querySelector('#doc-content');
           [...main.children].forEach(node => { if (!node.querySelector('[data-anchor-id=\"static-cache-fixture\"]') && !node.querySelector('[data-anchor-id=\"static-cache-fixture-next\"]')) node.remove(); });
