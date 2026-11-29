@@ -1,7 +1,6 @@
 name: DesignDocs validation and release archive
 
 on:
-  push:
   pull_request:
 
 permissions:
