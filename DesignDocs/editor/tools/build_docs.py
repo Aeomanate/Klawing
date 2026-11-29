@@ -67,7 +67,9 @@ def _parameter_column_min_widths(table: Tag, column_count: int) -> list[float]:
             # Parameter labels wrap at spaces; size this column for the longest word.
             width = clamp(longest_token + 2, 10, 18)
         elif "json" in header or "ключ json" in header:
-            width = clamp(longest_token + 2, 12, 24)
+            # Keep each JSON identifier on one line; the table's own scroll container
+            # handles long keys instead of splitting an identifier across rows.
+            width = clamp(longest_token + 2, 12, 48)
         elif "ед." in header or "unit" in header:
             width = clamp(longest_token + 2, 5, 11)
         elif "знач" in header or "value" in header:

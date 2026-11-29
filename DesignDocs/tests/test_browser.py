@@ -320,6 +320,40 @@ def run() -> None:
         require(column_widths[7] > column_widths[2] * 2
                 and column_widths[8] > column_widths[3] * 2,
                 "Effect and tuning columns must be wider than compact metadata columns")
+        parameter_key = page.locator(".doc-table.table-parameters td:nth-child(2) code").filter(has_text="PlatformBoundaryAnchorOpacityThreshold").first
+        parameter_key_metrics = parameter_key.evaluate("""code => ({
+            text: code.textContent,
+            parts: code.querySelectorAll(".camel-part").length,
+            whiteSpace: getComputedStyle(code).whiteSpace,
+            rectCount: code.getClientRects().length,
+            codeWidth: code.getBoundingClientRect().width,
+            cellWidth: code.closest("td").getBoundingClientRect().width
+        })""")
+        require(parameter_key_metrics["text"] == "PlatformBoundaryAnchorOpacityThreshold"
+                and parameter_key_metrics["parts"] > 1,
+                "CamelCase JSON keys must keep their exact text while showing visual word boundaries")
+        require(parameter_key_metrics["whiteSpace"] == "nowrap"
+                and parameter_key_metrics["rectCount"] == 1
+                and parameter_key_metrics["codeWidth"] <= parameter_key_metrics["cellWidth"] + 1,
+                f"Long JSON keys must stay on one line inside a content-sized cell: {parameter_key_metrics}")
+        unit_hyphenation = page.locator(".doc-table.table-parameters tbody tr td:nth-child(3)").first.evaluate(
+            "cell => ({ language: document.documentElement.lang, hyphens: getComputedStyle(cell).hyphens })")
+        require(unit_hyphenation["language"] == "ru" and unit_hyphenation["hyphens"] == "auto",
+                f"Russian parameter units must use browser hyphenation: {unit_hyphenation}")
+        figure_layout = page.evaluate("""() => {
+          const image = document.querySelector("#doc-content p.figure-image");
+          const wrapper = image?.closest(".reviewable-wrap");
+          const caption = wrapper?.nextElementSibling?.querySelector("p.figure-caption");
+          if (!image || !caption) return null;
+          const imageStyle = getComputedStyle(image);
+          const captionStyle = getComputedStyle(caption);
+          return { imageMarginBottom: imageStyle.marginBottom, captionMarginTop: captionStyle.marginTop,
+                   captionFontSize: parseFloat(captionStyle.fontSize), bodyFontSize: parseFloat(getComputedStyle(document.body).fontSize),
+                   captionColor: captionStyle.color };
+        }""")
+        require(figure_layout is not None and figure_layout["captionMarginTop"] == "0px"
+                and figure_layout["captionFontSize"] < figure_layout["bodyFontSize"],
+                f"Figure captions must stay close to their image and remain visually secondary: {figure_layout}")
         desktop_table_metrics = parameter_table.evaluate("""table => {
             const wrapper = table.closest(".table-scroll");
             return wrapper && {

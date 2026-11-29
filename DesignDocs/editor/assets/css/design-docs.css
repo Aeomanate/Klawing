@@ -182,7 +182,7 @@ a:hover { color: var(--accent-ink); }
 .doc-table.table-parameters { font-size: 12px; line-height: 1.38; }
 .doc-table.table-parameters th, .doc-table.table-parameters td { padding: 6px 7px; }
 .doc-table.table-parameters td:nth-child(2) { font-size: 11px; overflow-wrap:anywhere; word-break:normal; hyphens:none; }
-.doc-table.table-parameters td:nth-child(2) code { white-space:normal; overflow-wrap:anywhere; word-break:break-word; }
+.doc-table.table-parameters td:nth-child(2) code { white-space:nowrap; overflow-wrap:normal; word-break:normal; }
 .doc-table.table-parameters td:nth-child(3) { overflow-wrap:break-word; word-break:normal; hyphens:auto; -webkit-hyphens:auto; }
 .doc-table tbody tr[data-anchor-id] { scroll-margin-top: 100px; }
 
