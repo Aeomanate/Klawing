@@ -731,8 +731,9 @@ def run() -> None:
         translation_page.on("pageerror", lambda error: page_errors.append(str(error)))
         translation_fixture_source = "Игрок перемещает окно персонажа во время сетевого раунда."
         translation_request_count = 0
+        model_discovery_attempts = 0
         def mock_translation_request(route):
-            nonlocal translation_request_count
+            nonlocal translation_request_count, model_discovery_attempts
             request = route.request
             path = urlparse(request.url).path
             if path.endswith("/api/languages"):
@@ -771,7 +772,7 @@ def run() -> None:
                 for cell in payload.get("cells", []):
                     tokens = cell.get("tokens", [])
                     cells.append({**{key: cell[key] for key in ("rowIndex", "columnIndex", "tokenPrefix", "source")},
-                                  "translation": "Translated cell " + " ".join(tokens)})
+                                  "translation": f"Translated {str(payload.get('targetLanguageCode', '')).upper()} cell " + " ".join(tokens)})
                 route.fulfill(status=200, content_type="application/json", body=json.dumps({
                     "model": "mock-translator", "cells": cells, "elapsedMs": 2,
                     "promptTokens": 30, "outputTokens": 12,
@@ -779,7 +780,7 @@ def run() -> None:
             elif path.endswith("/api/translate"):
                 translation_request_count += 1
                 payload = json.loads(request.post_data or "{}")
-                translated_output = "Translated text " + " ".join(payload.get("tokens", []))
+                translated_output = f"Translated {str(payload.get('targetLanguageCode', '')).upper()} text " + " ".join(payload.get("tokens", []))
                 route.fulfill(status=200, content_type="application/json", body=json.dumps({
                     "model": "mock-translator", "text": translated_output,
                     "elapsedMs": 1, "promptTokens": 12, "outputTokens": 5,
@@ -799,6 +800,7 @@ def run() -> None:
                                                        translation_fixture=translation_fixture_html,
                                                        replace_content=True), wait_until="domcontentloaded")
         translation_page.wait_for_function("document.querySelector('#translation-model')?.value === 'mock-translator'")
+        require(model_discovery_attempts >= 3, "The model selector did not retry while llama.cpp was still loading")
         translation_page.locator("#translation-menu-toggle").click()
         require(translation_page.locator("#translation-all").count() == 1, "A single document-wide translation action is missing")
         translation_page.wait_for_function("document.querySelectorAll('#doc-content [data-translation-target]').length === document.querySelectorAll('.translation-trigger').length")
@@ -826,7 +828,11 @@ def run() -> None:
           const table = document.createElement('table'); table.className = 'doc-table';
           table.dataset.anchorId = 'translation-table-fixture'; table.dataset.translationTarget = 'true'; table.dataset.tableKind = 'generic';
           table.innerHTML = '<thead><tr><th><strong>Параметр</strong></th><th>Значение</th></tr></thead><tbody><tr><td>Частота обновления</td><td>60 Гц</td></tr><tr><td>Длительность раунда</td><td>30 секунд</td></tr><tr><td>Размер команды</td><td>2 игрока</td></tr></tbody>';
-          tableWrap.append(table); main.append(tableWrap);
+          tableWrap.append(table);
+          const tableTranslateButton = document.createElement('button');
+          tableTranslateButton.type = 'button'; tableTranslateButton.className = 'translation-trigger';
+          tableTranslateButton.dataset.translationFor = table.dataset.anchorId;
+          tableWrap.append(tableTranslateButton); main.append(tableWrap);
         }""")
         translation_page.locator("#translation-all").click()
         translation_page.wait_for_function("document.querySelector('#translation-status').textContent.includes('Translation complete:')", timeout=60000)
@@ -859,11 +865,30 @@ def run() -> None:
         translation_page.locator("#language-switch").select_option("uk")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('UK ready')")
         ukrainian_label = translation_page.locator("#translation-all").inner_text()
+        require(translation_page.locator("[data-anchor-id='static-cache-fixture']").is_visible(),
+                "A block without a Ukrainian cache entry must fall back to its visible source text")
+        first_button.click()
+        translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture\"][data-language=\"uk\"]:not([hidden])')?.innerText.includes('Translated UK text')")
+        require(translation_page.locator("[data-anchor-id='static-cache-fixture']").is_hidden(),
+                "The source paragraph remained visible after its Ukrainian translation was rendered")
+        table_button = translation_page.locator(".translation-trigger[data-translation-for='translation-table-fixture']")
+        table_button.click()
+        translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"translation-table-fixture\"][data-language=\"uk\"]:not([hidden])')?.innerText.includes('Translated UK cell')")
         translation_page.locator("#language-switch").select_option("en")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('EN ready')")
         english_label = translation_page.locator("#translation-all").inner_text()
         require("UK" in ukrainian_label and "EN" in english_label and english_label != ukrainian_label,
                 "The document-wide translation label did not update when the language changed")
+        translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture\"][data-language=\"en\"]:not([hidden])')?.innerText.includes('Translated EN text')")
+        require(translation_page.locator(".translation-result-host[data-translation-for='static-cache-fixture'][data-language='uk']").is_hidden(),
+                "The Ukrainian translation remained visible in the English view")
+        translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"translation-table-fixture\"][data-language=\"en\"]:not([hidden])')?.innerText.includes('Translated EN cell')")
+        translation_page.locator("#language-switch").select_option("uk")
+        translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('UK ready')")
+        translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture\"][data-language=\"uk\"]:not([hidden])')?.innerText.includes('Translated UK text')")
+        require(translation_page.locator(".translation-result-host[data-translation-for='static-cache-fixture'][data-language='en']").is_hidden(),
+                "The English translation remained visible after switching back to Ukrainian")
+        translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"translation-table-fixture\"][data-language=\"uk\"]:not([hidden])')?.innerText.includes('Translated UK cell')")
         print("PASS: sequential per-block translation, immediate source replacement, preserved markup, local-cache export, and translation snapshot versioning")
 
         # The glossary is reference material, not translation payload. Only relevant terms may enter other prompts.
@@ -914,7 +939,11 @@ def run() -> None:
             elif path.endswith("/api/translation-snapshot"):
                 route.fulfill(status=200, content_type="application/json", body=json.dumps({"snapshot": None} if request.method == "GET" else {"translationVersion": "tv2-failure", "status": "incomplete", "blockCount": 2, "translatedCount": 1}))
             elif path.endswith("/api/models"):
-                route.fulfill(status=200, content_type="application/json", body=json.dumps({"models": ["mock-translator"]}))
+                model_discovery_attempts += 1
+                if model_discovery_attempts < 3:
+                    route.fulfill(status=502, content_type="application/json", body=json.dumps({"error": "llama.cpp is still loading"}))
+                else:
+                    route.fulfill(status=200, content_type="application/json", body=json.dumps({"models": ["mock-translator"]}))
             elif path.endswith("/api/translate-table"):
                 route.fulfill(status=422, content_type="application/json", body=json.dumps({
                     "error": "Model copied document context into the translation."

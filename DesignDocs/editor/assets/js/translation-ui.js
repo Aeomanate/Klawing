@@ -425,6 +425,28 @@
     await saveSnapshot(activeLanguage);
   }
 
+  async function loadModelsWithRetry() {
+    const maxAttempts = 20;
+    let lastError = new Error('No model is loaded in llama-server.');
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        const response = await fetch('/api/models');
+        const payload = await response.json().catch(() => ({}));
+        if (response.ok && payload.configured === false) return payload;
+        if (response.ok && Array.isArray(payload.models) && payload.models.length) return payload;
+        lastError = new Error(payload.error || (response.ok
+          ? 'No model is loaded in llama-server.' : `HTTP ${response.status}`));
+      } catch (error) {
+        lastError = error;
+      }
+      if (attempt < maxAttempts) {
+        if (ui.modelStatus) ui.modelStatus.textContent = `Waiting for llama.cpp… ${attempt}/${maxAttempts}`;
+        await new Promise(resolve => setTimeout(resolve, 2000));
+      }
+    }
+    throw lastError;
+  }
+
   async function loadLanguages() {
     const response = await fetch('/api/languages');
     if (!response.ok) throw new Error(`Language list returned HTTP ${response.status}.`);
@@ -544,9 +566,7 @@
       renderer.applyLanguage(activeLanguage);
       let installed = [];
       try {
-        const response = await fetch('/api/models');
-        const payload = await response.json();
-        if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+        const payload = await loadModelsWithRetry();
         installed = payload.models || [];
         if (payload.configured === false && ui.modelStatus) ui.modelStatus.textContent = 'Auto-start disabled: set llamaServer.executable and llamaServer.model in designdocs.config.json.';
       } catch (error) {
