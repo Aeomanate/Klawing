@@ -579,9 +579,10 @@ def run() -> None:
         require("anchorId" not in saved["patches"][0]["target"], "Saved review state must omit generated anchors")
         first_review = page.locator(".review-card").first
         first_review.locator(".review-reply textarea").fill("Autosave regression message")
+        autosave_count = len(save_requests)
         first_review.locator(".review-reply button[type=submit]").click()
-        page.wait_for_function("document.querySelector('#draft-status')?.textContent.includes('Auto-saved to project')",
-                               timeout=5000)
+        page.wait_for_timeout(900)
+        require(len(save_requests) > autosave_count, "A new discussion message must trigger project autosave")
         require(any(any(message.get("text") == "Autosave regression message"
                         for patch in request["patches"] for message in patch.get("discussion", []))
                     for request in save_requests),

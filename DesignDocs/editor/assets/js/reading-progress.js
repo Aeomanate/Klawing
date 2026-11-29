@@ -466,6 +466,13 @@
     let stateChanged = migrateRenamedReadChapters(chapters);
     for (const chapter of chapters) {
       removeMarkers(chapter);
+      const activeParagraphKeys = paragraphKeys(chapter);
+      const savedParagraphKeys = state.readParagraphs[chapter.title] || [];
+      const retainedParagraphKeys = savedParagraphKeys.filter(key => activeParagraphKeys.includes(key));
+      if (retainedParagraphKeys.length !== savedParagraphKeys.length) {
+        state.readParagraphs[chapter.title] = retainedParagraphKeys;
+        stateChanged = true;
+      }
       const known = state.knownChapters.includes(chapter.title);
       if (!known) {
         addMarker(chapter.heading, 'N');
