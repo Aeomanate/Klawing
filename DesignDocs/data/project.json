@@ -1,9 +1,9 @@
 {
   "projectId": "klawing",
   "projectName": "Klawing",
-  "releaseVersion": "2.52.93",
+  "releaseVersion": "2.53.93",
   "solutionVersion": "2",
-  "editorVersion": "52",
+  "editorVersion": 53,
   "documentVersion": "0.93",
   "documents": [
     {
