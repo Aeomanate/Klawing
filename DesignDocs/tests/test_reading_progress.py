@@ -21,7 +21,7 @@ ACCUMULATION_SVG = ROOT / "data" / "res" / "media" / "gdd" / "paint-accumulation
 
 
 def _hash(text: str) -> str:
-    normalized = unicodedata.normalize("NFC", re.sub(r"\\s+", " ", text).strip())
+    normalized = unicodedata.normalize("NFC", re.sub(r"\s+", " ", text).strip())
     value = 2166136261
     for char in normalized:
         value ^= ord(char)
