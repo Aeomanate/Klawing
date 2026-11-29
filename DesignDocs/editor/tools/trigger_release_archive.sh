@@ -21,7 +21,7 @@ TRIGGER=".ci/BUILD_RELEASE_ARCHIVE"
 mkdir -p .ci
 printf 'One-shot DesignDocs CI and archive request for %s at %s\n' "$BRANCH" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$TRIGGER"
 git add -- "$TRIGGER"
-git commit -m "ci: request DesignDocs release archive"
+git commit -m "ci: [run-design-docs-ci] request DesignDocs release archive"
 git push -u origin "$BRANCH"
 printf 'Full validation and archive request pushed; GitHub Actions is checking this exact snapshot.\n'
 
