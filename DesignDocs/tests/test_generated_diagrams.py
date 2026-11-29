@@ -35,6 +35,36 @@ def test_every_scene_has_a_generated_svg_and_is_reproducible():
     assert result.returncode == 0, result.stdout + result.stderr
 
 
+def test_all_in_desaturation_diagram_uses_area_proportional_reserve():
+    scene_path = ROOT / "data" / "res" / "diagrams" / "gdd" / "two-costs-in-one-all-in-turn.json"
+    scene = json.loads(scene_path.read_text(encoding="utf-8"))
+    circles = [shape for shape in scene["shapes"] if shape["type"] == "circle"]
+    full = next(shape for shape in circles if shape["x"] == 360 and shape["fill"] == "teal")
+    remaining = next(shape for shape in circles if shape["x"] == 840 and shape["fill"] == "teal")
+    assert abs((remaining["r"] / full["r"]) ** 2 - 0.6) < 0.002
+    sectors = [shape for shape in scene["shapes"] if shape["type"] == "path"]
+    assert len(sectors) == 2
+    assert "30% COLOURED + 30% DESATURATED" in [shape["text"] for shape in scene["shapes"] if shape["type"] == "text"]
+    assert "leaving 40% empty" in scene["description"]
+    svg = (ROOT / scene["output"]).read_text(encoding="utf-8")
+    assert 'r="96.8"' in svg and 'r="125"' in svg
+    assert "HALF OF REMAINING LIQUID IS DESATURATED" in svg
+
+
+def test_four_layer_contamination_diagram_matches_area_shares():
+    scene_path = ROOT / "data" / "res" / "diagrams" / "gdd" / "own-and-enemy-paint-across-four-layers.json"
+    scene = json.loads(scene_path.read_text(encoding="utf-8"))
+    circles = [shape for shape in scene["shapes"] if shape["type"] == "circle"]
+    outer = next(shape for shape in circles if shape["x"] == 450 and shape["y"] == 205 and shape["fill"] == "teal")
+    enemy = next(shape for shape in circles if shape["x"] == 450 and shape["y"] == 205 and shape["fill"] == "pink")
+    enemy_share = (enemy["r"] / outer["r"]) ** 2 * 25
+    assert abs(enemy_share - 10) < 0.1
+    assert "one layer is split into 15% own paint and 10% enemy paint" in scene["description"]
+    svg = (ROOT / scene["output"]).read_text(encoding="utf-8")
+    assert 'cx="450" cy="205" r="34.8"' in svg
+    assert "10% total contamination" in svg
+
+
 def test_capture_band_numeric_example_matches_labeled_percentages():
     scene_path = ROOT / "data" / "res" / "diagrams" / "gdd" / "capture-band-numeric-example.json"
     scene = json.loads(scene_path.read_text(encoding="utf-8"))

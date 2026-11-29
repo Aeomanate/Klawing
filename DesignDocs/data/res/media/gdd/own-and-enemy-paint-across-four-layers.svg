@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Paint opacity across four layers</title><desc id="desc">Each layer retains its own opacity contribution.</desc>
+<title id="title">Paint opacity across four layers</title><desc id="desc">Each circle represents one layer contributing 25% of the total painted area. In the top example, one layer is split into 15% own paint and 10% enemy paint, while the other three layers contribute 25% own paint each: 10% total contamination. In the bottom example, two layers are fully enemy-painted (25% each) and two are fully own-painted: 50% total contamination.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
 <text x="170" y="120" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#e84d91">10% CONTAMINATION</text>
 <text x="170" y="310" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#e84d91">50% CONTAMINATION</text>
 <circle cx="450" cy="205" r="55" fill="#13a89e" stroke="#13a89e" stroke-width="2"/>
-<circle cx="450" cy="205" r="15.7" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
+<circle cx="450" cy="205" r="34.8" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
 <text x="450" y="293" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="650" fill="#13a89e">15% OWN</text>
 <text x="450" y="315" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="650" fill="#e84d91">10% ENEMY</text>
 <circle cx="650" cy="205" r="55" fill="#13a89e" stroke="#13a89e" stroke-width="2"/>
