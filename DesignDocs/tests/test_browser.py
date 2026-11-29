@@ -284,16 +284,17 @@ def run() -> None:
                 "A wide parameter table must not create page-wide mobile overflow")
         page.set_viewport_size({"width": 1440, "height": 1100})
         gdd_binding_summary = page.evaluate("""() => {
-            const seed = JSON.parse(document.querySelector("#review-seed").textContent || "{}");
+            const seed = JSON.parse(document.querySelector("#review-seed").textContent || "[]");
+            const patches = Array.isArray(seed) ? seed : (seed.patches || []);
             const root = document.querySelector("#doc-content");
             const clean = (value, limit = 900) => String(value ?? "").replace(/\\s+/g, " ").trim().slice(0, limit);
             const index = window.DesignDocsReviewIndex.create(root, clean);
-            const open = (seed.patches || []).filter(patch => patch.status === "open");
+            const open = patches.filter(patch => patch.status === "open");
             const results = open.map(patch => window.DesignDocsReviewIndex.resolve(patch, index));
             return {
-                total: (seed.patches || []).length,
+                total: patches.length,
                 open: open.length,
-                closed: (seed.patches || []).length - open.length,
+                closed: patches.length - open.length,
                 linked: results.filter(result => result?.linked).length,
                 unlinked: results.filter(result => !result?.linked).length,
                 unlinkedIds: open.filter((patch, index) => !results[index]?.linked).map(patch => patch.id)
