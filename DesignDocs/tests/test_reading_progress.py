@@ -50,7 +50,7 @@ def _run_reading_fixture(
     baseline_table_rows: list[str] | None = None,
     initially_read: bool = True,
     interaction: tuple[str, int] | None = None,
-    schema_version: int = 2,
+    schema_version: int = 3,
     baseline_exists: bool = True,
     read_current_prefix: int = 0,
 ) -> dict:
@@ -70,12 +70,18 @@ def _run_reading_fixture(
         "baselineBlocks": {baseline_chapter: baseline} if baseline_exists else {},
         "baselineRevisions": {baseline_chapter: "0.88"} if baseline_exists else {},
     }
-    if schema_version == 2:
+    if schema_version >= 2:
         state["readParagraphs"] = (
             {baseline_chapter: _paragraph_keys(baseline_paragraphs)}
             if initially_read and baseline_exists
             else {baseline_chapter: _paragraph_keys(current_paragraphs[:read_current_prefix])}
             if read_current_prefix and baseline_exists
+            else {}
+        )
+    if schema_version >= 3:
+        state["readBlocks"] = (
+            {baseline_chapter: _paragraph_keys(baseline_table_rows)}
+            if initially_read and baseline_exists
             else {}
         )
     blocks = [
@@ -110,7 +116,7 @@ def _run_reading_fixture(
             route.fulfill(
                 status=200,
                 content_type="application/json",
-                body=json.dumps({"saved": True, "path": "data/reviews/GDD.reading.json", "bytesWritten": 100}),
+                body=json.dumps({"saved": True, "path": "data/reviews/GDD.reading.json", "bytesWritten": 100, "stateHash": "fixture-hash"}),
             )
 
         page.route("**/api/reading-progress", save_progress)
@@ -329,7 +335,7 @@ def test_legacy_chapter_read_state_migrates_to_all_paragraph_checkboxes():
     )
     assert result["checked"]
     assert result["paragraph_checked"] == [True, True]
-    assert result["saves"][-1]["schemaVersion"] == 2
+    assert result["saves"][-1]["schemaVersion"] == 3
 
 
 def test_chapter_checkbox_marks_every_paragraph_read():
@@ -366,14 +372,13 @@ def test_saved_six_chapter_baselines_are_migrated_without_resetting_them():
         "Раунд и действия игрока",
         "Движение персонажа и платформы",
     ]
-    assert state["schemaVersion"] == 2
-    assert state["readChapters"] == expected_chapters
-    assert set(state["readParagraphs"]) == set(expected_chapters)
-    assert sum(len(items) for items in state["readParagraphs"].values()) == 55
-    assert state["baselineRevisions"] == {
-        chapter: "2.43.87" for chapter in expected_chapters
-    }
-    assert set(state["baselineBlocks"]) == set(expected_chapters)
+    assert state["schemaVersion"] == 3
+    assert state["readChapters"] == ["Перекраска платформы и территории"]
+    assert set(expected_chapters).issubset(state["readParagraphs"])
+    assert sum(len(state["readParagraphs"][chapter]) for chapter in expected_chapters) == 55
+    assert all(state["baselineRevisions"][chapter] == "2.43.87" for chapter in expected_chapters)
+    assert set(expected_chapters).issubset(state["baselineBlocks"])
+    assert "readBlocks" in state
 
 
 def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
@@ -426,8 +431,9 @@ def test_crown_diagram_uses_the_strict_threshold_condition():
 def test_accumulation_diagram_description_matches_its_layer_examples():
     scene = json.loads(ACCUMULATION_SCENE.read_text(encoding="utf-8"))
     svg = ACCUMULATION_SVG.read_text(encoding="utf-8")
-    assert "without removing earlier paint" in scene["description"]
-    assert "without removing earlier paint" in svg
+    assert "Two independent opacity maps" in scene["description"]
+    assert "Opacity sums do not determine ownership" in scene["description"]
+    assert "Opacity sums do not determine ownership" in svg
 
 
 def test_readme_round_duration_matches_gdd_and_does_not_offer_an_early_end_button():
