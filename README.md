@@ -56,7 +56,6 @@ The result bar shows both players' shares and the gray uncaptured remainder. A c
 | Change paint quantity | Mouse wheel or `+` / `-`, in steps of 10% of full fuel capacity. |
 | Confirm a shot | Release the primary pointer. |
 | Cancel aiming | Right mouse button. |
-| End the round early | Use the button below the canvas. |
 
 Touch input is planned alongside virtual windows. Its aim circle is split horizontally into an upper `+` button and a lower `-` button. A second touch changes the paint portion; a second touch outside the dashed circle cancels aiming.
 
