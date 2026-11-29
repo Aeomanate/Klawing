@@ -130,17 +130,17 @@ format: designdocs-markdown
 
 |  **Кандидат** | **Возможное применение** | **Репозиторий** |
 | --- | --- | --- |
-|  **Dear ImGui и ImGui-SFML** | панель редактирования настроек и просмотра состояния симуляции. Подбирать совместимую пару версий. Кандидат для инструментов разработчика | https://github.com/SFML/imgui-sfml [S19] |
-|  **efsw** | уведомления об изменениях файла конфига. Кандидат для наблюдения и горячей перезагрузки | https://github.com/SpartanJ/efsw [S20] |
+|  **Dear ImGui и ImGui-SFML** | панель редактирования настроек и просмотра состояния симуляции. Подбирать совместимую пару версий. Кандидат для инструментов разработчика | https://github.com/SFML/imgui-sfml [S19](https://github.com/SFML/imgui-sfml) |
+|  **efsw** | уведомления об изменениях файла конфига. Кандидат для наблюдения и горячей перезагрузки | https://github.com/SpartanJ/efsw [S20](https://github.com/SpartanJ/efsw) |
 |  **Tracy** | профилирование процессора и графики; помогает измерять стоимость покраски и отрисовки. Кандидат по мере появления проблем производительности | https://github.com/wolfpld/tracy |
-|  **xxHash** | контрольные суммы канонически записанного состояния при проверке повторов и синхронизации. Кандидат для диагностики | https://github.com/Cyan4973/xxHash [S21] |
-|  **zstd** | сжатие снимков карт и записей матчей при заметном объёме данных. Кандидат для следующего этапа | https://github.com/meta/zstd [S22] |
+|  **xxHash** | контрольные суммы канонически записанного состояния при проверке повторов и синхронизации. Кандидат для диагностики | https://github.com/Cyan4973/xxHash [S21](https://github.com/Cyan4973/xxHash) |
+|  **zstd** | сжатие снимков карт и записей матчей при заметном объёме данных. Кандидат для следующего этапа | https://github.com/meta/zstd [S22](https://github.com/meta/zstd) |
 
 Конфигурацию предлагается читать через reflect-cpp. Его модуль TOML использует соответствующую зависимость; отдельный параллельный слой конфигурации не требуется [S23](https://github.com/munich-data-engineering/reflect-cpp). Boost.Asio может обслуживать и именованные каналы Windows через windows::stream\_handle [S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html).
 
 ## Стратегия рендеринга и возможный Vulkan
 
-Vulkan рассматривается как дополнительный вариант, а не как утверждённая замена выбранного стека. SFML 3.1 предоставляет sf::WindowBase для окна и событий и метод createVulkanSurface для создания поверхности Vulkan. Готовая отрисовка SFML Graphics использует OpenGL. Поэтому предлагается сохранить SFML и написать отдельный рендерер игры; форк графического модуля SFML потребовал бы самостоятельного сопровождения его изменений [S25, S26]. Для настройки IDE и поиска Vulkan SDK пригодны Vulkan Guide и CMake FindVulkan [S27, S28].
+Vulkan рассматривается как дополнительный вариант, а не как утверждённая замена выбранного стека. SFML 3.1 предоставляет sf::WindowBase для окна и событий и метод createVulkanSurface для создания поверхности Vulkan. Готовая отрисовка SFML Graphics использует OpenGL. Поэтому предлагается сохранить SFML и написать отдельный рендерер игры; форк графического модуля SFML потребовал бы самостоятельного сопровождения его изменений [S25](https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1WindowBase.html), [S26](https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1RenderWindow.html). Для настройки IDE и поиска Vulkan SDK пригодны Vulkan Guide и CMake FindVulkan [S27](https://docs.vulkan.org/guide/latest/ide.html), [S28](https://cmake.org/cmake/help/latest/module/FindVulkan.html).
 
 |  **Контракт / вариант** | **Роль в системе** |
 | --- | --- |
@@ -162,7 +162,7 @@ Vulkan рассматривается как дополнительный вар
 |  **Прозрачность окна** | совместимость выбранной схемы вывода с прозрачной платформой проверяется на целевых системах. |
 |  **Переключение реализации** | при запуске выбирается один рендерер; поддержка переключения во время матча отдельно не утверждена. |
 
-Visual Studio может собирать и отлаживать C++-приложение с Vulkan SDK — набором средств разработки Vulkan. CMake предоставляет импортируемую цель Vulkan::Vulkan. Для диагностики графики использовать validation layers — проверяющие слои Vulkan — и RenderDoc; встроенный GPU Usage Visual Studio рассчитан на Direct3D. Профилирование CPU и обычная отладка C++ остаются применимы [S17, S18, S27, S28].
+Visual Studio может собирать и отлаживать C++-приложение с Vulkan SDK — набором средств разработки Vulkan. CMake предоставляет импортируемую цель Vulkan::Vulkan. Для диагностики графики использовать validation layers — проверяющие слои Vulkan — и RenderDoc; встроенный GPU Usage Visual Studio рассчитан на Direct3D. Профилирование CPU и обычная отладка C++ остаются применимы [S17](https://github.com/baldurk/renderdoc), [S18](https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio), [S27](https://docs.vulkan.org/guide/latest/ide.html), [S28](https://cmake.org/cmake/help/latest/module/FindVulkan.html).
 
 Рекомендуемый порядок исследования: сначала завершить SFML-прототип сетевой игры. Затем создать отдельный тест Vulkan с несколькими окнами и прозрачностью. После проверки перенести отображение карт цвета и только затем сложные материалы. Это предложение по реализации; выигрыш производительности необходимо измерить.
 
@@ -1330,7 +1330,7 @@ SelfShot начинается, когда первая точка лежит в 
 
 ShrinkStepFraction — временная доля текущего шага автосужения в диапазоне [0, 1]. Она используется только при поиске безопасного продвижения, не настраивается игроком и не передаётся по сети.
 
-Предварительный профиль следующего этапа использует XPBD (Extended Position-Based Dynamics) для сглаживания деформируемой сетки [S29]. В прототипе XPBD не используется.
+Предварительный профиль следующего этапа использует XPBD (Extended Position-Based Dynamics) для сглаживания деформируемой сетки [S29](https://doi.org/10.1145/2994258.2994272). В прототипе XPBD не используется.
 
 <math aria-label="βᵢ = 0 при |gᵢ| ≤ ε; min(1, v_shr D_cpx dt / |gᵢ|) при покое; 1 − exp(−dt / τ_mov) при движении (85)" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="true">{</mo><mtable columnalign="left left"><mtr><mtd><mn>0</mn></mtd><mtd><mtext>если </mtext><mo>|</mo><msub><mi>g</mi><mi>i</mi></msub><mo>|≤</mo><mi>ε</mi></mtd></mtr><mtr><mtd><mrow><mi>min</mi><mo>(</mo><mn>1</mn><mo>,</mo><mfrac><mrow><msub><mi>v</mi><mi>shr</mi></msub><mo>·</mo><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub><mo>·</mo><mi>dt</mi></mrow><mrow><mo>|</mo><msub><mi>g</mi><mi>i</mi></msub><mo>|</mo></mrow></mfrac><mo>)</mo></mrow></mtd><mtd><mtext>при покое</mtext></mtd></mtr><mtr><mtd><mrow><mn>1</mn><mo>−</mo><mi>exp</mi><mo>(</mo><mfrac><mrow><mo>−</mo><mi>dt</mi></mrow><msub><mi>τ</mi><mi>mov</mi></msub></mfrac><mo>)</mo></mrow></mtd><mtd><mtext>при движении</mtext></mtd></mtr></mtable><mspace width="1em"/><mo>(</mo><mn>85</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\beta_i=\begin{cases}0,&amp;|g_i|\leq\varepsilon\\\min(1,v_{shr}D_{cpx}dt/|g_i|),&amp;\text{при покое}\\1-\exp(-dt/\tau_{mov}),&amp;\text{при движении}\end{cases}</annotation></semantics></math>
 
@@ -2147,27 +2147,27 @@ UDP и BLE требуют собственных гарантий порядка
 
 ## Источники по стеку и диагностике
 
-[S1] Clang-Tidy. https://clang.llvm.org/extra/clang-tidy/
+[S1](https://clang.llvm.org/extra/clang-tidy/) Clang-Tidy.
 
-[S2] Clang Static Analyzer. https://clang.llvm.org/docs/ClangStaticAnalyzer.html
+[S2](https://clang.llvm.org/docs/ClangStaticAnalyzer.html) Clang Static Analyzer.
 
 [S3](https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers?view=msvc-170) Microsoft C++ Core Guidelines checkers.
 
-[S4] Microsoft AddressSanitizer. https://learn.microsoft.com/en-us/cpp/sanitizers/asan
+[S4](https://learn.microsoft.com/en-us/cpp/sanitizers/asan) Microsoft AddressSanitizer.
 
-[S5] Clang UndefinedBehaviorSanitizer. https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html
+[S5](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html) Clang UndefinedBehaviorSanitizer.
 
-[S6] Clang ThreadSanitizer. https://clang.llvm.org/docs/ThreadSanitizer.html
+[S6](https://clang.llvm.org/docs/ThreadSanitizer.html) Clang ThreadSanitizer.
 
-[S7] Valgrind Tool Suite. https://valgrind.org/info/tools.html
+[S7](https://valgrind.org/info/tools.html) Valgrind Tool Suite.
 
-[S8] Tracy Profiler. https://github.com/wolfpld/tracy
+[S8](https://github.com/wolfpld/tracy) Tracy Profiler.
 
-[S9] perf record — руководство проекта. https://man7.org/linux/man-pages/man1/perf-record.1.html
+[S9](https://man7.org/linux/man-pages/man1/perf-record.1.html) perf record — руководство проекта.
 
-[S10] KDE heaptrack. https://github.com/KDE/heaptrack
+[S10](https://github.com/KDE/heaptrack) KDE heaptrack.
 
-[S11] Intel VTune Profiler. https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html
+[S11](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html) Intel VTune Profiler.
 
 [S12](https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage?view=visualstudio) Visual Studio CPU Usage.
 
@@ -2177,34 +2177,34 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio) Clang-Tidy в Visual Studio.
 
-[S16] Windows Performance Recorder. https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder
+[S16](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) Windows Performance Recorder.
 
-[S17] RenderDoc и поддержка API. https://github.com/baldurk/renderdoc
+[S17](https://github.com/baldurk/renderdoc) RenderDoc и поддержка API.
 
 [S18](https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio) Visual Studio GPU Usage.
 
-[S19] ImGui-SFML. https://github.com/SFML/imgui-sfml
+[S19](https://github.com/SFML/imgui-sfml)(https://github.com/SFML/imgui-sfml) ImGui-SFML.
 
-[S20] efsw. https://github.com/SpartanJ/efsw
+[S20](https://github.com/SpartanJ/efsw)(https://github.com/SpartanJ/efsw) efsw.
 
-[S21] xxHash. https://github.com/Cyan4973/xxHash
+[S21](https://github.com/Cyan4973/xxHash)(https://github.com/Cyan4973/xxHash) xxHash.
 
-[S22] zstd. https://github.com/meta/zstd
+[S22](https://github.com/meta/zstd)(https://github.com/meta/zstd) zstd.
 
-[S23] reflect-cpp и поддерживаемые форматы. https://github.com/munich-data-engineering/reflect-cpp
+[S23](https://github.com/munich-data-engineering/reflect-cpp) reflect-cpp и поддерживаемые форматы.
 
-[S24] Boost.Asio Windows stream handles. https://www.boost.org/doc/libs/latest/doc/html/boost\_asio/overview/windows/stream\_handle.html
+[S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html) Boost.Asio Windows stream handles.
 
-[S25] SFML 3.1 WindowBase. https://www.sfml-dev.org/documentation/3.1.0/classsf\_1\_1WindowBase.html
+[S25](https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1WindowBase.html) SFML 3.1 WindowBase.
 
-[S26] SFML 3.1 RenderWindow. https://www.sfml-dev.org/documentation/3.1.0/classsf\_1\_1RenderWindow.html
+[S26](https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1RenderWindow.html) SFML 3.1 RenderWindow.
 
-[S27] Vulkan Guide: IDE. https://docs.vulkan.org/guide/latest/ide.html
+[S27](https://docs.vulkan.org/guide/latest/ide.html) Vulkan Guide: IDE.
 
-[S28] CMake FindVulkan. https://cmake.org/cmake/help/latest/module/FindVulkan.html
+[S28](https://cmake.org/cmake/help/latest/module/FindVulkan.html) CMake FindVulkan.
 
-[S29] Macklin, Müller, Chentanez. XPBD: Position-Based Simulation of Compliant Constrained Dynamics. MIG 2016. https://doi.org/10.1145/2994258.2994272
+[S29](https://doi.org/10.1145/2994258.2994272) Macklin, Müller, Chentanez. XPBD: Position-Based Simulation of Compliant Constrained Dynamics. MIG 2016.
 
-[S30] Adobe. Blending mode descriptions in Photoshop. https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html
+[S30](https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html) Adobe. Blending mode descriptions in Photoshop.
 
-[S31] W3C. Compositing and Blending Level 1. https://www.w3.org/TR/compositing-1/
+[S31](https://www.w3.org/TR/compositing-1/) W3C. Compositing and Blending Level 1.
