@@ -52,7 +52,7 @@ def main() -> int:
         errors.append("Canvas own-paint formula must use the shared k(alpha_opp) rule.")
     if r"\left|d_{\text{back}}\right|" not in tdd or r"\operatorname{atan2}(d_{\text{up}};" not in tdd:
         errors.append("Spin angle must use the magnitude of horizontal drag in atan2.")
-    if r"k_{\text{area}}" not in tdd or r"k_{\text{imp}}" not in tdd:
+    if r"\mathit{k}_{\text{area}}" not in tdd or r"k_{imp}" not in tdd:
         errors.append("Impact area and impact opacity must use separate coefficients.")
     if "GDD #106" not in tdd or "GDD #107" not in tdd or "Проблема #106" not in gdd or "Проблема #107" not in gdd:
         errors.append("Contact-area and self-shot spin questions must remain linked across GDD/TDD.")
