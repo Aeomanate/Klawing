@@ -56,7 +56,17 @@ def render(spec: dict) -> str:
         'role="img" aria-labelledby="title desc">',
         '<defs><marker id="arrow" markerWidth="10" markerHeight="10" '
         'refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" '
-        'fill="#617789"/></marker></defs>',
+        'fill="#617789"/></marker>'
+        '<linearGradient id="shaderGradient" x1="0" y1="0" x2="1" y2="0">'
+        '<stop offset="0" stop-color="#13a89e" stop-opacity="0.12"/>'
+        '<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.95"/>'
+        '<stop offset="1" stop-color="#e84d91" stop-opacity="0.12"/>'
+        '</linearGradient></defs>',
+        '<style>@keyframes shader-sweep{0%{transform:translateX(-100px);opacity:.2}'
+        '50%{opacity:.85}100%{transform:translateX(100px);opacity:.2}}'
+        '.shader-sweep{animation:shader-sweep 3.2s ease-in-out infinite;'
+        'transform-box:fill-box;transform-origin:center}'
+        '@media(prefers-reduced-motion:reduce){.shader-sweep{animation:none;opacity:.28}}</style>',
         f'<title id="title">{esc(title)}</title>'
         f'<desc id="desc">{esc(description)}</desc>',
         f'<rect width="{width}" height="{height}" rx="24" fill="{PALETTE["paper"]}"/>',
@@ -71,12 +81,14 @@ def render(spec: dict) -> str:
                 shape["w"],
                 shape["h"],
             )
+            fill = "url(#shaderGradient)" if shape.get("fill") == "shader" else color(shape.get("fill", "panel"))
+            animation_class = ' class="shader-sweep" data-animated="true"' if shape.get("shaderSweep") else ""
             output.append(
                 f'<rect x="{x}" y="{y}" width="{rect_width}" height="{rect_height}" '
-                f'rx="{shape.get("r", 16)}" '
-                f'fill="{color(shape.get("fill", "panel"))}" '
+                f'rx="{shape.get("r", 16)}" fill="{fill}" '
+                f'opacity="{shape.get("opacity", 1)}" '
                 f'stroke="{color(shape.get("stroke", "line"))}" '
-                f'stroke-width="{shape.get("sw", 3)}"/>'
+                f'stroke-width="{shape.get("sw", 3)}"{animation_class}/>'
             )
         elif shape_type == "circle":
             output.append(

@@ -48,6 +48,7 @@ def inline_document(filename: str, capture_navigation: bool = False, translation
         "../editor/assets/js/review-index.js",
         "../editor/assets/js/review-editor.js",
         "../editor/assets/js/reading-progress.js",
+        "../editor/assets/js/parameter-controls.js",
         "../editor/assets/js/translation-context.js",
         "../editor/assets/js/translation-dom-adapter.js",
         "../editor/assets/js/translation-renderer.js",
@@ -250,6 +251,12 @@ def run() -> None:
 
         parameter_table = page.locator(".doc-table.table-parameters").first
         require(parameter_table.count() > 0, "GDD tester-parameter tables are missing")
+        require(page.locator(".parameter-controls").count() >= 1, "Numeric parameter tables must expose local slider previews")
+        require(page.locator(".parameter-control input[type=range]").count() >= 1, "No numeric parameter slider was generated")
+        require(page.locator(".table-read-control").count() == page.locator(".doc-table").count(),
+                "Every GDD table must expose a table-level reading checkbox")
+        require(page.locator(".table-row-read-control").count() == page.locator(".doc-table tr").count(),
+                "Every table row must expose an independent reading checkbox")
         column_widths = parameter_table.locator("colgroup col").evaluate_all(
             "columns => columns.map(column => column.getBoundingClientRect().width)"
         )

@@ -558,9 +558,9 @@ def _decorate_tables(soup: BeautifulSoup, main: Tag, doc_id: str, state: dict) -
                 if len(parts) > 1:
                     code.clear()
                     for part_index, part in enumerate(parts):
-                        if part_index:
-                            code.append(soup.new_tag('wbr'))
-                        code.append(NavigableString(part))
+                        segment = soup.new_tag('span', attrs={'class': 'camel-part'})
+                        segment.string = part
+                        code.append(segment)
 
         for row_index, row in enumerate(rows, start=1):
             add_anchor(row, doc_id, 'table-row', state)

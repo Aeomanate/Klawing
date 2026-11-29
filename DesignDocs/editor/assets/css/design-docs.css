@@ -614,3 +614,6 @@ body.review-sidebar-open .document-layout {
 .parameter-controls-reset { margin-top:9px; padding:4px 8px; border:1px solid #d4dde6; border-radius:6px; background:#fff; color:#5d6b7a; font-size:10px; cursor:pointer; }
 @media (prefers-reduced-motion:reduce) { .parameter-controls * { scroll-behavior:auto !important; } }
 @media print { .parameter-controls { display:none !important; } }
+
+.doc-table.table-parameters td:nth-child(2) code { white-space:nowrap; }
+.camel-part + .camel-part::before { content:" "; }
