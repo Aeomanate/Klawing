@@ -18,8 +18,7 @@
   let saveQueue = Promise.resolve();
 
   function normalise(value) {
-    return String(value ?? '').toLocaleLowerCase('ru-RU').replace(/[ё]/g, 'е')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    return String(value ?? '').normalize('NFC').replace(/\s+/gu, ' ').trim();
   }
 
   function hash(value) {
@@ -34,14 +33,16 @@
 
   function textOf(node) {
     const visible = String(node.innerText || node.textContent || '').trim();
-    if (visible) return visible.slice(0, 1200);
-    const images = [...(node.querySelectorAll?.('img') || [])].map(item => item.alt || item.title || '').filter(Boolean);
-    return images.join(' ').slice(0, 1200);
+    const media = [...(node.querySelectorAll?.('img') || [])]
+      .map(item => [item.getAttribute('src') || '', item.alt || '', item.title || ''].join(' '))
+      .filter(value => value.trim());
+    return [visible, ...media].filter(Boolean).join(' ').trim();
   }
 
   function kindOf(node) {
     if (node.tagName === 'H1' || /^H[2-6]$/.test(node.tagName)) return 'heading';
     if (node.tagName === 'P') return 'paragraph';
+    if (node.tagName === 'PRE') return 'code';
     if (node.tagName === 'TR') return 'table-row';
     if (node.tagName === 'LI') return 'list-item';
     if (node.tagName === 'BLOCKQUOTE') return 'quote';
@@ -93,9 +94,52 @@
     wrapper.classList.add(marker === 'E' ? 'revision-edited' : 'revision-new');
   }
 
+  function sameChapterContent(baseline, currentBlocks) {
+    const content = blocks => blocks
+      .filter((item, index) => !(index === 0 && item.kind === 'heading'))
+      .map(item => `${item.kind}:${item.hash}`)
+      .sort();
+    const previous = content(Array.isArray(baseline) ? baseline : []);
+    const current = content(currentBlocks);
+    return previous.length === current.length && previous.every((item, index) => item === current[index]);
+  }
+
+  function migrateRenamedReadChapters(chapters) {
+    const currentTitles = new Set(chapters.map(chapter => chapter.title));
+    let changed = false;
+    for (const oldTitle of [...readSet]) {
+      if (currentTitles.has(oldTitle)) continue;
+      const baseline = state.baselineBlocks[oldTitle];
+      if (!Array.isArray(baseline)) continue;
+      const candidates = chapters.filter(chapter =>
+        !state.knownChapters.includes(chapter.title) && sameChapterContent(baseline, chapter.blocks)
+      );
+      if (candidates.length !== 1) continue;
+
+      const chapter = candidates[0];
+      state.baselineBlocks[chapter.title] = baseline.map((item, index) =>
+        index === 0 && item.kind === 'heading'
+          ? { kind: 'heading', hash: hash(chapter.title) }
+          : { kind: item.kind, hash: item.hash }
+      );
+      delete state.baselineBlocks[oldTitle];
+      if (Object.prototype.hasOwnProperty.call(state.baselineRevisions, oldTitle)) {
+        state.baselineRevisions[chapter.title] = state.baselineRevisions[oldTitle];
+        delete state.baselineRevisions[oldTitle];
+      }
+      const knownIndex = state.knownChapters.indexOf(oldTitle);
+      if (knownIndex >= 0) state.knownChapters[knownIndex] = chapter.title;
+      readSet.delete(oldTitle);
+      readSet.add(chapter.title);
+      changed = true;
+    }
+    if (changed) state.readChapters = [...readSet];
+    return changed;
+  }
+
   function compareBlocks(chapter, baseline) {
-    const old = Array.isArray(baseline) ? baseline.map((item, index) => ({ ...item, index, matched: false })) : [];
-    const current = chapter.blocks.map((item, index) => ({ ...item, index, matched: false }));
+    const old = Array.isArray(baseline) ? baseline.map(item => ({ ...item, matched: false })) : [];
+    const current = chapter.blocks.map(item => ({ ...item, matched: false }));
     const queues = new Map();
     for (const item of old) {
       const key = `${item.kind}:${item.hash}`;
@@ -107,19 +151,11 @@
       const match = queue?.shift();
       if (match) {
         item.matched = true;
-        item.baselineIndex = match.index;
         match.matched = true;
       }
     }
     const oldRemaining = old.filter(item => !item.matched);
     const currentRemaining = current.filter(item => !item.matched);
-    let previousBaselineIndex = -1;
-    let orderChanged = false;
-    for (const item of current) {
-      if (!item.matched) continue;
-      if (item.baselineIndex < previousBaselineIndex) orderChanged = true;
-      previousBaselineIndex = item.baselineIndex;
-    }
     const usedOld = new Set();
     for (const item of currentRemaining) {
       const candidate = oldRemaining.find(oldItem => !usedOld.has(oldItem) && oldItem.kind === item.kind);
@@ -128,8 +164,8 @@
         addMarker(item.node, 'E');
       } else addMarker(item.node, 'N');
     }
-    if (oldRemaining.length > 0 || orderChanged) addMarker(chapter.heading, 'E');
-    return oldRemaining.length > 0 || currentRemaining.length > 0 || orderChanged;
+    // Deletions and reordering of unchanged blocks do not invalidate a chapter.
+    return currentRemaining.length > 0;
   }
 
   function installChapterToggle(chapter) {
@@ -187,14 +223,7 @@
 
   function applyMarkers() {
     const chapters = currentSnapshot();
-    let stateChanged = false;
-    const currentTitles = new Set(chapters.map(chapter => chapter.title));
-    for (const title of [...readSet]) {
-      if (!currentTitles.has(title)) {
-        readSet.delete(title);
-        stateChanged = true;
-      }
-    }
+    let stateChanged = migrateRenamedReadChapters(chapters);
     for (const chapter of chapters) {
       removeMarkers(chapter);
       const known = state.knownChapters.includes(chapter.title);
