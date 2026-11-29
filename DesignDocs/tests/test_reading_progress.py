@@ -31,6 +31,16 @@ def _hash(text: str) -> str:
     return f"{value:08x}"
 
 
+def _paragraph_keys(paragraphs: list[str]) -> list[str]:
+    occurrences: dict[str, int] = {}
+    keys = []
+    for paragraph in paragraphs:
+        digest = _hash(paragraph)
+        occurrences[digest] = occurrences.get(digest, 0) + 1
+        keys.append(f"{digest}:{occurrences[digest]}")
+    return keys
+
+
 def _run_reading_fixture(
     current_paragraphs: list[str],
     baseline_paragraphs: list[str],
@@ -38,6 +48,9 @@ def _run_reading_fixture(
     baseline_chapter: str = "Chapter A",
     current_table_rows: list[str] | None = None,
     baseline_table_rows: list[str] | None = None,
+    initially_read: bool = True,
+    interaction: tuple[str, int] | None = None,
+    schema_version: int = 2,
 ) -> dict:
     current_table_rows = current_table_rows or []
     baseline_table_rows = baseline_table_rows or []
@@ -46,15 +59,19 @@ def _run_reading_fixture(
     baseline.extend({"kind": "table-row", "hash": _hash(text)} for text in baseline_table_rows)
     state = {
         "format": "designdocs-reading-progress",
-        "schemaVersion": 1,
+        "schemaVersion": schema_version,
         "projectId": "reading-progress-test",
         "documentId": "gdd",
         "documentVersion": "0.90",
         "knownChapters": [baseline_chapter],
-        "readChapters": [baseline_chapter],
+        "readChapters": [baseline_chapter] if initially_read else [],
         "baselineBlocks": {baseline_chapter: baseline},
         "baselineRevisions": {baseline_chapter: "0.88"},
     }
+    if schema_version == 2:
+        state["readParagraphs"] = (
+            {baseline_chapter: _paragraph_keys(baseline_paragraphs)} if initially_read else {}
+        )
     blocks = [
         f'<div class="reviewable-wrap" id="chapter-heading"><h1 data-anchor-id="chapter-a">{current_chapter}</h1></div>'
     ]
@@ -101,8 +118,26 @@ def _run_reading_fixture(
             "(() => { const s = document.querySelector('#reading-status')?.textContent || ''; "
             "return s.includes('Reading progress saved') || s.startsWith('Reading progress ·'); })()"
         )
+        if interaction:
+            action, paragraph_number = interaction
+            selector = f'.paragraph-read-control[data-paragraph-index="{paragraph_number}"] input'
+            control = page.locator(selector)
+            if action == "check":
+                control.check()
+            elif action == "uncheck":
+                control.uncheck()
+            elif action == "chapter-check":
+                page.locator(".chapter-read-control input").check()
+            else:
+                raise ValueError(f"Unknown reading interaction: {action}")
+            page.wait_for_function(
+                "document.querySelector('#reading-status')?.textContent.includes('Reading progress saved')"
+            )
         result = {
             "checked": page.locator(".chapter-read-control input").is_checked(),
+            "paragraph_checked": page.locator(".paragraph-read-control input").evaluate_all(
+                "(nodes) => nodes.map(node => node.checked)"
+            ),
             "heading_edited": page.locator("#chapter-heading .revision-marker--e").count() == 1,
             "heading_new": page.locator("#chapter-heading .revision-marker--n").count() == 1,
             "paragraph_edited": page.locator("#doc-content .reviewable-wrap:has(p) > .revision-marker--e").count(),
@@ -217,6 +252,74 @@ def test_chapter_rename_with_changed_content_invalidates_the_read_state():
     assert result["heading_new"]
     # The renamed chapter is not guessed to be the old chapter; its old
     # reading record remains available for an explicit restore if needed.
+
+
+def test_checking_paragraph_n_checks_every_paragraph_from_one_through_n():
+    result = _run_reading_fixture(
+        current_paragraphs=["First.", "Second.", "Third.", "Fourth."],
+        baseline_paragraphs=["First.", "Second.", "Third.", "Fourth."],
+        initially_read=False,
+        interaction=("check", 3),
+    )
+    assert result["paragraph_checked"] == [True, True, True, False]
+    assert not result["checked"]
+    assert result["saves"][-1]["readParagraphs"]["Chapter A"] == [
+        _hash("First.") + ":1", _hash("Second.") + ":1", _hash("Third.") + ":1"
+    ]
+
+
+def test_unchecking_paragraph_n_clears_n_and_every_later_paragraph():
+    result = _run_reading_fixture(
+        current_paragraphs=["First.", "Second.", "Third.", "Fourth."],
+        baseline_paragraphs=["First.", "Second.", "Third.", "Fourth."],
+        interaction=("uncheck", 2),
+    )
+    assert result["paragraph_checked"] == [True, False, False, False]
+    assert not result["checked"]
+
+
+def test_changed_paragraph_keeps_earlier_progress_and_blocks_later_checkmarks():
+    result = _run_reading_fixture(
+        current_paragraphs=["First.", "Changed second.", "Third."],
+        baseline_paragraphs=["First.", "Original second.", "Third."],
+    )
+    assert result["paragraph_checked"] == [True, False, False]
+    assert not result["checked"]
+    assert result["paragraph_edited"] == 1
+
+
+def test_checking_changed_paragraph_advances_the_read_prefix():
+    result = _run_reading_fixture(
+        current_paragraphs=["First.", "Changed second.", "Third."],
+        baseline_paragraphs=["First.", "Original second.", "Third."],
+        interaction=("check", 2),
+    )
+    assert result["paragraph_checked"] == [True, True, True]
+    assert result["checked"]
+    assert result["paragraph_edited"] == 0
+
+
+def test_legacy_chapter_read_state_migrates_to_all_paragraph_checkboxes():
+    result = _run_reading_fixture(
+        current_paragraphs=["First.", "Second."],
+        baseline_paragraphs=["First.", "Second."],
+        schema_version=1,
+    )
+    assert result["checked"]
+    assert result["paragraph_checked"] == [True, True]
+    assert result["saves"][-1]["schemaVersion"] == 2
+
+
+def test_chapter_checkbox_marks_every_paragraph_read():
+    result = _run_reading_fixture(
+        current_paragraphs=["First.", "Second.", "Third."],
+        baseline_paragraphs=["First.", "Second.", "Third."],
+        initially_read=False,
+        interaction=("chapter-check", 1),
+    )
+    assert result["checked"]
+    assert result["paragraph_checked"] == [True, True, True]
+
 
 
 def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
