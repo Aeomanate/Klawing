@@ -523,13 +523,15 @@
   } catch (error) { console.warn('Could not restore local reading progress:', error); }
 
   window.addEventListener('pagehide', () => {
+    const payload = JSON.stringify(state);
     try {
-      const payload = JSON.stringify(state);
       localStorage.setItem(emergencyKey, JSON.stringify({
         baseStateHash: document.body.dataset.readingStateHash || '', state, savedAt: Date.now()
       }));
+    } catch (error) { console.error('Could not store local reading recovery copy:', error); }
+    try {
       if (navigator.sendBeacon) navigator.sendBeacon('/api/reading-progress', new Blob([payload], { type: 'application/json' }));
-    } catch (error) { console.error('Could not flush reading progress on exit:', error); }
+    } catch (error) { console.error('Could not send reading progress on exit:', error); }
   });
 
   applyMarkers();

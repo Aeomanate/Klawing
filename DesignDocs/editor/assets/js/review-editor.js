@@ -859,14 +859,16 @@
   ui.saveProject.addEventListener('click', () => saveToProject());
 
   window.addEventListener('pagehide', () => {
+    const payload = JSON.stringify(projectPayload());
     try {
-      const payload = JSON.stringify(projectPayload());
       localStorage.setItem(storageKey + ':emergency', JSON.stringify({
         format: 'designdocs-review-draft', schemaVersion: 1, projectId, documentId,
         documentVersion: DOCUMENT_VERSION, baseSeedHash: currentSeedHash, patches: structuredClone(patches),
       }));
+    } catch (error) { console.error('Could not store local review recovery copy:', error); }
+    try {
       if (navigator.sendBeacon) navigator.sendBeacon('/api/reviews', new Blob([payload], { type: 'application/json' }));
-    } catch (error) { console.error('Could not flush review changes on exit:', error); }
+    } catch (error) { console.error('Could not send review changes on exit:', error); }
   });
 
   const activeDocLink = document.querySelector(`[data-doc-link="${documentId}"]`);
