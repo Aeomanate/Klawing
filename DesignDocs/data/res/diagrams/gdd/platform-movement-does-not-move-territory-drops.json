@@ -2,7 +2,7 @@
   "width": 1200,
   "height": 520,
   "title": "World-space paint remains",
-  "description": "Platform-local paint follows the platform; territory paint stays in world space.",
+  "description": "Platform-local paint follows the shifted platform; territory paint remains fixed in world space.",
   "output": "data/res/media/gdd/platform-movement-does-not-move-territory-drops.svg",
   "shapes": [
     {
