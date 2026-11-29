@@ -352,7 +352,10 @@ def run() -> None:
         require(unit_hyphenation["language"] == "ru" and unit_hyphenation["hyphens"] == "auto",
                 f"Russian parameter units must use browser hyphenation: {unit_hyphenation}")
         figure_layout = page.evaluate("""() => {
-          const image = document.querySelector("#doc-content p.figure-image");
+          const image = [...document.querySelectorAll("#doc-content p.figure-image")].find(candidate => {
+            const wrapper = candidate.closest(".reviewable-wrap");
+            return Boolean(wrapper?.nextElementSibling?.querySelector("p.figure-caption"));
+          });
           const wrapper = image?.closest(".reviewable-wrap");
           const caption = wrapper?.nextElementSibling?.querySelector("p.figure-caption");
           if (!image || !caption) return null;
