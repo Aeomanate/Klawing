@@ -203,6 +203,20 @@ def run() -> None:
         assert mode in gdd and mode in tdd, f"Blend mode {mode} is missing from one document."
     assert "`PaintBlendMode` | перечисление | `Normal`" in gdd
     assert "PaintBlendMode" in tdd and "PresentationConfigHash" in tdd
+
+    # Active simulation versions must not change when Start values are only staged.
+    config_section = tdd.split("# Конфиг, наблюдение и применение параметров", 1)[1].split("\n## ", 1)[0]
+    assert "`ExpectedConfigRevision`" in config_section
+    assert "`ConfigRevision`" in config_section
+    assert "`PendingStartConfigHash`" in config_section
+    assert "`RuleVersion` и `ConfigHash` описывают только активную конфигурацию симуляции" in config_section
+    assert "не меняет текущие `RuleVersion` и `ConfigHash`" in config_section
+    assert "После согласованного мягкого перезапуска" in config_section
+    handshake = (
+        tdd.split("При подключении Hello и Welcome согласуют:", 1)[1]
+        .split("Несовместимый клиент не начинает матч.", 1)[0]
+    )
+    assert "**ConfigRevision**" in handshake and "**PendingStartConfigHash**" in handshake
     assert "PaintBlendMode" not in tdd.split("## Локальный профиль игрока", 1)[-1].split("\n# ", 1)[0], \
         "PaintBlendMode must not be a personal player preference."
 
