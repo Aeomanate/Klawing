@@ -206,7 +206,7 @@ def run() -> None:
         context = browser.new_context(viewport={"width": 1440, "height": 1100}, accept_downloads=True)
         reading_saves = []
         context.route("**/api/reading-progress", lambda route: (reading_saves.append(json.loads(route.request.post_data or "{}")),
-                       route.fulfill(status=200, content_type="application/json", body=json.dumps({"saved": True, "path": "data/reviews/GDD.reading.json", "bytesWritten": 100}))))
+                       route.fulfill(status=200, content_type="application/json", body=json.dumps({"saved": True, "path": "data/reviews/GDD.reading.json", "bytesWritten": 100, "stateHash": "mock-reading-hash"}))))
         context.add_init_script("""(() => {
           Object.defineProperty(Navigator.prototype, 'clipboard', {
             configurable: true,
@@ -326,6 +326,26 @@ def run() -> None:
         require(page.locator(".revision-marker--n").count() > 0, "New paragraphs or table rows in previously read chapters must receive N markers")
         require(page.locator(".chapter-read-control input:checked").count() < 6, "Chapters changed since revision 2.43.87 must be unchecked automatically")
         require(reading_saves, "Changes to read status must be persisted to the project")
+        first_table = page.locator(".doc-table").first
+        first_table.locator(".table-read-control input").check()
+        require(first_table.locator(".table-row-read-control input:checked").count()
+                == first_table.locator("tr").count(), "Table checkbox must confirm every row")
+        first_table.locator(".table-row-read-control input").first.uncheck()
+        require(not first_table.locator(".table-read-control input").is_checked(),
+                "Unchecking one row must clear the table-level checkbox")
+        saved_reading = reading_saves[-1]
+        require(saved_reading.get("schemaVersion") == 3 and "readBlocks" in saved_reading
+                and any(saved_reading["readBlocks"].values()),
+                "Table-row confirmations must persist in reading-state schema v3")
+        beacon = page.evaluate("""() => {
+          const sent = [];
+          Object.defineProperty(navigator, 'sendBeacon', { configurable: true,
+            value: (url, body) => { sent.push({ url, size: body.size }); return true; } });
+          window.dispatchEvent(new Event('pagehide'));
+          return sent;
+        }""")
+        require(any(item["url"] == "/api/reading-progress" and item["size"] > 0 for item in beacon),
+                "Page exit must flush a final reading-progress recovery beacon")
         page.wait_for_function("document.querySelectorAll('#doc-content [data-translation-target]').length === document.querySelectorAll('.translation-trigger').length")
         require(page.locator(".translation-trigger").count() == page.locator("#doc-content [data-translation-target]").count(), "Every translatable block must have a persistent per-block translation action")
         image = page.locator("#doc-content img[data-image-zoom='true']").first
@@ -547,7 +567,25 @@ def run() -> None:
         require(saved["format"] == "designdocs-reviews" and len(saved["patches"]) == current_patch_count,
                 "Save to project must persist the complete current review state")
         require("anchorId" not in saved["patches"][0]["target"], "Saved review state must omit generated anchors")
-        print("PASS: compact clipboard export, visible save status, and atomic project-save API")
+        first_review = page.locator(".review-card").first
+        first_review.locator(".review-reply textarea").fill("Autosave regression message")
+        first_review.locator(".review-reply button[type=submit]").click()
+        page.wait_for_function("document.querySelector('#draft-status')?.textContent.includes('Auto-saved to project')",
+                               timeout=5000)
+        require(any(any(message.get("text") == "Autosave regression message"
+                        for patch in request["patches"] for message in patch.get("discussion", []))
+                    for request in save_requests),
+                "Review discussion edits must auto-save to the project without the manual button")
+        review_beacons = page.evaluate("""() => {
+          const sent = [];
+          Object.defineProperty(navigator, 'sendBeacon', { configurable: true,
+            value: (url, body) => { sent.push({ url, size: body.size }); return true; } });
+          window.dispatchEvent(new Event('pagehide'));
+          return sent;
+        }""")
+        require(any(item["url"] == "/api/reviews" and item["size"] > 0 for item in review_beacons),
+                "Page exit must flush a final review recovery beacon")
+        print("PASS: review auto-save, exit recovery beacon, and atomic project-save API")
 
         navigation_page = context.new_page()
         navigation_page.on("pageerror", lambda error: page_errors.append(str(error)))
