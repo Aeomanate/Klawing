@@ -261,8 +261,7 @@
         }
         if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
         state.readChapters = [...readSet];
-        saveState();
-        applyMarkers();
+        if (!applyMarkers()) saveState();
       });
     }
     const input = label.querySelector('input');
@@ -308,8 +307,7 @@
           readSet.delete(chapter.title);
           if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
           state.readChapters = [...readSet];
-          saveState();
-          applyMarkers();
+          if (!applyMarkers()) saveState();
         });
       }
       const input = label.querySelector('input');
@@ -383,6 +381,7 @@
       statusNode.textContent = 'Reading progress · ' + paragraphsRead + '/' + paragraphsTotal +
         ' paragraphs · ' + chaptersRead + '/' + chapters.length + ' chapters read';
     }
+    return stateChanged;
   }
 
   applyMarkers();
