@@ -105,8 +105,8 @@ def _run_reading_fixture(
             "checked": page.locator(".chapter-read-control input").is_checked(),
             "heading_edited": page.locator("#chapter-heading .revision-marker--e").count() == 1,
             "heading_new": page.locator("#chapter-heading .revision-marker--n").count() == 1,
-            "paragraph_edited": page.locator("#doc-content p .revision-marker--e").count(),
-            "paragraph_new": page.locator("#doc-content p .revision-marker--n").count(),
+            "paragraph_edited": page.locator("#doc-content .reviewable-wrap:has(p) > .revision-marker--e").count(),
+            "paragraph_new": page.locator("#doc-content .reviewable-wrap:has(p) > .revision-marker--n").count(),
             "table_edited": page.locator("#doc-content tr .revision-marker--e").count(),
             "table_new": page.locator("#doc-content tr .revision-marker--n").count(),
             "saves": saves,
@@ -279,5 +279,5 @@ def test_readme_round_duration_matches_gdd_and_does_not_offer_an_early_end_butto
     assert "`RoundDurationSeconds`" in gdd and "`TurnDurationSeconds`" in gdd
     assert "60" in gdd and "30" in gdd
     assert "60-second rounds" in readme
-    assert "30-second turns" in readme
-    assert "End the round with the button" not in readme
+    assert "two 30-second player turns" in readme
+    assert "End the round early" not in readme and "End the round with the button" not in readme
