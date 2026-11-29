@@ -116,6 +116,9 @@ def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
     assert "Очистительные выстрелы регулируются отдельно" in tdd
     assert "территориальная краска остаётся на месте" in gdd.lower()
     assert "территориальные капли остаются в мировых координатах" in gdd.lower()
+    blend_mode_row = next(line for line in gdd.splitlines() if "`PaintBlendMode`" in line)
+    assert "| Клиент | Старт |" in blend_mode_row
+    assert "отдельном клиентским материалом" not in tdd
 
 
 def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
