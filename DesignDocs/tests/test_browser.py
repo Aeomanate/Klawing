@@ -881,7 +881,7 @@ def run() -> None:
             else:
                 route.continue_()
         failure_page.route("**/*", mock_failure_request)
-        failure_page.add_init_script("localStorage.clear()")
+        failure_page.add_init_script("try { localStorage.clear(); } catch (error) { /* set_content may use an opaque origin */ }")
         failure_fixture = (
             "<div class='reviewable-wrap table-reviewable-wrap'><table class='doc-table' data-anchor-id='failing-table' "
             "data-translation-target='true' data-table-kind='generic'><tbody><tr><td>Параметр</td><td>Значение</td></tr></tbody></table></div>"
