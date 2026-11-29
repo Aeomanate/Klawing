@@ -136,7 +136,7 @@ def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
         shape for shape in scene["shapes"]
         if shape.get("type") == "circle" and shape.get("fill") == "teal" and shape.get("y") == 385
     ]
-    assert "territorial paint stays fixed" in scene["description"].lower()
+    assert "territory paint remains fixed in world space" in scene["description"].lower()
     assert sorted(shape["x"] for shape in platforms) == [145, 865]
     assert sorted(shape["x"] for shape in territory_marks) == [255, 945]
     assert '<circle cx="255" cy="385"' in svg
