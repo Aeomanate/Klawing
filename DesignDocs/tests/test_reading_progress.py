@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -10,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 READING_SCRIPT = ROOT / "editor" / "assets" / "js" / "reading-progress.js"
 GDD_SOURCE = ROOT / "data" / "source" / "GDD.md"
 TDD_SOURCE = ROOT / "data" / "source" / "TDD.md"
+ROOT_README = ROOT.parent / "README.md"
 PAINT_DIAGRAM_SOURCE = ROOT / "data" / "res" / "diagrams" / "gdd" / "platform-movement-does-not-move-territory-drops.json"
 PAINT_DIAGRAM_SVG = ROOT / "data" / "res" / "media" / "gdd" / "platform-movement-does-not-move-territory-drops.svg"
 CROWN_SCENE = ROOT / "data" / "res" / "diagrams" / "gdd" / "crown-appears-above-configured-canvas-share.json"
@@ -19,7 +21,7 @@ ACCUMULATION_SVG = ROOT / "data" / "res" / "media" / "gdd" / "paint-accumulation
 
 
 def _hash(text: str) -> str:
-    normalized = re.sub(r"[^A-Za-z0-9]+", " ", text.lower()).strip()
+    normalized = unicodedata.normalize("NFC", re.sub(r"\\s+", " ", text).strip())
     value = 2166136261
     for char in normalized:
         value ^= ord(char)
@@ -32,15 +34,20 @@ def _run_reading_fixture(
     baseline_paragraphs: list[str],
     current_chapter: str = "Chapter A",
     baseline_chapter: str = "Chapter A",
-) -> tuple[bool, bool, bool, list[dict]]:
+    current_table_rows: list[str] | None = None,
+    baseline_table_rows: list[str] | None = None,
+) -> dict:
+    current_table_rows = current_table_rows or []
+    baseline_table_rows = baseline_table_rows or []
     baseline = [{"kind": "heading", "hash": _hash(baseline_chapter)}]
     baseline.extend({"kind": "paragraph", "hash": _hash(text)} for text in baseline_paragraphs)
+    baseline.extend({"kind": "table-row", "hash": _hash(text)} for text in baseline_table_rows)
     state = {
         "format": "designdocs-reading-progress",
         "schemaVersion": 1,
         "projectId": "reading-progress-test",
         "documentId": "gdd",
-        "documentVersion": "0.89",
+        "documentVersion": "0.90",
         "knownChapters": [baseline_chapter],
         "readChapters": [baseline_chapter],
         "baselineBlocks": {baseline_chapter: baseline},
@@ -53,9 +60,16 @@ def _run_reading_fixture(
         blocks.append(
             f'<div class="reviewable-wrap"><p data-anchor-id="paragraph-{index}">{paragraph}</p></div>'
         )
+    if current_table_rows:
+        rows = []
+        for index, row in enumerate(current_table_rows):
+            rows.append(
+                f'<tr data-anchor-id="table-row-{index}"><td>{row}</td></tr>'
+            )
+        blocks.append('<table><tbody>' + "".join(rows) + '</tbody></table>')
     html = (
         '<!doctype html><html><head><base href="http://designdocs.test/"></head>'
-        '<body data-document-id="gdd" data-document-version="0.89" data-project-id="reading-progress-test">'
+        '<body data-document-id="gdd" data-document-version="0.90" data-project-id="reading-progress-test">'
         '<div id="doc-content">' + "".join(blocks) + '</div>'
         '<script id="reading-seed" type="application/json">'
         + json.dumps(state)
@@ -82,33 +96,124 @@ def _run_reading_fixture(
         page.goto("http://designdocs.test/fixture", wait_until="domcontentloaded")
         page.add_script_tag(path=str(READING_SCRIPT))
         page.wait_for_function(
-            "document.querySelector('#reading-status')?.textContent.includes('Reading progress saved')"
+            "(() => { const s = document.querySelector('#reading-status')?.textContent || ''; "
+            "return s.includes('Reading progress saved') || s.startsWith('Reading progress ·'); })()"
         )
-        checked = page.locator(".chapter-read-control input").is_checked()
-        heading_marked_edited = page.locator("#chapter-heading .revision-marker--e").count() == 1
-        heading_marked_new = page.locator("#chapter-heading .revision-marker--n").count() == 1
+        result = {
+            "checked": page.locator(".chapter-read-control input").is_checked(),
+            "heading_edited": page.locator("#chapter-heading .revision-marker--e").count() == 1,
+            "heading_new": page.locator("#chapter-heading .revision-marker--n").count() == 1,
+            "paragraph_edited": page.locator("#doc-content p .revision-marker--e").count(),
+            "paragraph_new": page.locator("#doc-content p .revision-marker--n").count(),
+            "table_edited": page.locator("#doc-content tr .revision-marker--e").count(),
+            "table_new": page.locator("#doc-content tr .revision-marker--n").count(),
+            "saves": saves,
+        }
         browser.close()
-    return checked, heading_marked_edited, heading_marked_new, saves
+    return result
 
 
-def test_deleting_a_paragraph_unchecks_the_read_chapter_and_marks_its_heading():
-    checked, heading_marked_edited, _, saves = _run_reading_fixture(
+def test_deleting_only_a_paragraph_does_not_uncheck_the_read_chapter():
+    result = _run_reading_fixture(
         current_paragraphs=["Keep this paragraph."],
         baseline_paragraphs=["Keep this paragraph.", "Deleted paragraph."],
     )
-    assert not checked
-    assert heading_marked_edited
-    assert saves and saves[-1]["readChapters"] == []
+    assert result["checked"]
+    assert not result["heading_edited"]
+    assert result["paragraph_edited"] == 0
+    assert result["saves"] == []
 
 
-def test_reordering_unchanged_paragraphs_unchecks_the_read_chapter():
-    checked, heading_marked_edited, _, saves = _run_reading_fixture(
+def test_reordering_unchanged_paragraphs_does_not_uncheck_the_read_chapter():
+    result = _run_reading_fixture(
         current_paragraphs=["Second paragraph.", "First paragraph."],
         baseline_paragraphs=["First paragraph.", "Second paragraph."],
     )
-    assert not checked
-    assert heading_marked_edited
-    assert saves and saves[-1]["readChapters"] == []
+    assert result["checked"]
+    assert not result["heading_edited"]
+    assert result["paragraph_edited"] == 0
+    assert result["saves"] == []
+
+
+def test_deleting_only_a_table_row_does_not_uncheck_the_read_chapter():
+    result = _run_reading_fixture(
+        current_paragraphs=["Unchanged paragraph."],
+        baseline_paragraphs=["Unchanged paragraph."],
+        current_table_rows=["Keep row"],
+        baseline_table_rows=["Keep row", "Deleted row"],
+    )
+    assert result["checked"]
+    assert result["table_edited"] == 0
+    assert result["saves"] == []
+
+
+def test_adding_a_paragraph_unchecks_the_read_chapter_and_marks_new_content():
+    result = _run_reading_fixture(
+        current_paragraphs=["Keep this paragraph.", "New paragraph."],
+        baseline_paragraphs=["Keep this paragraph."],
+    )
+    assert not result["checked"]
+    assert result["paragraph_new"] == 1
+    assert result["saves"] and result["saves"][-1]["readChapters"] == []
+
+
+def test_editing_paragraph_text_unchecks_the_read_chapter_and_marks_edited_content():
+    result = _run_reading_fixture(
+        current_paragraphs=["The edited paragraph."],
+        baseline_paragraphs=["The original paragraph."],
+    )
+    assert not result["checked"]
+    assert result["paragraph_edited"] == 1
+    assert result["saves"] and result["saves"][-1]["readChapters"] == []
+
+
+def test_punctuation_and_case_changes_count_as_content_changes():
+    result = _run_reading_fixture(
+        current_paragraphs=["A sentence!"],
+        baseline_paragraphs=["a sentence."],
+    )
+    assert not result["checked"]
+    assert result["paragraph_edited"] == 1
+
+
+def test_changes_after_1200_characters_are_detected():
+    original = "a" * 1300
+    changed = original[:-1] + "b"
+    result = _run_reading_fixture(
+        current_paragraphs=[changed],
+        baseline_paragraphs=[original],
+    )
+    assert not result["checked"]
+    assert result["paragraph_edited"] == 1
+
+
+def test_renaming_a_chapter_with_identical_content_preserves_its_read_state():
+    result = _run_reading_fixture(
+        current_paragraphs=["Second paragraph.", "First paragraph."],
+        baseline_paragraphs=["First paragraph.", "Second paragraph."],
+        current_chapter="Chapter B",
+        baseline_chapter="Chapter A",
+    )
+    assert result["checked"]
+    assert not result["heading_new"]
+    assert not result["heading_edited"]
+    assert result["saves"]
+    saved = result["saves"][-1]
+    assert saved["readChapters"] == ["Chapter B"]
+    assert "Chapter B" in saved["baselineBlocks"]
+    assert "Chapter A" not in saved["baselineBlocks"]
+
+
+def test_chapter_rename_with_changed_content_invalidates_the_read_state():
+    result = _run_reading_fixture(
+        current_paragraphs=["Changed paragraph."],
+        baseline_paragraphs=["Original paragraph."],
+        current_chapter="Chapter B",
+        baseline_chapter="Chapter A",
+    )
+    assert not result["checked"]
+    assert result["heading_new"]
+    assert result["saves"] and result["saves"][-1]["readChapters"] == []
 
 
 def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
@@ -146,18 +251,6 @@ def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
     assert '<rect x="865" y="190"' in svg
 
 
-def test_renaming_a_chapter_removes_its_stale_read_checkbox_state():
-    checked, _, heading_marked_new, saves = _run_reading_fixture(
-        current_paragraphs=["Current paragraph."],
-        baseline_paragraphs=["Current paragraph."],
-        current_chapter="Chapter B",
-        baseline_chapter="Chapter A",
-    )
-    assert not checked
-    assert heading_marked_new
-    assert saves and saves[-1]["readChapters"] == []
-
-
 def test_crown_diagram_uses_the_strict_threshold_condition():
     scene = json.loads(CROWN_SCENE.read_text(encoding="utf-8"))
     svg = CROWN_SVG.read_text(encoding="utf-8")
@@ -175,3 +268,13 @@ def test_accumulation_diagram_description_matches_its_layer_examples():
     svg = ACCUMULATION_SVG.read_text(encoding="utf-8")
     assert "without removing earlier paint" in scene["description"]
     assert "without removing earlier paint" in svg
+
+
+def test_readme_round_duration_matches_gdd_and_does_not_offer_an_early_end_button():
+    gdd = GDD_SOURCE.read_text(encoding="utf-8")
+    readme = ROOT_README.read_text(encoding="utf-8")
+    assert "`RoundDurationSeconds`" in gdd and "`TurnDurationSeconds`" in gdd
+    assert "60" in gdd and "30" in gdd
+    assert "60-second rounds" in readme
+    assert "30-second turns" in readme
+    assert "End the round with the button" not in readme
