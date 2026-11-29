@@ -1,6 +1,7 @@
+# Release history
+
 - [2.47.89](2.47.89.md)
 - [2.46.88](2.46.88.md)
-# Release history
 
 - [2.45.88](2.45.88.md) — отделение Aeo DesignFlow и локальная конфигурация TranslateGemma
 
