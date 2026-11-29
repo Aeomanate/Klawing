@@ -44,7 +44,7 @@ Implementation details and regression cases belong with the reading-progress edi
 
 ## One-shot CI release archive
 
-GitHub Actions validates every pull request update. It creates and uploads a release ZIP only when `.ci/BUILD_RELEASE_ARCHIVE` exists in the exact triggering commit.
+GitHub Actions does not run for ordinary pull request updates. It runs the full validation suite only when `.ci/BUILD_RELEASE_ARCHIVE` is added to a pushed commit (or when manually dispatched). It creates and uploads a release ZIP only when the marker exists in the exact triggering commit.
 
 From a clean worktree on a non-main branch, run:
 
