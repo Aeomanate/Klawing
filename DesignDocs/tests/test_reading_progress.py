@@ -51,6 +51,7 @@ def _run_reading_fixture(
     initially_read: bool = True,
     interaction: tuple[str, int] | None = None,
     schema_version: int = 2,
+    baseline_exists: bool = True,
 ) -> dict:
     current_table_rows = current_table_rows or []
     baseline_table_rows = baseline_table_rows or []
@@ -63,14 +64,15 @@ def _run_reading_fixture(
         "projectId": "reading-progress-test",
         "documentId": "gdd",
         "documentVersion": "0.90",
-        "knownChapters": [baseline_chapter],
-        "readChapters": [baseline_chapter] if initially_read else [],
-        "baselineBlocks": {baseline_chapter: baseline},
-        "baselineRevisions": {baseline_chapter: "0.88"},
+        "knownChapters": [baseline_chapter] if baseline_exists else [],
+        "readChapters": [baseline_chapter] if initially_read and baseline_exists else [],
+        "baselineBlocks": {baseline_chapter: baseline} if baseline_exists else {},
+        "baselineRevisions": {baseline_chapter: "0.88"} if baseline_exists else {},
     }
     if schema_version == 2:
         state["readParagraphs"] = (
-            {baseline_chapter: _paragraph_keys(baseline_paragraphs)} if initially_read else {}
+            {baseline_chapter: _paragraph_keys(baseline_paragraphs)}
+            if initially_read and baseline_exists else {}
         )
     blocks = [
         f'<div class="reviewable-wrap" id="chapter-heading"><h1 data-anchor-id="chapter-a">{current_chapter}</h1></div>'
@@ -319,6 +321,18 @@ def test_chapter_checkbox_marks_every_paragraph_read():
     )
     assert result["checked"]
     assert result["paragraph_checked"] == [True, True, True]
+
+def test_new_chapter_can_be_read_progressively_from_its_first_paragraph():
+    result = _run_reading_fixture(
+        current_paragraphs=["First.", "Second."],
+        baseline_paragraphs=[],
+        initially_read=False,
+        baseline_exists=False,
+        interaction=("check", 2),
+    )
+    assert result["paragraph_checked"] == [True, True]
+    assert result["checked"]
+
 
 
 
