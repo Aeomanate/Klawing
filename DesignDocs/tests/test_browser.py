@@ -361,12 +361,15 @@ def run() -> None:
           if (!image || !caption) return null;
           const imageStyle = getComputedStyle(image);
           const captionStyle = getComputedStyle(caption);
-          return { imageMarginBottom: imageStyle.marginBottom, captionMarginTop: captionStyle.marginTop,
+          return { imageMarginBottom: parseFloat(imageStyle.marginBottom), captionMarginTop: captionStyle.marginTop,
+                   captionMarginBottom: parseFloat(captionStyle.marginBottom),
                    captionFontSize: parseFloat(captionStyle.fontSize), bodyFontSize: parseFloat(getComputedStyle(document.body).fontSize),
                    captionColor: captionStyle.color };
         }""")
-        require(figure_layout is not None and figure_layout["captionMarginTop"] == "0px"
-                and figure_layout["captionFontSize"] < figure_layout["bodyFontSize"],
+        require(figure_layout is not None and figure_layout["imageMarginBottom"] <= 2
+                and figure_layout["captionMarginTop"] == "0px"
+                and figure_layout["captionFontSize"] < figure_layout["bodyFontSize"]
+                and figure_layout["captionMarginBottom"] >= figure_layout["bodyFontSize"] * 1.2,
                 f"Figure captions must stay close to their image and remain visually secondary: {figure_layout}")
         desktop_table_metrics = parameter_table.evaluate("""table => {
             const wrapper = table.closest(".table-scroll");
