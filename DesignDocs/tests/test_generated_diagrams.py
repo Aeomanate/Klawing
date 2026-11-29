@@ -91,6 +91,14 @@ def test_canvas_pixel_diagram_explains_unowned_state_and_locking():
     assert "After repeated A steps" in labels
     assert "A reaches 100% first -> owner A; B is blocked" in labels
     assert "repeated steps can make the first colour reach 100%" in scene["description"]
+    rects = [shape for shape in scene["shapes"] if shape["type"] == "rect"]
+    def bar_width(x, y, fill):
+        return next(shape["w"] for shape in rects
+                    if shape["x"] == x and shape["y"] == y and shape["fill"] == fill)
+    assert bar_width(95, 220, "teal") / 240 == 0.35
+    assert bar_width(95, 295, "pink") / 240 == 0.40
+    assert bar_width(865, 220, "teal") / 240 == 0.40
+    assert bar_width(865, 295, "pink") / 240 == 0.35
     svg = (ROOT / scene["output"]).read_text(encoding="utf-8")
     assert svg.count("Unowned for score") == 2
     assert "After repeated A steps" in svg
