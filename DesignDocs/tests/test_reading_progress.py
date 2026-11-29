@@ -23,9 +23,13 @@ def _hash(text: str) -> str:
     return f"{value:08x}"
 
 
-def _run_reading_fixture(current_paragraphs: list[str], baseline_paragraphs: list[str]) -> tuple[bool, bool, list[dict]]:
-    chapter = "Chapter A"
-    baseline = [{"kind": "heading", "hash": _hash(chapter)}]
+def _run_reading_fixture(
+    current_paragraphs: list[str],
+    baseline_paragraphs: list[str],
+    current_chapter: str = "Chapter A",
+    baseline_chapter: str = "Chapter A",
+) -> tuple[bool, bool, bool, list[dict]]:
+    baseline = [{"kind": "heading", "hash": _hash(baseline_chapter)}]
     baseline.extend({"kind": "paragraph", "hash": _hash(text)} for text in baseline_paragraphs)
     state = {
         "format": "designdocs-reading-progress",
@@ -33,13 +37,13 @@ def _run_reading_fixture(current_paragraphs: list[str], baseline_paragraphs: lis
         "projectId": "reading-progress-test",
         "documentId": "gdd",
         "documentVersion": "0.89",
-        "knownChapters": [chapter],
-        "readChapters": [chapter],
-        "baselineBlocks": {chapter: baseline},
-        "baselineRevisions": {chapter: "0.88"},
+        "knownChapters": [baseline_chapter],
+        "readChapters": [baseline_chapter],
+        "baselineBlocks": {baseline_chapter: baseline},
+        "baselineRevisions": {baseline_chapter: "0.88"},
     }
     blocks = [
-        '<div class="reviewable-wrap" id="chapter-heading"><h1 data-anchor-id="chapter-a">Chapter A</h1></div>'
+        '<div class="reviewable-wrap" id="chapter-heading"><h1 data-anchor-id="chapter-a">{current_chapter}</h1></div>'
     ]
     for index, paragraph in enumerate(current_paragraphs):
         blocks.append(
@@ -78,12 +82,13 @@ def _run_reading_fixture(current_paragraphs: list[str], baseline_paragraphs: lis
         )
         checked = page.locator(".chapter-read-control input").is_checked()
         heading_marked_edited = page.locator("#chapter-heading .revision-marker--e").count() == 1
+        heading_marked_new = page.locator("#chapter-heading .revision-marker--n").count() == 1
         browser.close()
-    return checked, heading_marked_edited, saves
+    return checked, heading_marked_edited, heading_marked_new, saves
 
 
 def test_deleting_a_paragraph_unchecks_the_read_chapter_and_marks_its_heading():
-    checked, heading_marked_edited, saves = _run_reading_fixture(
+    checked, heading_marked_edited, _, saves = _run_reading_fixture(
         current_paragraphs=["Keep this paragraph."],
         baseline_paragraphs=["Keep this paragraph.", "Deleted paragraph."],
     )
@@ -93,7 +98,7 @@ def test_deleting_a_paragraph_unchecks_the_read_chapter_and_marks_its_heading():
 
 
 def test_reordering_unchanged_paragraphs_unchecks_the_read_chapter():
-    checked, heading_marked_edited, saves = _run_reading_fixture(
+    checked, heading_marked_edited, _, saves = _run_reading_fixture(
         current_paragraphs=["Second paragraph.", "First paragraph."],
         baseline_paragraphs=["First paragraph.", "Second paragraph."],
     )
@@ -131,3 +136,15 @@ def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
     assert '<circle cx="945" cy="385"' in svg
     assert '<rect x="145" y="190"' in svg
     assert '<rect x="865" y="190"' in svg
+
+
+def test_renaming_a_chapter_removes_its_stale_read_checkbox_state():
+    checked, _, heading_marked_new, saves = _run_reading_fixture(
+        current_paragraphs=["Current paragraph."],
+        baseline_paragraphs=["Current paragraph."],
+        current_chapter="Chapter B",
+        baseline_chapter="Chapter A",
+    )
+    assert not checked
+    assert heading_marked_new
+    assert saves and saves[-1]["readChapters"] == []
