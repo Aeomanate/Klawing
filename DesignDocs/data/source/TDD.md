@@ -2147,64 +2147,64 @@ UDP и BLE требуют собственных гарантий порядка
 
 ## Источники по стеку и диагностике
 
-[S1](https://clang.llvm.org/extra/clang-tidy/) Clang-Tidy.
+[S1] Clang-Tidy. https://clang.llvm.org/extra/clang-tidy/
 
-[S2](https://clang.llvm.org/docs/ClangStaticAnalyzer.html) Clang Static Analyzer.
+[S2] Clang Static Analyzer. https://clang.llvm.org/docs/ClangStaticAnalyzer.html
 
-[S3](https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers?view=msvc-170) Microsoft C++ Core Guidelines checkers.
+[S3] Microsoft C++ Core Guidelines checkers. `https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers?view=msvc-170`
 
-[S4](https://learn.microsoft.com/en-us/cpp/sanitizers/asan) Microsoft AddressSanitizer.
+[S4] Microsoft AddressSanitizer. https://learn.microsoft.com/en-us/cpp/sanitizers/asan
 
-[S5](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html) Clang UndefinedBehaviorSanitizer.
+[S5] Clang UndefinedBehaviorSanitizer. https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html
 
-[S6](https://clang.llvm.org/docs/ThreadSanitizer.html) Clang ThreadSanitizer.
+[S6] Clang ThreadSanitizer. https://clang.llvm.org/docs/ThreadSanitizer.html
 
-[S7](https://valgrind.org/info/tools.html) Valgrind Tool Suite.
+[S7] Valgrind Tool Suite. https://valgrind.org/info/tools.html
 
-[S8](https://github.com/wolfpld/tracy) Tracy Profiler.
+[S8] Tracy Profiler. https://github.com/wolfpld/tracy
 
-[S9](https://man7.org/linux/man-pages/man1/perf-record.1.html) perf record — руководство проекта.
+[S9] perf record — руководство проекта. https://man7.org/linux/man-pages/man1/perf-record.1.html
 
-[S10](https://github.com/KDE/heaptrack) KDE heaptrack.
+[S10] KDE heaptrack. https://github.com/KDE/heaptrack
 
-[S11](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html) Intel VTune Profiler.
+[S11] Intel VTune Profiler. https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html
 
-[S12](https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage?view=visualstudio) Visual Studio CPU Usage.
+[S12] Visual Studio CPU Usage. `https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage?view=visualstudio`
 
-[S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio) Visual Studio выбор инструментов производительности.
+[S13] Visual Studio выбор инструментов производительности. `https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio`
 
-[S14](https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio) Visual Studio обзор профилирования.
+[S14] Visual Studio обзор профилирования. `https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio`
 
-[S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio) Clang-Tidy в Visual Studio.
+[S15] Clang-Tidy в Visual Studio. `https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio`
 
-[S16](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder) Windows Performance Recorder.
+[S16] Windows Performance Recorder. https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder
 
-[S17](https://github.com/baldurk/renderdoc) RenderDoc и поддержка API.
+[S17] RenderDoc и поддержка API. https://github.com/baldurk/renderdoc
 
-[S18](https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio) Visual Studio GPU Usage.
+[S18] Visual Studio GPU Usage. `https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio`
 
-[S19](https://github.com/SFML/imgui-sfml)(https://github.com/SFML/imgui-sfml) ImGui-SFML.
+[S19] ImGui-SFML. https://github.com/SFML/imgui-sfml
 
-[S20](https://github.com/SpartanJ/efsw)(https://github.com/SpartanJ/efsw) efsw.
+[S20] efsw. https://github.com/SpartanJ/efsw
 
-[S21](https://github.com/Cyan4973/xxHash)(https://github.com/Cyan4973/xxHash) xxHash.
+[S21] xxHash. https://github.com/Cyan4973/xxHash
 
-[S22](https://github.com/meta/zstd)(https://github.com/meta/zstd) zstd.
+[S22] zstd. https://github.com/meta/zstd
 
-[S23](https://github.com/munich-data-engineering/reflect-cpp) reflect-cpp и поддерживаемые форматы.
+[S23] reflect-cpp и поддерживаемые форматы. https://github.com/munich-data-engineering/reflect-cpp
 
-[S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html) Boost.Asio Windows stream handles.
+[S24] Boost.Asio Windows stream handles. https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html
 
-[S25](https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1WindowBase.html) SFML 3.1 WindowBase.
+[S25] SFML 3.1 WindowBase. https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1WindowBase.html
 
-[S26](https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1RenderWindow.html) SFML 3.1 RenderWindow.
+[S26] SFML 3.1 RenderWindow. https://www.sfml-dev.org/documentation/3.1.0/classsf_1_1RenderWindow.html
 
-[S27](https://docs.vulkan.org/guide/latest/ide.html) Vulkan Guide: IDE.
+[S27] Vulkan Guide: IDE. https://docs.vulkan.org/guide/latest/ide.html
 
-[S28](https://cmake.org/cmake/help/latest/module/FindVulkan.html) CMake FindVulkan.
+[S28] CMake FindVulkan. https://cmake.org/cmake/help/latest/module/FindVulkan.html
 
-[S29](https://doi.org/10.1145/2994258.2994272) Macklin, Müller, Chentanez. XPBD: Position-Based Simulation of Compliant Constrained Dynamics. MIG 2016.
+[S29] Macklin, Müller, Chentanez. XPBD: Position-Based Simulation of Compliant Constrained Dynamics. MIG 2016. https://doi.org/10.1145/2994258.2994272
 
-[S30](https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html) Adobe. Blending mode descriptions in Photoshop.
+[S30] Adobe. Blending mode descriptions in Photoshop. https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html
 
-[S31](https://www.w3.org/TR/compositing-1/) W3C. Compositing and Blending Level 1.
+[S31] W3C. Compositing and Blending Level 1. https://www.w3.org/TR/compositing-1/

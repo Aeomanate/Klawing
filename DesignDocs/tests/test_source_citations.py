@@ -12,7 +12,7 @@ def test_every_in_text_source_reference_links_to_its_source_entry():
     body, source_section = source.split("# Официальные материалы для реализации", 1)
     entries = {
         match.group(1): match.group(2).replace(r"\_", "_")
-        for match in re.finditer(r"^\[(S\d+)\]\s+.*?\s+(https?://\S+)$", source_section, re.MULTILINE)
+        for match in re.finditer(r"^\[(S\d+)\]\s+.*?\s+`?(https?://[^`\s]+)`?$", source_section, re.MULTILINE)
     }
     citations = re.findall(r"\[(S\d+)\]\((https?://[^)]+)\)", body)
     plain = re.findall(r"\[(S\d+)\](?!\()", body)
