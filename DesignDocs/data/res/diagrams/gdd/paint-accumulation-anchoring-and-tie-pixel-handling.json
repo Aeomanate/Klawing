@@ -1,6 +1,6 @@
 {
-  "title": "Как незакреплённый пиксель перекрашивается и закрепляется",
-  "description": "Две независимые карты непрозрачности. Шаг кисти очищает чужой цвет и увеличивает свой; первое достижение 100 процентов закрепляет пиксель. Сумма непрозрачностей не определяет владельца.",
+  "title": "How an unowned pixel is repainted and locked",
+  "description": "Two independent opacity maps. A brush step removes opposing colour and increases the player's own colour; the first opacity to reach 100 percent locks the pixel. Opacity sums do not determine ownership.",
   "width": 1200,
   "height": 590,
   "output": "data/res/media/gdd/paint-accumulation-anchoring-and-tie-pixel-handling.svg",
@@ -20,7 +20,7 @@
       "type": "text",
       "x": 600,
       "y": 76,
-      "text": "Перекраска одного игрового пикселя",
+      "text": "Repainting one game pixel",
       "size": 30,
       "fill": "ink",
       "weight": 700
@@ -40,7 +40,7 @@
       "type": "text",
       "x": 215,
       "y": 155,
-      "text": "До шага",
+      "text": "Before",
       "size": 22,
       "fill": "ink"
     },
@@ -48,7 +48,7 @@
       "type": "text",
       "x": 95,
       "y": 205,
-      "text": "Цвет A · 35%",
+      "text": "Colour A - 35%",
       "anchor": "start",
       "size": 17,
       "fill": "teal"
@@ -79,7 +79,7 @@
       "type": "text",
       "x": 95,
       "y": 280,
-      "text": "Цвет B · 40%",
+      "text": "Colour B - 40%",
       "anchor": "start",
       "size": 17,
       "fill": "pink"
@@ -110,7 +110,7 @@
       "type": "text",
       "x": 215,
       "y": 365,
-      "text": "Ещё нейтральный",
+      "text": "Still neutral",
       "size": 17,
       "fill": "muted"
     },
@@ -138,7 +138,7 @@
       "type": "text",
       "x": 600,
       "y": 155,
-      "text": "Шаг кисти A · q = 0.10",
+      "text": "Brush step A - q = 0.10",
       "size": 20,
       "fill": "ink"
     },
@@ -146,7 +146,7 @@
       "type": "text",
       "x": 600,
       "y": 202,
-      "text": "0.05 очищает цвет B",
+      "text": "0.05 removes colour B",
       "size": 18,
       "fill": "pink"
     },
@@ -154,7 +154,7 @@
       "type": "text",
       "x": 600,
       "y": 246,
-      "text": "0.05 добавляет цвет A",
+      "text": "0.05 adds colour A",
       "size": 18,
       "fill": "teal"
     },
@@ -175,7 +175,7 @@
       "type": "text",
       "x": 600,
       "y": 366,
-      "text": "Сумма не решает, кто владелец",
+      "text": "Opacity sum does not decide ownership",
       "size": 15,
       "fill": "muted"
     },
@@ -203,7 +203,7 @@
       "type": "text",
       "x": 985,
       "y": 155,
-      "text": "После шага",
+      "text": "After",
       "size": 22,
       "fill": "ink"
     },
@@ -211,7 +211,7 @@
       "type": "text",
       "x": 865,
       "y": 205,
-      "text": "Цвет A · 40%",
+      "text": "Colour A - 40%",
       "anchor": "start",
       "size": 17,
       "fill": "teal"
@@ -242,7 +242,7 @@
       "type": "text",
       "x": 865,
       "y": 280,
-      "text": "Цвет B · 35%",
+      "text": "Colour B - 35%",
       "anchor": "start",
       "size": 17,
       "fill": "pink"
@@ -273,7 +273,7 @@
       "type": "text",
       "x": 985,
       "y": 365,
-      "text": "Пиксель всё ещё нейтрален",
+      "text": "Still neutral",
       "size": 15,
       "fill": "muted"
     },
@@ -292,7 +292,7 @@
       "type": "text",
       "x": 600,
       "y": 462,
-      "text": "Закрепление",
+      "text": "Locking",
       "size": 20,
       "fill": "ink"
     },
@@ -300,7 +300,7 @@
       "type": "text",
       "x": 600,
       "y": 495,
-      "text": "A достигает 100% первым → владелец A; дальнейший рост B запрещён",
+      "text": "A reaches 100% first -> owner A; B cannot grow",
       "size": 17,
       "fill": "green"
     }
