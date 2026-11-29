@@ -72,6 +72,30 @@ class ReadingProgressTests(unittest.TestCase):
         result = clean_state(payload, "test-project", "gdd", "0.89")
         self.assertEqual(result["readBlocks"], {"Chapter A": ["11223344:1"]})
 
+    def test_schema_v2_chapter_confirmation_migrates_table_rows(self):
+        payload = clean_state(self.state, "test-project", "gdd", "0.88")
+        payload["schemaVersion"] = 2
+        payload["readChapters"] = ["Chapter A"]
+        payload["readParagraphs"] = {"Chapter A": ["a1b2c3d4:1", "a1b2c3d4:2"]}
+        payload.pop("readBlocks", None)
+        result = clean_state(payload, "test-project", "gdd", "0.89")
+        self.assertEqual(result["readChapters"], ["Chapter A"])
+        self.assertEqual(result["readBlocks"], {"Chapter A": ["11223344:1"]})
+
+    def test_schema_v3_missing_legacy_row_map_is_migrated(self):
+        payload = clean_state(self.state, "test-project", "gdd", "0.88")
+        payload["readBlocks"] = {}
+        result = clean_state(payload, "test-project", "gdd", "0.89")
+        self.assertEqual(result["readBlocks"], {"Chapter A": ["11223344:1"]})
+        self.assertEqual(result["readChapters"], ["Chapter A"])
+
+    def test_schema_v3_unchecked_row_clears_chapter_confirmation(self):
+        payload = clean_state(self.state, "test-project", "gdd", "0.88")
+        payload["readBlocks"] = {"Chapter A": []}
+        result = clean_state(payload, "test-project", "gdd", "0.89")
+        self.assertEqual(result["readBlocks"], {"Chapter A": []})
+        self.assertEqual(result["readChapters"], [])
+
     def test_invalid_table_row_identity_is_rejected(self):
         payload = clean_state(self.state, "test-project", "gdd", "0.88")
         payload["schemaVersion"] = 3

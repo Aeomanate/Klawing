@@ -32,6 +32,18 @@ def _paragraph_keys(blocks: list[dict]) -> list[str]:
     return keys
 
 
+def _block_keys(blocks: list[dict], kind: str = "table-row") -> list[str]:
+    occurrences: dict[str, int] = {}
+    keys = []
+    for item in blocks:
+        if item.get("kind") != kind:
+            continue
+        digest = item["hash"]
+        occurrences[digest] = occurrences.get(digest, 0) + 1
+        keys.append(f"{digest}:{occurrences[digest]}")
+    return keys
+
+
 def empty_state(project_id: str, document_id: str, document_version: str) -> dict:
     return {
         "format": READING_FORMAT,
@@ -127,7 +139,21 @@ def clean_state(payload: dict, project_id: str, document_id: str, document_versi
                 raise ValueError(f"Duplicate block identities in chapter {chapter!r}.")
             cleaned_blocks[chapter] = list(keys)
     else:
-        cleaned_blocks = {}
+        # A legacy chapter confirmation covered the entire chapter, including table rows.
+        cleaned_blocks = {
+            chapter: _block_keys(cleaned_baselines.get(chapter, []))
+            for chapter in read
+        }
+
+    cleaned_read = list(read)
+    for chapter in list(cleaned_read):
+        expected_rows = set(_block_keys(cleaned_baselines.get(chapter, [])))
+        if chapter not in cleaned_blocks:
+            # Schema-v3 files written during the initial migration may omit row progress.
+            cleaned_blocks[chapter] = sorted(expected_rows)
+        elif not expected_rows.issubset(set(cleaned_blocks[chapter])):
+            # A chapter cannot remain fully read when one of its table rows is unchecked.
+            cleaned_read.remove(chapter)
 
     return {
         "format": READING_FORMAT,
@@ -136,7 +162,7 @@ def clean_state(payload: dict, project_id: str, document_id: str, document_versi
         "documentId": document_id,
         "documentVersion": document_version,
         "knownChapters": list(known),
-        "readChapters": list(read),
+        "readChapters": cleaned_read,
         "readParagraphs": cleaned_paragraphs,
         "readBlocks": cleaned_blocks,
         "baselineBlocks": cleaned_baselines,
