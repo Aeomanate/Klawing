@@ -95,7 +95,7 @@ From the project root, rebuild both documents and create a clean release archive
 
 ## Development rules
 
-These rules apply to the reusable editor in this directory. Host-project content and design decisions belong to the host repository's root `AGENTS.md`; do not copy host-specific rules into the editor.
+These rules apply to the reusable editor in this directory. Host-project content and design decisions belong to `DesignDocs/AGENTS.md`; repository-wide Git and CI workflow belongs to the repository-root `../../AGENTS.md`. Do not copy host-specific rules into the editor.
 
 ### Architecture boundary
 
