@@ -314,7 +314,7 @@ body.review-sidebar-open .document-layout {
 @media print {
   @page { size: A4; margin: 17mm 15mm 18mm; }
   html, body.design-doc { background: #fff !important; color: #111; }
-  .app-toolbar, .review-sidebar, .review-dialog, .app-toast, .review-add-btn, .doc-footer { display: none !important; }
+  .app-toolbar, .review-sidebar, .review-dialog, .app-toast, .review-add-btn, .chapter-read-control, .paragraph-read-control, .doc-footer { display: none !important; }
   .document-layout { width: auto; margin: 0; }
   .doc-content { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
   .reviewable-wrap { display: block; overflow: visible; }
