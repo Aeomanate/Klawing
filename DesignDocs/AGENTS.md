@@ -47,7 +47,7 @@ This file is the mandatory source of Klawing content and document-workflow rules
 ## 5. Links and illustrations
 
 1. Every source citation marked `[S…]` must be clickable and open its exact external source. Source entries must also contain a verifiable URL.
-2. Preserve applicable illustrations. If a rule changes, update the diagram and caption; when a figure describes a future stage, label it explicitly.
+2. Preserve applicable illustrations. If a rule changes, update the diagram and caption; when a figure describes a future stage, label it explicitly. Place each figure immediately after the paragraph that explains it, before parameter tables or unrelated material. Related figures may form a consecutive group under the same paragraph; give each a nearby caption. Do not leave a figure directly under a heading or table.
 3. Every local image must have meaningful `alt` text and a relative path inside `data/res/`.
 4. Image filenames must be descriptive and correspond to the image's wording in the document (caption/alt text). Keep the Markdown image reference and asset filename in sync.
 5. Images render by default. Clicking or keyboard-activating an image opens the enlarged viewer. Ordinary links remain native browser anchors and must not require a custom link handler.
