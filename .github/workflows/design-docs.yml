@@ -3,7 +3,7 @@ name: DesignDocs validation and release archive
 # PR validation is opt-in: add .ci/RUN_DESIGNDOCS_CI for one full run.
 on:
   workflow_dispatch:
-  pull_request:
+  push:
     paths:
       - ".ci/RUN_DESIGNDOCS_CI"
 
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   quality:
-    if: github.event_name == 'workflow_dispatch' || hashFiles('.ci/RUN_DESIGNDOCS_CI') != ''
+    if: github.event_name == 'workflow_dispatch' || contains(toJSON(github.event.commits.*.added), '.ci/RUN_DESIGNDOCS_CI')
     name: Build, validate, test, and optionally package
     runs-on: ubuntu-latest
     timeout-minutes: 30
