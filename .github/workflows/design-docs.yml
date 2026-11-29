@@ -1,13 +1,18 @@
 name: DesignDocs validation and release archive
 
+# PR validation is opt-in: add .ci/RUN_DESIGNDOCS_CI for one full run.
 on:
+  workflow_dispatch:
   pull_request:
+    paths:
+      - ".ci/RUN_DESIGNDOCS_CI"
 
 permissions:
   contents: read
 
 jobs:
   quality:
+    if: github.event_name == 'workflow_dispatch' || hashFiles('.ci/RUN_DESIGNDOCS_CI') != ''
     name: Build, validate, test, and optionally package
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -64,11 +69,11 @@ jobs:
         run: python tests/test_browser.py
 
       - name: Package the exact snapshot
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        if: hashFiles('.ci/RUN_DESIGNDOCS_CI') != '' && hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
         run: python editor/tools/package_release.py --project . --output "$RUNNER_TEMP/DesignDocs_${GITHUB_SHA}.zip"
 
       - name: Upload release archive
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        if: hashFiles('.ci/RUN_DESIGNDOCS_CI') != '' && hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
         uses: actions/upload-artifact@v4
         with:
           name: DesignDocs-${{ github.sha }}

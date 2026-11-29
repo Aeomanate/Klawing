@@ -840,6 +840,9 @@ def run() -> None:
           tableTranslateButton.dataset.translationFor = table.dataset.anchorId;
           tableWrap.append(tableTranslateButton); main.append(tableWrap);
         }""")
+        translation_page.wait_for_function("!document.querySelector('#translation-all').disabled")
+        require(translation_page.locator(".translation-trigger[data-translation-for='translation-preservation-test']").count() == 1,
+                "Dynamically inserted translation targets must receive an individual translate control")
         translation_page.locator("#translation-all").click()
         translation_page.wait_for_function("document.querySelector('#translation-status').textContent.includes('Translation complete:')", timeout=60000)
         require(translation_page.locator(".translation-result-host").count() == 4, "Sequentially translated paragraphs, translated paragraph and translated table should all be rendered")

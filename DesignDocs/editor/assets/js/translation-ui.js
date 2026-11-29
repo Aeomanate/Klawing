@@ -550,6 +550,18 @@
   });
 
   installBlockControls();
+  const contentRoot = document.getElementById('doc-content');
+  if (contentRoot && typeof MutationObserver !== 'undefined') {
+    const targetObserver = new MutationObserver(records => {
+      const addedTargets = records.some(record => [...record.addedNodes].some(node =>
+        node.nodeType === Node.ELEMENT_NODE
+          && (node.matches('[data-translation-target]') || node.querySelector('[data-translation-target]'))));
+      if (!addedTargets) return;
+      installBlockControls();
+      refreshControls();
+    });
+    targetObserver.observe(contentRoot, { childList: true, subtree: true });
+  }
   showPreviousJob();
 
   (async () => {
