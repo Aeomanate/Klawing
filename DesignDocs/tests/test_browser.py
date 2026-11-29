@@ -931,6 +931,12 @@ def run() -> None:
         translation_export_path.unlink(missing_ok=True)
         translation_page.locator("#language-switch").select_option("uk")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('UK ready')")
+        hidden_english_paragraph = translation_page.locator(".translation-result-host[data-translation-for='static-cache-fixture'][data-language='en']")
+        hidden_english_table = translation_page.locator(".translation-result-host[data-translation-for='translation-table-fixture'][data-language='en']")
+        require("Translated EN text" in (hidden_english_paragraph.text_content() or ""),
+                "Switching to UK must hide, not clear, the cached English paragraph")
+        require("Translated EN cell" in (hidden_english_table.text_content() or ""),
+                "Switching to UK must hide, not clear, the cached English table")
         ukrainian_label = translation_page.locator("#translation-all").inner_text()
         require(translation_page.locator("[data-anchor-id='static-cache-fixture']").is_visible(),
                 "A block without a Ukrainian cache entry must fall back to its visible source text")
