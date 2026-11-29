@@ -102,6 +102,7 @@
       input.value = String(entry.value);
       input.setAttribute('aria-label', entry.label + ' (' + entry.key + ')');
       input.title = 'Preview only. The value is not sent to the game server.';
+      entry.input = input;
       input.addEventListener('input', () => {
         const value = Number(input.value);
         output.textContent = format(value, entry.precision) + (entry.unit ? ' ' + entry.unit : '');
@@ -120,10 +121,9 @@
     reset.textContent = 'Reset previews';
     reset.addEventListener('click', () => {
       for (const entry of entries) {
-        const input = list.querySelector('input[aria-label="' + CSS.escape(entry.label + ' (' + entry.key + ')') + '"]');
-        if (!input) continue;
-        input.value = String(entry.initial);
-        input.dispatchEvent(new Event('input', { bubbles: true }));
+        if (!entry.input) continue;
+        entry.input.value = String(entry.initial);
+        entry.input.dispatchEvent(new Event('input', { bubbles: true }));
         delete saved[entry.id];
       }
       try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch { /* optional browser preference */ }

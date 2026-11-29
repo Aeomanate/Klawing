@@ -550,7 +550,7 @@ def _decorate_tables(soup: BeautifulSoup, main: Tag, doc_id: str, state: dict) -
             table['style'] = f'--table-min-width: {min_width_ch}ch'
             table['data-content-widths'] = 'true'
             table['data-column-widths'] = ','.join(f'{width:.3f}' for width in widths)
-        # CamelCase identifiers receive optional line-break opportunities without changing text content.
+        # CamelCase identifiers are visually separated without changing their text content.
         for code in table.find_all('code'):
             identifier = code.get_text()
             if re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', identifier):

@@ -333,6 +333,7 @@
         const transaction = database.transaction('drafts', 'readwrite');
         transaction.objectStore('drafts').delete(storageKey);
         localStorage.removeItem(storageKey);
+        localStorage.removeItem(storageKey + ':emergency');
         if (ui.draftStatus) ui.draftStatus.textContent = 'Outdated browser draft discarded because project review history changed.';
         return null;
       }
