@@ -52,6 +52,7 @@ def _run_reading_fixture(
     interaction: tuple[str, int] | None = None,
     schema_version: int = 2,
     baseline_exists: bool = True,
+    read_current_prefix: int = 0,
 ) -> dict:
     current_table_rows = current_table_rows or []
     baseline_table_rows = baseline_table_rows or []
@@ -72,7 +73,10 @@ def _run_reading_fixture(
     if schema_version == 2:
         state["readParagraphs"] = (
             {baseline_chapter: _paragraph_keys(baseline_paragraphs)}
-            if initially_read and baseline_exists else {}
+            if initially_read and baseline_exists
+            else {baseline_chapter: _paragraph_keys(current_paragraphs[:read_current_prefix])}
+            if read_current_prefix and baseline_exists
+            else {}
         )
     blocks = [
         f'<div class="reviewable-wrap" id="chapter-heading"><h1 data-anchor-id="chapter-a">{current_chapter}</h1></div>'
@@ -254,6 +258,22 @@ def test_chapter_rename_with_changed_content_invalidates_the_read_state():
     assert result["heading_new"]
     # The renamed chapter is not guessed to be the old chapter; its old
     # reading record remains available for an explicit restore if needed.
+
+def test_unique_chapter_rename_preserves_partial_paragraph_progress():
+    result = _run_reading_fixture(
+        current_paragraphs=["Changed first.", "Unchanged second."],
+        baseline_paragraphs=["Original first.", "Unchanged second."],
+        current_chapter="Chapter B",
+        baseline_chapter="Chapter A",
+        initially_read=False,
+        read_current_prefix=1,
+    )
+    assert result["paragraph_checked"] == [True, False]
+    assert not result["checked"]
+    saved = result["saves"][-1]
+    assert "Chapter B" in saved["readParagraphs"]
+    assert "Chapter A" not in saved["readParagraphs"]
+
 
 
 def test_checking_paragraph_n_checks_every_paragraph_from_one_through_n():
