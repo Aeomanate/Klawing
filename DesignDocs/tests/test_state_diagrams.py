@@ -1,8 +1,8 @@
 """Static SVG rendering checks for Mermaid state-diagram sources."""
 from __future__ import annotations
+from pathlib import Path
 import subprocess
 import sys
-from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE_DIR = ROOT / 'data' / 'res' / 'diagrams' / 'state'

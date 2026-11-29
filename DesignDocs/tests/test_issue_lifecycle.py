@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Guard the global issue-ID lifecycle and prevent numeric-only questions."""
 from __future__ import annotations
 
@@ -15,7 +14,7 @@ PLACEHOLDERS = ("не задано", "не выбрано", "подбирает�
 
 
 def issue_ids(source: str) -> set[int]:
-    return {int(value) for value in re.findall(r"^### Проблема #(\d+)\s+·", source, re.M)}
+    return {int(value) for value in re.findall(r"^### Проблема #(\d+)\s+·", source, re.MULTILINE)}
 
 
 def markdown_table_rows(source: str):
@@ -70,15 +69,15 @@ def run() -> None:
 
     # Resolved issues are represented in mechanics and retired history, never as visible cards.
     for name, source in (("GDD", gdd), ("TDD", tdd)):
-        resolved_cards = re.findall(r"^### Проблема #(\d+)\s+·[^\n]*Решено", source, re.M)
+        resolved_cards = re.findall(r"^### Проблема #(\d+)\s+·[^\n]*Решено", source, re.MULTILINE)
         assert not resolved_cards, f"{name} still displays resolved issue cards: {resolved_cards}"
 
     # Every live cross-reference must resolve to a live card in either document.
-    refs = set(int(value) for value in re.findall(r"#(\d+)\b", gdd + "\n" + tdd))
-    refs |= set(int(value) for value in re.findall(r"(?i)вопрос[а-яё]*\s*(?:№\s*)?(\d+)\b", gdd + "\n" + tdd))
+    refs = {int(value) for value in re.findall(r"#(\d+)\b", gdd + "\n" + tdd)}
+    refs |= {int(value) for value in re.findall(r"(?i)вопрос[а-яё]*\s*(?:№\s*)?(\d+)\b", gdd + "\n" + tdd)}
     dangling = refs - active
     assert not dangling, f"Current GDD/TDD contains dangling issue references: {sorted(dangling)}"
-    gdd_numeric_refs = set(int(value) for value in re.findall(r"(?i)GDD\s+#?(\d+)\b", gdd + "\n" + tdd))
+    gdd_numeric_refs = {int(value) for value in re.findall(r"(?i)GDD\s+#?(\d+)\b", gdd + "\n" + tdd)}
     assert not (gdd_numeric_refs - active_gdd), f"References to missing GDD issue cards: {sorted(gdd_numeric_refs - active_gdd)}"
 
     # Tester-facing nine-column GDD rows must always carry an actual default value.
@@ -148,11 +147,11 @@ def run() -> None:
     # No TDD table may repeat a tester-facing GDD default, range, or unit.
     numeric_value = re.compile(
         r"^`?(?:true|false|[-+]?\d+(?:[.,]\d+)?(?:\s*(?:%|[A-Za-zА-Яа-яёЁ×/·–−]+.*)?)?)`?$",
-        re.I,
+        re.IGNORECASE,
     )
     default_phrase = re.compile(
         r"(?:по умолчанию|базово|предлагается|тестовое значение|первое тестовое значение|равен|равна|равно)\s*[:=]?\s*`?[-+]?\d",
-        re.I,
+        re.IGNORECASE,
     )
     for cells in markdown_table_rows(tdd):
         if not any(any(key in cell for key in gdd_keys) for cell in cells):
