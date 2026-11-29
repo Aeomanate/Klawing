@@ -308,7 +308,8 @@ def inject_review_seed(soup: BeautifulSoup, project: dict, document_id: str) -> 
     )
     reading_json = json.dumps(reading_state, ensure_ascii=False, separators=(',', ':'))
     reading_node.string = reading_json.replace('</', '<\\/')
-    soup.body['data-reading-state-hash'] = hashlib.sha256(reading_json.encode('utf-8')).hexdigest()
+    reading_canonical = (json.dumps(reading_state, ensure_ascii=False, indent=2) + '\\n').encode('utf-8')
+    soup.body['data-reading-state-hash'] = hashlib.sha256(reading_canonical).hexdigest()
 
 
 def _load_anchored_source(doc: dict, data_root: Path) -> tuple[str, Tag, Path, str]:

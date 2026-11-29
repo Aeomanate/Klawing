@@ -18,6 +18,7 @@
   state.readParagraphs ||= {};
   state.readBlocks ||= {};
   let saveQueue = Promise.resolve();
+  const emergencyKey = 'design-docs-reading:' + state.projectId + ':' + documentId;
 
   function normalise(value) {
     return String(value ?? '').normalize('NFC').replace(/\s+/gu, ' ').trim();
@@ -435,6 +436,11 @@
     state.documentId = documentId;
     state.documentVersion = documentVersion;
     state.readChapters = [...readSet];
+    try {
+      localStorage.setItem(emergencyKey, JSON.stringify({
+        baseStateHash: document.body.dataset.readingStateHash || '', state, savedAt: Date.now()
+      }));
+    } catch (error) { console.error('Could not write emergency reading progress:', error); }
     saveQueue = saveQueue.then(async () => {
       if (statusNode) statusNode.textContent = 'Saving reading progress…';
       const response = await fetch('/api/reading-progress', {
@@ -443,6 +449,10 @@
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || 'HTTP ' + response.status);
+      if (result.stateHash) {
+        document.body.dataset.readingStateHash = result.stateHash;
+        localStorage.removeItem(emergencyKey);
+      }
       if (statusNode) statusNode.textContent = 'Reading progress saved · ' + result.path;
     }).catch(error => {
       if (statusNode) statusNode.textContent = 'Could not save reading progress: ' + error.message;
@@ -494,6 +504,27 @@
     }
     return stateChanged;
   }
+
+  try {
+    const emergency = JSON.parse(localStorage.getItem(emergencyKey) || 'null');
+    if (emergency && emergency.baseStateHash === (document.body.dataset.readingStateHash || '')
+      && emergency.state?.projectId === state.projectId && emergency.state?.documentId === documentId) {
+      state = emergency.state;
+      state.readBlocks ||= {};
+      readSet.clear();
+      (state.readChapters || []).forEach(title => readSet.add(title));
+    }
+  } catch (error) { console.warn('Could not restore local reading progress:', error); }
+
+  window.addEventListener('pagehide', () => {
+    try {
+      const payload = JSON.stringify(state);
+      localStorage.setItem(emergencyKey, JSON.stringify({
+        baseStateHash: document.body.dataset.readingStateHash || '', state, savedAt: Date.now()
+      }));
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/reading-progress', new Blob([payload], { type: 'application/json' }));
+    } catch (error) { console.error('Could not flush reading progress on exit:', error); }
+  });
 
   applyMarkers();
   if (state.schemaVersion !== 3 || !state.knownChapters.length) {

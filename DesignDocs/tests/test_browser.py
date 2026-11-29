@@ -103,7 +103,7 @@ def create_fixture_review() -> tuple[Path, str, int, int]:
     now = "2026-11-01T00:00:00.000Z"
     review = {
         "format": "design-doc-review-export",
-        "schemaVersion": 2,
+        "schemaVersion": 3,
         "releaseVersion": PROJECT["releaseVersion"],
         "solutionVersion": PROJECT["solutionVersion"],
         "editorVersion": PROJECT["editorVersion"],
