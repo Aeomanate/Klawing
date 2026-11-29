@@ -322,6 +322,15 @@ def test_chapter_checkbox_marks_every_paragraph_read():
 
 
 
+def test_saved_six_chapter_baselines_are_migrated_without_resetting_them():
+    state = json.loads((ROOT / "data" / "reviews" / "GDD.reading.json").read_text(encoding="utf-8"))
+    assert state["schemaVersion"] == 2
+    assert len(state["readChapters"]) == 6
+    assert set(state["readParagraphs"]) == set(state["readChapters"])
+    assert sum(len(items) for items in state["readParagraphs"].values()) == 55
+    assert state["baselineRevision"] == "2.43.87"
+
+
 def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
     gdd = GDD_SOURCE.read_text(encoding="utf-8")
     tdd = TDD_SOURCE.read_text(encoding="utf-8")
