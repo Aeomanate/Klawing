@@ -35,6 +35,24 @@ def test_every_scene_has_a_generated_svg_and_is_reproducible():
     assert result.returncode == 0, result.stdout + result.stderr
 
 
+def test_capture_band_numeric_example_matches_labeled_percentages():
+    scene_path = ROOT / "data" / "res" / "diagrams" / "gdd" / "capture-band-numeric-example.json"
+    scene = json.loads(scene_path.read_text(encoding="utf-8"))
+    rects = [shape for shape in scene["shapes"] if shape["type"] == "rect"]
+    base = next(shape for shape in rects if shape["x"] == 80 and shape["w"] == 1040)
+    left = next(shape for shape in rects if shape["fill"] == "teal")
+    right = next(shape for shape in rects if shape["fill"] == "pink")
+    assert abs(left["w"] / base["w"] * 100 - 10) < 0.01
+    assert abs(right["w"] / base["w"] * 100 - 8) < 0.01
+    assert abs((base["w"] - left["w"] - right["w"]) / base["w"] * 100 - 82) < 0.01
+    labels = [shape["text"] for shape in scene["shapes"] if shape["type"] == "text"]
+    assert "FULL ROW = 100%" in labels
+    assert "NEUTRAL 82%" in labels and "RIGHT 8%" in labels
+    svg = (ROOT / scene["output"]).read_text(encoding="utf-8")
+    assert 'x="1036.8" y="160" width="83.2"' in svg
+    assert "FULL ROW = 100%" in svg
+
+
 def test_canvas_pixel_diagram_explains_unowned_state_and_locking():
     scene_path = ROOT / "data" / "res" / "diagrams" / "gdd" / "paint-accumulation-anchoring-and-tie-pixel-handling.json"
     scene = json.loads(scene_path.read_text(encoding="utf-8"))
