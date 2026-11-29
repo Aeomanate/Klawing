@@ -28,4 +28,4 @@ def test_scene_text_labels_do_not_embed_unsupported_line_breaks() -> None:
         scene = json.loads(scene_path.read_text(encoding="utf-8"))
         for shape in scene.get("shapes", []):
             if shape.get("type") == "text":
-                assert "\\n" not in shape.get("text", ""), scene_path
+                assert "\n" not in shape.get("text", ""), scene_path
