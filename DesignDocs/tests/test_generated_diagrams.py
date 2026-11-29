@@ -140,3 +140,24 @@ def test_aiming_schematics_show_distinct_target_and_control_mechanics():
     assert "SELECTED TARGET" in axis_svg and "PULL BACK TO SET STRENGTH" in axis_svg
     assert "PAINT AMOUNT" in controls_svg and "SHOT STRENGTH" in controls_svg
 
+
+def test_flight_and_area_diagrams_match_their_documented_mechanics():
+    diagrams = ROOT / "data" / "res" / "diagrams"
+    trail = json.loads((diagrams / "gdd" / "stronger-shot-redistributes-paint-into-trail.json").read_text(encoding="utf-8"))
+    trail_shapes = trail["shapes"]
+    trail_labels = {s["text"] for s in trail_shapes if s["type"] == "text"}
+    assert {"LOW FORCE", "HIGH FORCE", "COMPACT / DENSE", "WIDE / LESS OPAQUE"} <= trail_labels
+    drops = [s for s in trail_shapes if s["type"] == "circle" and s["r"] == 7]
+    assert len(drops) == 8, "The configured droplet count stays the same at both force levels"
+    assert sum(s["y"] < 250 for s in drops) == sum(s["y"] > 250 for s in drops) == 4
+
+    lifecycle = json.loads((diagrams / "tdd" / "accepted-shot-lifecycle.json").read_text(encoding="utf-8"))
+    lifecycle_labels = {s["text"] for s in lifecycle["shapes"] if s["type"] == "text"}
+    assert {"SHOT ACCEPTED", "SIMULATION", "RESULT", "PLAYBACK", "PRESENTATION END"} <= lifecycle_labels
+    assert "CANCELLED" not in lifecycle_labels
+
+    area = json.loads((diagrams / "tdd" / "paint-area-model.json").read_text(encoding="utf-8"))
+    area_labels = {s["text"] for s in area["shapes"] if s["type"] == "text"}
+    assert {"INPUT MASKS", "UNION MASK", "INTERSECTION MASK"} <= area_labels
+    assert sum(s["type"] == "path" for s in area["shapes"]) == 3
+    assert "PaintBlendMode" in area["description"]

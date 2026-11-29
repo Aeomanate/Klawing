@@ -1,16 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Paint area model</title><desc id="desc">Area union and overlap are calculated independently from logical state and visual material.</desc>
+<title id="title">Paint union and overlap masks</title><desc id="desc">The union of two paint masks defines covered area; their intersection is handled by PaintBlendMode without adding extra coverage.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
-<circle cx="180" cy="180" r="58" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
-<circle cx="320" cy="180" r="58" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
-<text x="250" y="290" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="600" fill="#183247">A + B</text>
-<line x1="400" y1="180" x2="510" y2="180" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
-<circle cx="640" cy="180" r="83" fill="#d9eefb" stroke="#2b83c6" stroke-width="2"/>
-<text x="640" y="290" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="600" fill="#183247">UNION</text>
-<line x1="750" y1="180" x2="860" y2="180" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
-<circle cx="990" cy="180" r="83" fill="#fff0d6" stroke="#e59b38" stroke-width="2"/>
-<circle cx="990" cy="180" r="48" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
-<text x="990" y="300" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="600" fill="#183247">OVERLAP</text>
-<text x="600" y="430" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#617789">AREA MASK | STATE | MATERIAL ARE SEPARATE</text>
+<rect x="35" y="65" width="350" height="340" rx="18" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<rect x="425" y="65" width="350" height="340" rx="18" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<rect x="815" y="65" width="350" height="340" rx="18" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<text x="210" y="110" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#183247">INPUT MASKS</text>
+<circle cx="160" cy="235" r="70" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="250" cy="235" r="70" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<path d="M 205 171.4 A 70 70 0 0 1 205 298.6 A 70 70 0 0 1 205 171.4 Z" fill="#e59b38" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="130" y="240" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#ffffff">A</text>
+<text x="280" y="240" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#ffffff">B</text>
+<line x1="385" y1="235" x2="425" y2="235" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="600" y="110" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#183247">UNION MASK</text>
+<path d="M 595 171.4 A 70 70 0 1 0 595 298.6 A 70 70 0 1 0 595 171.4 Z" fill="#d9eefb" stroke="#2b83c6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="775" y1="235" x2="815" y2="235" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="990" y="110" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#183247">INTERSECTION MASK</text>
+<path d="M 985 171.4 A 70 70 0 0 1 985 298.6 A 70 70 0 0 1 985 171.4 Z" fill="#e84d91" stroke="#d85b61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="465" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" fill="#617789">COVERAGE USES UNION; COLOUR MIX USES PAINTBLENDMODE</text>
 </svg>
