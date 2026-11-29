@@ -132,14 +132,16 @@
     wrapper.classList.add(marker === 'E' ? 'revision-edited' : 'revision-new');
   }
 
-  function sameChapterContent(baseline, currentBlocks) {
+  function sameChapterContent(baseline, chapter, oldTitle) {
     const content = blocks => blocks
-      .filter((item, index) => !(index === 0 && item.kind === 'heading'))
+      .filter((item, index) => !(index === 0 && item.kind === 'heading') && item.kind !== 'paragraph')
       .map(item => item.kind + ':' + item.hash)
       .sort();
     const previous = content(Array.isArray(baseline) ? baseline : []);
-    const current = content(currentBlocks);
-    return previous.length === current.length && previous.every((item, index) => item === current[index]);
+    const current = content(chapter.blocks);
+    if (previous.length !== current.length || !previous.every((item, index) => item === current[index])) return false;
+    const confirmed = new Set(state.readParagraphs[oldTitle] || []);
+    return paragraphKeys(chapter).every(key => confirmed.has(key));
   }
 
   function migrateRenamedReadChapters(chapters) {
@@ -150,16 +152,19 @@
       const baseline = state.baselineBlocks[oldTitle];
       if (!Array.isArray(baseline)) continue;
       const candidates = chapters.filter(chapter =>
-        !state.knownChapters.includes(chapter.title) && sameChapterContent(baseline, chapter.blocks)
+        !state.knownChapters.includes(chapter.title) && sameChapterContent(baseline, chapter, oldTitle)
       );
       if (candidates.length !== 1) continue;
 
       const chapter = candidates[0];
-      state.baselineBlocks[chapter.title] = baseline.map((item, index) =>
-        index === 0 && item.kind === 'heading'
-          ? { kind: 'heading', hash: hash(chapter.title) }
-          : { kind: item.kind, hash: item.hash }
-      );
+      state.baselineBlocks[chapter.title] = [
+        { kind: 'heading', hash: hash(chapter.title) },
+        ...chapter.blocks.filter(item => item.kind === 'paragraph').map(item => ({
+          kind: 'paragraph', hash: item.hash
+        })),
+        ...baseline.filter(item => item.kind !== 'heading' && item.kind !== 'paragraph')
+          .map(item => ({ kind: item.kind, hash: item.hash })),
+      ];
       delete state.baselineBlocks[oldTitle];
       if (Object.prototype.hasOwnProperty.call(state.baselineRevisions, oldTitle)) {
         state.baselineRevisions[chapter.title] = state.baselineRevisions[oldTitle];
