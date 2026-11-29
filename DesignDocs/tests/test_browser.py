@@ -19,6 +19,7 @@ DATA = ROOT / "data"
 
 PROJECT = json.loads((DATA / "project.json").read_text(encoding="utf-8"))
 REVIEW_FILE = DATA / "reviews" / "TDD.json"
+GDD_REVIEW_FILE = DATA / "reviews" / "GDD.json"
 PIXEL = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8//8/AwMDEwMDAwMDAwAkBgMB/DXemwAAAABJRU5ErkJggg=="
 
 
@@ -164,6 +165,10 @@ def run() -> None:
     require(all(docs[key]["version"] == PROJECT["documentVersion"] for key in ("gdd", "tdd")),
             "GDD and TDD must share the document version")
 
+    gdd_review = json.loads(GDD_REVIEW_FILE.read_text(encoding="utf-8"))
+    gdd_open_count = sum(patch.get("status") == "open" for patch in gdd_review.get("patches", []))
+    gdd_closed_count = len(gdd_review.get("patches", [])) - gdd_open_count
+
     historical_review = REVIEW_FILE.is_file()
     if historical_review:
         review_path = REVIEW_FILE
@@ -278,6 +283,35 @@ def run() -> None:
         require(mobile_table_metrics["documentWidth"] <= 390,
                 "A wide parameter table must not create page-wide mobile overflow")
         page.set_viewport_size({"width": 1440, "height": 1100})
+        gdd_binding_summary = page.evaluate("""() => {
+            const seed = JSON.parse(document.querySelector("#review-seed").textContent || "{}");
+            const root = document.querySelector("#doc-content");
+            const clean = (value, limit = 900) => String(value ?? "").replace(/\\s+/g, " ").trim().slice(0, limit);
+            const index = window.DesignDocsReviewIndex.create(root, clean);
+            const open = (seed.patches || []).filter(patch => patch.status === "open");
+            const results = open.map(patch => window.DesignDocsReviewIndex.resolve(patch, index));
+            return {
+                total: (seed.patches || []).length,
+                open: open.length,
+                closed: (seed.patches || []).length - open.length,
+                linked: results.filter(result => result?.linked).length,
+                unlinked: results.filter(result => !result?.linked).length
+            };
+        }""")
+        require(gdd_binding_summary["total"] == gdd_open_count + gdd_closed_count
+                and gdd_binding_summary["open"] == gdd_open_count
+                and gdd_binding_summary["closed"] == gdd_closed_count
+                and gdd_binding_summary["linked"] == gdd_open_count
+                and gdd_binding_summary["unlinked"] == 0,
+                f"All open GDD discussions must resolve to their block or chapter: {gdd_binding_summary}")
+        page.locator("#review-panel-toggle").click()
+        page.locator(".review-card").first.wait_for()
+        require(page.locator("#review-linked-count").inner_text() == str(gdd_open_count)
+                and page.locator("#review-unlinked-count").inner_text() == "0"
+                and page.locator("#review-closed-count").inner_text() == str(gdd_closed_count),
+                "The GDD review panel must preserve every linked, unlinked, and closed discussion")
+        print(f"PASS: GDD review bindings: {gdd_open_count} linked; 0 unlinked; {gdd_closed_count} closed")
+        page.locator("#review-panel-toggle").click()
         require(page.locator(".chapter-read-control").count() == page.locator("#doc-content h1").count(), "Every chapter must have a read checkbox")
         require(page.locator(".revision-marker--e").count() > 0, "Edited blocks in previously read chapters must receive E markers")
         require(page.locator(".revision-marker--n").count() > 0, "New paragraphs or table rows in previously read chapters must receive N markers")
