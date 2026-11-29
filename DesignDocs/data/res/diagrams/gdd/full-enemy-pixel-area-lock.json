@@ -1,0 +1,356 @@
+{
+  "title": "Fully enemy-painted gameplay pixel",
+  "description": "When a gameplay pixel reaches 100 percent enemy paint, its current area is stored and remains fixed while the pixel moves and rotates with the platform. Each such pixel adds movement fuel cost; a successful hit enables cleanup on all owned surfaces.",
+  "width": 1200,
+  "height": 620,
+  "output": "data/res/media/gdd/full-enemy-pixel-area-lock.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 25,
+      "y": 70,
+      "w": 260,
+      "h": 450,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 320,
+      "y": 70,
+      "w": 260,
+      "h": 450,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 615,
+      "y": 70,
+      "w": 260,
+      "h": 450,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 910,
+      "y": 70,
+      "w": 265,
+      "h": 450,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 155,
+      "y": 115,
+      "text": "1 - NORMAL PIXEL",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 95,
+      "y": 190,
+      "w": 120,
+      "h": 120,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 6,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 155,
+      "y": 350,
+      "text": "Area = A0",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 155,
+      "y": 390,
+      "text": "Can stretch",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 155,
+      "y": 420,
+      "text": "and shrink",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 115,
+      "text": "2 - 100% ENEMY",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 390,
+      "y": 190,
+      "w": 120,
+      "h": 120,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "r": 6,
+      "sw": 4
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 350,
+      "text": "Area = stored A0",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 390,
+      "text": "No stretch",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 420,
+      "text": "No shrink",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 465,
+      "text": "Moves + rotates",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 745,
+      "y": 115,
+      "text": "3 - MOVEMENT COST",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 675,
+      "y": 200,
+      "w": 45,
+      "h": 45,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "r": 4,
+      "sw": 2
+    },
+    {
+      "type": "rect",
+      "x": 745,
+      "y": 200,
+      "w": 45,
+      "h": 45,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "r": 4,
+      "sw": 2
+    },
+    {
+      "type": "rect",
+      "x": 815,
+      "y": 200,
+      "w": 45,
+      "h": 45,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "r": 4,
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 745,
+      "y": 295,
+      "text": "N_full = 3",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "arrow",
+      "x1": 675,
+      "y1": 330,
+      "x2": 815,
+      "y2": 330,
+      "stroke": "orange",
+      "sw": 4,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 745,
+      "y": 375,
+      "text": "Fuel ~ N_full x distance",
+      "size": 17,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 745,
+      "y": 415,
+      "text": "Count shown below",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 745,
+      "y": 440,
+      "text": "the platform",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1042,
+      "y": 115,
+      "text": "4 - CLEANUP AFTER HIT",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "circle",
+      "x": 1040,
+      "y": 205,
+      "r": 22,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 1110,
+      "y": 205,
+      "r": 22,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "arrow",
+      "x1": 1068,
+      "y1": 205,
+      "x2": 1080,
+      "y2": 205,
+      "stroke": "orange",
+      "sw": 4,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 1042,
+      "y": 270,
+      "text": "Successful hit",
+      "size": 17,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1042,
+      "y": 310,
+      "text": "enables cleanup on",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1042,
+      "y": 345,
+      "text": "PLATFORM",
+      "size": 16,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1042,
+      "y": 375,
+      "text": "TERRITORY",
+      "size": 16,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1042,
+      "y": 405,
+      "text": "CANVAS",
+      "size": 16,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1042,
+      "y": 465,
+      "text": "Same cleanup rule",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Self-shot paint spread",
+  "description": "A self-shot can spread beyond the platform onto territory.",
+  "output": "data/res/media/gdd/self-shot-spill-reaches-territory.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 55,
+      "y": 85,
+      "w": 520,
+      "h": 330,
+      "fill": "paper",
+      "stroke": "teal",
+      "r": 12,
+      "sw": 4
+    },
+    {
+      "type": "rect",
+      "x": 625,
+      "y": 85,
+      "w": 520,
+      "h": 330,
+      "fill": "paper",
+      "stroke": "teal",
+      "r": 12,
+      "sw": 4
+    },
+    {
+      "type": "text",
+      "x": 315,
+      "y": 125,
+      "text": "50% STRENGTH",
+      "size": 22,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 885,
+      "y": 125,
+      "text": "100% STRENGTH",
+      "size": 22,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "rect",
+      "x": 180,
+      "y": 205,
+      "w": 270,
+      "h": 150,
+      "fill": "none",
+      "stroke": "ink",
+      "r": 0,
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 315,
+      "y": 275,
+      "r": 33,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 315,
+      "y": 275,
+      "r": 75,
+      "fill": "none",
+      "stroke": "teal",
+      "sw": 3
+    },
+    {
+      "type": "line",
+      "x1": 240,
+      "y1": 275,
+      "x2": 390,
+      "y2": 275,
+      "stroke": "teal",
+      "sw": 2,
+      "dash": true
+    },
+    {
+      "type": "rect",
+      "x": 750,
+      "y": 205,
+      "w": 270,
+      "h": 150,
+      "fill": "none",
+      "stroke": "ink",
+      "r": 0,
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 885,
+      "y": 275,
+      "r": 33,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 885,
+      "y": 275,
+      "r": 145,
+      "fill": "none",
+      "stroke": "teal",
+      "sw": 3
+    },
+    {
+      "type": "line",
+      "x1": 740,
+      "y1": 275,
+      "x2": 1030,
+      "y2": 275,
+      "stroke": "teal",
+      "sw": 2,
+      "dash": true
+    },
+    {
+      "type": "text",
+      "x": 315,
+      "y": 390,
+      "text": "BASE RADIUS",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 885,
+      "y": 390,
+      "text": "WIDER, LESS DENSE",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

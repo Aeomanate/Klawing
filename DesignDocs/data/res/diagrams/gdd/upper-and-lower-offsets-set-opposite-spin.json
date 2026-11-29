@@ -1,0 +1,150 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Opposite spin directions",
+  "description": "An offset above or below the aiming axis selects opposite spin directions; zero offset produces no spin.",
+  "output": "data/res/media/gdd/upper-and-lower-offsets-set-opposite-spin.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 35,
+      "y": 60,
+      "w": 300,
+      "h": 95,
+      "r": 18,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 185.0,
+      "y": 114.5,
+      "text": "OFFSET ABOVE AXIS",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 35,
+      "y": 350,
+      "w": 300,
+      "h": 95,
+      "r": 18,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 185.0,
+      "y": 404.5,
+      "text": "OFFSET BELOW AXIS",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 470,
+      "y": 60,
+      "w": 280,
+      "h": 95,
+      "r": 18,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 610.0,
+      "y": 114.5,
+      "text": "COUNTERCLOCKWISE",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 470,
+      "y": 350,
+      "w": 280,
+      "h": 95,
+      "r": 18,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 610.0,
+      "y": 404.5,
+      "text": "CLOCKWISE",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 875,
+      "y": 195,
+      "w": 270,
+      "h": 100,
+      "r": 18,
+      "fill": "grey",
+      "stroke": "muted",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1010.0,
+      "y": 252.0,
+      "text": "ZERO OFFSET\nNO SPIN",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "arrow",
+      "x1": 335,
+      "y1": 105,
+      "x2": 470,
+      "y2": 105,
+      "stroke": "blue",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 335,
+      "y1": 395,
+      "x2": 470,
+      "y2": 395,
+      "stroke": "pink",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 750,
+      "y1": 105,
+      "x2": 875,
+      "y2": 225,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 750,
+      "y1": 395,
+      "x2": 875,
+      "y2": 265,
+      "stroke": "line",
+      "sw": 4
+    }
+  ]
+}

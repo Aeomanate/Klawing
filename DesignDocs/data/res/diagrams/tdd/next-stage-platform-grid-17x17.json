@@ -1,0 +1,428 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Fixed rectangular platform grid",
+  "description": "A fixed 17 by 17 node grid forms 16 by 16 cells inside four rectangular boundary sides. A fully enemy-painted gameplay pixel keeps exactly the same area while it moves and rotates with the platform; it is not world-anchored.",
+  "output": "data/res/media/tdd/next-stage-platform-grid-17x17.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 230,
+      "y": 80,
+      "w": 740,
+      "h": 340,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 4,
+      "sw": 3
+    },
+    {
+      "type": "line",
+      "x1": 230.0,
+      "y1": 80,
+      "x2": 230.0,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 80.0,
+      "x2": 970,
+      "y2": 80.0,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 276.25,
+      "y1": 80,
+      "x2": 276.25,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 101.25,
+      "x2": 970,
+      "y2": 101.25,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 322.5,
+      "y1": 80,
+      "x2": 322.5,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 122.5,
+      "x2": 970,
+      "y2": 122.5,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 368.75,
+      "y1": 80,
+      "x2": 368.75,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 143.75,
+      "x2": 970,
+      "y2": 143.75,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 415.0,
+      "y1": 80,
+      "x2": 415.0,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 165.0,
+      "x2": 970,
+      "y2": 165.0,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 461.25,
+      "y1": 80,
+      "x2": 461.25,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 186.25,
+      "x2": 970,
+      "y2": 186.25,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 507.5,
+      "y1": 80,
+      "x2": 507.5,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 207.5,
+      "x2": 970,
+      "y2": 207.5,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 553.75,
+      "y1": 80,
+      "x2": 553.75,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 228.75,
+      "x2": 970,
+      "y2": 228.75,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 600.0,
+      "y1": 80,
+      "x2": 600.0,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 250.0,
+      "x2": 970,
+      "y2": 250.0,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 646.25,
+      "y1": 80,
+      "x2": 646.25,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 271.25,
+      "x2": 970,
+      "y2": 271.25,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 692.5,
+      "y1": 80,
+      "x2": 692.5,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 292.5,
+      "x2": 970,
+      "y2": 292.5,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 738.75,
+      "y1": 80,
+      "x2": 738.75,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 313.75,
+      "x2": 970,
+      "y2": 313.75,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 785.0,
+      "y1": 80,
+      "x2": 785.0,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 335.0,
+      "x2": 970,
+      "y2": 335.0,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 831.25,
+      "y1": 80,
+      "x2": 831.25,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 356.25,
+      "x2": 970,
+      "y2": 356.25,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 877.5,
+      "y1": 80,
+      "x2": 877.5,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 377.5,
+      "x2": 970,
+      "y2": 377.5,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 923.75,
+      "y1": 80,
+      "x2": 923.75,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 398.75,
+      "x2": 970,
+      "y2": 398.75,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 970.0,
+      "y1": 80,
+      "x2": 970.0,
+      "y2": 420,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 230,
+      "y1": 420.0,
+      "x2": 970,
+      "y2": 420.0,
+      "stroke": "line",
+      "sw": 1,
+      "dash": false
+    },
+    {
+      "type": "rect",
+      "x": 553.75,
+      "y": 228.75,
+      "w": 46.25,
+      "h": 21.25,
+      "fill": "red",
+      "opacity": 0.78,
+      "stroke": "red",
+      "sw": 3,
+      "r": 0
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 48,
+      "text": "FULL ENEMY PIXEL: AREA FIXED",
+      "size": 17,
+      "fill": "red",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "circle",
+      "x": 230,
+      "y": 80,
+      "r": 7,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 970,
+      "y": 80,
+      "r": 7,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 230,
+      "y": 420,
+      "r": 7,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 970,
+      "y": 420,
+      "r": 7,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 470,
+      "text": "17 x 17 NODES",
+      "size": 18,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

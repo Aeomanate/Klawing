@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Four perimeter variants</title><desc id="desc">Four independent perimeter samples can overlap on the same canvas.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<polygon points="110,225 145,145 225,125 290,170 305,260 250,345 155,330 95,275" fill="none" fill-opacity="0" stroke="#13a89e" stroke-width="5" stroke-linejoin="round"/>
+<text x="196" y="234" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="1" font-weight="650" fill="#183247"></text>
+<polygon points="390,225 425,145 505,125 570,170 585,260 530,345 435,330 375,275" fill="none" fill-opacity="0" stroke="#13a89e" stroke-width="5" stroke-linejoin="round"/>
+<text x="476" y="234" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="1" font-weight="650" fill="#183247"></text>
+<polygon points="110,440 145,360 225,340 290,385 305,475 250,490 155,475 95,490" fill="none" fill-opacity="0" stroke="#13a89e" stroke-width="5" stroke-linejoin="round"/>
+<text x="196" y="431" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="1" font-weight="650" fill="#183247"></text>
+<polygon points="390,440 425,360 505,340 570,385 585,475 530,490 435,475 375,490" fill="none" fill-opacity="0" stroke="#13a89e" stroke-width="5" stroke-linejoin="round"/>
+<text x="476" y="431" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="1" font-weight="650" fill="#183247"></text>
+<polygon points="800,250 845,165 930,145 1010,205 1020,300 945,360 850,340" fill="#13a89e" fill-opacity="0.28" stroke="#13a89e" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="835,250 880,165 965,145 1045,205 1055,300 980,360 885,340" fill="#2b83c6" fill-opacity="0.28" stroke="#2b83c6" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="818,278 863,193 948,173 1028,233 1038,328 963,388 868,368" fill="#e84d91" fill-opacity="0.28" stroke="#e84d91" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="782,278 827,193 912,173 992,233 1002,328 927,388 832,368" fill="#269b72" fill-opacity="0.28" stroke="#269b72" stroke-width="3" stroke-linejoin="round"/>
+<text x="335" y="115" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#183247">FOUR VARIANTS</text>
+<text x="910" y="430" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#183247">OVERLAP</text>
+</svg>

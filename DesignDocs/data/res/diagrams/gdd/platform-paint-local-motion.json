@@ -1,0 +1,94 @@
+{
+  "title": "Platform paint motion",
+  "description": "Paint attached to the platform follows its material surface during movement.",
+  "width": 1200,
+  "height": 520,
+  "output": "data/res/media/gdd/platform-paint-local-motion.svg",
+  "shapes": [
+    {
+      "type": "text",
+      "x": 300,
+      "y": 55,
+      "text": "BEFORE MOVE",
+      "size": 23
+    },
+    {
+      "type": "text",
+      "x": 900,
+      "y": 55,
+      "text": "AFTER MOVE",
+      "size": 23
+    },
+    {
+      "type": "rect",
+      "x": 90,
+      "y": 130,
+      "w": 420,
+      "h": 280,
+      "fill": "blue_light",
+      "stroke": "blue"
+    },
+    {
+      "type": "rect",
+      "x": 690,
+      "y": 130,
+      "w": 420,
+      "h": 280,
+      "fill": "blue_light",
+      "stroke": "blue"
+    },
+    {
+      "type": "circle",
+      "x": 220,
+      "y": 230,
+      "r": 24,
+      "fill": "pink"
+    },
+    {
+      "type": "circle",
+      "x": 350,
+      "y": 320,
+      "r": 18,
+      "fill": "teal"
+    },
+    {
+      "type": "circle",
+      "x": 820,
+      "y": 230,
+      "r": 24,
+      "fill": "pink"
+    },
+    {
+      "type": "circle",
+      "x": 950,
+      "y": 320,
+      "r": 18,
+      "fill": "teal"
+    },
+    {
+      "type": "arrow",
+      "x1": 520,
+      "y1": 260,
+      "x2": 660,
+      "y2": 260,
+      "stroke": "orange",
+      "sw": 7
+    },
+    {
+      "type": "text",
+      "x": 300,
+      "y": 455,
+      "text": "SURFACE + PAINT",
+      "size": 20,
+      "fill": "blue"
+    },
+    {
+      "type": "text",
+      "x": 900,
+      "y": 455,
+      "text": "PAINT FOLLOWS SURFACE",
+      "size": 20,
+      "fill": "blue"
+    }
+  ]
+}

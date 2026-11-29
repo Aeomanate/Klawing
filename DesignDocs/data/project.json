@@ -1,0 +1,471 @@
+{
+  "projectId": "klawing",
+  "projectName": "Klawing",
+  "releaseVersion": "2.46.88",
+  "solutionVersion": "2",
+  "editorVersion": "46",
+  "documentVersion": "0.88",
+  "documents": [
+    {
+      "id": "gdd",
+      "title": "Игровой дизайн (GDD)",
+      "navLabel": "GDD",
+      "source": "source/GDD.md",
+      "output": "GDD.html",
+      "requiresMathML": false,
+      "version": "0.88",
+      "navGroup": "GDD",
+      "navOrder": 10,
+      "parentId": null
+    },
+    {
+      "id": "tdd",
+      "title": "Технический дизайн (TDD)",
+      "navLabel": "TDD",
+      "source": "source/TDD.md",
+      "output": "TDD.html",
+      "requiresMathML": true,
+      "version": "0.88",
+      "navGroup": "TDD",
+      "navOrder": 20,
+      "parentId": null
+    }
+  ],
+  "sectionRelations": [
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Klawing"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Klawing"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Термины"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Термины"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Вопросы, решения и обсуждение"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Вопросы, решения и обсуждение"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Концепция игры"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Выбранный стек"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Концепция игры"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Архитектура и применение стратегий"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Холст, территория и окна"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Поверхности, карты цвета и координаты"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Холст, территория и окна"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Окна, представление и непрерывная раскладка"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Раунд и действия игрока"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Раунды, ресурс и независимые выстрелы"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Движение персонажа и платформы"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Прямоугольная платформа прототипа"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Движение персонажа и платформы"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Следующий этап: эластичная сетка и резиноподобное растяжение платформы"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Движение персонажа и платформы"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Инерция и страдание персонажа"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Перекраска платформы и территории"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Вытесняющая перекраска и стоимость движения"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Покраска холста и результат"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Накопительная покраска и закрепление холста"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Прицел и выбор краски"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Прямая броска и управление прицелом"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Обучение управлению"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Архитектура и применение стратегий"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Полёт, след и взрыв"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Распределение краски в полёте и кручение"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Кручёный снаряд"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Распределение краски в полёте и кручение"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Четыре слоя кляксы"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Четыре слоя и смешанная краска"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Очистительные выстрелы"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Выстрел под себя и усиленная очистка"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Загрязнение персонажа"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Загрязнение и ограничение за раунд"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Яд и две стадии заражения"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Две стадии заражения и видимый яд"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Режим ва-банк"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Раунды, ресурс и независимые выстрелы"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Рывки, удары и страдание"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Инерция и страдание персонажа"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Внешность персонажа"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Окна, представление и непрерывная раскладка"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Внешность персонажа"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Архитектура и применение стратегий"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Центральное окно, статистика и меню"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Окна, представление и непрерывная раскладка"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Центральное окно, статистика и меню"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Протокол, видимость и восстановление"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Развитие и проверка игры"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Выбранный стек"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Развитие и проверка игры"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Инструменты анализа и профилирования"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Развитие и проверка игры"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Проверки и порядок реализации"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Центральное окно, статистика и меню"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Архитектура и применение стратегий"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Развитие и проверка игры"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Архитектура и применение стратегий"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Покраска холста и результат"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Поверхности, карты цвета и координаты"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Перекраска платформы и территории"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Поверхности, карты цвета и координаты"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Режим ва-банк"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Конфиг, наблюдение и применение параметров"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Прицел и выбор краски"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Распределение краски в полёте и кручение"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Полёт, след и взрыв"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Прямая броска и управление прицелом"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Движение персонажа и платформы"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Проверки и порядок реализации"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Центральное окно, статистика и меню"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Проверки и порядок реализации"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Развитие и проверка игры"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Официальные материалы для реализации"
+      }
+    },
+    {
+      "from": {
+        "documentId": "gdd",
+        "title": "Раунд и действия игрока"
+      },
+      "to": {
+        "documentId": "tdd",
+        "title": "Завершение матча и равный результат"
+      }
+    }
+  ],
+  "sourceLanguage": "ru",
+  "targetLanguages": [
+    "uk",
+    "en",
+    "de",
+    "fr",
+    "es",
+    "pl",
+    "it",
+    "pt",
+    "ja",
+    "zh"
+  ],
+  "sourceFormat": "markdown",
+  "translationMode": "incremental-cache",
+  "releaseDocumentIds": [
+    "gdd",
+    "tdd"
+  ],
+  "defaultTargetLanguage": "uk",
+  "translationSettings": {
+    "promptVersion": "3",
+    "cacheSchemaVersion": 2,
+    "cacheCapacity": 50000
+  }
+}

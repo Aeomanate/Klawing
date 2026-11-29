@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://designdocs.local/schema/translation-cache-v2.json",
+  "title": "Aeo DesignFlow Translation Cache",
+  "type": "object",
+  "required": [
+    "format",
+    "schemaVersion",
+    "projectId",
+    "documentId",
+    "documentVersion",
+    "sourceRevision",
+    "sourceLanguageCode",
+    "exportedAt",
+    "translations"
+  ],
+  "properties": {
+    "format": {
+      "const": "designdocs-translation-cache"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*$"
+    },
+    "documentVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "releaseVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "sourceLanguageCode": {
+      "type": "string",
+      "minLength": 2
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "translations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "documentId",
+          "documentVersion",
+          "sourceRevision",
+          "anchorId",
+          "blockType",
+          "sourceLanguageCode",
+          "targetLanguageCode",
+          "source",
+          "sourceHash",
+          "contextHash",
+          "promptVersion",
+          "model",
+          "elapsedMs",
+          "createdAt"
+        ],
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "documentVersion": {
+            "type": "string"
+          },
+          "anchorId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "blockType": {
+            "type": "string"
+          },
+          "sectionPath": {
+            "type": "string"
+          },
+          "sourceLanguageCode": {
+            "type": "string"
+          },
+          "targetLanguageCode": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "sourceHash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$"
+          },
+          "translation": {
+            "type": "string"
+          },
+          "tableKind": {
+            "type": "string"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "rowIndex",
+                "columnIndex",
+                "source",
+                "translation"
+              ],
+              "properties": {
+                "rowIndex": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "columnIndex": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "source": {
+                  "type": "string"
+                },
+                "translation": {
+                  "type": "string"
+                },
+                "tokenPrefix": {
+                  "type": "string"
+                },
+                "elapsedMs": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "elapsedMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "promptTokens": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "outputTokens": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sourceRevision": {
+            "type": "string",
+            "minLength": 16
+          },
+          "contextHash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$"
+          },
+          "promptVersion": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

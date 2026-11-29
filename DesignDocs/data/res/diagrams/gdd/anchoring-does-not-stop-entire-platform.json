@@ -1,0 +1,83 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Partial platform movement",
+  "description": "Free boundary sections continue moving between anchored sections.",
+  "output": "data/res/media/gdd/anchoring-does-not-stop-entire-platform.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 160,
+      "y": 175,
+      "w": 880,
+      "h": 190,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 12,
+      "sw": 5
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          160,
+          175
+        ],
+        [
+          1040,
+          175
+        ],
+        [
+          950,
+          110
+        ],
+        [
+          250,
+          110
+        ]
+      ],
+      "fill": "teal_light",
+      "stroke": "teal",
+      "sw": 4,
+      "opacity": 0.8
+    },
+    {
+      "type": "circle",
+      "x": 360,
+      "y": 250,
+      "r": 32,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 760,
+      "y": 250,
+      "r": 26,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "line",
+      "x1": 360,
+      "y1": 250,
+      "x2": 760,
+      "y2": 250,
+      "stroke": "orange",
+      "sw": 5,
+      "dash": true
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 485,
+      "text": "PARTIAL PLATFORM MOVEMENT",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    }
+  ]
+}

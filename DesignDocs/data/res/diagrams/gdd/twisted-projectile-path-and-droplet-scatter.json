@@ -1,0 +1,145 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Spin projectile path and droplet spread",
+  "description": "The projectile follows its path while deposited droplets scatter around it; the spread is not the projectile trajectory.",
+  "output": "data/res/media/gdd/twisted-projectile-path-and-droplet-scatter.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 45,
+      "y": 190,
+      "w": 190,
+      "h": 95,
+      "r": 18,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 140.0,
+      "y": 244.5,
+      "text": "LAUNCH",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 930,
+      "y": 190,
+      "w": 220,
+      "h": 95,
+      "r": 18,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1040.0,
+      "y": 244.5,
+      "text": "MAIN IMPACT",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "arrow",
+      "x1": 235,
+      "y1": 238,
+      "x2": 930,
+      "y2": 238,
+      "stroke": "blue",
+      "sw": 5
+    },
+    {
+      "type": "circle",
+      "x": 370,
+      "y": 190,
+      "r": 10,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 475,
+      "y": 290,
+      "r": 9,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 580,
+      "y": 175,
+      "r": 8,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 690,
+      "y": 310,
+      "r": 11,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 790,
+      "y": 160,
+      "r": 8,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "line",
+      "x1": 345,
+      "y1": 140,
+      "x2": 840,
+      "y2": 140,
+      "stroke": "orange",
+      "sw": 3,
+      "dash": true
+    },
+    {
+      "type": "line",
+      "x1": 345,
+      "y1": 340,
+      "x2": 840,
+      "y2": 340,
+      "stroke": "orange",
+      "sw": 3,
+      "dash": true
+    },
+    {
+      "type": "text",
+      "x": 595,
+      "y": 105,
+      "text": "PROJECTILE PATH",
+      "size": 20,
+      "fill": "blue",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 595,
+      "y": 390,
+      "text": "DROPLETS SCATTER AROUND THE PATH",
+      "size": 18,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 700
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Platform simulation and rendering data flow",
+  "description": "Character motion and RestUV build a target mesh. The authoritative server solves and validates geometry, commits accepted state and calculates movement fuel cost from fully enemy-painted pixel count and accepted distance. The client renders accepted vertices with the UV paint texture; no GPU readback is used.",
+  "output": "data/res/media/tdd/platform-data-flow.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 35,
+      "y": 170,
+      "w": 195,
+      "h": 170,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 132,
+      "y": 210,
+      "text": "INPUT",
+      "size": 22,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 132,
+      "y": 252,
+      "text": "CharacterPosition",
+      "size": 16,
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 132,
+      "y": 280,
+      "text": "Velocity + RestUV",
+      "size": 16,
+      "fill": "ink"
+    },
+    {
+      "type": "arrow",
+      "x1": 232,
+      "y1": 255,
+      "x2": 270,
+      "y2": 255,
+      "stroke": "orange",
+      "sw": 5
+    },
+    {
+      "type": "rect",
+      "x": 280,
+      "y": 170,
+      "w": 195,
+      "h": 170,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 377,
+      "y": 210,
+      "text": "TARGET MESH",
+      "size": 20,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 377,
+      "y": 252,
+      "text": "TargetPosition",
+      "size": 16,
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 377,
+      "y": 280,
+      "text": "per node",
+      "size": 16,
+      "fill": "ink"
+    },
+    {
+      "type": "arrow",
+      "x1": 477,
+      "y1": 255,
+      "x2": 515,
+      "y2": 255,
+      "stroke": "orange",
+      "sw": 5
+    },
+    {
+      "type": "rect",
+      "x": 525,
+      "y": 150,
+      "w": 220,
+      "h": 210,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 635,
+      "y": 195,
+      "text": "SERVER XPBD",
+      "size": 21,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 635,
+      "y": 240,
+      "text": "Solve constraints",
+      "size": 16,
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 635,
+      "y": 270,
+      "text": "Check + clip",
+      "size": 16,
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 635,
+      "y": 300,
+      "text": "Commit accepted mesh",
+      "size": 15,
+      "fill": "ink"
+    },
+    {
+      "type": "arrow",
+      "x1": 747,
+      "y1": 255,
+      "x2": 785,
+      "y2": 255,
+      "stroke": "orange",
+      "sw": 5
+    },
+    {
+      "type": "rect",
+      "x": 795,
+      "y": 170,
+      "w": 180,
+      "h": 170,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 885,
+      "y": 210,
+      "text": "SURFACE",
+      "size": 21,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 885,
+      "y": 252,
+      "text": "Accepted vertices",
+      "size": 15,
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 885,
+      "y": 280,
+      "text": "+ UV paint map",
+      "size": 16,
+      "fill": "ink"
+    },
+    {
+      "type": "arrow",
+      "x1": 977,
+      "y1": 255,
+      "x2": 1010,
+      "y2": 255,
+      "stroke": "orange",
+      "sw": 5
+    },
+    {
+      "type": "rect",
+      "x": 1020,
+      "y": 170,
+      "w": 150,
+      "h": 170,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1095,
+      "y": 210,
+      "text": "GPU",
+      "size": 22,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 1095,
+      "y": 252,
+      "text": "Render",
+      "size": 16,
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 1095,
+      "y": 280,
+      "text": "No readback",
+      "size": 15,
+      "fill": "ink"
+    },
+    {
+      "type": "rect",
+      "x": 225,
+      "y": 390,
+      "w": 750,
+      "h": 85,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "r": 14,
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 425,
+      "text": "FULL ENEMY PIXELS: N_full",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 452,
+      "text": "Fuel cost = N_full x accepted distance x per-pixel rate",
+      "size": 16,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    }
+  ]
+}

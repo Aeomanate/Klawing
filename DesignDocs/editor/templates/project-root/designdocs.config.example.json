@@ -1,0 +1,30 @@
+{
+  "translation": {
+    "temperature": 0.1,
+    "maxTokens": 4096,
+    "tableRowsPerRequest": 3
+  },
+  "llamaServer": {
+    "executable": "",
+    "host": "127.0.0.1",
+    "port": 8080,
+    "model": "",
+    "arguments": [
+      "--no-mmproj",
+      "--ctx-size",
+      "2024",
+      "--n-gpu-layers",
+      "auto",
+      "--parallel",
+      "1",
+      "--jinja"
+    ],
+    "startupTimeoutSeconds": 90,
+    "requestTimeoutSeconds": 240,
+    "environment": {}
+  },
+  "workspace": {
+    "host": "127.0.0.1",
+    "port": 8000
+  }
+}

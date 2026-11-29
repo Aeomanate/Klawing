@@ -1,0 +1,119 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Local and territorial paint",
+  "description": "The platform-local part moves with the platform; territorial paint remains fixed.",
+  "output": "data/res/media/gdd/platform-paint-moves-territory-paint-stays.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 90,
+      "y": 72,
+      "w": 330,
+      "h": 360,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 255,
+      "y": 112,
+      "text": "BEFORE",
+      "size": 23,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "rect",
+      "x": 780,
+      "y": 72,
+      "w": 330,
+      "h": 360,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 945,
+      "y": 112,
+      "text": "AFTER",
+      "size": 23,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "rect",
+      "x": 145,
+      "y": 190,
+      "w": 220,
+      "h": 170,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 835,
+      "y": 190,
+      "w": 220,
+      "h": 170,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 230,
+      "y": 275,
+      "r": 42,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 300,
+      "y": 240,
+      "r": 17,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 920,
+      "y": 275,
+      "r": 42,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 990,
+      "y": 240,
+      "r": 17,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "arrow",
+      "x1": 430,
+      "y1": 275,
+      "x2": 730,
+      "y2": 275,
+      "stroke": "orange",
+      "sw": 6,
+      "dash": false
+    }
+  ]
+}

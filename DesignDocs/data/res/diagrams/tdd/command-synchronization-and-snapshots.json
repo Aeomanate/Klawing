@@ -1,0 +1,253 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Client commands and authoritative snapshots",
+  "description": "The client sends identified movement and anchor commands. The server validates and commits the state, then sends reliable events and periodic mesh snapshots for interpolation and recovery.",
+  "output": "data/res/media/tdd/command-synchronization-and-snapshots.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 35,
+      "y": 150,
+      "w": 220,
+      "h": 220,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 335,
+      "y": 150,
+      "w": 250,
+      "h": 220,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 665,
+      "y": 150,
+      "w": 220,
+      "h": 220,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 965,
+      "y": 150,
+      "w": 200,
+      "h": 220,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 145,
+      "y": 195,
+      "text": "CLIENT",
+      "size": 22,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 145,
+      "y": 245,
+      "text": "MoveCharacter",
+      "size": 16,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 145,
+      "y": 280,
+      "text": "ToggleBoundaryAnchor",
+      "size": 15,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 145,
+      "y": 315,
+      "text": "CommandId",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 460,
+      "y": 195,
+      "text": "SERVER",
+      "size": 22,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 460,
+      "y": 245,
+      "text": "Validate + simulate",
+      "size": 17,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 460,
+      "y": 280,
+      "text": "Commit MatchState",
+      "size": 17,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 460,
+      "y": 315,
+      "text": "Emit events",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 775,
+      "y": 195,
+      "text": "EVENTS + SNAPSHOTS",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 775,
+      "y": 245,
+      "text": "AnchorChanged",
+      "size": 16,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 775,
+      "y": 280,
+      "text": "MeshSnapshot",
+      "size": 16,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 775,
+      "y": 315,
+      "text": "Recovery checkpoint",
+      "size": 15,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1065,
+      "y": 195,
+      "text": "CLIENT VIEW",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 1065,
+      "y": 245,
+      "text": "Interpolate mesh",
+      "size": 16,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1065,
+      "y": 280,
+      "text": "Update markers",
+      "size": 16,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1065,
+      "y": 315,
+      "text": "No authority",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "arrow",
+      "x1": 255,
+      "y1": 260,
+      "x2": 330,
+      "y2": 260,
+      "stroke": "orange",
+      "sw": 6,
+      "dash": false
+    },
+    {
+      "type": "arrow",
+      "x1": 585,
+      "y1": 260,
+      "x2": 660,
+      "y2": 260,
+      "stroke": "orange",
+      "sw": 6,
+      "dash": false
+    },
+    {
+      "type": "arrow",
+      "x1": 885,
+      "y1": 260,
+      "x2": 960,
+      "y2": 260,
+      "stroke": "orange",
+      "sw": 6,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 440,
+      "text": "Commands change state; snapshots synchronize and recover it",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    }
+  ]
+}

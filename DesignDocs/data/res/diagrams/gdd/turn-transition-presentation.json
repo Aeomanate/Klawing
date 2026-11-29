@@ -1,0 +1,314 @@
+{
+  "title": "Turn transition presentation",
+  "description": "The active territory border pulses between player colours. The opponent window appears with an opponent-turn label, shows the accepted shot, then dissolves; the local character receives the your-turn label.",
+  "width": 1200,
+  "height": 560,
+  "output": "data/res/media/gdd/turn-transition-presentation.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 25,
+      "y": 80,
+      "w": 260,
+      "h": 400,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 320,
+      "y": 80,
+      "w": 260,
+      "h": 400,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 615,
+      "y": 80,
+      "w": 260,
+      "h": 400,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 910,
+      "y": 80,
+      "w": 265,
+      "h": 400,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 155,
+      "y": 125,
+      "text": "1 - ACTIVE TURN",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 75,
+      "y": 190,
+      "w": 160,
+      "h": 115,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 10,
+      "sw": 5
+    },
+    {
+      "type": "line",
+      "x1": 85,
+      "y1": 180,
+      "x2": 225,
+      "y2": 180,
+      "stroke": "pink",
+      "sw": 6,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 155,
+      "y": 355,
+      "text": "Territory border",
+      "size": 17,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 155,
+      "y": 385,
+      "text": "pulses between",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 155,
+      "y": 415,
+      "text": "player colours",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 125,
+      "text": "2 - OPPONENT APPEARS",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 370,
+      "y": 190,
+      "w": 160,
+      "h": 115,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "r": 10,
+      "sw": 4
+    },
+    {
+      "type": "circle",
+      "x": 450,
+      "y": 245,
+      "r": 18,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 355,
+      "text": "Opponent's turn",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 385,
+      "text": "Window fades in",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 415,
+      "text": "then dissolves",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 745,
+      "y": 125,
+      "text": "3 - OPPONENT SHOT",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 665,
+      "y": 190,
+      "w": 160,
+      "h": 115,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "r": 10,
+      "sw": 4
+    },
+    {
+      "type": "circle",
+      "x": 700,
+      "y": 245,
+      "r": 12,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "arrow",
+      "x1": 715,
+      "y1": 245,
+      "x2": 785,
+      "y2": 245,
+      "stroke": "orange",
+      "sw": 5,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 745,
+      "y": 355,
+      "text": "Accepted shot",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 745,
+      "y": 385,
+      "text": "is shown once",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 745,
+      "y": 415,
+      "text": "before fade-out",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1042,
+      "y": 125,
+      "text": "4 - YOUR TURN",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 960,
+      "y": 190,
+      "w": 160,
+      "h": 115,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 10,
+      "sw": 4
+    },
+    {
+      "type": "circle",
+      "x": 1040,
+      "y": 245,
+      "r": 18,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 1042,
+      "y": 355,
+      "text": "Your turn",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 1042,
+      "y": 385,
+      "text": "appears below",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1042,
+      "y": 415,
+      "text": "your character",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 525,
+      "text": "The border is persistent; window and text transitions are presentation only",
+      "size": 17,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    }
+  ]
+}

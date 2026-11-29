@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Fully enemy-painted gameplay pixel</title><desc id="desc">When a gameplay pixel reaches 100 percent enemy paint, its current area is stored and remains fixed while the pixel moves and rotates with the platform. Each such pixel adds movement fuel cost; a successful hit enables cleanup on all owned surfaces.</desc>
+<rect width="1200" height="620" rx="24" fill="#f8fbfd"/>
+<rect x="25" y="70" width="260" height="450" rx="16" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<rect x="320" y="70" width="260" height="450" rx="16" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<rect x="615" y="70" width="260" height="450" rx="16" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<rect x="910" y="70" width="265" height="450" rx="16" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<text x="155" y="115" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">1 - NORMAL PIXEL</text>
+<rect x="95" y="190" width="120" height="120" rx="6" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<text x="155" y="350" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" fill="#183247">Area = A0</text>
+<text x="155" y="390" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">Can stretch</text>
+<text x="155" y="420" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">and shrink</text>
+<text x="450" y="115" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">2 - 100% ENEMY</text>
+<rect x="390" y="190" width="120" height="120" rx="6" fill="#fde1ed" stroke="#e84d91" stroke-width="4"/>
+<text x="450" y="350" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">Area = stored A0</text>
+<text x="450" y="390" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">No stretch</text>
+<text x="450" y="420" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">No shrink</text>
+<text x="450" y="465" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">Moves + rotates</text>
+<text x="745" y="115" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">3 - MOVEMENT COST</text>
+<rect x="675" y="200" width="45" height="45" rx="4" fill="#fde1ed" stroke="#e84d91" stroke-width="2"/>
+<rect x="745" y="200" width="45" height="45" rx="4" fill="#fde1ed" stroke="#e84d91" stroke-width="2"/>
+<rect x="815" y="200" width="45" height="45" rx="4" fill="#fde1ed" stroke="#e84d91" stroke-width="2"/>
+<text x="745" y="295" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#183247">N_full = 3</text>
+<line x1="675" y1="330" x2="815" y2="330" stroke="#e59b38" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="745" y="375" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#183247">Fuel ~ N_full x distance</text>
+<text x="745" y="415" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">Count shown below</text>
+<text x="745" y="440" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">the platform</text>
+<text x="1042" y="115" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">4 - CLEANUP AFTER HIT</text>
+<circle cx="1040" cy="205" r="22" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1110" cy="205" r="22" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<line x1="1068" y1="205" x2="1080" y2="205" stroke="#e59b38" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="1042" y="270" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#183247">Successful hit</text>
+<text x="1042" y="310" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">enables cleanup on</text>
+<text x="1042" y="345" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">PLATFORM</text>
+<text x="1042" y="375" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">TERRITORY</text>
+<text x="1042" y="405" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">CANVAS</text>
+<text x="1042" y="465" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">Same cleanup rule</text>
+</svg>

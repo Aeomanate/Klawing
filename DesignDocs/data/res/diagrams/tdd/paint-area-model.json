@@ -1,0 +1,89 @@
+{
+  "title": "Paint area model",
+  "description": "Area union and overlap are calculated independently from logical state and visual material.",
+  "width": 1200,
+  "height": 520,
+  "output": "data/res/media/tdd/paint-area-model.svg",
+  "shapes": [
+    {
+      "type": "circle",
+      "x": 180,
+      "y": 180,
+      "r": 58,
+      "fill": "teal"
+    },
+    {
+      "type": "circle",
+      "x": 320,
+      "y": 180,
+      "r": 58,
+      "fill": "pink"
+    },
+    {
+      "type": "text",
+      "x": 250,
+      "y": 290,
+      "text": "A + B",
+      "size": 22
+    },
+    {
+      "type": "arrow",
+      "x1": 400,
+      "y1": 180,
+      "x2": 510,
+      "y2": 180
+    },
+    {
+      "type": "circle",
+      "x": 640,
+      "y": 180,
+      "r": 83,
+      "fill": "blue_light",
+      "stroke": "blue"
+    },
+    {
+      "type": "text",
+      "x": 640,
+      "y": 290,
+      "text": "UNION",
+      "size": 22
+    },
+    {
+      "type": "arrow",
+      "x1": 750,
+      "y1": 180,
+      "x2": 860,
+      "y2": 180
+    },
+    {
+      "type": "circle",
+      "x": 990,
+      "y": 180,
+      "r": 83,
+      "fill": "orange_light",
+      "stroke": "orange"
+    },
+    {
+      "type": "circle",
+      "x": 990,
+      "y": 180,
+      "r": 48,
+      "fill": "pink"
+    },
+    {
+      "type": "text",
+      "x": 990,
+      "y": 300,
+      "text": "OVERLAP",
+      "size": 22
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 430,
+      "text": "AREA MASK | STATE | MATERIAL ARE SEPARATE",
+      "size": 20,
+      "fill": "muted"
+    }
+  ]
+}

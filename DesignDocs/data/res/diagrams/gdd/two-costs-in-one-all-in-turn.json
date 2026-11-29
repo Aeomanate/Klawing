@@ -1,0 +1,99 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Two all-in costs",
+  "description": "The two costs are represented as separate portions of one available reserve.",
+  "output": "data/res/media/gdd/two-costs-in-one-all-in-turn.svg",
+  "shapes": [
+    {
+      "type": "text",
+      "x": 360,
+      "y": 100,
+      "text": "INITIAL RESERVE 100%",
+      "size": 22,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 840,
+      "y": 100,
+      "text": "REMAINING RESERVE 60%",
+      "size": 22,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 360,
+      "y": 270,
+      "r": 125,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 235,
+      "y": 145,
+      "w": 250,
+      "h": 125,
+      "fill": "grey",
+      "stroke": "grey",
+      "r": 0,
+      "sw": 1
+    },
+    {
+      "type": "circle",
+      "x": 840,
+      "y": 270,
+      "r": 125,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 715,
+      "y": 195,
+      "w": 250,
+      "h": 75,
+      "fill": "grey",
+      "stroke": "grey",
+      "r": 0,
+      "sw": 1
+    },
+    {
+      "type": "text",
+      "x": 360,
+      "y": 445,
+      "text": "50% + 50%",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 840,
+      "y": 445,
+      "text": "30% + 30%",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 500,
+      "text": "TWO DISTINCT COSTS",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

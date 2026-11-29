@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Window layout</title><desc id="desc">Two player windows flank the shared central canvas.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="390" y="90" width="420" height="330" rx="16" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<text x="600" y="130" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="600" fill="#183247">CANVAS</text>
+<rect x="70" y="170" width="250" height="180" rx="16" fill="#d8f4f0" stroke="#13a89e" stroke-width="3"/>
+<text x="195" y="220" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="600" fill="#183247">PLAYER A</text>
+<circle cx="195" cy="280" r="24" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
+<rect x="880" y="170" width="250" height="180" rx="16" fill="#fde1ed" stroke="#e84d91" stroke-width="3"/>
+<text x="1005" y="220" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="600" fill="#183247">PLAYER B</text>
+<circle cx="1005" cy="280" r="24" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<line x1="320" y1="260" x2="390" y2="260" stroke="#13a89e" stroke-width="5"/>
+<line x1="810" y1="260" x2="880" y2="260" stroke="#e84d91" stroke-width="5"/>
+<text x="600" y="470" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#617789">SHARED PLAY AREA</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Two cleaning shot modes</title><desc id="desc">The two cleaning modes differ in the region reached by the shot.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="55" y="90" width="520" height="320" rx="12" fill="#f8fbfd" stroke="#13a89e" stroke-width="4"/>
+<rect x="625" y="90" width="520" height="320" rx="12" fill="#f8fbfd" stroke="#13a89e" stroke-width="4"/>
+<text x="315" y="130" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="650" fill="#183247">RICOCHET</text>
+<text x="885" y="130" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="650" fill="#183247">SELF-SHOT</text>
+<rect x="145" y="205" width="210" height="145" rx="4" fill="#d9eefb" stroke="#183247" stroke-width="3"/>
+<circle cx="220" cy="275" r="35" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="315" cy="275" r="24" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<line x1="340" y1="275" x2="520" y2="220" stroke="#13a89e" stroke-width="5" marker-end="url(#arrow)"/>
+<circle cx="510" cy="220" r="8" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
+<rect x="720" y="205" width="210" height="145" rx="4" fill="#d9eefb" stroke="#183247" stroke-width="3"/>
+<circle cx="820" cy="275" r="35" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="820" cy="275" r="110" fill="none" stroke="#13a89e" stroke-width="4"/>
+<line x1="820" y1="275" x2="1010" y2="275" stroke="#13a89e" stroke-width="5" marker-end="url(#arrow)"/>
+<circle cx="1010" cy="275" r="8" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
+<text x="315" y="380" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="650" fill="#617789">BOUNCE OUTWARD</text>
+<text x="885" y="380" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="650" fill="#617789">SPREAD AROUND PLAYER</text>
+</svg>

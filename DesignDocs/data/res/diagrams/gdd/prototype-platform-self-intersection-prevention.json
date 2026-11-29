@@ -1,0 +1,215 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Platform self-intersection constraint",
+  "description": "The prototype rejects a candidate platform shape when its boundary intersects itself.",
+  "output": "data/res/media/gdd/prototype-platform-self-intersection-prevention.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 65,
+      "y": 75,
+      "w": 510,
+      "h": 370,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 625,
+      "y": 75,
+      "w": 510,
+      "h": 370,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 320,
+      "y": 120,
+      "text": "INVALID SHAPE",
+      "size": 22,
+      "fill": "red",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 880,
+      "y": 120,
+      "text": "ACCEPTED MOTION",
+      "size": 22,
+      "fill": "green",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          160,
+          210
+        ],
+        [
+          270,
+          155
+        ],
+        [
+          465,
+          205
+        ],
+        [
+          475,
+          265
+        ],
+        [
+          340,
+          245
+        ],
+        [
+          255,
+          310
+        ],
+        [
+          420,
+          350
+        ],
+        [
+          500,
+          285
+        ],
+        [
+          465,
+          205
+        ],
+        [
+          330,
+          220
+        ]
+      ],
+      "fill": "none",
+      "stroke": "blue",
+      "sw": 7,
+      "opacity": 0
+    },
+    {
+      "type": "line",
+      "x1": 320,
+      "y1": 235,
+      "x2": 420,
+      "y2": 300,
+      "stroke": "red",
+      "sw": 8,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 420,
+      "y1": 235,
+      "x2": 320,
+      "y2": 300,
+      "stroke": "red",
+      "sw": 8,
+      "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 365,
+      "y": 265,
+      "r": 11,
+      "fill": "red",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          720,
+          210
+        ],
+        [
+          830,
+          155
+        ],
+        [
+          1030,
+          205
+        ],
+        [
+          1070,
+          300
+        ],
+        [
+          960,
+          375
+        ],
+        [
+          780,
+          340
+        ],
+        [
+          740,
+          260
+        ]
+      ],
+      "fill": "none",
+      "stroke": "blue",
+      "sw": 7,
+      "opacity": 0
+    },
+    {
+      "type": "line",
+      "x1": 790,
+      "y1": 342,
+      "x2": 930,
+      "y2": 380,
+      "stroke": "orange",
+      "sw": 5,
+      "dash": true
+    },
+    {
+      "type": "arrow",
+      "x1": 880,
+      "y1": 275,
+      "x2": 960,
+      "y2": 275,
+      "stroke": "green",
+      "sw": 5,
+      "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 740,
+      "y": 260,
+      "r": 10,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 320,
+      "y": 410,
+      "text": "SELF-CROSSING",
+      "size": 17,
+      "fill": "red",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 880,
+      "y": 410,
+      "text": "STOP BEFORE CONTACT",
+      "size": 17,
+      "fill": "green",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

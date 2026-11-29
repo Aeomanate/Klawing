@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:designdocs:review-state:v1",
+  "title": "DesignDocs review state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schemaVersion",
+    "projectId",
+    "documentId",
+    "patches"
+  ],
+  "properties": {
+    "format": {
+      "const": "designdocs-reviews"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "patches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "target",
+          "discussion",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "suggestion",
+              "correction",
+              "question",
+              "note",
+              "decision"
+            ]
+          },
+          "status": {
+            "enum": [
+              "open",
+              "accepted",
+              "rejected"
+            ]
+          },
+          "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "chapterTitle",
+              "chapterNumber",
+              "paragraphNumber",
+              "sectionPath",
+              "blockText",
+              "selectedText"
+            ],
+            "properties": {
+              "chapterTitle": {
+                "type": "string"
+              },
+              "chapterNumber": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "paragraphNumber": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "sectionPath": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "level",
+                    "title"
+                  ],
+                  "properties": {
+                    "level": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 6
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "blockText": {
+                "type": "string"
+              },
+              "selectedText": {
+                "type": "string"
+              },
+              "manualChapterTitle": {
+                "type": "string"
+              },
+              "blockHash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}$"
+              },
+              "blockType": {
+                "type": "string",
+                "maxLength": 32
+              }
+            }
+          },
+          "discussion": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "authorRole",
+                "author",
+                "text",
+                "createdAt"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "authorRole": {
+                  "enum": [
+                    "user",
+                    "assistant"
+                  ]
+                },
+                "author": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "createdAt": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

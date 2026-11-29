@@ -1,0 +1,13 @@
+# Python runtime and test artefacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.log
+*.tmp
+
+# Local browser-test state and generated tooling output
+playwright-report/
+test-results/

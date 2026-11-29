@@ -1,0 +1,369 @@
+{
+  "title": "Manual boundary anchoring gesture",
+  "description": "The nearest boundary is highlighted outside the platform. Holding right-click and dragging selects multiple boundary points; releasing toggles only the selected points.",
+  "width": 1200,
+  "height": 560,
+  "output": "data/res/media/gdd/continuous-boundary-fixation.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 25,
+      "y": 75,
+      "w": 350,
+      "h": 420,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 425,
+      "y": 75,
+      "w": 350,
+      "h": 420,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 825,
+      "y": 75,
+      "w": 350,
+      "h": 420,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 16,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 200,
+      "y": 115,
+      "text": "1 - HOVER OUTSIDE",
+      "size": 21,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          75,
+          300
+        ],
+        [
+          125,
+          205
+        ],
+        [
+          230,
+          185
+        ],
+        [
+          320,
+          235
+        ],
+        [
+          335,
+          340
+        ],
+        [
+          230,
+          400
+        ],
+        [
+          105,
+          375
+        ]
+      ],
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 5
+    },
+    {
+      "type": "line",
+      "x1": 345,
+      "y1": 185,
+      "x2": 320,
+      "y2": 235,
+      "stroke": "pink",
+      "sw": 4,
+      "dash": true
+    },
+    {
+      "type": "circle",
+      "x": 320,
+      "y": 235,
+      "r": 11,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 348,
+      "y": 180,
+      "r": 12,
+      "fill": "orange",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 200,
+      "y": 450,
+      "text": "Nearest boundary pulses",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 200,
+      "y": 475,
+      "text": "Right-click marker appears",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 115,
+      "text": "2 - HOLD + DRAG",
+      "size": 21,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          475,
+          300
+        ],
+        [
+          525,
+          205
+        ],
+        [
+          630,
+          185
+        ],
+        [
+          720,
+          235
+        ],
+        [
+          735,
+          340
+        ],
+        [
+          630,
+          400
+        ],
+        [
+          505,
+          375
+        ]
+      ],
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 5
+    },
+    {
+      "type": "line",
+      "x1": 525,
+      "y1": 205,
+      "x2": 630,
+      "y2": 185,
+      "stroke": "pink",
+      "sw": 10,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 525,
+      "y1": 205,
+      "x2": 630,
+      "y2": 185,
+      "stroke": "pink",
+      "sw": 3,
+      "dash": true
+    },
+    {
+      "type": "circle",
+      "x": 525,
+      "y": 205,
+      "r": 10,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 560,
+      "y": 198,
+      "r": 9,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 595,
+      "y": 191,
+      "r": 9,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 630,
+      "y": 185,
+      "r": 10,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "path",
+      "d": "M 500 170 Q 555 125 620 158",
+      "fill": "none",
+      "stroke": "orange",
+      "sw": 5
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 450,
+      "text": "Selected points follow the cursor",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 475,
+      "text": "The range is previewed before release",
+      "size": 15,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1000,
+      "y": 115,
+      "text": "3 - RELEASE",
+      "size": 21,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          875,
+          300
+        ],
+        [
+          925,
+          205
+        ],
+        [
+          1030,
+          185
+        ],
+        [
+          1120,
+          235
+        ],
+        [
+          1135,
+          340
+        ],
+        [
+          1030,
+          400
+        ],
+        [
+          905,
+          375
+        ]
+      ],
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 5
+    },
+    {
+      "type": "line",
+      "x1": 925,
+      "y1": 205,
+      "x2": 1030,
+      "y2": 185,
+      "stroke": "pink",
+      "sw": 10,
+      "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 925,
+      "y": 205,
+      "r": 10,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 1030,
+      "y": 185,
+      "r": 10,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 1000,
+      "y": 450,
+      "text": "Only selected points toggle",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 1000,
+      "y": 475,
+      "text": "Repeat the gesture to release them",
+      "size": 15,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 535,
+      "text": "Right-click - drag along contour - release",
+      "size": 17,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    }
+  ]
+}

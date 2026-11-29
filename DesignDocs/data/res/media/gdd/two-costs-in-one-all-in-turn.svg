@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Two all-in costs</title><desc id="desc">The two costs are represented as separate portions of one available reserve.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<text x="360" y="100" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="650" fill="#183247">INITIAL RESERVE 100%</text>
+<text x="840" y="100" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="650" fill="#183247">REMAINING RESERVE 60%</text>
+<circle cx="360" cy="270" r="125" fill="#13a89e" stroke="#13a89e" stroke-width="3"/>
+<rect x="235" y="145" width="250" height="125" rx="0" fill="#e8eef2" stroke="#e8eef2" stroke-width="1"/>
+<circle cx="840" cy="270" r="125" fill="#13a89e" stroke="#13a89e" stroke-width="3"/>
+<rect x="715" y="195" width="250" height="75" rx="0" fill="#e8eef2" stroke="#e8eef2" stroke-width="1"/>
+<text x="360" y="445" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#183247">50% + 50%</text>
+<text x="840" y="445" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#183247">30% + 30%</text>
+<text x="600" y="500" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#617789">TWO DISTINCT COSTS</text>
+</svg>

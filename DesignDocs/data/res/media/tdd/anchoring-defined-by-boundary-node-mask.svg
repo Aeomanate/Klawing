@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Independent boundary anchor sources</title><desc id="desc">Manual and paint-driven anchors are stored separately. Their bitwise union determines which boundary nodes retain world positions; releasing one source does not remove the other.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="55" y="75" width="320" height="150" rx="18" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<text x="215" y="125" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">MANUAL MASK</text>
+<text x="215" y="170" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#617789">Player command</text>
+<rect x="55" y="295" width="320" height="150" rx="18" fill="#fde1ed" stroke="#e84d91" stroke-width="3"/>
+<text x="215" y="345" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">PAINT MASK</text>
+<text x="215" y="390" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#617789">Enemy paint threshold</text>
+<line x1="380" y1="150" x2="520" y2="230" stroke="#2b83c6" stroke-width="6" marker-end="url(#arrow)"/>
+<line x1="380" y1="370" x2="520" y2="290" stroke="#e84d91" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="530" y="170" width="230" height="180" rx="18" fill="#fff0d6" stroke="#e59b38" stroke-width="3"/>
+<text x="645" y="220" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">BITWISE OR</text>
+<text x="645" y="270" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#617789">Effective mask</text>
+<line x1="765" y1="260" x2="835" y2="260" stroke="#e59b38" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="845" y="120" width="300" height="280" rx="22" fill="#d9eefb" stroke="#2b83c6" stroke-width="4"/>
+<text x="995" y="165" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">PLATFORM BOUNDARY</text>
+<polygon points="900,270 955,205 1040,205 1090,270 1040,335 955,335" fill="#d9eefb" fill-opacity="1" stroke="#2b83c6" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="955" cy="205" r="11" fill="#2b83c6" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1040" cy="205" r="11" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1090" cy="270" r="11" fill="#2b83c6" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1040" cy="335" r="11" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<text x="995" y="375" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#617789">Anchored nodes stay in world space</text>
+</svg>

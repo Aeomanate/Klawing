@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Surface hit test</title><desc id="desc">The platform surface determines a hit; the surrounding window frame does not.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="110" y="110" width="980" height="300" rx="16" fill="#f8fbfd" stroke="#9bb1c0" stroke-width="4"/>
+<rect x="250" y="165" width="700" height="200" rx="6" fill="#d9eefb" stroke="#2b83c6" stroke-width="4"/>
+<polygon points="330,205 800,205 880,285 790,325 370,325" fill="#d9eefb" fill-opacity="1" stroke="#2b83c6" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="560" cy="260" r="18" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="990" cy="260" r="18" fill="#e59b38" stroke="#ffffff" stroke-width="2"/>
+<line x1="560" y1="260" x2="650" y2="260" stroke="#e84d91" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="990" y1="260" x2="930" y2="260" stroke="#e59b38" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="600" y="455" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="650" fill="#e84d91">PLATFORM HIT</text>
+<text x="990" y="455" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="650" fill="#e59b38">TERRITORY HIT</text>
+</svg>

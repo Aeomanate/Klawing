@@ -1,0 +1,219 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Aiming tutorial and player choices",
+  "description": "The tutorial follows target selection, force, paint amount, then branches into shot confirmation or cancellation; cleaning is a later guided action.",
+  "output": "data/res/media/gdd/polished-aiming-and-territory-cleaning-tutorial.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 35,
+      "y": 85,
+      "w": 190,
+      "h": 80,
+      "r": 18,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 130.0,
+      "y": 132.0,
+      "text": "CHOOSE TARGET",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 285,
+      "y": 85,
+      "w": 190,
+      "h": 80,
+      "r": 18,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 380.0,
+      "y": 132.0,
+      "text": "SET FORCE",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 535,
+      "y": 85,
+      "w": 190,
+      "h": 80,
+      "r": 18,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 630.0,
+      "y": 132.0,
+      "text": "SELECT PAINT",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 785,
+      "y": 85,
+      "w": 190,
+      "h": 80,
+      "r": 18,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 880.0,
+      "y": 132.0,
+      "text": "CONFIRM OR CANCEL?",
+      "size": 17,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 1010,
+      "y": 20,
+      "w": 160,
+      "h": 80,
+      "r": 18,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1090.0,
+      "y": 67.0,
+      "text": "SHOT",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 785,
+      "y": 265,
+      "w": 190,
+      "h": 80,
+      "r": 18,
+      "fill": "grey",
+      "stroke": "muted",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 880.0,
+      "y": 312.0,
+      "text": "CANCEL AIM",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 1010,
+      "y": 265,
+      "w": 160,
+      "h": 80,
+      "r": 18,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1090.0,
+      "y": 312.0,
+      "text": "CLEANING",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "arrow",
+      "x1": 225,
+      "y1": 125,
+      "x2": 285,
+      "y2": 125,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 475,
+      "y1": 125,
+      "x2": 535,
+      "y2": 125,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 725,
+      "y1": 125,
+      "x2": 785,
+      "y2": 125,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 975,
+      "y1": 105,
+      "x2": 1010,
+      "y2": 60,
+      "stroke": "green",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 880,
+      "y1": 165,
+      "x2": 880,
+      "y2": 265,
+      "stroke": "red",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 785,
+      "y1": 305,
+      "x2": 130,
+      "y2": 165,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 1090,
+      "y1": 100,
+      "x2": 1090,
+      "y2": 265,
+      "stroke": "teal",
+      "sw": 4
+    }
+  ]
+}

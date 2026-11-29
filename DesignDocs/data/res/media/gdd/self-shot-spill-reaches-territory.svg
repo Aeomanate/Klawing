@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Self-shot paint spread</title><desc id="desc">A self-shot can spread beyond the platform onto territory.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="55" y="85" width="520" height="330" rx="12" fill="#f8fbfd" stroke="#13a89e" stroke-width="4"/>
+<rect x="625" y="85" width="520" height="330" rx="12" fill="#f8fbfd" stroke="#13a89e" stroke-width="4"/>
+<text x="315" y="125" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="650" fill="#183247">50% STRENGTH</text>
+<text x="885" y="125" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="650" fill="#183247">100% STRENGTH</text>
+<rect x="180" y="205" width="270" height="150" rx="0" fill="none" stroke="#183247" stroke-width="3"/>
+<circle cx="315" cy="275" r="33" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="315" cy="275" r="75" fill="none" stroke="#13a89e" stroke-width="3"/>
+<line x1="240" y1="275" x2="390" y2="275" stroke="#13a89e" stroke-width="2" stroke-dasharray="10 8"/>
+<rect x="750" y="205" width="270" height="150" rx="0" fill="none" stroke="#183247" stroke-width="3"/>
+<circle cx="885" cy="275" r="33" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
+<circle cx="885" cy="275" r="145" fill="none" stroke="#13a89e" stroke-width="3"/>
+<line x1="740" y1="275" x2="1030" y2="275" stroke="#13a89e" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="315" y="390" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#617789">BASE RADIUS</text>
+<text x="885" y="390" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#617789">WIDER, LESS DENSE</text>
+</svg>

@@ -1,0 +1,67 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Projectile strength and paint trail",
+  "description": "A stronger projectile redistributes paint along a wider trail.",
+  "output": "data/res/media/gdd/stronger-shot-redistributes-paint-into-trail.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 120,
+      "y": 150,
+      "w": 960,
+      "h": 230,
+      "fill": "paper",
+      "stroke": "line",
+      "r": 20,
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 220,
+      "y": 265,
+      "r": 28,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "arrow",
+      "x1": 255,
+      "y1": 265,
+      "x2": 870,
+      "y2": 265,
+      "stroke": "orange",
+      "sw": 7,
+      "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 900,
+      "y": 265,
+      "r": 55,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "sw": 5
+    },
+    {
+      "type": "circle",
+      "x": 900,
+      "y": 265,
+      "r": 15,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 485,
+      "text": "PROJECTILE STRENGTH AND PAINT TRAIL",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 600
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Window drag and character inertia",
+  "description": "A normal window drag follows the character below the shake threshold. A sudden drag may detach the character through inertia; after detachment, ordinary character movement cannot stretch the platform.",
+  "output": "data/res/media/gdd/inertia-during-sudden-window-drag.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 35,
+      "y": 90,
+      "w": 180,
+      "h": 80,
+      "r": 18,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 125.0,
+      "y": 137.0,
+      "text": "REST",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 285,
+      "y": 90,
+      "w": 210,
+      "h": 80,
+      "r": 18,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 390.0,
+      "y": 137.0,
+      "text": "WINDOW DRAG",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 565,
+      "y": 90,
+      "w": 220,
+      "h": 80,
+      "r": 18,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 675.0,
+      "y": 137.0,
+      "text": "SPEED > THRESHOLD?",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 905,
+      "y": 20,
+      "w": 240,
+      "h": 85,
+      "r": 18,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1025.0,
+      "y": 69.5,
+      "text": "FOLLOW WINDOW",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 905,
+      "y": 155,
+      "w": 240,
+      "h": 85,
+      "r": 18,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1025.0,
+      "y": 204.5,
+      "text": "INERTIAL LAG",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 565,
+      "y": 330,
+      "w": 220,
+      "h": 85,
+      "r": 18,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 675.0,
+      "y": 379.5,
+      "text": "EDGE CONTACT?",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 905,
+      "y": 300,
+      "w": 240,
+      "h": 85,
+      "r": 18,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1025.0,
+      "y": 349.5,
+      "text": "IMPACT / SUFFERING",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "arrow",
+      "x1": 215,
+      "y1": 130,
+      "x2": 285,
+      "y2": 130,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 495,
+      "y1": 130,
+      "x2": 565,
+      "y2": 130,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 785,
+      "y1": 115,
+      "x2": 905,
+      "y2": 62,
+      "stroke": "green",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 785,
+      "y1": 150,
+      "x2": 905,
+      "y2": 195,
+      "stroke": "pink",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 1025,
+      "y1": 240,
+      "x2": 785,
+      "y2": 370,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 785,
+      "y1": 372,
+      "x2": 905,
+      "y2": 342,
+      "stroke": "pink",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 905,
+      "y1": 342,
+      "x2": 1025,
+      "y2": 240,
+      "stroke": "teal",
+      "sw": 4
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 485,
+      "text": "Detached character: no platform stretch from normal movement",
+      "size": 17,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    }
+  ]
+}

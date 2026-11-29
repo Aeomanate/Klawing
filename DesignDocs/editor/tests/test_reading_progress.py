@@ -1,0 +1,48 @@
+from __future__ import annotations
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+EDITOR_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(EDITOR_ROOT / "tools"))
+from reviews.reading import clean_state, load_reading_state, save_reading_state
+
+class ReadingProgressTests(unittest.TestCase):
+    def setUp(self):
+        self.state = {
+            "format": "designdocs-reading-progress", "schemaVersion": 1,
+            "projectId": "test-project", "documentId": "gdd", "documentVersion": "0.88",
+            "knownChapters": ["Chapter A", "Chapter B"], "readChapters": ["Chapter A"],
+            "baselineBlocks": {"Chapter A": [{"kind": "paragraph", "hash": "a1b2c3d4"}, {"kind": "table-row", "hash": "11223344"}]},
+            "baselineRevisions": {"Chapter A": "0.88"},
+        }
+
+    def test_valid_state_is_normalised_and_version_updated(self):
+        result = clean_state(self.state, "test-project", "gdd", "0.89")
+        self.assertEqual(result["documentVersion"], "0.89")
+        self.assertEqual(result["readChapters"], ["Chapter A"])
+
+    def test_unknown_chapter_and_bad_hash_are_rejected(self):
+        bad = json.loads(json.dumps(self.state))
+        bad["readChapters"].append("Missing")
+        with self.assertRaisesRegex(ValueError, "readChapters"):
+            clean_state(bad, "test-project", "gdd", "0.88")
+        bad = json.loads(json.dumps(self.state))
+        bad["baselineBlocks"]["Chapter A"][0]["hash"] = "not-a-hash"
+        with self.assertRaisesRegex(ValueError, "hash"):
+            clean_state(bad, "test-project", "gdd", "0.88")
+
+    def test_save_is_atomic_pretty_and_reloadable(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            result = save_reading_state(root, self.state, "test-project", "gdd", "0.88")
+            self.assertTrue(result["saved"])
+            path = root / "data/reviews/GDD.reading.json"
+            self.assertGreater(len(path.read_text(encoding="utf-8").splitlines()), 10)
+            self.assertEqual(load_reading_state(root, "test-project", "gdd", "0.88"), self.state)
+            self.assertFalse(list(path.parent.glob("*.tmp")))
+
+if __name__ == "__main__":
+    unittest.main()

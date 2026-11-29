@@ -1,0 +1,180 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Presentation phases of one hit",
+  "description": "A confirmed shot is one game event; the replay, hit, paint burst, squash, and recovery are visual phases and do not apply the impact twice.",
+  "output": "data/res/media/gdd/polished-impact-phases.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 35,
+      "y": 100,
+      "w": 190,
+      "h": 90,
+      "r": 18,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 130.0,
+      "y": 152.0,
+      "text": "SHOT ACCEPTED",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 285,
+      "y": 100,
+      "w": 210,
+      "h": 90,
+      "r": 18,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 390.0,
+      "y": 152.0,
+      "text": "AIM REPLAY",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 555,
+      "y": 100,
+      "w": 210,
+      "h": 90,
+      "r": 18,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 660.0,
+      "y": 152.0,
+      "text": "PROJECTILE HIT",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 825,
+      "y": 100,
+      "w": 170,
+      "h": 90,
+      "r": 18,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 910.0,
+      "y": 152.0,
+      "text": "PAINT BURST",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 1030,
+      "y": 100,
+      "w": 140,
+      "h": 90,
+      "r": 18,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1100.0,
+      "y": 152.0,
+      "text": "SQUASH",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 825,
+      "y": 330,
+      "w": 170,
+      "h": 85,
+      "r": 18,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 910.0,
+      "y": 379.5,
+      "text": "RECOVERY",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "arrow",
+      "x1": 225,
+      "y1": 145,
+      "x2": 285,
+      "y2": 145,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 495,
+      "y1": 145,
+      "x2": 555,
+      "y2": 145,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 765,
+      "y1": 145,
+      "x2": 825,
+      "y2": 145,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 995,
+      "y1": 145,
+      "x2": 1030,
+      "y2": 145,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 1100,
+      "y1": 190,
+      "x2": 910,
+      "y2": 330,
+      "stroke": "teal",
+      "sw": 4
+    }
+  ]
+}

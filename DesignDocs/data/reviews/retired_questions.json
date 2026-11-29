@@ -1,0 +1,143 @@
+{
+  "format": "klawing-retired-questions",
+  "schemaVersion": 1,
+  "projectId": "klawing",
+  "questions": [
+    {
+      "documentId": "gdd",
+      "id": 19,
+      "title": "Хранение возможности кручения",
+      "retiredIn": "2.42.80",
+      "reason": "Пользователь попросил автоматически принимать базовые варианты настроек и не оставлять отдельные вопросы, сводящиеся к выбору параметра. Зафиксировано хранение одной возможности без накопления и срока истечения; расход — при подтверждении выстрела с ненулевым углом.",
+      "replacement": "GDD: раздел «Кручёный снаряд»; TDD: `SpinRewardPolicy` в технических настройках реализации."
+    },
+    {
+      "documentId": "gdd",
+      "id": 21,
+      "title": "Отскоки и распределение краски",
+      "retiredIn": "2.34.51",
+      "reason": "Распределение краски задано стартовыми долями и конфигурационными выражениями; численная настройка не требует отдельной issue card.",
+      "replacement": "GDD: параметры `CanvasContactPaintFraction`, `TerritoryContactPaintFraction`, `CharacterContactPaintFraction`; TDD: внутренние вычисляемые выражения `flight.ContactPaintShareExpression` и `flight.RemainingPaintExpression`, базовые формулы и тестовые инварианты."
+    },
+    {
+      "documentId": "gdd",
+      "id": 27,
+      "title": "Прямая калибровка порции краски",
+      "retiredIn": "2.34.51",
+      "reason": "Прямое преобразование доли топлива в целевую непрозрачность задано формулой и численным множителем.",
+      "replacement": "GDD/TDD: `ShotOpacityIntensityMultiplier` и прямая пропорциональная зависимость от `FuelShotUnits / FuelCapacityUnits`."
+    },
+    {
+      "documentId": "gdd",
+      "id": 28,
+      "title": "Форма и размер кляксы",
+      "retiredIn": "2.34.51",
+      "reason": "Размер и радиальное затухание получили стартовые коэффициенты; способ отображения перекрытий вынесен в конфиг как режим наложения.",
+      "replacement": "GDD/TDD: `BaseLandingRadiusDiameters`, `SpreadGrowthExponent`, `RadialFalloffExponent`, `SurfaceAbsorption`, `ImpactAreaFactor`, `ExplosionAreaMultiplier`, `PaintBlendMode`."
+    },
+    {
+      "documentId": "gdd",
+      "id": 34,
+      "title": "Legacy reference: повторный контакт с ядом",
+      "retiredIn": "2.34.51",
+      "reason": "Карточка отсутствует в текущем GDD, а оставшаяся ссылка из TDD не имела действующего вопроса. Повторный контакт получил конкретную базовую политику.",
+      "replacement": "GDD/TDD: `PoisonContactRepeatPolicy=NewEventAfterSeparation`."
+    },
+    {
+      "documentId": "gdd",
+      "id": 36,
+      "title": "Legacy reference: порядок обработки контакта с ядом",
+      "retiredIn": "2.34.51",
+      "reason": "Карточка отсутствует в текущем GDD, а оставшаяся ссылка из TDD не имела действующего вопроса. Порядок событий задан детерминированно.",
+      "replacement": "GDD/TDD: `PoisonContactProcessingOrder=DetectThenInfectThenRepaint`."
+    },
+    {
+      "documentId": "gdd",
+      "id": 37,
+      "title": "Расход самовыстрела свыше порога",
+      "retiredIn": "2.42.80",
+      "reason": "Базовый вариант из обсуждения принят: при достижении или превышении порога применяется вся выбранная порция, затем ход завершается. Отдельная карточка параметра больше не нужна.",
+      "replacement": "GDD: раздел «Выстрел под себя и усиленная очистка»; TDD: `SelfShotOverLimitPolicy=ApplyAndEndTurn`."
+    },
+    {
+      "documentId": "gdd",
+      "id": 42,
+      "title": "Legacy reference: passage through partially repainted area",
+      "retiredIn": "2.34.51",
+      "reason": "The TDD referenced GDD #42, but no matching card exists in the current GDD. The traversal rule now has a concrete baseline and configuration key.",
+      "replacement": "GDD/TDD: `PartialPaintTraversalPolicy=AllowPaidPrefix`; movement stops before the first unpaid cell."
+    },
+    {
+      "documentId": "gdd",
+      "id": 50,
+      "title": "История прежних позиций",
+      "retiredIn": "2.32.47",
+      "reason": "Вопрос запрашивал только численные настройки маркера последней позиции.",
+      "replacement": "GDD: таблица параметров центрального окна (`LastKnownWindowPositionEnabled`, `LastKnownWindowPositionDurationSeconds`, `LastKnownWindowPositionOpacity`)."
+    },
+    {
+      "documentId": "gdd",
+      "id": 55,
+      "title": "Завершение матча",
+      "retiredIn": "2.32.47",
+      "reason": "Вопрос сводился к числу раундов и численному порогу досрочной победы.",
+      "replacement": "GDD/TDD: параметры `MatchRoundCount`, `EarlyMatchEndEnabled`, `EarlyWinCanvasShare`, `EarlyWinConfirmationRounds`, `MatchTiePolicy`, `MatchTieBreakMaxRounds`."
+    },
+    {
+      "documentId": "gdd",
+      "id": 62,
+      "title": "Оплата первого прохода ва-банка",
+      "retiredIn": "2.42.80",
+      "reason": "Базовый вариант из обсуждения принят: используется обычная цена чужого пикселя, а при нехватке топлива весь проход равномерно ослабляется. Отдельная карточка настройки не нужна.",
+      "replacement": "GDD: раздел «Режим ва-банк»; TDD: `AllInPaintPassShortagePolicy=ScaleWholePassProportionally`."
+    },
+    {
+      "documentId": "gdd",
+      "id": 95,
+      "title": "Почти полное ручное закрепление",
+      "retiredIn": "2.44.88",
+      "reason": "Пользователь подтвердил, что игрок может закреплять почти весь или весь контур; игра не принимает решение за него, а визуально показывает закреплённые участки. Базовый предел закрепления равен 1.00.",
+      "replacement": "GDD: «Механика: Ручное закрепление границы» и `PlatformMaxAnchoredBoundaryFraction`; TDD: визуальное отображение маски закрепления."
+    },
+    {
+      "documentId": "gdd",
+      "id": 100,
+      "title": "Движение персонажа и деформация платформы",
+      "retiredIn": "2.44.88",
+      "reason": "Пользователь определил приоритет резкого отрыва над обычным движением, независимую настройку липкости/инерции и деформации, самостраховку выстрелом в край и досрочную победу при падении без топлива. Правило внесено в GDD/TDD.",
+      "replacement": "GDD: «Механика: Приоритет резкого отрыва» и «Механика: Самостраховка у края платформы»; TDD: порядок обработки команд движения."
+    },
+    {
+      "documentId": "gdd",
+      "id": 101,
+      "title": "Управление ручным закреплением",
+      "retiredIn": "2.44.88",
+      "reason": "Пользователь уточнил жест: ближайшая к курсору граница подсвечивается, ПКМ переключает закрепление, удержание и протягивание выбирает несколько точек, отпускание применяет команду. Решение внесено в GDD/TDD.",
+      "replacement": "GDD: «Механика: Ручное закрепление границы»; TDD: `ToggleBoundaryAnchor` и упорядоченный набор BoundaryPointId."
+    },
+    {
+      "documentId": "gdd",
+      "id": 102,
+      "title": "Полная чужая ячейка и разбиение",
+      "retiredIn": "2.44.88",
+      "reason": "Пользователь уточнил, что площадь полностью чужой ячейки фиксируется в момент насыщения и не может ни увеличиваться, ни уменьшаться; ячейка создаёт постоянную стоимость движения и очищается по общему правилу после успешного попадания по сопернику. Решение перенесено в GDD/TDD.",
+      "replacement": "GDD: «Механика: Ограничение растяжения полностью чужой внутренней ячейки»; TDD: формулы (102)–(104) и `FullEnemyCellAreaConstraint`."
+    },
+    {
+      "documentId": "gdd",
+      "id": 104,
+      "title": "Концентрация пигмента при деформации",
+      "retiredIn": "2.42.79",
+      "reason": "Первый физический закон сохранения пигмента и линейного пересчёта в непрозрачность выбран и внесён в GDD/TDD как базовая реализация с оговорками в описании параметра. Численная и UV-калибровка не требует отдельной issue card.",
+      "replacement": "GDD: параметр `PlatformPigmentOpacityModel=ConservedEquivalentArea`; TDD: сохранение эквивалентной площади пигмента и расчёт EnemyOpacity по текущей физической площади ячейки."
+    },
+    {
+      "documentId": "gdd",
+      "id": 105,
+      "title": "Размерностная модель XPBD",
+      "retiredIn": "2.42.79",
+      "reason": "Вместо отдельного вопроса выбран первый воспроизводимый профиль: масса распределяется по rest-площадям треугольников при постоянной поверхностной плотности; размерности compliance заданы отдельно для distance- и area-ограничений. Остаточная калибровка описана возле параметров.",
+      "replacement": "GDD: `PlatformArealMassDensity`, `PlatformStructuralCompliance`, `PlatformShearCompliance`, `PlatformAreaCompliance`; TDD: lumped-mass распределение и размерностные единицы формулы (87)."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Client commands and authoritative snapshots</title><desc id="desc">The client sends identified movement and anchor commands. The server validates and commits the state, then sends reliable events and periodic mesh snapshots for interpolation and recovery.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="35" y="150" width="220" height="220" rx="16" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<rect x="335" y="150" width="250" height="220" rx="16" fill="#fff0d6" stroke="#e59b38" stroke-width="3"/>
+<rect x="665" y="150" width="220" height="220" rx="16" fill="#d8f4f0" stroke="#13a89e" stroke-width="3"/>
+<rect x="965" y="150" width="200" height="220" rx="16" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<text x="145" y="195" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">CLIENT</text>
+<text x="145" y="245" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">MoveCharacter</text>
+<text x="145" y="280" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#183247">ToggleBoundaryAnchor</text>
+<text x="145" y="315" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">CommandId</text>
+<text x="460" y="195" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">SERVER</text>
+<text x="460" y="245" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#183247">Validate + simulate</text>
+<text x="460" y="280" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#183247">Commit MatchState</text>
+<text x="460" y="315" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">Emit events</text>
+<text x="775" y="195" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#183247">EVENTS + SNAPSHOTS</text>
+<text x="775" y="245" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">AnchorChanged</text>
+<text x="775" y="280" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">MeshSnapshot</text>
+<text x="775" y="315" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#617789">Recovery checkpoint</text>
+<text x="1065" y="195" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">CLIENT VIEW</text>
+<text x="1065" y="245" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">Interpolate mesh</text>
+<text x="1065" y="280" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">Update markers</text>
+<text x="1065" y="315" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">No authority</text>
+<line x1="255" y1="260" x2="330" y2="260" stroke="#e59b38" stroke-width="6" marker-end="url(#arrow)"/>
+<line x1="585" y1="260" x2="660" y2="260" stroke="#e59b38" stroke-width="6" marker-end="url(#arrow)"/>
+<line x1="885" y1="260" x2="960" y2="260" stroke="#e59b38" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="600" y="440" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">Commands change state; snapshots synchronize and recover it</text>
+</svg>

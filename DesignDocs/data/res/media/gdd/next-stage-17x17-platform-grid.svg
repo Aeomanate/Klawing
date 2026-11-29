@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Future platform mesh</title><desc id="desc">The next-stage platform uses a regular 17 by 17 node grid.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="230" y="80" width="740" height="340" rx="4" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<line x1="230.0" y1="80" x2="230.0" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="80.0" x2="970" y2="80.0" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="276.25" y1="80" x2="276.25" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="101.25" x2="970" y2="101.25" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="322.5" y1="80" x2="322.5" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="122.5" x2="970" y2="122.5" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="368.75" y1="80" x2="368.75" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="143.75" x2="970" y2="143.75" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="415.0" y1="80" x2="415.0" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="165.0" x2="970" y2="165.0" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="461.25" y1="80" x2="461.25" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="186.25" x2="970" y2="186.25" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="507.5" y1="80" x2="507.5" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="207.5" x2="970" y2="207.5" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="553.75" y1="80" x2="553.75" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="228.75" x2="970" y2="228.75" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="600.0" y1="80" x2="600.0" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="250.0" x2="970" y2="250.0" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="646.25" y1="80" x2="646.25" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="271.25" x2="970" y2="271.25" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="692.5" y1="80" x2="692.5" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="292.5" x2="970" y2="292.5" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="738.75" y1="80" x2="738.75" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="313.75" x2="970" y2="313.75" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="785.0" y1="80" x2="785.0" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="335.0" x2="970" y2="335.0" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="831.25" y1="80" x2="831.25" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="356.25" x2="970" y2="356.25" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="877.5" y1="80" x2="877.5" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="377.5" x2="970" y2="377.5" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="923.75" y1="80" x2="923.75" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="398.75" x2="970" y2="398.75" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="970.0" y1="80" x2="970.0" y2="420" stroke="#9bb1c0" stroke-width="1"/>
+<line x1="230" y1="420.0" x2="970" y2="420.0" stroke="#9bb1c0" stroke-width="1"/>
+<circle cx="230" cy="80" r="7" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="970" cy="80" r="7" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="230" cy="420" r="7" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="970" cy="420" r="7" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<text x="600" y="470" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="650" fill="#617789">17 x 17 NODES</text>
+</svg>

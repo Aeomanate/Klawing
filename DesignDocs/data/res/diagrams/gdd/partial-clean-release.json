@@ -1,0 +1,126 @@
+{
+  "title": "Manual release of a boundary segment",
+  "description": "The player releases one selected segment; neighboring anchors remain fixed.",
+  "width": 1200,
+  "height": 520,
+  "output": "data/res/media/gdd/partial-clean-release.svg",
+  "shapes": [
+    {
+      "type": "text",
+      "x": 300,
+      "y": 55,
+      "text": "BEFORE",
+      "size": 24
+    },
+    {
+      "type": "text",
+      "x": 900,
+      "y": 55,
+      "text": "AFTER MANUAL RELEASE",
+      "size": 24
+    },
+    {
+      "type": "rect",
+      "x": 90,
+      "y": 110,
+      "w": 420,
+      "h": 300,
+      "fill": "blue_light",
+      "stroke": "blue"
+    },
+    {
+      "type": "rect",
+      "x": 690,
+      "y": 110,
+      "w": 420,
+      "h": 300,
+      "fill": "blue_light",
+      "stroke": "blue"
+    },
+    {
+      "type": "line",
+      "x1": 140,
+      "y1": 260,
+      "x2": 460,
+      "y2": 260,
+      "stroke": "pink",
+      "sw": 14
+    },
+    {
+      "type": "line",
+      "x1": 740,
+      "y1": 260,
+      "x2": 860,
+      "y2": 260,
+      "stroke": "pink",
+      "sw": 14
+    },
+    {
+      "type": "line",
+      "x1": 860,
+      "y1": 260,
+      "x2": 1060,
+      "y2": 260,
+      "stroke": "teal",
+      "sw": 14
+    },
+    {
+      "type": "circle",
+      "x": 190,
+      "y": 260,
+      "r": 12,
+      "fill": "pink"
+    },
+    {
+      "type": "circle",
+      "x": 300,
+      "y": 260,
+      "r": 12,
+      "fill": "pink"
+    },
+    {
+      "type": "circle",
+      "x": 410,
+      "y": 260,
+      "r": 12,
+      "fill": "pink"
+    },
+    {
+      "type": "circle",
+      "x": 790,
+      "y": 260,
+      "r": 12,
+      "fill": "pink"
+    },
+    {
+      "type": "circle",
+      "x": 920,
+      "y": 260,
+      "r": 12,
+      "fill": "teal"
+    },
+    {
+      "type": "circle",
+      "x": 1030,
+      "y": 260,
+      "r": 12,
+      "fill": "teal"
+    },
+    {
+      "type": "text",
+      "x": 300,
+      "y": 455,
+      "text": "STILL ANCHORED",
+      "size": 20,
+      "fill": "pink"
+    },
+    {
+      "type": "text",
+      "x": 900,
+      "y": 455,
+      "text": "SELECTED SEGMENT RELEASED",
+      "size": 20,
+      "fill": "teal"
+    }
+  ]
+}

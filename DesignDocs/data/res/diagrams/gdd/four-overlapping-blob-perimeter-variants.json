@@ -1,0 +1,381 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Four perimeter variants",
+  "description": "Four independent perimeter samples can overlap on the same canvas.",
+  "output": "data/res/media/gdd/four-overlapping-blob-perimeter-variants.svg",
+  "shapes": [
+    {
+      "type": "poly",
+      "points": [
+        [
+          110,
+          225
+        ],
+        [
+          145,
+          145
+        ],
+        [
+          225,
+          125
+        ],
+        [
+          290,
+          170
+        ],
+        [
+          305,
+          260
+        ],
+        [
+          250,
+          345
+        ],
+        [
+          155,
+          330
+        ],
+        [
+          95,
+          275
+        ]
+      ],
+      "fill": "none",
+      "stroke": "teal",
+      "sw": 5,
+      "opacity": 0
+    },
+    {
+      "type": "text",
+      "x": 196,
+      "y": 234,
+      "text": "",
+      "size": 1,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          390,
+          225
+        ],
+        [
+          425,
+          145
+        ],
+        [
+          505,
+          125
+        ],
+        [
+          570,
+          170
+        ],
+        [
+          585,
+          260
+        ],
+        [
+          530,
+          345
+        ],
+        [
+          435,
+          330
+        ],
+        [
+          375,
+          275
+        ]
+      ],
+      "fill": "none",
+      "stroke": "teal",
+      "sw": 5,
+      "opacity": 0
+    },
+    {
+      "type": "text",
+      "x": 476,
+      "y": 234,
+      "text": "",
+      "size": 1,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          110,
+          440
+        ],
+        [
+          145,
+          360
+        ],
+        [
+          225,
+          340
+        ],
+        [
+          290,
+          385
+        ],
+        [
+          305,
+          475
+        ],
+        [
+          250,
+          490
+        ],
+        [
+          155,
+          475
+        ],
+        [
+          95,
+          490
+        ]
+      ],
+      "fill": "none",
+      "stroke": "teal",
+      "sw": 5,
+      "opacity": 0
+    },
+    {
+      "type": "text",
+      "x": 196,
+      "y": 431,
+      "text": "",
+      "size": 1,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          390,
+          440
+        ],
+        [
+          425,
+          360
+        ],
+        [
+          505,
+          340
+        ],
+        [
+          570,
+          385
+        ],
+        [
+          585,
+          475
+        ],
+        [
+          530,
+          490
+        ],
+        [
+          435,
+          475
+        ],
+        [
+          375,
+          490
+        ]
+      ],
+      "fill": "none",
+      "stroke": "teal",
+      "sw": 5,
+      "opacity": 0
+    },
+    {
+      "type": "text",
+      "x": 476,
+      "y": 431,
+      "text": "",
+      "size": 1,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          800,
+          250
+        ],
+        [
+          845,
+          165
+        ],
+        [
+          930,
+          145
+        ],
+        [
+          1010,
+          205
+        ],
+        [
+          1020,
+          300
+        ],
+        [
+          945,
+          360
+        ],
+        [
+          850,
+          340
+        ]
+      ],
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 3,
+      "opacity": 0.28
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          835,
+          250
+        ],
+        [
+          880,
+          165
+        ],
+        [
+          965,
+          145
+        ],
+        [
+          1045,
+          205
+        ],
+        [
+          1055,
+          300
+        ],
+        [
+          980,
+          360
+        ],
+        [
+          885,
+          340
+        ]
+      ],
+      "fill": "blue",
+      "stroke": "blue",
+      "sw": 3,
+      "opacity": 0.28
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          818,
+          278
+        ],
+        [
+          863,
+          193
+        ],
+        [
+          948,
+          173
+        ],
+        [
+          1028,
+          233
+        ],
+        [
+          1038,
+          328
+        ],
+        [
+          963,
+          388
+        ],
+        [
+          868,
+          368
+        ]
+      ],
+      "fill": "pink",
+      "stroke": "pink",
+      "sw": 3,
+      "opacity": 0.28
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          782,
+          278
+        ],
+        [
+          827,
+          193
+        ],
+        [
+          912,
+          173
+        ],
+        [
+          992,
+          233
+        ],
+        [
+          1002,
+          328
+        ],
+        [
+          927,
+          388
+        ],
+        [
+          832,
+          368
+        ]
+      ],
+      "fill": "green",
+      "stroke": "green",
+      "sw": 3,
+      "opacity": 0.28
+    },
+    {
+      "type": "text",
+      "x": 335,
+      "y": 115,
+      "text": "FOUR VARIANTS",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 910,
+      "y": 430,
+      "text": "OVERLAP",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

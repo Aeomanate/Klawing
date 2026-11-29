@@ -1,0 +1,198 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Hit and soiling lifecycle",
+  "description": "An opponent hit applies soiling only up to the per-round cap; soiling then decays and clears after the quiet-round limit.",
+  "output": "data/res/media/gdd/hit-and-visible-soiling.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 45,
+      "y": 105,
+      "w": 190,
+      "h": 90,
+      "r": 18,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 140.0,
+      "y": 157.0,
+      "text": "CLEAN",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 315,
+      "y": 105,
+      "w": 210,
+      "h": 90,
+      "r": 18,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 420.0,
+      "y": 157.0,
+      "text": "OPPONENT HIT",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 605,
+      "y": 105,
+      "w": 220,
+      "h": 90,
+      "r": 18,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 715.0,
+      "y": 157.0,
+      "text": "ROUND CAP?",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 920,
+      "y": 35,
+      "w": 230,
+      "h": 90,
+      "r": 18,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1035.0,
+      "y": 87.0,
+      "text": "ADD SOILING",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 920,
+      "y": 185,
+      "w": 230,
+      "h": 90,
+      "r": 18,
+      "fill": "grey",
+      "stroke": "muted",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1035.0,
+      "y": 237.0,
+      "text": "NO MORE SOILING",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 605,
+      "y": 355,
+      "w": 220,
+      "h": 90,
+      "r": 18,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 715.0,
+      "y": 407.0,
+      "text": "DECAY / QUIET ROUNDS",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "arrow",
+      "x1": 235,
+      "y1": 150,
+      "x2": 315,
+      "y2": 150,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 525,
+      "y1": 150,
+      "x2": 605,
+      "y2": 150,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 825,
+      "y1": 135,
+      "x2": 920,
+      "y2": 80,
+      "stroke": "green",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 825,
+      "y1": 165,
+      "x2": 920,
+      "y2": 230,
+      "stroke": "red",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 1035,
+      "y1": 125,
+      "x2": 1035,
+      "y2": 355,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 1035,
+      "y1": 275,
+      "x2": 1035,
+      "y2": 355,
+      "stroke": "line",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 715,
+      "y1": 355,
+      "x2": 140,
+      "y2": 195,
+      "stroke": "teal",
+      "sw": 4
+    }
+  ]
+}

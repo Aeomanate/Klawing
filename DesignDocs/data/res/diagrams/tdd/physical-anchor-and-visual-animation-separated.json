@@ -1,0 +1,171 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Authoritative anchor state and client-only effects",
+  "description": "The server owns the manual and paint anchor masks and world positions. Each client derives static markers, shader highlights and local waves from replicated state and events; visual animation is never sent as authoritative state.",
+  "output": "data/res/media/tdd/physical-anchor-and-visual-animation-separated.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 55,
+      "y": 80,
+      "w": 510,
+      "h": 365,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 20,
+      "sw": 3
+    },
+    {
+      "type": "rect",
+      "x": 635,
+      "y": 80,
+      "w": 510,
+      "h": 365,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "r": 20,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 310,
+      "y": 130,
+      "text": "SERVER - AUTHORITATIVE",
+      "size": 22,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 110,
+      "y": 195,
+      "text": "ManualBoundaryAnchorMask",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 110,
+      "y": 240,
+      "text": "PaintBoundaryAnchorMask",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 110,
+      "y": 285,
+      "text": "Effective mask = OR",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 110,
+      "y": 330,
+      "text": "AnchorWorldPosition",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 110,
+      "y": 385,
+      "text": "MatchState + snapshots",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 890,
+      "y": 130,
+      "text": "CLIENT - PRESENTATION",
+      "size": 22,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 690,
+      "y": 195,
+      "text": "Static clamp / hatch marker",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 690,
+      "y": 240,
+      "text": "Pulsing dotted hover marker",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 690,
+      "y": 285,
+      "text": "Impact ripple and fabric waves",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 690,
+      "y": 330,
+      "text": "ReducedMotion affects effects only",
+      "size": 17,
+      "fill": "ink",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 690,
+      "y": 385,
+      "text": "Local AnchorVisualState only",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "arrow",
+      "x1": 565,
+      "y1": 250,
+      "x2": 630,
+      "y2": 250,
+      "stroke": "orange",
+      "sw": 6,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 490,
+      "text": "Replicate physical state and events; derive visuals locally",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    }
+  ]
+}

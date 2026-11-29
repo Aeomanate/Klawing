@@ -1,0 +1,135 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Several manually anchored boundary arcs",
+  "description": "Independent manually selected anchored segments remain on one closed boundary.",
+  "output": "data/res/media/gdd/multiple-hits-anchor-boundary-arcs.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 105,
+      "y": 145,
+      "w": 990,
+      "h": 245,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 24,
+      "sw": 5
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          180,
+          270
+        ],
+        [
+          300,
+          170
+        ],
+        [
+          480,
+          155
+        ],
+        [
+          650,
+          190
+        ],
+        [
+          830,
+          160
+        ],
+        [
+          1010,
+          265
+        ],
+        [
+          900,
+          355
+        ],
+        [
+          700,
+          375
+        ],
+        [
+          480,
+          345
+        ],
+        [
+          280,
+          370
+        ]
+      ],
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 6,
+      "opacity": 1
+    },
+    {
+      "type": "circle",
+      "x": 300,
+      "y": 170,
+      "r": 12,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 480,
+      "y": 155,
+      "r": 12,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 830,
+      "y": 160,
+      "r": 12,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 1010,
+      "y": 265,
+      "r": 12,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "line",
+      "x1": 300,
+      "y1": 170,
+      "x2": 480,
+      "y2": 155,
+      "stroke": "pink",
+      "sw": 10,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 830,
+      "y1": 160,
+      "x2": 1010,
+      "y2": 265,
+      "stroke": "pink",
+      "sw": 10,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 430,
+      "text": "BOUNDARY",
+      "size": 18,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

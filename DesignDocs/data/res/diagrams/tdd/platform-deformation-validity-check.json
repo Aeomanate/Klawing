@@ -1,0 +1,205 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Candidate deformation validation",
+  "description": "A scratch mesh candidate is checked for triangle area, edge stretch, boundary gap, character clearance and exact area equality for fully enemy-painted cells. Only a valid candidate is committed; an invalid candidate is rolled back and movement is clipped.",
+  "output": "data/res/media/tdd/platform-deformation-validity-check.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 55,
+      "y": 150,
+      "w": 245,
+      "h": 210,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 177,
+      "y": 195,
+      "text": "SCRATCH",
+      "size": 22,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 177,
+      "y": 230,
+      "text": "CANDIDATE",
+      "size": 22,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 177,
+      "y": 280,
+      "text": "Uncommitted node",
+      "size": 17,
+      "fill": "muted"
+    },
+    {
+      "type": "text",
+      "x": 177,
+      "y": 306,
+      "text": "positions and paint",
+      "size": 17,
+      "fill": "muted"
+    },
+    {
+      "type": "arrow",
+      "x1": 305,
+      "y1": 255,
+      "x2": 365,
+      "y2": 255,
+      "stroke": "orange",
+      "sw": 6
+    },
+    {
+      "type": "rect",
+      "x": 375,
+      "y": 85,
+      "w": 390,
+      "h": 345,
+      "fill": "panel",
+      "stroke": "line",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 570,
+      "y": 135,
+      "text": "GEOMETRY CHECKS",
+      "size": 22,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 415,
+      "y": 190,
+      "text": "Triangle area >= minimum",
+      "size": 18,
+      "anchor": "start",
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 415,
+      "y": 235,
+      "text": "Edge stretch <= maximum",
+      "size": 18,
+      "anchor": "start",
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 415,
+      "y": 280,
+      "text": "Boundary gap >= minimum",
+      "size": 18,
+      "anchor": "start",
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 415,
+      "y": 325,
+      "text": "Character clearance is valid",
+      "size": 18,
+      "anchor": "start",
+      "fill": "ink"
+    },
+    {
+      "type": "arrow",
+      "x1": 770,
+      "y1": 190,
+      "x2": 835,
+      "y2": 165,
+      "stroke": "green",
+      "sw": 5
+    },
+    {
+      "type": "arrow",
+      "x1": 770,
+      "y1": 325,
+      "x2": 835,
+      "y2": 365,
+      "stroke": "red",
+      "sw": 5
+    },
+    {
+      "type": "text",
+      "x": 415,
+      "y": 370,
+      "text": "Full enemy cell area = stored target",
+      "size": 17,
+      "fill": "ink",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "rect",
+      "x": 845,
+      "y": 95,
+      "w": 300,
+      "h": 140,
+      "fill": "green_light",
+      "stroke": "green",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 995,
+      "y": 145,
+      "text": "PASS",
+      "size": 24,
+      "fill": "green",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 995,
+      "y": 185,
+      "text": "COMMIT ALL",
+      "size": 19,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 845,
+      "y": 285,
+      "w": 300,
+      "h": 140,
+      "fill": "pink_light",
+      "stroke": "red",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 995,
+      "y": 335,
+      "text": "FAIL",
+      "size": 24,
+      "fill": "red",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 995,
+      "y": 375,
+      "text": "ROLL BACK + CLIP",
+      "size": 19,
+      "fill": "ink",
+      "weight": 700
+    }
+  ]
+}

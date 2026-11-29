@@ -1,0 +1,288 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Paint opacity across four layers",
+  "description": "Each layer retains its own opacity contribution.",
+  "output": "data/res/media/gdd/own-and-enemy-paint-across-four-layers.svg",
+  "shapes": [
+    {
+      "type": "text",
+      "x": 170,
+      "y": 120,
+      "text": "10% CONTAMINATION",
+      "size": 20,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 170,
+      "y": 310,
+      "text": "50% CONTAMINATION",
+      "size": 20,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 450,
+      "y": 205,
+      "r": 55,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 450,
+      "y": 205,
+      "r": 15.7,
+      "fill": "pink",
+      "stroke": "pink",
+      "sw": 1
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 293,
+      "text": "15% OWN",
+      "size": 16,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 315,
+      "text": "10% ENEMY",
+      "size": 15,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 650,
+      "y": 205,
+      "r": 55,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 650,
+      "y": 293,
+      "text": "25% OWN",
+      "size": 16,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 650,
+      "y": 315,
+      "text": "0% ENEMY",
+      "size": 15,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 850,
+      "y": 205,
+      "r": 55,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 850,
+      "y": 293,
+      "text": "25% OWN",
+      "size": 16,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 850,
+      "y": 315,
+      "text": "0% ENEMY",
+      "size": 15,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 1050,
+      "y": 205,
+      "r": 55,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 1050,
+      "y": 293,
+      "text": "25% OWN",
+      "size": 16,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 1050,
+      "y": 315,
+      "text": "0% ENEMY",
+      "size": 15,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 450,
+      "y": 390,
+      "r": 55,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 450,
+      "y": 390,
+      "r": 55.0,
+      "fill": "pink",
+      "stroke": "pink",
+      "sw": 1
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 478,
+      "text": "0% OWN",
+      "size": 16,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 500,
+      "text": "25% ENEMY",
+      "size": 15,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 650,
+      "y": 390,
+      "r": 55,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 650,
+      "y": 390,
+      "r": 55.0,
+      "fill": "pink",
+      "stroke": "pink",
+      "sw": 1
+    },
+    {
+      "type": "text",
+      "x": 650,
+      "y": 478,
+      "text": "0% OWN",
+      "size": 16,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 650,
+      "y": 500,
+      "text": "25% ENEMY",
+      "size": 15,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 850,
+      "y": 390,
+      "r": 55,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 850,
+      "y": 478,
+      "text": "25% OWN",
+      "size": 16,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 850,
+      "y": 500,
+      "text": "0% ENEMY",
+      "size": 15,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 1050,
+      "y": 390,
+      "r": 55,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 1050,
+      "y": 478,
+      "text": "25% OWN",
+      "size": 16,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 1050,
+      "y": 500,
+      "text": "0% ENEMY",
+      "size": 15,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

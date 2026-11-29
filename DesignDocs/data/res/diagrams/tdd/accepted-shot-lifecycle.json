@@ -1,0 +1,117 @@
+{
+  "title": "Accepted shot lifecycle",
+  "description": "Acceptance starts simulation and presentation as separate flows.",
+  "width": 1200,
+  "height": 520,
+  "output": "data/res/media/tdd/accepted-shot-lifecycle.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 40,
+      "y": 180,
+      "w": 210,
+      "h": 120,
+      "fill": "blue_light",
+      "stroke": "blue"
+    },
+    {
+      "type": "text",
+      "x": 145,
+      "y": 230,
+      "text": "SHOT ACCEPTED",
+      "size": 20
+    },
+    {
+      "type": "rect",
+      "x": 340,
+      "y": 80,
+      "w": 230,
+      "h": 120,
+      "fill": "teal_light",
+      "stroke": "teal"
+    },
+    {
+      "type": "text",
+      "x": 455,
+      "y": 130,
+      "text": "SIMULATION",
+      "size": 20
+    },
+    {
+      "type": "rect",
+      "x": 340,
+      "y": 300,
+      "w": 230,
+      "h": 120,
+      "fill": "pink_light",
+      "stroke": "pink"
+    },
+    {
+      "type": "text",
+      "x": 455,
+      "y": 350,
+      "text": "PLAYBACK",
+      "size": 20
+    },
+    {
+      "type": "rect",
+      "x": 690,
+      "y": 80,
+      "w": 220,
+      "h": 120,
+      "fill": "orange_light",
+      "stroke": "orange"
+    },
+    {
+      "type": "text",
+      "x": 800,
+      "y": 130,
+      "text": "RESULT",
+      "size": 20
+    },
+    {
+      "type": "rect",
+      "x": 690,
+      "y": 300,
+      "w": 220,
+      "h": 120,
+      "fill": "grey",
+      "stroke": "muted"
+    },
+    {
+      "type": "text",
+      "x": 800,
+      "y": 350,
+      "text": "CANCELLED",
+      "size": 20
+    },
+    {
+      "type": "arrow",
+      "x1": 250,
+      "y1": 220,
+      "x2": 340,
+      "y2": 140
+    },
+    {
+      "type": "arrow",
+      "x1": 250,
+      "y1": 260,
+      "x2": 340,
+      "y2": 360
+    },
+    {
+      "type": "arrow",
+      "x1": 570,
+      "y1": 140,
+      "x2": 690,
+      "y2": 140
+    },
+    {
+      "type": "arrow",
+      "x1": 570,
+      "y1": 360,
+      "x2": 690,
+      "y2": 360
+    }
+  ]
+}

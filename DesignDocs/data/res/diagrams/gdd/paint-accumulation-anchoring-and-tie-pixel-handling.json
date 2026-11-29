@@ -1,0 +1,157 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Paint accumulation and ownership",
+  "description": "The diagram separates accumulated opacity, fixation threshold, and contested ownership.",
+  "output": "data/res/media/gdd/paint-accumulation-anchoring-and-tie-pixel-handling.svg",
+  "shapes": [
+    {
+      "type": "circle",
+      "x": 190,
+      "y": 245,
+      "r": 72,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 190,
+      "y": 245,
+      "r": 48,
+      "fill": "pink_light",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 190,
+      "y": 245,
+      "r": 24,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 190,
+      "y": 365,
+      "text": "LAYER 1",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 410,
+      "y": 245,
+      "r": 72,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 410,
+      "y": 245,
+      "r": 48,
+      "fill": "teal_light",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 410,
+      "y": 245,
+      "r": 24,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 410,
+      "y": 365,
+      "text": "LAYER 2",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 630,
+      "y": 245,
+      "r": 72,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 630,
+      "y": 245,
+      "r": 48,
+      "fill": "pink_light",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 630,
+      "y": 245,
+      "r": 24,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 630,
+      "y": 365,
+      "text": "LAYER 3",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 850,
+      "y": 245,
+      "r": 72,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 850,
+      "y": 245,
+      "r": 48,
+      "fill": "teal_light",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 850,
+      "y": 245,
+      "r": 24,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 850,
+      "y": 365,
+      "text": "LAYER 4",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

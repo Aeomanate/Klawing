@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Candidate deformation validation</title><desc id="desc">A scratch mesh candidate is checked for triangle area, edge stretch, boundary gap, character clearance and exact area equality for fully enemy-painted cells. Only a valid candidate is committed; an invalid candidate is rolled back and movement is clipped.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="55" y="150" width="245" height="210" rx="18" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<text x="177" y="195" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">SCRATCH</text>
+<text x="177" y="230" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">CANDIDATE</text>
+<text x="177" y="280" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">Uncommitted node</text>
+<text x="177" y="306" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">positions and paint</text>
+<line x1="305" y1="255" x2="365" y2="255" stroke="#e59b38" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="375" y="85" width="390" height="345" rx="18" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<text x="570" y="135" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">GEOMETRY CHECKS</text>
+<text x="415" y="190" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">Triangle area &gt;= minimum</text>
+<text x="415" y="235" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">Edge stretch &lt;= maximum</text>
+<text x="415" y="280" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">Boundary gap &gt;= minimum</text>
+<text x="415" y="325" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">Character clearance is valid</text>
+<line x1="770" y1="190" x2="835" y2="165" stroke="#269b72" stroke-width="5" marker-end="url(#arrow)"/>
+<line x1="770" y1="325" x2="835" y2="365" stroke="#d85b61" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="415" y="370" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#183247">Full enemy cell area = stored target</text>
+<rect x="845" y="95" width="300" height="140" rx="18" fill="#def5e9" stroke="#269b72" stroke-width="3"/>
+<text x="995" y="145" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#269b72">PASS</text>
+<text x="995" y="185" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#183247">COMMIT ALL</text>
+<rect x="845" y="285" width="300" height="140" rx="18" fill="#fde1ed" stroke="#d85b61" stroke-width="3"/>
+<text x="995" y="335" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#d85b61">FAIL</text>
+<text x="995" y="375" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#183247">ROLL BACK + CLIP</text>
+</svg>

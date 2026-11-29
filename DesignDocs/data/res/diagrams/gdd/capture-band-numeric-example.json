@@ -1,0 +1,92 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Capture band example",
+  "description": "A capture band is measured across a row of cells.",
+  "output": "data/res/media/gdd/capture-band-numeric-example.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 80,
+      "y": 160,
+      "w": 1040,
+      "h": 100,
+      "fill": "grey",
+      "stroke": "line",
+      "r": 4,
+      "sw": 2
+    },
+    {
+      "type": "rect",
+      "x": 80,
+      "y": 160,
+      "w": 104,
+      "h": 100,
+      "fill": "teal",
+      "stroke": "teal",
+      "r": 4,
+      "sw": 1
+    },
+    {
+      "type": "rect",
+      "x": 1016,
+      "y": 160,
+      "w": 104,
+      "h": 100,
+      "fill": "pink",
+      "stroke": "pink",
+      "r": 4,
+      "sw": 1
+    },
+    {
+      "type": "line",
+      "x1": 600,
+      "y1": 125,
+      "x2": 600,
+      "y2": 295,
+      "stroke": "ink",
+      "sw": 4,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 132,
+      "y": 325,
+      "text": "LEFT 10%",
+      "size": 24,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 325,
+      "text": "NEUTRAL 82%",
+      "size": 24,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 1068,
+      "y": 325,
+      "text": "RIGHT 8%",
+      "size": 24,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 410,
+      "text": "OWNERSHIP BAND",
+      "size": 18,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

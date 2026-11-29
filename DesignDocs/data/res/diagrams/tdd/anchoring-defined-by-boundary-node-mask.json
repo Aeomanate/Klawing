@@ -1,0 +1,216 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Independent boundary anchor sources",
+  "description": "Manual and paint-driven anchors are stored separately. Their bitwise union determines which boundary nodes retain world positions; releasing one source does not remove the other.",
+  "output": "data/res/media/tdd/anchoring-defined-by-boundary-node-mask.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 55,
+      "y": 75,
+      "w": 320,
+      "h": 150,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 215,
+      "y": 125,
+      "text": "MANUAL MASK",
+      "size": 22,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 215,
+      "y": 170,
+      "text": "Player command",
+      "size": 18,
+      "fill": "muted"
+    },
+    {
+      "type": "rect",
+      "x": 55,
+      "y": 295,
+      "w": 320,
+      "h": 150,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 215,
+      "y": 345,
+      "text": "PAINT MASK",
+      "size": 22,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 215,
+      "y": 390,
+      "text": "Enemy paint threshold",
+      "size": 18,
+      "fill": "muted"
+    },
+    {
+      "type": "arrow",
+      "x1": 380,
+      "y1": 150,
+      "x2": 520,
+      "y2": 230,
+      "stroke": "blue",
+      "sw": 6
+    },
+    {
+      "type": "arrow",
+      "x1": 380,
+      "y1": 370,
+      "x2": 520,
+      "y2": 290,
+      "stroke": "pink",
+      "sw": 6
+    },
+    {
+      "type": "rect",
+      "x": 530,
+      "y": 170,
+      "w": 230,
+      "h": 180,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "r": 18,
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 645,
+      "y": 220,
+      "text": "BITWISE OR",
+      "size": 22,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 645,
+      "y": 270,
+      "text": "Effective mask",
+      "size": 18,
+      "fill": "muted"
+    },
+    {
+      "type": "arrow",
+      "x1": 765,
+      "y1": 260,
+      "x2": 835,
+      "y2": 260,
+      "stroke": "orange",
+      "sw": 6
+    },
+    {
+      "type": "rect",
+      "x": 845,
+      "y": 120,
+      "w": 300,
+      "h": 280,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 22,
+      "sw": 4
+    },
+    {
+      "type": "text",
+      "x": 995,
+      "y": 165,
+      "text": "PLATFORM BOUNDARY",
+      "size": 20,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          900,
+          270
+        ],
+        [
+          955,
+          205
+        ],
+        [
+          1040,
+          205
+        ],
+        [
+          1090,
+          270
+        ],
+        [
+          1040,
+          335
+        ],
+        [
+          955,
+          335
+        ]
+      ],
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 6
+    },
+    {
+      "type": "circle",
+      "x": 955,
+      "y": 205,
+      "r": 11,
+      "fill": "blue",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 1040,
+      "y": 205,
+      "r": 11,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 1090,
+      "y": 270,
+      "r": 11,
+      "fill": "blue",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 1040,
+      "y": 335,
+      "r": 11,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 995,
+      "y": 375,
+      "text": "Anchored nodes stay in world space",
+      "size": 14,
+      "fill": "muted"
+    }
+  ]
+}

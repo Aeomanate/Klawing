@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Spin projectile path and droplet spread</title><desc id="desc">The projectile follows its path while deposited droplets scatter around it; the spread is not the projectile trajectory.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="45" y="190" width="190" height="95" rx="18" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<text x="140.0" y="244.5" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">LAUNCH</text>
+<rect x="930" y="190" width="220" height="95" rx="18" fill="#fde1ed" stroke="#e84d91" stroke-width="3"/>
+<text x="1040.0" y="244.5" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">MAIN IMPACT</text>
+<line x1="235" y1="238" x2="930" y2="238" stroke="#2b83c6" stroke-width="5" marker-end="url(#arrow)"/>
+<circle cx="370" cy="190" r="10" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="475" cy="290" r="9" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="580" cy="175" r="8" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="690" cy="310" r="11" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="790" cy="160" r="8" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<line x1="345" y1="140" x2="840" y2="140" stroke="#e59b38" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="345" y1="340" x2="840" y2="340" stroke="#e59b38" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="595" y="105" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#2b83c6">PROJECTILE PATH</text>
+<text x="595" y="390" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#e84d91">DROPLETS SCATTER AROUND THE PATH</text>
+</svg>

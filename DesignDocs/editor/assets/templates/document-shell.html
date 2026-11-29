@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="project-id" content="">
+  <meta name="design-doc-id" content="">
+  <meta name="document-title" content="">
+  <meta name="source-revision" content="">
+  <meta name="workspace-version" content="">
+  <title>Design Document</title>
+  <link rel="stylesheet" href="../editor/assets/css/design-docs.css?v=2.44.88">
+  <script src="../editor/assets/js/document-language.js?v=2.44.88" defer></script>
+  <script src="../editor/assets/js/image-viewer.js?v=2.44.88" defer></script>
+  <script src="../editor/assets/js/external-links.js?v=2.44.88" defer></script>
+  <script src="../editor/assets/js/review-index.js?v=2.44.88" defer></script>
+  <script src="../editor/assets/js/review-editor.js?v=2.44.88" defer></script>
+  <script src="../editor/assets/js/reading-progress.js?v=2.44.88" defer></script>
+  <script src="../editor/assets/js/translation-context.js?v=2.44.88" defer></script>
+  <script src="../editor/assets/js/translation-dom-adapter.js?v=2.44.88" defer></script>
+  <script src="../editor/assets/js/translation-renderer.js?v=2.44.88" defer></script>
+  <script src="../editor/assets/js/translation-table-dom.js?v=2.44.88" defer></script>
+  <script src="../editor/assets/js/translation-cache.js?v=2.44.88" defer></script>
+  <script src="../editor/assets/js/translation-ui.js?v=2.44.88" defer></script>
+</head>
+<body class="design-doc">
+  <header class="app-toolbar">
+    <div class="brand-block">
+      <a class="brand" id="project-brand" href="#"><span id="project-name"></span><span class="brand-product">Aeo DesignFlow</span></a>
+      <span class="workspace-version" id="workspace-version"></span>
+    </div>
+    <nav class="document-nav" id="document-nav" aria-label="Documents"></nav>
+    <div class="language-switch-wrap">
+      <label for="language-switch">Language</label>
+      <input id="language-search" type="search" list="language-options" autocomplete="off"
+             placeholder="Search language…" aria-label="Search available languages">
+      <datalist id="language-options"></datalist>
+      <select id="language-switch" class="language-switch" aria-label="Current document language">
+        <option value="ru">Русский · source</option>
+        <option value="uk">Українська · translation</option>
+        <option value="en">English · translation</option>
+      </select>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="tool-button primary" id="add-selection-review">＋ Comment</button>
+      <button type="button" class="tool-button" id="review-panel-toggle">Reviews <span id="review-count" class="count-badge">0</span></button>
+      <button type="button" class="tool-button" id="copy-reviews">Copy reviews</button>
+      <button type="button" class="tool-button primary" id="save-reviews">Save</button>
+      <button type="button" class="tool-button" id="translation-menu-toggle" aria-expanded="false" aria-controls="translation-toolbar">☰ Translation</button>
+    </div>
+    <div class="translation-toolbar" id="translation-toolbar" hidden>
+      <div class="translation-toolbar-main">
+        <label for="translation-model">Model</label>
+        <select id="translation-model"><option value="">Detect from llama.cpp</option></select>
+        <button type="button" id="translation-all">Translate into selected language</button>
+        <span id="translation-version" class="translation-version" aria-live="polite">Translation version pending</span>
+      </div>
+      <div class="translation-toolbar-actions">
+        <button type="button" id="translation-cancel" hidden>Cancel</button>
+        <button type="button" id="translation-import">Import cache</button>
+        <button type="button" id="translation-export" disabled>Export cache</button>
+        <button type="button" id="translation-repair-cache" title="Reconcile existing table cache with line-break-aware source cells">Repair table cache</button>
+        <input type="file" id="translation-import-file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <div class="app-status" id="app-status" role="status" aria-live="polite"><span id="translation-status" role="status" aria-live="polite">Loading translation interface…</span><span id="model-status" class="model-status" role="status" aria-live="polite"></span><span id="reading-status" class="reading-status"></span><span id="project-status">Review edits have a browser recovery copy. Use Save to write the Git-managed review file.</span><span id="draft-status" class="draft-status"></span></div>
+  </header>
+  <div class="document-layout">
+    <main id="doc-content" class="doc-content"></main>
+    <footer class="doc-footer" id="document-footer"></footer>
+    <aside class="review-sidebar" id="review-sidebar" aria-hidden="true">
+      <div class="sidebar-header">
+        <div><div class="sidebar-eyebrow">REVIEW WORKSPACE</div><h2>Document reviews</h2><p id="sidebar-summary">Open discussions are matched to chapters; closed discussions remain in history.</p></div>
+        <button type="button" class="icon-button" id="close-review-panel" aria-label="Close panel">×</button>
+      </div>
+      <div class="sidebar-toolbar">
+        <label class="boolean-filter" for="review-open-only"><input type="checkbox" id="review-open-only" checked> Open only</label>
+      </div>
+      <div class="review-list">
+        <section class="review-group" aria-labelledby="review-linked-title">
+          <h3 id="review-linked-title">Linked to chapters <span id="review-linked-count">0</span></h3>
+          <div id="review-linked-list"><div class="empty-reviews">No linked discussions yet.</div></div>
+        </section>
+        <section class="review-group" aria-labelledby="review-unlinked-title">
+          <h3 id="review-unlinked-title">Unlinked <span id="review-unlinked-count">0</span></h3>
+          <div id="review-unlinked-list"><div class="empty-reviews">All discussions are linked to chapters.</div></div>
+        </section>
+        <details class="review-group review-closed-group" id="review-closed-group" hidden>
+          <summary>Closed discussions <span id="review-closed-count">0</span></summary>
+          <div id="review-closed-list"></div>
+        </details>
+      </div>
+    </aside>
+  </div>
+  <script type="application/json" id="review-seed">[]</script>
+  <script type="application/json" id="reading-seed">{}</script>
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

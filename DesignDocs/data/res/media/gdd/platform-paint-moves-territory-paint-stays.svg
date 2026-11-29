@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Local and territorial paint</title><desc id="desc">The platform-local part moves with the platform; territorial paint remains fixed.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="90" y="72" width="330" height="360" rx="18" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<text x="255" y="112" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" fill="#183247">BEFORE</text>
+<rect x="780" y="72" width="330" height="360" rx="18" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<text x="945" y="112" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" fill="#183247">AFTER</text>
+<rect x="145" y="190" width="220" height="170" rx="18" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<rect x="835" y="190" width="220" height="170" rx="18" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<circle cx="230" cy="275" r="42" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
+<circle cx="300" cy="240" r="17" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
+<circle cx="920" cy="275" r="42" fill="#13a89e" stroke="#ffffff" stroke-width="3"/>
+<circle cx="990" cy="240" r="17" fill="#13a89e" stroke="#ffffff" stroke-width="3"/>
+<line x1="430" y1="275" x2="730" y2="275" stroke="#e59b38" stroke-width="6" marker-end="url(#arrow)"/>
+</svg>

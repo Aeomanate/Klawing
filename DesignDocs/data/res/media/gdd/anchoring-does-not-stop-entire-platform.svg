@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Partial platform movement</title><desc id="desc">Free boundary sections continue moving between anchored sections.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="160" y="175" width="880" height="190" rx="12" fill="#d9eefb" stroke="#2b83c6" stroke-width="5"/>
+<polygon points="160,175 1040,175 950,110 250,110" fill="#d8f4f0" fill-opacity="0.8" stroke="#13a89e" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="360" cy="250" r="32" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
+<circle cx="760" cy="250" r="26" fill="#13a89e" stroke="#ffffff" stroke-width="3"/>
+<line x1="360" y1="250" x2="760" y2="250" stroke="#e59b38" stroke-width="5" stroke-dasharray="10 8"/>
+<text x="600" y="485" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">PARTIAL PLATFORM MOVEMENT</text>
+</svg>

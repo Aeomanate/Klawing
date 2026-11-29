@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Manual boundary anchoring gesture</title><desc id="desc">The nearest boundary is highlighted outside the platform. Holding right-click and dragging selects multiple boundary points; releasing toggles only the selected points.</desc>
+<rect width="1200" height="560" rx="24" fill="#f8fbfd"/>
+<rect x="25" y="75" width="350" height="420" rx="16" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<rect x="425" y="75" width="350" height="420" rx="16" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<rect x="825" y="75" width="350" height="420" rx="16" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<text x="200" y="115" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#183247">1 - HOVER OUTSIDE</text>
+<polygon points="75,300 125,205 230,185 320,235 335,340 230,400 105,375" fill="#d9eefb" fill-opacity="1" stroke="#2b83c6" stroke-width="5" stroke-linejoin="round"/>
+<line x1="345" y1="185" x2="320" y2="235" stroke="#e84d91" stroke-width="4" stroke-dasharray="10 8"/>
+<circle cx="320" cy="235" r="11" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="348" cy="180" r="12" fill="#e59b38" stroke="#ffffff" stroke-width="2"/>
+<text x="200" y="450" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">Nearest boundary pulses</text>
+<text x="200" y="475" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">Right-click marker appears</text>
+<text x="600" y="115" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#183247">2 - HOLD + DRAG</text>
+<polygon points="475,300 525,205 630,185 720,235 735,340 630,400 505,375" fill="#d9eefb" fill-opacity="1" stroke="#2b83c6" stroke-width="5" stroke-linejoin="round"/>
+<line x1="525" y1="205" x2="630" y2="185" stroke="#e84d91" stroke-width="10"/>
+<line x1="525" y1="205" x2="630" y2="185" stroke="#e84d91" stroke-width="3" stroke-dasharray="10 8"/>
+<circle cx="525" cy="205" r="10" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="560" cy="198" r="9" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="595" cy="191" r="9" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="630" cy="185" r="10" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<path d="M 500 170 Q 555 125 620 158" fill="none" stroke="#e59b38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="450" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">Selected points follow the cursor</text>
+<text x="600" y="475" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#617789">The range is previewed before release</text>
+<text x="1000" y="115" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#183247">3 - RELEASE</text>
+<polygon points="875,300 925,205 1030,185 1120,235 1135,340 1030,400 905,375" fill="#d9eefb" fill-opacity="1" stroke="#2b83c6" stroke-width="5" stroke-linejoin="round"/>
+<line x1="925" y1="205" x2="1030" y2="185" stroke="#e84d91" stroke-width="10"/>
+<circle cx="925" cy="205" r="10" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="1030" cy="185" r="10" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<text x="1000" y="450" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">Only selected points toggle</text>
+<text x="1000" y="475" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#617789">Repeat the gesture to release them</text>
+<text x="600" y="535" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#183247">Right-click - drag along contour - release</text>
+</svg>

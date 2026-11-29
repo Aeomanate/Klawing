@@ -1,0 +1,183 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Anchor marker visibility",
+  "description": "The same high-contrast anchor marker remains visible when the underlying paint opacity changes.",
+  "output": "data/res/media/gdd/anchor-has-distinct-visual-marker.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 65,
+      "y": 105,
+      "w": 300,
+      "h": 90,
+      "r": 18,
+      "fill": "grey",
+      "stroke": "muted",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 215.0,
+      "y": 157.0,
+      "text": "NO PAINT",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "line",
+      "x1": 215,
+      "y1": 220,
+      "x2": 215,
+      "y2": 315,
+      "stroke": "teal",
+      "sw": 10
+    },
+    {
+      "type": "line",
+      "x1": 177,
+      "y1": 267,
+      "x2": 253,
+      "y2": 267,
+      "stroke": "teal",
+      "sw": 10
+    },
+    {
+      "type": "circle",
+      "x": 215,
+      "y": 267,
+      "r": 17,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 215,
+      "y": 370,
+      "text": "ANCHOR VISIBLE",
+      "size": 18,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 445,
+      "y": 105,
+      "w": 300,
+      "h": 90,
+      "r": 18,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 595.0,
+      "y": 157.0,
+      "text": "PARTIAL PAINT",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "line",
+      "x1": 595,
+      "y1": 220,
+      "x2": 595,
+      "y2": 315,
+      "stroke": "teal",
+      "sw": 10
+    },
+    {
+      "type": "line",
+      "x1": 557,
+      "y1": 267,
+      "x2": 633,
+      "y2": 267,
+      "stroke": "teal",
+      "sw": 10
+    },
+    {
+      "type": "circle",
+      "x": 595,
+      "y": 267,
+      "r": 17,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 595,
+      "y": 370,
+      "text": "ANCHOR VISIBLE",
+      "size": 18,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 825,
+      "y": 105,
+      "w": 300,
+      "h": 90,
+      "r": 18,
+      "fill": "pink",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 975.0,
+      "y": 157.0,
+      "text": "FULL PAINT",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "line",
+      "x1": 975,
+      "y1": 220,
+      "x2": 975,
+      "y2": 315,
+      "stroke": "teal",
+      "sw": 10
+    },
+    {
+      "type": "line",
+      "x1": 937,
+      "y1": 267,
+      "x2": 1013,
+      "y2": 267,
+      "stroke": "teal",
+      "sw": 10
+    },
+    {
+      "type": "circle",
+      "x": 975,
+      "y": 267,
+      "r": 17,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 975,
+      "y": 370,
+      "text": "ANCHOR VISIBLE",
+      "size": 18,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 700
+    }
+  ]
+}

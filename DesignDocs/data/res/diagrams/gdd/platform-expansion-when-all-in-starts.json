@@ -1,0 +1,175 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Platform expansion during all-in",
+  "description": "The platform expands while the all-in action is active.",
+  "output": "data/res/media/gdd/platform-expansion-when-all-in-starts.svg",
+  "shapes": [
+    {
+      "type": "text",
+      "x": 210,
+      "y": 105,
+      "text": "BEFORE",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "rect",
+      "x": 105.0,
+      "y": 185,
+      "w": 210,
+      "h": 180,
+      "fill": "blue_light",
+      "stroke": "teal",
+      "r": 10,
+      "sw": 4
+    },
+    {
+      "type": "circle",
+      "x": 180,
+      "y": 270,
+      "r": 35,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 280,
+      "y": 270,
+      "r": 28,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 210,
+      "y": 405,
+      "text": "PLATFORM AREA",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 105,
+      "text": "ONE PAINT PASS",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "rect",
+      "x": 450.0,
+      "y": 185,
+      "w": 300,
+      "h": 180,
+      "fill": "blue_light",
+      "stroke": "teal",
+      "r": 10,
+      "sw": 4
+    },
+    {
+      "type": "circle",
+      "x": 570,
+      "y": 270,
+      "r": 35,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 670,
+      "y": 270,
+      "r": 28,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 405,
+      "text": "PLATFORM AREA",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 990,
+      "y": 105,
+      "text": "TWO SEPARATE SHOTS",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "rect",
+      "x": 840.0,
+      "y": 185,
+      "w": 300,
+      "h": 180,
+      "fill": "blue_light",
+      "stroke": "teal",
+      "r": 10,
+      "sw": 4
+    },
+    {
+      "type": "circle",
+      "x": 960,
+      "y": 270,
+      "r": 35,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 1060,
+      "y": 270,
+      "r": 28,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 1060,
+      "y": 270,
+      "r": 18,
+      "fill": "grey",
+      "stroke": "grey",
+      "sw": 1
+    },
+    {
+      "type": "line",
+      "x1": 1060,
+      "y1": 235,
+      "x2": 1060,
+      "y2": 305,
+      "stroke": "ink",
+      "sw": 2,
+      "dash": true
+    },
+    {
+      "type": "text",
+      "x": 990,
+      "y": 405,
+      "text": "PLATFORM AREA",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

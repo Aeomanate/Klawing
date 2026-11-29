@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Anchor marker visibility</title><desc id="desc">The same high-contrast anchor marker remains visible when the underlying paint opacity changes.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="65" y="105" width="300" height="90" rx="18" fill="#e8eef2" stroke="#617789" stroke-width="3"/>
+<text x="215.0" y="157.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#183247">NO PAINT</text>
+<line x1="215" y1="220" x2="215" y2="315" stroke="#13a89e" stroke-width="10"/>
+<line x1="177" y1="267" x2="253" y2="267" stroke="#13a89e" stroke-width="10"/>
+<circle cx="215" cy="267" r="17" fill="#13a89e" stroke="#ffffff" stroke-width="3"/>
+<text x="215" y="370" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#13a89e">ANCHOR VISIBLE</text>
+<rect x="445" y="105" width="300" height="90" rx="18" fill="#fde1ed" stroke="#e84d91" stroke-width="3"/>
+<text x="595.0" y="157.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#183247">PARTIAL PAINT</text>
+<line x1="595" y1="220" x2="595" y2="315" stroke="#13a89e" stroke-width="10"/>
+<line x1="557" y1="267" x2="633" y2="267" stroke="#13a89e" stroke-width="10"/>
+<circle cx="595" cy="267" r="17" fill="#13a89e" stroke="#ffffff" stroke-width="3"/>
+<text x="595" y="370" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#13a89e">ANCHOR VISIBLE</text>
+<rect x="825" y="105" width="300" height="90" rx="18" fill="#e84d91" stroke="#e84d91" stroke-width="3"/>
+<text x="975.0" y="157.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#183247">FULL PAINT</text>
+<line x1="975" y1="220" x2="975" y2="315" stroke="#13a89e" stroke-width="10"/>
+<line x1="937" y1="267" x2="1013" y2="267" stroke="#13a89e" stroke-width="10"/>
+<circle cx="975" cy="267" r="17" fill="#13a89e" stroke="#ffffff" stroke-width="3"/>
+<text x="975" y="370" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#13a89e">ANCHOR VISIBLE</text>
+</svg>

@@ -1,0 +1,43 @@
+# Python runtime and test artefacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.log
+*.tmp
+
+# Generated/native build output and external toolchains
+/build/
+/dist/
+/out/
+/llama.cpp/
+/openssl-src/
+/openssl/
+/models/
+*.gguf
+*.safetensors
+*.dll
+*.lib
+*.obj
+*.pdb
+
+# Machine-local model path and settings; commit the example instead.
+/designdocs.config.json
+
+# Generated HTML; Markdown is canonical.
+/data/GDD.html
+/data/TDD.html
+
+# Large, disposable model experiments.
+/data/translation/experiments/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Local translation database, snapshots, and browser cache exports; Git tracks source Markdown.
+/.local/
+/data/translation/cache/*.json
+/data/translation/cache/*.sqlite3

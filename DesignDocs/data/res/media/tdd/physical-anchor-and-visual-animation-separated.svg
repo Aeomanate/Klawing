@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Authoritative anchor state and client-only effects</title><desc id="desc">The server owns the manual and paint anchor masks and world positions. Each client derives static markers, shader highlights and local waves from replicated state and events; visual animation is never sent as authoritative state.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="55" y="80" width="510" height="365" rx="20" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<rect x="635" y="80" width="510" height="365" rx="20" fill="#d8f4f0" stroke="#13a89e" stroke-width="3"/>
+<text x="310" y="130" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">SERVER - AUTHORITATIVE</text>
+<text x="110" y="195" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">ManualBoundaryAnchorMask</text>
+<text x="110" y="240" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">PaintBoundaryAnchorMask</text>
+<text x="110" y="285" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">Effective mask = OR</text>
+<text x="110" y="330" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">AnchorWorldPosition</text>
+<text x="110" y="385" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">MatchState + snapshots</text>
+<text x="890" y="130" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">CLIENT - PRESENTATION</text>
+<text x="690" y="195" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">Static clamp / hatch marker</text>
+<text x="690" y="240" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">Pulsing dotted hover marker</text>
+<text x="690" y="285" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">Impact ripple and fabric waves</text>
+<text x="690" y="330" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#183247">ReducedMotion affects effects only</text>
+<text x="690" y="385" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">Local AnchorVisualState only</text>
+<line x1="565" y1="250" x2="630" y2="250" stroke="#e59b38" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="600" y="490" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">Replicate physical state and events; derive visuals locally</text>
+</svg>

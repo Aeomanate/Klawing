@@ -1,0 +1,97 @@
+{
+  "title": "Window layout",
+  "description": "Two player windows flank the shared central canvas.",
+  "width": 1200,
+  "height": 520,
+  "output": "data/res/media/gdd/windows-layout.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 390,
+      "y": 90,
+      "w": 420,
+      "h": 330,
+      "fill": "blue_light",
+      "stroke": "blue"
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 130,
+      "text": "CANVAS",
+      "size": 25
+    },
+    {
+      "type": "rect",
+      "x": 70,
+      "y": 170,
+      "w": 250,
+      "h": 180,
+      "fill": "teal_light",
+      "stroke": "teal"
+    },
+    {
+      "type": "text",
+      "x": 195,
+      "y": 220,
+      "text": "PLAYER A",
+      "size": 24
+    },
+    {
+      "type": "circle",
+      "x": 195,
+      "y": 280,
+      "r": 24,
+      "fill": "teal"
+    },
+    {
+      "type": "rect",
+      "x": 880,
+      "y": 170,
+      "w": 250,
+      "h": 180,
+      "fill": "pink_light",
+      "stroke": "pink"
+    },
+    {
+      "type": "text",
+      "x": 1005,
+      "y": 220,
+      "text": "PLAYER B",
+      "size": 24
+    },
+    {
+      "type": "circle",
+      "x": 1005,
+      "y": 280,
+      "r": 24,
+      "fill": "pink"
+    },
+    {
+      "type": "line",
+      "x1": 320,
+      "y1": 260,
+      "x2": 390,
+      "y2": 260,
+      "stroke": "teal",
+      "sw": 5
+    },
+    {
+      "type": "line",
+      "x1": 810,
+      "y1": 260,
+      "x2": 880,
+      "y2": 260,
+      "stroke": "pink",
+      "sw": 5
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 470,
+      "text": "SHARED PLAY AREA",
+      "size": 20,
+      "fill": "muted"
+    }
+  ]
+}

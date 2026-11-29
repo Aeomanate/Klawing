@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Aiming tutorial and player choices</title><desc id="desc">The tutorial follows target selection, force, paint amount, then branches into shot confirmation or cancellation; cleaning is a later guided action.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="35" y="85" width="190" height="80" rx="18" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<text x="130.0" y="132.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">CHOOSE TARGET</text>
+<rect x="285" y="85" width="190" height="80" rx="18" fill="#fff0d6" stroke="#e59b38" stroke-width="3"/>
+<text x="380.0" y="132.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">SET FORCE</text>
+<rect x="535" y="85" width="190" height="80" rx="18" fill="#fff0d6" stroke="#e59b38" stroke-width="3"/>
+<text x="630.0" y="132.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">SELECT PAINT</text>
+<rect x="785" y="85" width="190" height="80" rx="18" fill="#fff0d6" stroke="#e59b38" stroke-width="3"/>
+<text x="880.0" y="132.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#183247">CONFIRM OR CANCEL?</text>
+<rect x="1010" y="20" width="160" height="80" rx="18" fill="#d8f4f0" stroke="#13a89e" stroke-width="3"/>
+<text x="1090.0" y="67.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">SHOT</text>
+<rect x="785" y="265" width="190" height="80" rx="18" fill="#e8eef2" stroke="#617789" stroke-width="3"/>
+<text x="880.0" y="312.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">CANCEL AIM</text>
+<rect x="1010" y="265" width="160" height="80" rx="18" fill="#fde1ed" stroke="#e84d91" stroke-width="3"/>
+<text x="1090.0" y="312.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">CLEANING</text>
+<line x1="225" y1="125" x2="285" y2="125" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="475" y1="125" x2="535" y2="125" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="725" y1="125" x2="785" y2="125" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="975" y1="105" x2="1010" y2="60" stroke="#269b72" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="880" y1="165" x2="880" y2="265" stroke="#d85b61" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="785" y1="305" x2="130" y2="165" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="1090" y1="100" x2="1090" y2="265" stroke="#13a89e" stroke-width="4" marker-end="url(#arrow)"/>
+</svg>

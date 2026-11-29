@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Two poison stages</title><desc id="desc">The two poison stages have distinct visual indicators.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<circle cx="180" cy="250" r="55" fill="#2b83c6" stroke="#ffffff" stroke-width="3"/>
+<text x="180" y="340" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="650" fill="#183247">IDLE</text>
+<line x1="245" y1="250" x2="395" y2="250" stroke="#9bb1c0" stroke-width="5" marker-end="url(#arrow)"/>
+<circle cx="460" cy="250" r="55" fill="#e59b38" stroke="#ffffff" stroke-width="3"/>
+<text x="460" y="340" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="650" fill="#183247">ACTIVE</text>
+<line x1="525" y1="250" x2="675" y2="250" stroke="#9bb1c0" stroke-width="5" marker-end="url(#arrow)"/>
+<circle cx="740" cy="250" r="55" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
+<text x="740" y="340" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="650" fill="#183247">HELD</text>
+<line x1="805" y1="250" x2="955" y2="250" stroke="#9bb1c0" stroke-width="5" marker-end="url(#arrow)"/>
+<circle cx="1020" cy="250" r="55" fill="#13a89e" stroke="#ffffff" stroke-width="3"/>
+<text x="1020" y="340" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="650" fill="#183247">RELEASED</text>
+</svg>

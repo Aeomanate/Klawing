@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Character detachment and self-rescue</title><desc id="desc">After a sudden window drag detaches the character, normal movement cannot stretch the platform. The character attempts a shot into the platform edge; without enough fuel it falls, breaks into particles and loses the match.</desc>
+<rect width="1200" height="560" rx="24" fill="#f8fbfd"/>
+<rect x="25" y="75" width="340" height="390" rx="16" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<rect x="430" y="75" width="340" height="390" rx="16" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<rect x="835" y="75" width="340" height="390" rx="16" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<text x="195" y="120" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#183247">1 - DETACHED</text>
+<rect x="85" y="190" width="210" height="115" rx="8" fill="#d9eefb" stroke="#2b83c6" stroke-width="4"/>
+<circle cx="195" cy="245" r="20" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
+<line x1="220" y1="245" x2="285" y2="245" stroke="#e59b38" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="195" y="350" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#183247">Normal movement</text>
+<text x="195" y="380" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">does not stretch</text>
+<text x="195" y="410" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">the platform</text>
+<text x="600" y="120" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">2 - EMERGENCY SHOT</text>
+<rect x="485" y="190" width="210" height="115" rx="8" fill="#d9eefb" stroke="#2b83c6" stroke-width="4"/>
+<circle cx="600" cy="245" r="18" fill="#13a89e" stroke="#ffffff" stroke-width="2"/>
+<line x1="615" y1="245" x2="675" y2="205" stroke="#e59b38" stroke-width="5" marker-end="url(#arrow)"/>
+<circle cx="682" cy="198" r="8" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<text x="600" y="350" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#183247">Aim at platform edge</text>
+<text x="600" y="380" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">to anchor and stop</text>
+<text x="600" y="410" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">the fall</text>
+<text x="1005" y="120" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#183247">3 - FUEL CHECK</text>
+<rect x="885" y="180" width="240" height="80" rx="12" fill="#def5e9" stroke="#269b72" stroke-width="3"/>
+<text x="1005" y="230" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#183247">Enough fuel?</text>
+<line x1="1005" y1="260" x2="1005" y2="300" stroke="#e59b38" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="865" y="315" width="135" height="90" rx="12" fill="#def5e9" stroke="#269b72" stroke-width="3"/>
+<rect x="1010" y="315" width="145" height="90" rx="12" fill="#fde1ed" stroke="#e84d91" stroke-width="3"/>
+<text x="932" y="350" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#269b72">RECOVER</text>
+<text x="932" y="380" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">Anchor</text>
+<text x="1082" y="350" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#d85b61">NO FUEL</text>
+<text x="1082" y="380" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#183247">Fall + particles</text>
+<text x="1082" y="430" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#d85b61">Opponent wins</text>
+<text x="600" y="520" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#183247">The detached state and the emergency action are resolved by the server</text>
+</svg>

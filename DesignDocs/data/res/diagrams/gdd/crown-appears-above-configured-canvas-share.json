@@ -1,0 +1,304 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Crown appears above configured threshold",
+  "description": "The crown appears only when the owned canvas share is strictly above the configured CrownThresholdFraction; the default is 50 percent.",
+  "output": "data/res/media/gdd/crown-appears-above-configured-canvas-share.svg",
+  "shapes": [
+    {
+      "type": "text",
+      "x": 220,
+      "y": 110,
+      "text": "NO CROWN",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 220,
+      "y": 270,
+      "r": 65,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 202,
+      "y": 255,
+      "r": 5,
+      "fill": "ink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 238,
+      "y": 255,
+      "r": 5,
+      "fill": "ink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "line",
+      "x1": 210,
+      "y1": 292,
+      "x2": 230,
+      "y2": 292,
+      "stroke": "ink",
+      "sw": 3,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 220,
+      "y": 390,
+      "text": "ABOVE THRESHOLD",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 110,
+      "text": "CROWN",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 600,
+      "y": 270,
+      "r": 65,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 582,
+      "y": 255,
+      "r": 5,
+      "fill": "ink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 618,
+      "y": 255,
+      "r": 5,
+      "fill": "ink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "line",
+      "x1": 590,
+      "y1": 292,
+      "x2": 610,
+      "y2": 292,
+      "stroke": "ink",
+      "sw": 3,
+      "dash": false
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          558,
+          190
+        ],
+        [
+          565,
+          145
+        ],
+        [
+          592,
+          172
+        ],
+        [
+          600,
+          130
+        ],
+        [
+          610,
+          172
+        ],
+        [
+          638,
+          145
+        ],
+        [
+          642,
+          190
+        ]
+      ],
+      "fill": "orange",
+      "stroke": "orange",
+      "sw": 2,
+      "opacity": 1
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 390,
+      "text": "ABOVE THRESHOLD",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 980,
+      "y": 110,
+      "text": "CROWN + FX",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "circle",
+      "x": 980,
+      "y": 270,
+      "r": 65,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 962,
+      "y": 255,
+      "r": 5,
+      "fill": "ink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 998,
+      "y": 255,
+      "r": 5,
+      "fill": "ink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "line",
+      "x1": 970,
+      "y1": 292,
+      "x2": 990,
+      "y2": 292,
+      "stroke": "ink",
+      "sw": 3,
+      "dash": false
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          938,
+          190
+        ],
+        [
+          945,
+          145
+        ],
+        [
+          972,
+          172
+        ],
+        [
+          980,
+          130
+        ],
+        [
+          990,
+          172
+        ],
+        [
+          1018,
+          145
+        ],
+        [
+          1022,
+          190
+        ]
+      ],
+      "fill": "orange",
+      "stroke": "orange",
+      "sw": 2,
+      "opacity": 1
+    },
+    {
+      "type": "line",
+      "x1": 915.2,
+      "y1": 259.2,
+      "x2": 890,
+      "y2": 255,
+      "stroke": "orange",
+      "sw": 4,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 1044.8,
+      "y1": 259.2,
+      "x2": 1070,
+      "y2": 255,
+      "stroke": "orange",
+      "sw": 4,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 933.2,
+      "y1": 208.8,
+      "x2": 915,
+      "y2": 185,
+      "stroke": "orange",
+      "sw": 4,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 1026.8,
+      "y1": 208.8,
+      "x2": 1045,
+      "y2": 185,
+      "stroke": "orange",
+      "sw": 4,
+      "dash": false
+    },
+    {
+      "type": "line",
+      "x1": 980.0,
+      "y1": 183.60000000000002,
+      "x2": 980,
+      "y2": 150,
+      "stroke": "orange",
+      "sw": 4,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 980,
+      "y": 390,
+      "text": "ABOVE THRESHOLD",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

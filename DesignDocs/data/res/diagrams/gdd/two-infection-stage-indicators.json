@@ -1,0 +1,115 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Two poison stages",
+  "description": "The two poison stages have distinct visual indicators.",
+  "output": "data/res/media/gdd/two-infection-stage-indicators.svg",
+  "shapes": [
+    {
+      "type": "circle",
+      "x": 180,
+      "y": 250,
+      "r": 55,
+      "fill": "blue",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 180,
+      "y": 340,
+      "text": "IDLE",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "arrow",
+      "x1": 245,
+      "y1": 250,
+      "x2": 395,
+      "y2": 250,
+      "stroke": "line",
+      "sw": 5,
+      "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 460,
+      "y": 250,
+      "r": 55,
+      "fill": "orange",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 460,
+      "y": 340,
+      "text": "ACTIVE",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "arrow",
+      "x1": 525,
+      "y1": 250,
+      "x2": 675,
+      "y2": 250,
+      "stroke": "line",
+      "sw": 5,
+      "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 740,
+      "y": 250,
+      "r": 55,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 740,
+      "y": 340,
+      "text": "HELD",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "arrow",
+      "x1": 805,
+      "y1": 250,
+      "x2": 955,
+      "y2": 250,
+      "stroke": "line",
+      "sw": 5,
+      "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 1020,
+      "y": 250,
+      "r": 55,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1020,
+      "y": 340,
+      "text": "RELEASED",
+      "size": 18,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

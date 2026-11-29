@@ -1,0 +1,6 @@
+stateDiagram-v2
+    [*] --> Первый_ход: случайный выбор первого игрока
+    Первый_ход --> Завершение_первого_хода: NormalShotsPerTurn / AllInShotsPerTurn / TurnDurationSeconds
+    Завершение_первого_хода --> Второй_ход: все принятые полёты завершены
+    Второй_ход --> Завершение_второго_хода: NormalShotsPerTurn / AllInShotsPerTurn / TurnDurationSeconds
+    Завершение_второго_хода --> [*]: все принятые полёты завершены; раунд закрыт

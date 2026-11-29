@@ -1,0 +1,120 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Two independent sources of boundary anchoring",
+  "description": "Enemy paint and the player input can independently anchor only the selected boundary segment; neither source freezes the whole platform.",
+  "output": "data/res/media/gdd/hit-anchors-only-boundary-segment.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 45,
+      "y": 70,
+      "w": 300,
+      "h": 100,
+      "r": 18,
+      "fill": "pink_light",
+      "stroke": "pink",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 195.0,
+      "y": 127.0,
+      "text": "ENEMY PAINT\nIN EDGE BAND",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 45,
+      "y": 320,
+      "w": 300,
+      "h": 100,
+      "r": 18,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 195.0,
+      "y": 377.0,
+      "text": "PLAYER INPUT\nRIGHT CLICK",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 455,
+      "y": 195,
+      "w": 300,
+      "h": 100,
+      "r": 18,
+      "fill": "teal_light",
+      "stroke": "teal",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 605.0,
+      "y": 252.0,
+      "text": "ANCHOR SELECTED\nBOUNDARY POINTS",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 865,
+      "y": 195,
+      "w": 280,
+      "h": 100,
+      "r": 18,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1005.0,
+      "y": 252.0,
+      "text": "HOLD WORLD\nPOSITION",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "arrow",
+      "x1": 345,
+      "y1": 120,
+      "x2": 455,
+      "y2": 230,
+      "stroke": "pink",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 345,
+      "y1": 370,
+      "x2": 455,
+      "y2": 260,
+      "stroke": "orange",
+      "sw": 4
+    },
+    {
+      "type": "arrow",
+      "x1": 755,
+      "y1": 245,
+      "x2": 865,
+      "y2": 245,
+      "stroke": "teal",
+      "sw": 4
+    }
+  ]
+}

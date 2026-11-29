@@ -1,0 +1,66 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Shot control and strength",
+  "description": "The two control halves select direction; the arrow communicates shot strength.",
+  "output": "data/res/media/gdd/shot-control-color-and-force-indicator.svg",
+  "shapes": [
+    {
+      "type": "circle",
+      "x": 600,
+      "y": 260,
+      "r": 125,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 5
+    },
+    {
+      "type": "circle",
+      "x": 600,
+      "y": 260,
+      "r": 82,
+      "fill": "none",
+      "stroke": "teal",
+      "sw": 5
+    },
+    {
+      "type": "circle",
+      "x": 600,
+      "y": 260,
+      "r": 12,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "arrow",
+      "x1": 600,
+      "y1": 260,
+      "x2": 850,
+      "y2": 140,
+      "stroke": "orange",
+      "sw": 5,
+      "dash": false
+    },
+    {
+      "type": "arrow",
+      "x1": 600,
+      "y1": 260,
+      "x2": 850,
+      "y2": 380,
+      "stroke": "orange",
+      "sw": 5,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 445,
+      "text": "AIM AXIS",
+      "size": 18,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

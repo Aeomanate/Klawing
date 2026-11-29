@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Platform simulation and rendering data flow</title><desc id="desc">Character motion and RestUV build a target mesh. The authoritative server solves and validates geometry, commits accepted state and calculates movement fuel cost from fully enemy-painted pixel count and accepted distance. The client renders accepted vertices with the UV paint texture; no GPU readback is used.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="35" y="170" width="195" height="170" rx="16" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<text x="132" y="210" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">INPUT</text>
+<text x="132" y="252" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">CharacterPosition</text>
+<text x="132" y="280" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">Velocity + RestUV</text>
+<line x1="232" y1="255" x2="270" y2="255" stroke="#e59b38" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="280" y="170" width="195" height="170" rx="16" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
+<text x="377" y="210" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">TARGET MESH</text>
+<text x="377" y="252" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">TargetPosition</text>
+<text x="377" y="280" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">per node</text>
+<line x1="477" y1="255" x2="515" y2="255" stroke="#e59b38" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="525" y="150" width="220" height="210" rx="16" fill="#fff0d6" stroke="#e59b38" stroke-width="3"/>
+<text x="635" y="195" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#183247">SERVER XPBD</text>
+<text x="635" y="240" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">Solve constraints</text>
+<text x="635" y="270" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">Check + clip</text>
+<text x="635" y="300" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#183247">Commit accepted mesh</text>
+<line x1="747" y1="255" x2="785" y2="255" stroke="#e59b38" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="795" y="170" width="180" height="170" rx="16" fill="#d8f4f0" stroke="#13a89e" stroke-width="3"/>
+<text x="885" y="210" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#183247">SURFACE</text>
+<text x="885" y="252" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#183247">Accepted vertices</text>
+<text x="885" y="280" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">+ UV paint map</text>
+<line x1="977" y1="255" x2="1010" y2="255" stroke="#e59b38" stroke-width="5" marker-end="url(#arrow)"/>
+<rect x="1020" y="170" width="150" height="170" rx="16" fill="#d8f4f0" stroke="#13a89e" stroke-width="3"/>
+<text x="1095" y="210" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#183247">GPU</text>
+<text x="1095" y="252" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">Render</text>
+<text x="1095" y="280" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#183247">No readback</text>
+<rect x="225" y="390" width="750" height="85" rx="14" fill="#fff0d6" stroke="#e59b38" stroke-width="2"/>
+<text x="600" y="425" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#183247">FULL ENEMY PIXELS: N_full</text>
+<text x="600" y="452" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#183247">Fuel cost = N_full x accepted distance x per-pixel rate</text>
+</svg>

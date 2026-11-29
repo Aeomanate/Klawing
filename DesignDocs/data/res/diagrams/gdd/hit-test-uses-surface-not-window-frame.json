@@ -1,0 +1,118 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Surface hit test",
+  "description": "The platform surface determines a hit; the surrounding window frame does not.",
+  "output": "data/res/media/gdd/hit-test-uses-surface-not-window-frame.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 110,
+      "y": 110,
+      "w": 980,
+      "h": 300,
+      "fill": "paper",
+      "stroke": "line",
+      "r": 16,
+      "sw": 4
+    },
+    {
+      "type": "rect",
+      "x": 250,
+      "y": 165,
+      "w": 700,
+      "h": 200,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "r": 6,
+      "sw": 4
+    },
+    {
+      "type": "poly",
+      "points": [
+        [
+          330,
+          205
+        ],
+        [
+          800,
+          205
+        ],
+        [
+          880,
+          285
+        ],
+        [
+          790,
+          325
+        ],
+        [
+          370,
+          325
+        ]
+      ],
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 4,
+      "opacity": 1
+    },
+    {
+      "type": "circle",
+      "x": 560,
+      "y": 260,
+      "r": 18,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "circle",
+      "x": 990,
+      "y": 260,
+      "r": 18,
+      "fill": "orange",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "arrow",
+      "x1": 560,
+      "y1": 260,
+      "x2": 650,
+      "y2": 260,
+      "stroke": "pink",
+      "sw": 4,
+      "dash": false
+    },
+    {
+      "type": "arrow",
+      "x1": 990,
+      "y1": 260,
+      "x2": 930,
+      "y2": 260,
+      "stroke": "orange",
+      "sw": 4,
+      "dash": false
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 455,
+      "text": "PLATFORM HIT",
+      "size": 18,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 990,
+      "y": 455,
+      "text": "TERRITORY HIT",
+      "size": 18,
+      "fill": "orange",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

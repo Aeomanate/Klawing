@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
+<title id="title">Playfield and control panel</title><desc id="desc">The playfield and the lower control panel occupy separate regions.</desc>
+<rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
+<rect x="100" y="90" width="1000" height="340" rx="18" fill="#f8fbfd" stroke="#9bb1c0" stroke-width="4"/>
+<rect x="140" y="125" width="820" height="235" rx="12" fill="#d9eefb" stroke="#2b83c6" stroke-width="4"/>
+<rect x="140" y="375" width="820" height="35" rx="8" fill="#e8eef2" stroke="#9bb1c0" stroke-width="2"/>
+<rect x="985" y="125" width="80" height="285" rx="10" fill="#fde1ed" stroke="#e84d91" stroke-width="3"/>
+<text x="550" y="395" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="650" fill="#617789">CONTROL PANEL</text>
+</svg>
