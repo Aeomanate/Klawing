@@ -146,16 +146,6 @@
       "sw": 3
     },
     {
-      "type": "arrow",
-      "x1": 430,
-      "y1": 275,
-      "x2": 730,
-      "y2": 275,
-      "stroke": "orange",
-      "sw": 6,
-      "dash": false
-    },
-    {
       "type": "circle",
       "x": 255,
       "y": 385,
@@ -172,6 +162,16 @@
       "fill": "teal",
       "stroke": "white",
       "sw": 3
+    },
+    {
+      "type": "arrow",
+      "x1": 430,
+      "y1": 275,
+      "x2": 730,
+      "y2": 275,
+      "stroke": "orange",
+      "sw": 6,
+      "dash": false
     }
   ]
 }
