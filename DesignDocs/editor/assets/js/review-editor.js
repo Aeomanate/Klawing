@@ -13,6 +13,8 @@
   let draftDatabasePromise = null;
   let draftSaveQueue = Promise.resolve();
   let projectSavePending = false;
+  let projectSaveTimer = null;
+  let projectSaveQueued = false;
 
   const ui = {
     addSelection: document.getElementById('add-selection-review'),
@@ -278,14 +280,22 @@
     });
   }
 
+  function scheduleProjectSave() {
+    clearTimeout(projectSaveTimer);
+    projectSaveTimer = setTimeout(() => { void saveToProject({ quiet: true }); }, 650);
+  }
+
   function saveDraft(options = {}) {
-    if (!storageAvailable) return Promise.resolve();
     const quiet = Boolean(options.quiet);
     const snapshot = {
       format: 'designdocs-review-draft', schemaVersion: 1,
       projectId, documentId, documentVersion: DOCUMENT_VERSION,
       baseSeedHash: currentSeedHash, patches: structuredClone(patches),
     };
+    try { localStorage.setItem(storageKey + ':emergency', JSON.stringify(snapshot)); }
+    catch (error) { if (!quiet) console.error('Could not write emergency review recovery copy:', error); }
+    if (!options.skipProjectSave) scheduleProjectSave();
+    if (!storageAvailable) return Promise.resolve();
     draftSaveQueue = draftSaveQueue.then(async () => {
       try {
         await writeDraftRecord(snapshot);
@@ -302,8 +312,9 @@
     try {
       let parsed = await readDraftRecord();
       if (!parsed) {
+        let raw = localStorage.getItem(storageKey + ':emergency');
+        if (!raw) raw = localStorage.getItem(storageKey);
         // Migrate either known legacy key without retaining localStorage as the primary store.
-        let raw = localStorage.getItem(storageKey);
         if (!raw) {
           const legacyKey = Object.keys(localStorage).find(key =>
             key.startsWith(`design-docs:${projectId}:`) && key.endsWith(`:${documentId}`));
@@ -753,37 +764,54 @@
     else showToast('The browser denied clipboard access. Open the editor through the local server.');
   }
 
-  async function saveToProject() {
-    if (projectSavePending) return;
+  async function saveToProject(options = {}) {
+    const quiet = Boolean(options.quiet);
+    if (projectSavePending) { projectSaveQueued = true; return; }
     projectSavePending = true;
     const originalLabel = ui.saveProject.textContent;
-    ui.saveProject.disabled = true;
-    ui.saveProject.textContent = 'Saving…';
-    setStatus(`Saving ${patches.length} discussions to data/reviews/${documentId.toUpperCase()}.json…`);
-    await new Promise(resolve => requestAnimationFrame(resolve));
+    if (!quiet) {
+      ui.saveProject.disabled = true;
+      ui.saveProject.textContent = 'Saving…';
+      setStatus(`Saving ${patches.length} discussions to data/reviews/${documentId.toUpperCase()}.json…`);
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    const payload = projectPayload();
+    const payloadText = JSON.stringify(payload);
     const startedAt = performance.now();
     try {
       const response = await fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(projectPayload()),
+        body: payloadText,
+        keepalive: Boolean(options.keepalive),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
       currentSeedHash = result.stateHash;
-      // The Git-managed file is already durable. Do not hold the Save button
-      // while the separate browser recovery copy finishes in IndexedDB.
-      void saveDraft({ quiet: true });
-      const elapsed = Number(result.elapsedMs ?? (performance.now() - startedAt));
-      showToast(`Saved ${result.patchCount} discussions to ${result.path}.`);
-      setStatus(`Project file saved · ${result.patchCount} discussions · server ${elapsed.toFixed(1)} ms · ready for Git.`);
+      localStorage.removeItem(storageKey + ':emergency');
+      void saveDraft({ quiet: true, skipProjectSave: true });
+      if (!quiet) {
+        const elapsed = Number(result.elapsedMs ?? (performance.now() - startedAt));
+        showToast(`Saved ${result.patchCount} discussions to ${result.path}.`);
+        setStatus(`Project file saved · ${result.patchCount} discussions · server ${elapsed.toFixed(1)} ms · ready for Git.`);
+      } else if (ui.draftStatus) {
+        ui.draftStatus.textContent = `Auto-saved to project · ${result.patchCount} discussions.`;
+      }
     } catch (error) {
-      showToast(`Could not save discussions to the project: ${error.message}`);
-      setStatus(`Save failed: ${error.message}`);
+      if (!quiet) showToast(`Could not save discussions to the project: ${error.message}`);
+      if (ui.draftStatus) ui.draftStatus.textContent = `Project autosave pending: ${error.message}. Recovery copy retained.`;
     } finally {
       projectSavePending = false;
-      ui.saveProject.disabled = false;
-      ui.saveProject.textContent = originalLabel;
+      if (!quiet) {
+        ui.saveProject.disabled = false;
+        ui.saveProject.textContent = originalLabel;
+      }
+      if (projectSaveQueued) {
+        projectSaveQueued = false;
+        scheduleProjectSave();
+      } else if (JSON.stringify(projectPayload()) !== payloadText) {
+        scheduleProjectSave();
+      }
     }
   }
 
@@ -808,7 +836,18 @@
   ui.closePanel.addEventListener('click', () => setSidebarOpen(false));
   ui.openOnly.addEventListener('change', renderPatches);
   ui.copyJson.addEventListener('click', copyJson);
-  ui.saveProject.addEventListener('click', saveToProject);
+  ui.saveProject.addEventListener('click', () => saveToProject());
+
+  window.addEventListener('pagehide', () => {
+    try {
+      const payload = JSON.stringify(projectPayload());
+      localStorage.setItem(storageKey + ':emergency', JSON.stringify({
+        format: 'designdocs-review-draft', schemaVersion: 1, projectId, documentId,
+        documentVersion: DOCUMENT_VERSION, baseSeedHash: currentSeedHash, patches: structuredClone(patches),
+      }));
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/reviews', new Blob([payload], { type: 'application/json' }));
+    } catch (error) { console.error('Could not flush review changes on exit:', error); }
+  });
 
   const activeDocLink = document.querySelector(`[data-doc-link="${documentId}"]`);
   if (activeDocLink) activeDocLink.setAttribute('aria-current', 'page');
@@ -840,10 +879,11 @@
           discussion: [...messages.values()].sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || '')) });
       }
       patches = [...merged.values()];
+      saveDraft({ quiet: true });
     }
     renderPatches();
     setupRelatedSectionLinks();
-    if (storageAvailable) setStatus('Discussions loaded. Use Save to write the Git-managed review file.');
+    if (storageAvailable) setStatus('Discussions loaded. Changes auto-save to the project; the browser keeps a recovery copy.');
   }
   initializeReviewState();
 })();
