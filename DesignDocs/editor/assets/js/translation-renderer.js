@@ -46,7 +46,7 @@
       translated.removeAttribute('data-anchor-id');
       translated.removeAttribute('data-translation-target');
       translated.removeAttribute('data-related-sections');
-      translated.classList.remove('translation-active');
+      translated.classList.remove('translation-active', 'translation-source-hidden');
       const extracted = Dom.extractProtectedText(node);
       Dom.renderTranslatedContent(translated, record.translation, extracted.replacements);
       result.content.append(translated);
@@ -58,7 +58,7 @@
       if (!wrapper) return;
       const clone = table.cloneNode(true);
       clone.removeAttribute('data-anchor-id'); clone.removeAttribute('id'); clone.removeAttribute('data-translation-target');
-      clone.classList.remove('translation-active');
+      clone.classList.remove('translation-active', 'translation-source-hidden');
       clone.querySelectorAll('[data-anchor-id],[data-translation-target],[id]').forEach(node => {
         node.removeAttribute('data-anchor-id'); node.removeAttribute('data-translation-target'); node.removeAttribute('id');
       });
