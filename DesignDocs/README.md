@@ -25,6 +25,16 @@ The workspace uses [Aeo DesignFlow](editor/README.md), a reusable documentation 
 
 The Markdown files are canonical; `data/GDD.html` and `data/TDD.html` are reproducible build outputs. They are ignored by Git but included in the complete release ZIP so the workspace opens immediately without a separate build step. Edit Markdown sources and rebuild through Aeo DesignFlow.
 
+## CI and release archive
+
+GitHub Actions validates every push and pull request using the host project's lint, build, diagram, unit, issue-lifecycle, and Chromium browser checks. To request a ZIP for the exact current commit, run from the repository root:
+
+```bash
+bash DesignDocs/editor/tools/trigger_release_archive.sh
+```
+
+The script requires a clean worktree on a non-main branch. It pushes a one-shot trigger commit, then removes the trigger in a follow-up commit. Download the ZIP from the artifact attached to the first GitHub Actions run; the cleanup run validates but does not package again.
+
 ## Aeo DesignFlow
 
-Aeo DesignFlow is the reusable editor and local processing framework. Its product description, architecture, development instructions, and editor-specific references are in [editor/README.md](editor/README.md). The project-specific rules remain in this repository's root `AGENTS.md`.
+Aeo DesignFlow is the reusable editor and local processing framework. Its product description, architecture, development instructions, and editor-specific references are in [editor/README.md](editor/README.md). Repository-wide snapshot, branch, and CI rules are in [`../AGENTS.md`](../AGENTS.md); GDD/TDD content rules remain in this directory's [`AGENTS.md`](AGENTS.md).
