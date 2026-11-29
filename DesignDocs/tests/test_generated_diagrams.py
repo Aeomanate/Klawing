@@ -111,3 +111,32 @@ def test_all_generated_schematics_are_referenced_by_canonical_documents():
         output = json.loads(scene_path.read_text(encoding="utf-8"))["output"]
         relative = "../" + output.removeprefix("data/")
         assert relative in sources, f"Generated diagram is not referenced: {relative}"
+
+def test_aiming_schematics_show_distinct_target_and_control_mechanics():
+    diagrams = ROOT / "data" / "res" / "diagrams" / "gdd"
+    axis_path = diagrams / "standard-shot-target-defines-axis.json"
+    controls_path = diagrams / "shot-control-color-and-force-indicator.json"
+    axis = json.loads(axis_path.read_text(encoding="utf-8"))
+    controls = json.loads(controls_path.read_text(encoding="utf-8"))
+    assert axis != controls, "Different GDD figures must not reuse the same generic scene"
+
+    axis_shapes = axis["shapes"]
+    axis_labels = {shape["text"] for shape in axis_shapes if shape["type"] == "text"}
+    assert {"CANVAS", "CHARACTER", "SELECTED TARGET", "AIM AXIS", "PULL BACK TO SET STRENGTH"} <= axis_labels
+    assert any(shape["type"] == "rect" and shape["x"] == 770 and shape["w"] == 350 for shape in axis_shapes)
+    assert any(shape["type"] == "arrow" and shape["stroke"] == "teal" for shape in axis_shapes)
+    assert any(shape["type"] == "arrow" and shape["stroke"] == "orange" and shape.get("dash") for shape in axis_shapes)
+
+    control_shapes = controls["shapes"]
+    control_labels = {shape["text"] for shape in control_shapes if shape["type"] == "text"}
+    assert {"+", "−", "PAINT AMOUNT", "SHOT STRENGTH", "LOW", "MID", "HIGH"} <= control_labels
+    assert sum(shape["type"] == "path" for shape in control_shapes) == 2
+    assert any(shape["type"] == "line" and shape["stroke"] == "green" for shape in control_shapes)
+    assert any(shape["type"] == "line" and shape["stroke"] == "orange" for shape in control_shapes)
+    assert any(shape["type"] == "arrow" and shape["stroke"] == "red" for shape in control_shapes)
+
+    axis_svg = (ROOT / axis["output"]).read_text(encoding="utf-8")
+    controls_svg = (ROOT / controls["output"]).read_text(encoding="utf-8")
+    assert "SELECTED TARGET" in axis_svg and "PULL BACK TO SET STRENGTH" in axis_svg
+    assert "PAINT AMOUNT" in controls_svg and "SHOT STRENGTH" in controls_svg
+

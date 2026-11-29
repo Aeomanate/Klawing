@@ -1,11 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Primary shot aiming axis</title><desc id="desc">The selected target defines the aiming axis for a standard shot.</desc>
+<title id="title">Standard shot target and aiming axis</title><desc id="desc">The character aims at a selected canvas point. The target fixes the straight aiming axis, and the pointer is pulled backward along that same axis to set shot strength.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
-<circle cx="600" cy="260" r="125" fill="#d9eefb" stroke="#2b83c6" stroke-width="5"/>
-<circle cx="600" cy="260" r="82" fill="none" stroke="#13a89e" stroke-width="5"/>
-<circle cx="600" cy="260" r="12" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
-<line x1="600" y1="260" x2="850" y2="140" stroke="#e59b38" stroke-width="5" marker-end="url(#arrow)"/>
-<line x1="600" y1="260" x2="850" y2="380" stroke="#e59b38" stroke-width="5" marker-end="url(#arrow)"/>
-<text x="600" y="445" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="650" fill="#617789">AIM AXIS</text>
+<rect x="770" y="70" width="350" height="380" rx="22" fill="#ffffff" stroke="#2b83c6" stroke-width="4"/>
+<text x="945" y="110" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="600" fill="#617789">CANVAS</text>
+<circle cx="180" cy="260" r="58" fill="#d8f4f0" stroke="#13a89e" stroke-width="5"/>
+<circle cx="180" cy="260" r="18" fill="#13a89e" stroke="#ffffff" stroke-width="3"/>
+<text x="180" y="355" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#183247">CHARACTER</text>
+<line x1="238" y1="260" x2="1070" y2="260" stroke="#9bb1c0" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="238" y1="260" x2="885" y2="260" stroke="#13a89e" stroke-width="7" marker-end="url(#arrow)"/>
+<circle cx="885" cy="260" r="18" fill="#e84d91" stroke="#ffffff" stroke-width="4"/>
+<text x="885" y="220" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#e84d91">SELECTED TARGET</text>
+<text x="560" y="235" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#13a89e">AIM AXIS</text>
+<line x1="865" y1="315" x2="610" y2="315" stroke="#e59b38" stroke-width="7" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<circle cx="610" cy="315" r="11" fill="#e59b38" stroke="#ffffff" stroke-width="3"/>
+<text x="735" y="365" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#e59b38">PULL BACK TO SET STRENGTH</text>
 </svg>

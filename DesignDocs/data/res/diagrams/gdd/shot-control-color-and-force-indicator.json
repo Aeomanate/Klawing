@@ -1,66 +1,26 @@
 {
   "width": 1200,
   "height": 520,
-  "title": "Shot control and strength",
-  "description": "The two control halves select direction; the arrow communicates shot strength.",
+  "title": "Independent paint amount and shot strength controls",
+  "description": "The upper and lower halves of the aiming circle increase and decrease the selected paint amount. A separate pull-back arrow communicates shot strength with a green-to-yellow-to-red scale.",
   "output": "data/res/media/gdd/shot-control-color-and-force-indicator.svg",
   "shapes": [
-    {
-      "type": "circle",
-      "x": 600,
-      "y": 260,
-      "r": 125,
-      "fill": "blue_light",
-      "stroke": "blue",
-      "sw": 5
-    },
-    {
-      "type": "circle",
-      "x": 600,
-      "y": 260,
-      "r": 82,
-      "fill": "none",
-      "stroke": "teal",
-      "sw": 5
-    },
-    {
-      "type": "circle",
-      "x": 600,
-      "y": 260,
-      "r": 12,
-      "fill": "pink",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "arrow",
-      "x1": 600,
-      "y1": 260,
-      "x2": 850,
-      "y2": 140,
-      "stroke": "orange",
-      "sw": 5,
-      "dash": false
-    },
-    {
-      "type": "arrow",
-      "x1": 600,
-      "y1": 260,
-      "x2": 850,
-      "y2": 380,
-      "stroke": "orange",
-      "sw": 5,
-      "dash": false
-    },
-    {
-      "type": "text",
-      "x": 600,
-      "y": 445,
-      "text": "AIM AXIS",
-      "size": 18,
-      "fill": "muted",
-      "anchor": "middle",
-      "weight": 650
-    }
+    {"type":"path","d":"M 300 260 A 130 130 0 0 1 560 260 L 300 260 Z","fill":"teal_light","stroke":"teal","sw":4},
+    {"type":"path","d":"M 300 260 A 130 130 0 0 0 560 260 L 300 260 Z","fill":"blue_light","stroke":"blue","sw":4},
+    {"type":"circle","x":430,"y":260,"r":130,"fill":"none","stroke":"ink","sw":5},
+    {"type":"line","x1":300,"y1":260,"x2":560,"y2":260,"stroke":"ink","sw":4},
+    {"type":"text","x":430,"y":225,"text":"+","size":54,"fill":"teal","weight":700},
+    {"type":"text","x":430,"y":325,"text":"−","size":54,"fill":"blue","weight":700},
+    {"type":"text","x":430,"y":425,"text":"PAINT AMOUNT","size":22,"fill":"ink"},
+    {"type":"circle","x":430,"y":260,"r":18,"fill":"pink","stroke":"white","sw":4},
+    {"type":"text","x":825,"y":105,"text":"SHOT STRENGTH","size":24,"fill":"ink"},
+    {"type":"line","x1":735,"y1":355,"x2":865,"y2":275,"stroke":"green","sw":10},
+    {"type":"line","x1":865,"y1":275,"x2":995,"y2":195,"stroke":"orange","sw":10},
+    {"type":"arrow","x1":995,"y1":195,"x2":1085,"y2":140,"stroke":"red","sw":10},
+    {"type":"circle","x":735,"y":355,"r":12,"fill":"green","stroke":"white","sw":3},
+    {"type":"text","x":735,"y":400,"text":"LOW","size":18,"fill":"green"},
+    {"type":"text","x":865,"y":320,"text":"MID","size":18,"fill":"orange"},
+    {"type":"text","x":1045,"y":235,"text":"HIGH","size":18,"fill":"red"},
+    {"type":"text","x":880,"y":465,"text":"PULL DISTANCE CHANGES FORCE","size":18,"fill":"muted"}
   ]
 }
