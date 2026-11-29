@@ -253,6 +253,16 @@ def run() -> None:
         require(parameter_table.count() > 0, "GDD tester-parameter tables are missing")
         require(page.locator(".parameter-controls").count() >= 1, "Numeric parameter tables must expose local slider previews")
         require(page.locator(".parameter-control input[type=range]").count() >= 1, "No numeric parameter slider was generated")
+        first_slider = page.locator(".parameter-control input[type=range]").first
+        slider_default = first_slider.input_value()
+        slider_max = first_slider.get_attribute("max")
+        first_slider.evaluate("(node, value) => { node.value = value; node.dispatchEvent(new Event('input', { bubbles: true })); }", slider_max)
+        require(page.locator(".parameter-control output").first.inner_text() != "",
+                "Moving a parameter slider must update its visible value")
+        require(page.evaluate("Object.keys(localStorage).some(key => key.startsWith('design-docs-parameter-preview:'))"),
+                "Parameter preview values must persist in browser storage")
+        page.locator(".parameter-controls-reset").first.click()
+        require(first_slider.input_value() == slider_default, "Reset previews must restore the table default")
         require(page.locator(".table-read-control").count() == page.locator(".doc-table").count(),
                 "Every GDD table must expose a table-level reading checkbox")
         require(page.locator(".table-row-read-control").count() == page.locator(".doc-table tr").count(),

@@ -476,11 +476,18 @@
       if (changed && readSet.has(chapter.title)) {
         readSet.delete(chapter.title);
         stateChanged = true;
-      } else if (!changed && known && chapter.blocks.some(item => item.kind === 'paragraph')) {
+      } else if (!changed && known && chapter.blocks.some(item => item.kind === 'paragraph' || item.kind === 'table-row')) {
         const keys = paragraphKeys(chapter);
         const confirmed = new Set(state.readParagraphs[chapter.title] || []);
         const rowKeys = chapter.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
         const confirmedRows = new Set(state.readBlocks[chapter.title] || []);
+        const retainedRows = [...confirmedRows].filter(key => rowKeys.includes(key));
+        if (retainedRows.length !== confirmedRows.size) {
+          state.readBlocks[chapter.title] = retainedRows;
+          confirmedRows.clear();
+          retainedRows.forEach(key => confirmedRows.add(key));
+          stateChanged = true;
+        }
         if (keys.every(key => confirmed.has(key)) && rowKeys.every(key => confirmedRows.has(key)) && !readSet.has(chapter.title)) {
           readSet.add(chapter.title);
           stateChanged = true;
@@ -499,8 +506,14 @@
       const paragraphsTotal = chapters.reduce((sum, item) =>
         sum + item.blocks.filter(block => block.kind === 'paragraph').length, 0);
       const paragraphsRead = chapters.reduce((sum, item) => sum + prefixReadCount(item), 0);
+      const rowsTotal = chapters.reduce((sum, item) => sum + item.blocks.filter(block => block.kind === 'table-row').length, 0);
+      const rowsRead = chapters.reduce((sum, item) => {
+        const current = new Set(item.blocks.filter(block => block.kind === 'table-row').map(block => block.blockKey));
+        return sum + (state.readBlocks[item.title] || []).filter(key => current.has(key)).length;
+      }, 0);
       statusNode.textContent = 'Reading progress · ' + paragraphsRead + '/' + paragraphsTotal +
-        ' paragraphs · ' + chaptersRead + '/' + chapters.length + ' chapters read';
+        ' paragraphs · ' + rowsRead + '/' + rowsTotal + ' table rows · ' +
+        chaptersRead + '/' + chapters.length + ' chapters read';
     }
     return stateChanged;
   }
