@@ -13,6 +13,8 @@ def test_gdd_distinguishes_projectile_from_impact_blob() -> None:
     assert "На стадии полировки вращается визуальный рисунок кляксы на снаряде" in GDD
     assert "В полёте отравленный снаряд отличается" in GDD
     assert "клякса запускается" not in GDD
+    assert "На стадии полировки вращается и сама клякса" not in GDD
+    assert "В полёте отравленную кляксу отличает" not in GDD
     assert "снаряд запускается" in GDD
 
 
@@ -22,7 +24,6 @@ def test_tdd_uses_projectile_for_flight_and_blob_for_impact() -> None:
         "принятая клякса летит",
         "запускает кляксу",
         "незавершённые кляксы",
-        "В полёте отравленную кляксу отличает",
         "признак отравленной кляксы",
     )
     assert all(term not in TDD for term in forbidden)
