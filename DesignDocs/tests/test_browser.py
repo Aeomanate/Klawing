@@ -875,12 +875,22 @@ def run() -> None:
         require(translation_page.locator("table[data-anchor-id='translation-table-fixture']").is_visible(),
                 "A table without a Ukrainian cache entry must fall back to its visible source table")
         first_button.click()
-        translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture\"][data-language=\"uk\"]:not([hidden])')?.innerText.includes('Translated UK text')")
+        english_hosts = translation_page.locator(".translation-result-host[data-translation-for='static-cache-fixture'][data-language='en']")
+        english_state = translation_page.evaluate("""() => ({
+          selectedLanguage: document.querySelector('#language-switch')?.value,
+          status: document.querySelector('#translation-status')?.textContent,
+          hosts: [...document.querySelectorAll('.translation-result-host[data-translation-for="static-cache-fixture"]')].map(host => ({language: host.dataset.language, hidden: host.hidden, text: host.innerText}))
+        })""")
+        require(english_hosts.count() == 1 and english_hosts.is_visible() and "Translated EN text" in english_hosts.inner_text(),
+                f"Returning to EN did not restore the cached paragraph: {english_state}")
         require(translation_page.locator("[data-anchor-id='static-cache-fixture']").is_hidden(),
                 "The source paragraph remained visible after its Ukrainian translation was rendered")
         table_button = translation_page.locator(".translation-trigger[data-translation-for='translation-table-fixture']")
         table_button.click()
-        translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"translation-table-fixture\"][data-language=\"uk\"]:not([hidden])')?.innerText.includes('Translated UK cell')")
+        english_table_hosts = translation_page.locator(".translation-result-host[data-translation-for='translation-table-fixture'][data-language='en']")
+        english_table_state = translation_page.evaluate("""() => [...document.querySelectorAll('.translation-result-host[data-translation-for="translation-table-fixture"]')].map(host => ({language: host.dataset.language, hidden: host.hidden, text: host.innerText}))""")
+        require(english_table_hosts.count() == 1 and english_table_hosts.is_visible() and "Translated EN cell" in english_table_hosts.inner_text(),
+                f"Returning to EN did not restore the cached table: {english_table_state}")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('Translation complete:')")
         translation_page.locator("#language-switch").select_option("en")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('EN ready')")
