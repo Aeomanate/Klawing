@@ -18,10 +18,10 @@
     },
     {
       "type": "text",
-      "x": 195.0,
-      "y": 127.0,
-      "text": "ENEMY PAINT\nIN EDGE BAND",
-      "size": 19,
+      "x": 195,
+      "y": 127,
+      "text": "ENEMY PAINT IN EDGE BAND",
+      "size": 17,
       "fill": "ink",
       "anchor": "middle",
       "weight": 700
@@ -39,10 +39,10 @@
     },
     {
       "type": "text",
-      "x": 195.0,
-      "y": 377.0,
-      "text": "PLAYER INPUT\nRIGHT CLICK",
-      "size": 19,
+      "x": 195,
+      "y": 377,
+      "text": "PLAYER RIGHT CLICK",
+      "size": 17,
       "fill": "ink",
       "anchor": "middle",
       "weight": 700
@@ -60,10 +60,10 @@
     },
     {
       "type": "text",
-      "x": 605.0,
-      "y": 252.0,
-      "text": "ANCHOR SELECTED\nBOUNDARY POINTS",
-      "size": 19,
+      "x": 605,
+      "y": 252,
+      "text": "ANCHOR SELECTED POINTS",
+      "size": 17,
       "fill": "ink",
       "anchor": "middle",
       "weight": 700
@@ -81,10 +81,10 @@
     },
     {
       "type": "text",
-      "x": 1005.0,
-      "y": 252.0,
-      "text": "HOLD WORLD\nPOSITION",
-      "size": 19,
+      "x": 1005,
+      "y": 252,
+      "text": "HOLD WORLD POSITION",
+      "size": 17,
       "fill": "ink",
       "anchor": "middle",
       "weight": 700

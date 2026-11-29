@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Distinct visual indicators for the two poison stages</title><desc id="desc">The first infection stage shows the enemy-colour ring while repainting is blocked. The second stage shows the player's own-colour ring while enemy paint can only be removed.</desc>
+<title id="title">Distinct visual indicators for the two poison stages</title><desc id="desc">The first infection stage shows the enemy-colour ring while repainting is blocked. The second stage shows the player&#x27;s own-colour ring while enemy paint can only be removed.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
 <rect x="45" y="55" width="525" height="410" rx="22" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
 <text x="307" y="105" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" fill="#e84d91">STAGE 1</text>

@@ -18,7 +18,7 @@
     },
     {
       "type": "text",
-      "x": 185.0,
+      "x": 185,
       "y": 114.5,
       "text": "OFFSET ABOVE AXIS",
       "size": 19,
@@ -39,7 +39,7 @@
     },
     {
       "type": "text",
-      "x": 185.0,
+      "x": 185,
       "y": 404.5,
       "text": "OFFSET BELOW AXIS",
       "size": 19,
@@ -60,7 +60,7 @@
     },
     {
       "type": "text",
-      "x": 610.0,
+      "x": 610,
       "y": 114.5,
       "text": "COUNTERCLOCKWISE",
       "size": 18,
@@ -81,7 +81,7 @@
     },
     {
       "type": "text",
-      "x": 610.0,
+      "x": 610,
       "y": 404.5,
       "text": "CLOCKWISE",
       "size": 18,
@@ -102,10 +102,10 @@
     },
     {
       "type": "text",
-      "x": 1010.0,
-      "y": 252.0,
-      "text": "ZERO OFFSET\nNO SPIN",
-      "size": 19,
+      "x": 1010,
+      "y": 252,
+      "text": "ZERO OFFSET = NO SPIN",
+      "size": 15,
       "fill": "ink",
       "anchor": "middle",
       "weight": 700
