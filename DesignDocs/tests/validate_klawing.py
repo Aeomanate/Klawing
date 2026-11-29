@@ -67,6 +67,8 @@ def main() -> int:
         errors.append("Canvas cleanup must release ownership without erasing the post-clean opacity maps.")
     if "TotalTrailLossMaximumFraction" not in tdd or "AllInShotMaxFraction" not in gdd or "AllInDesaturatedLiquidFraction" not in gdd:
         errors.append("Configured loss and All-In fractions must remain explicit.")
+    if "LayerCount × LayerPaintShare = 1" in gdd:
+        errors.append("GDD must not leave a standalone layer-share equation embedded in a parameter-table cell.")
     impact_area_row = next((line for line in source.splitlines() if "**ImpactAreaFactor**" in line and "строго положительный коэффициент площади" in line), "")
     if not impact_area_row or "<math" not in impact_area_row or "TotalTrailLossMaximumFraction" in impact_area_row:
         errors.append("ImpactAreaFactor must retain its own mathematical definition, separate from the config-validation table.")
