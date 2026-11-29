@@ -105,10 +105,21 @@
     for (const item of current) {
       const queue = queues.get(`${item.kind}:${item.hash}`);
       const match = queue?.shift();
-      if (match) { item.matched = true; match.matched = true; }
+      if (match) {
+        item.matched = true;
+        item.baselineIndex = match.index;
+        match.matched = true;
+      }
     }
     const oldRemaining = old.filter(item => !item.matched);
     const currentRemaining = current.filter(item => !item.matched);
+    let previousBaselineIndex = -1;
+    let orderChanged = false;
+    for (const item of current) {
+      if (!item.matched) continue;
+      if (item.baselineIndex < previousBaselineIndex) orderChanged = true;
+      previousBaselineIndex = item.baselineIndex;
+    }
     const usedOld = new Set();
     for (const item of currentRemaining) {
       const candidate = oldRemaining.find(oldItem => !usedOld.has(oldItem) && oldItem.kind === item.kind);
@@ -117,7 +128,8 @@
         addMarker(item.node, 'E');
       } else addMarker(item.node, 'N');
     }
-    return currentRemaining.length > 0;
+    if (oldRemaining.length > 0 || orderChanged) addMarker(chapter.heading, 'E');
+    return oldRemaining.length > 0 || currentRemaining.length > 0 || orderChanged;
   }
 
   function installChapterToggle(chapter) {
@@ -176,6 +188,13 @@
   function applyMarkers() {
     const chapters = currentSnapshot();
     let stateChanged = false;
+    const currentTitles = new Set(chapters.map(chapter => chapter.title));
+    for (const title of [...readSet]) {
+      if (!currentTitles.has(title)) {
+        readSet.delete(title);
+        stateChanged = true;
+      }
+    }
     for (const chapter of chapters) {
       removeMarkers(chapter);
       const known = state.knownChapters.includes(chapter.title);
