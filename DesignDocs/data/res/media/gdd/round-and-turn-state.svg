@@ -24,62 +24,62 @@
 <g id="node6" class="node">
 <title>Первый_ход</title>
 <path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M107,-448C107,-448 37,-448 37,-448 31,-448 25,-442 25,-436 25,-436 25,-424 25,-424 25,-418 31,-412 37,-412 37,-412 107,-412 107,-412 113,-412 119,-418 119,-424 119,-424 119,-436 119,-436 119,-442 113,-448 107,-448"/>
-<text text-anchor="middle" x="72" y="-426.9" font-family="Arial" font-size="12.00">Первый ход</text>
+<text text-anchor="middle" x="72" y="-426.9" font-family="Arial" font-size="12.00">First turn</text>
 </g>
 <!-- __start_0&#45;&gt;Первый_ход -->
 <g id="edge1" class="edge">
 <title>__start_0&#45;&gt;Первый_ход</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M72,-500.61C72,-491.31 72,-471.73 72,-455.7"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="74.63,-455.67 72,-448.17 69.38,-455.67 74.63,-455.67"/>
-<text text-anchor="middle" x="149" y="-472" font-family="Arial" font-size="10.00">случайный выбор первого игрока</text>
+<text text-anchor="middle" x="149" y="-472" font-family="Arial" font-size="10.00">randomly select first player</text>
 </g>
 <!-- Второй_ход -->
 <g id="node3" class="node">
 <title>Второй_ход</title>
 <path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M104.5,-240C104.5,-240 39.5,-240 39.5,-240 33.5,-240 27.5,-234 27.5,-228 27.5,-228 27.5,-216 27.5,-216 27.5,-210 33.5,-204 39.5,-204 39.5,-204 104.5,-204 104.5,-204 110.5,-204 116.5,-210 116.5,-216 116.5,-216 116.5,-228 116.5,-228 116.5,-234 110.5,-240 104.5,-240"/>
-<text text-anchor="middle" x="72" y="-218.9" font-family="Arial" font-size="12.00">Второй ход</text>
+<text text-anchor="middle" x="72" y="-218.9" font-family="Arial" font-size="12.00">Second turn</text>
 </g>
-<!-- Завершение_второго_хода -->
+<!-- Завершение_второго_turn -->
 <g id="node4" class="node">
-<title>Завершение_второго_хода</title>
+<title>Завершение_второго_turn</title>
 <path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M131,-129C131,-129 13,-129 13,-129 7,-129 1,-123 1,-117 1,-117 1,-97 1,-97 1,-91 7,-85 13,-85 13,-85 131,-85 131,-85 137,-85 143,-91 143,-97 143,-97 143,-117 143,-117 143,-123 137,-129 131,-129"/>
-<text text-anchor="middle" x="72" y="-110.4" font-family="Arial" font-size="12.00">Завершение второго</text>
-<text text-anchor="middle" x="72" y="-97.4" font-family="Arial" font-size="12.00">хода</text>
+<text text-anchor="middle" x="72" y="-110.4" font-family="Arial" font-size="12.00">End of second</text>
+<text text-anchor="middle" x="72" y="-97.4" font-family="Arial" font-size="12.00">turn</text>
 </g>
-<!-- Второй_ход&#45;&gt;Завершение_второго_хода -->
+<!-- Второй_ход&#45;&gt;Завершение_второго_turn -->
 <g id="edge4" class="edge">
-<title>Второй_ход&#45;&gt;Завершение_второго_хода</title>
+<title>Второй_ход&#45;&gt;Завершение_второго_turn</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M72,-203.84C72,-186.1 72,-158.09 72,-136.93"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="74.63,-136.68 72,-129.18 69.38,-136.68 74.63,-136.68"/>
 <text text-anchor="middle" x="121" y="-175" font-family="Arial" font-size="10.00">NormalShotsPerTurn /</text>
 <text text-anchor="middle" x="121" y="-164" font-family="Arial" font-size="10.00">AllInShotsPerTurn /</text>
 <text text-anchor="middle" x="121" y="-153" font-family="Arial" font-size="10.00">TurnDurationSeconds</text>
 </g>
-<!-- Завершение_второго_хода&#45;&gt;__end_0 -->
+<!-- Завершение_второго_turn&#45;&gt;__end_0 -->
 <g id="edge5" class="edge">
-<title>Завершение_второго_хода&#45;&gt;__end_0</title>
+<title>Завершение_второго_turn&#45;&gt;__end_0</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M72,-84.56C72,-67.83 72,-44.88 72,-29.2"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="74.63,-28.82 72,-21.32 69.38,-28.82 74.63,-28.82"/>
-<text text-anchor="middle" x="150.5" y="-56" font-family="Arial" font-size="10.00">все принятые полёты завершены;</text>
-<text text-anchor="middle" x="150.5" y="-45" font-family="Arial" font-size="10.00">раунд закрыт</text>
+<text text-anchor="middle" x="150.5" y="-56" font-family="Arial" font-size="10.00">all accepted flights complete;</text>
+<text text-anchor="middle" x="150.5" y="-45" font-family="Arial" font-size="10.00">round closed</text>
 </g>
-<!-- Завершение_первого_хода -->
+<!-- Завершение_первого_turn -->
 <g id="node5" class="node">
-<title>Завершение_первого_хода</title>
+<title>Завершение_первого_turn</title>
 <path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M132,-337C132,-337 12,-337 12,-337 6,-337 0,-331 0,-325 0,-325 0,-305 0,-305 0,-299 6,-293 12,-293 12,-293 132,-293 132,-293 138,-293 144,-299 144,-305 144,-305 144,-325 144,-325 144,-331 138,-337 132,-337"/>
-<text text-anchor="middle" x="72" y="-318.4" font-family="Arial" font-size="12.00">Завершение первого</text>
-<text text-anchor="middle" x="72" y="-305.4" font-family="Arial" font-size="12.00">хода</text>
+<text text-anchor="middle" x="72" y="-318.4" font-family="Arial" font-size="12.00">End of first</text>
+<text text-anchor="middle" x="72" y="-305.4" font-family="Arial" font-size="12.00">turn</text>
 </g>
-<!-- Завершение_первого_хода&#45;&gt;Второй_ход -->
+<!-- Завершение_первого_turn&#45;&gt;Второй_ход -->
 <g id="edge3" class="edge">
-<title>Завершение_первого_хода&#45;&gt;Второй_ход</title>
+<title>Завершение_первого_turn&#45;&gt;Второй_ход</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M72,-292.89C72,-279.46 72,-262.01 72,-247.9"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="74.63,-247.54 72,-240.04 69.38,-247.54 74.63,-247.54"/>
-<text text-anchor="middle" x="149" y="-264" font-family="Arial" font-size="10.00">все принятые полёты завершены</text>
+<text text-anchor="middle" x="149" y="-264" font-family="Arial" font-size="10.00">all accepted flights complete</text>
 </g>
-<!-- Первый_ход&#45;&gt;Завершение_первого_хода -->
+<!-- Первый_ход&#45;&gt;Завершение_первого_turn -->
 <g id="edge2" class="edge">
-<title>Первый_ход&#45;&gt;Завершение_первого_хода</title>
+<title>Первый_ход&#45;&gt;Завершение_первого_turn</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M72,-411.84C72,-394.1 72,-366.09 72,-344.93"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="74.63,-344.68 72,-337.18 69.38,-344.68 74.63,-344.68"/>
 <text text-anchor="middle" x="121" y="-383" font-family="Arial" font-size="10.00">NormalShotsPerTurn /</text>

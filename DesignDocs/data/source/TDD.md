@@ -10,7 +10,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.94 · 29 ноября 2026 · Русская исходная версия
+Ревизия 0.95 · 29 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -130,17 +130,17 @@ format: designdocs-markdown
 
 |  **Кандидат** | **Возможное применение** | **Репозиторий** |
 | --- | --- | --- |
-|  **Dear ImGui и ImGui-SFML** | панель редактирования настроек и просмотра состояния симуляции. Подбирать совместимую пару версий. Кандидат для инструментов разработчика | https://github.com/SFML/imgui-sfml |
-|  **efsw** | уведомления об изменениях файла конфига. Кандидат для наблюдения и горячей перезагрузки | https://github.com/SpartanJ/efsw |
+|  **Dear ImGui и ImGui-SFML** | панель редактирования настроек и просмотра состояния симуляции. Подбирать совместимую пару версий. Кандидат для инструментов разработчика | https://github.com/SFML/imgui-sfml [S19] |
+|  **efsw** | уведомления об изменениях файла конфига. Кандидат для наблюдения и горячей перезагрузки | https://github.com/SpartanJ/efsw [S20] |
 |  **Tracy** | профилирование процессора и графики; помогает измерять стоимость покраски и отрисовки. Кандидат по мере появления проблем производительности | https://github.com/wolfpld/tracy |
-|  **xxHash** | контрольные суммы канонически записанного состояния при проверке повторов и синхронизации. Кандидат для диагностики | https://github.com/Cyan4973/xxHash |
-|  **zstd** | сжатие снимков карт и записей матчей при заметном объёме данных. Кандидат для следующего этапа | https://github.com/facebook/zstd |
+|  **xxHash** | контрольные суммы канонически записанного состояния при проверке повторов и синхронизации. Кандидат для диагностики | https://github.com/Cyan4973/xxHash [S21] |
+|  **zstd** | сжатие снимков карт и записей матчей при заметном объёме данных. Кандидат для следующего этапа | https://github.com/meta/zstd [S22] |
 
 Конфигурацию предлагается читать через reflect-cpp. Его модуль TOML использует соответствующую зависимость; отдельный параллельный слой конфигурации не требуется [S23](https://github.com/munich-data-engineering/reflect-cpp). Boost.Asio может обслуживать и именованные каналы Windows через windows::stream\_handle [S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html).
 
 ## Стратегия рендеринга и возможный Vulkan
 
-Vulkan рассматривается как дополнительный вариант, а не как утверждённая замена выбранного стека. SFML 3.1 предоставляет sf::WindowBase для окна и событий и метод createVulkanSurface для создания поверхности Vulkan. Готовая отрисовка SFML Graphics использует OpenGL. Поэтому предлагается сохранить SFML и написать отдельный рендерер игры; форк графического модуля SFML потребовал бы самостоятельного сопровождения его изменений [S25, S26].
+Vulkan рассматривается как дополнительный вариант, а не как утверждённая замена выбранного стека. SFML 3.1 предоставляет sf::WindowBase для окна и событий и метод createVulkanSurface для создания поверхности Vulkan. Готовая отрисовка SFML Graphics использует OpenGL. Поэтому предлагается сохранить SFML и написать отдельный рендерер игры; форк графического модуля SFML потребовал бы самостоятельного сопровождения его изменений [S25, S26]. Для настройки IDE и поиска Vulkan SDK пригодны Vulkan Guide и CMake FindVulkan [S27, S28].
 
 |  **Контракт / вариант** | **Роль в системе** |
 | --- | --- |
@@ -1330,7 +1330,7 @@ SelfShot начинается, когда первая точка лежит в 
 
 ShrinkStepFraction — временная доля текущего шага автосужения в диапазоне [0, 1]. Она используется только при поиске безопасного продвижения, не настраивается игроком и не передаётся по сети.
 
-Предварительный профиль следующего этапа использует XPBD (Extended Position-Based Dynamics) для сглаживания деформируемой сетки. В прототипе XPBD не используется.
+Предварительный профиль следующего этапа использует XPBD (Extended Position-Based Dynamics) для сглаживания деформируемой сетки [S29]. В прототипе XPBD не используется.
 
 <math aria-label="βᵢ = 0 при |gᵢ| ≤ ε; min(1, v_shr D_cpx dt / |gᵢ|) при покое; 1 − exp(−dt / τ_mov) при движении (85)" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="true">{</mo><mtable columnalign="left left"><mtr><mtd><mn>0</mn></mtd><mtd><mtext>если </mtext><mo>|</mo><msub><mi>g</mi><mi>i</mi></msub><mo>|≤</mo><mi>ε</mi></mtd></mtr><mtr><mtd><mrow><mi>min</mi><mo>(</mo><mn>1</mn><mo>,</mo><mfrac><mrow><msub><mi>v</mi><mi>shr</mi></msub><mo>·</mo><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub><mo>·</mo><mi>dt</mi></mrow><mrow><mo>|</mo><msub><mi>g</mi><mi>i</mi></msub><mo>|</mo></mrow></mfrac><mo>)</mo></mrow></mtd><mtd><mtext>при покое</mtext></mtd></mtr><mtr><mtd><mrow><mn>1</mn><mo>−</mo><mi>exp</mi><mo>(</mo><mfrac><mrow><mo>−</mo><mi>dt</mi></mrow><msub><mi>τ</mi><mi>mov</mi></msub></mfrac><mo>)</mo></mrow></mtd><mtd><mtext>при движении</mtext></mtd></mtr></mtable><mspace width="1em"/><mo>(</mo><mn>85</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\beta_i=\begin{cases}0,&amp;|g_i|\leq\varepsilon\\\min(1,v_{shr}D_{cpx}dt/|g_i|),&amp;\text{при покое}\\1-\exp(-dt/\tau_{mov}),&amp;\text{при движении}\end{cases}</annotation></semantics></math>
 
@@ -1892,7 +1892,7 @@ UDP и BLE требуют собственных гарантий порядка
 -  **Clang Static Analyzer — Windows и Linux через соответствующий набор Clang —**
   анализ путей исполнения; ищет ошибки доступа к памяти и некорректные состояния. Проверки clang-analyzer можно запускать через clang-tidy. Источник [S2](https://clang.llvm.org/docs/ClangStaticAnalyzer.html).
 -  **Microsoft C++ Code Analysis — Visual Studio —**
-  проверки MSVC и правила C++ Core Guidelines. Применять к серверу и общей библиотеке симуляции. Источник [S3](https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers).
+  проверки MSVC и правила C++ Core Guidelines. Применять к серверу и общей библиотеке симуляции. Источник [S3](https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers?view=msvc-170).
 
 ## Динамическая проверка памяти и потоков
 
@@ -1918,12 +1918,12 @@ UDP и BLE требуют собственных гарантий порядка
 
 ## Практические возможности Visual Studio
 
-- **CPU Usage.** Ищет функции, расходующие процессорное время. Открывается через Debug → Performance Profiler или сочетанием Alt+F2. Для измерения использовать оптимизированную сборку с отладочными символами. Источник [S12](https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage).
-- **Instrumentation.** Показывает число вызовов и время выполнения функций. Использовать после общего профиля, чтобы уточнить подозрительный участок. Источник [S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool).
-- **Memory Usage.** Снимает и сравнивает состояние памяти до и после сценария. Проверять повторные подключения и освобождение завершённых полётов. Источник [S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool).
-- **File I/O.** Показывает файловые операции. Проверять запись логов и повторную загрузку конфигурации. Источник [S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool).
-- **PerfTips и Diagnostic Tools.** Дают быструю оценку исследуемого участка во время отладки. Отдельные измерения выполнять без остановок отладчика. Источник [S14](https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour).
-- **Встроенный clang-tidy.** Выполняет единые проверки в редакторе и сборке; Visual Studio поддерживает проекты CMake. Источник [S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy).
+- **CPU Usage.** Ищет функции, расходующие процессорное время. Открывается через Debug → Performance Profiler или сочетанием Alt+F2. Для измерения использовать оптимизированную сборку с отладочными символами. Источник [S12](https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage?view=visualstudio).
+- **Instrumentation.** Показывает число вызовов и время выполнения функций. Использовать после общего профиля, чтобы уточнить подозрительный участок. Источник [S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio).
+- **Memory Usage.** Снимает и сравнивает состояние памяти до и после сценария. Проверять повторные подключения и освобождение завершённых полётов. Источник [S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio).
+- **File I/O.** Показывает файловые операции. Проверять запись логов и повторную загрузку конфигурации. Источник [S13](https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio).
+- **PerfTips и Diagnostic Tools.** Дают быструю оценку исследуемого участка во время отладки. Отдельные измерения выполнять без остановок отладчика. Источник [S14](https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio).
+- **Встроенный clang-tidy.** Выполняет единые проверки в редакторе и сборке; Visual Studio поддерживает проекты CMake. Источник [S15](https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio).
 - **CMake Presets.** Сохраняют профили MSVC для обычной отладки и AddressSanitizer. Профиль производительности держать отдельно; инструментам передавать символы именно той сборки, которую исследуют.
 - **Windows Performance Recorder и Windows Performance Analyzer.** Записывают события Windows и показывают ожидания потоков между клиентом и сервером. Подходят для системного исследования задержек IPC. Источник [S16](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder).
 
@@ -1934,7 +1934,7 @@ UDP и BLE требуют собственных гарантий порядка
 -  **RenderDoc — Windows и Linux —**
   разбор кадра и ресурсов при поддерживаемом графическом API. Перед выбором проверить фактический профиль OpenGL, создаваемый SFML: RenderDoc указывает поддержку OpenGL Core определённых версий, а старые compatibility-профили не поддерживает. Источник [S17](https://github.com/baldurk/renderdoc).
 -  **Visual Studio GPU Usage —**
-  ориентирован на Direct3D и не поддерживает OpenGL. Для графики SFML выбирать совместимый инструмент после проверки контекста. Источник [S18](https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage).
+  ориентирован на Direct3D и не поддерживает OpenGL. Для графики SFML выбирать совместимый инструмент после проверки контекста. Источник [S18](https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio).
 -  **Зоны графического времени Tracy —**
   кандидат для измерения шейдерных этапов при поддерживаемой интеграции OpenGL; результат сопоставлять с процессорным временем. Источник [S8](https://github.com/wolfpld/tracy).
 
@@ -2143,7 +2143,7 @@ UDP и BLE требуют собственных гарантий порядка
 
 [5] Android Developers. NFC и HCE. https://developer.android.com/develop/connectivity/nfc ; https://developer.android.com/develop/connectivity/nfc/hce
 
-[6] Apple Developer. Network framework и Multipeer Connectivity. https://developer.apple.com/documentation/technotes/tn3213-moving-from-multipeer-connectivity-to-network-framework ; https://developer.apple.com/documentation/multipeerconnectivity
+[6] Apple Developer. Network framework; Multipeer Connectivity is deprecated, so new Apple implementations should use Network framework. TN3213 describes the migration. https://developer.apple.com/documentation/technotes/tn3213-moving-from-multipeer-connectivity-to-network-framework ; https://developer.apple.com/documentation/multipeerconnectivity
 
 ## Источники по стеку и диагностике
 
@@ -2151,7 +2151,7 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S2] Clang Static Analyzer. https://clang.llvm.org/docs/ClangStaticAnalyzer.html
 
-[S3] Microsoft C++ Core Guidelines checkers. https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers
+[S3] Microsoft C++ Core Guidelines checkers. https://learn.microsoft.com/en-us/cpp/code-quality/using-the-cpp-core-guidelines-checkers?view=msvc-170
 
 [S4] Microsoft AddressSanitizer. https://learn.microsoft.com/en-us/cpp/sanitizers/asan
 
@@ -2169,19 +2169,19 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S11] Intel VTune Profiler. https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html
 
-[S12] Visual Studio CPU Usage. https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage
+[S12] Visual Studio CPU Usage. https://learn.microsoft.com/en-us/visualstudio/profiling/cpu-usage?view=visualstudio
 
-[S13] Visual Studio выбор инструментов производительности. https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool
+[S13] Visual Studio выбор инструментов производительности. https://learn.microsoft.com/en-us/visualstudio/profiling/choose-performance-tool?view=visualstudio
 
-[S14] Visual Studio обзор профилирования. https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour
+[S14] Visual Studio обзор профилирования. https://learn.microsoft.com/en-us/visualstudio/profiling/profiling-feature-tour?view=visualstudio
 
-[S15] Clang-Tidy в Visual Studio. https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy
+[S15] Clang-Tidy в Visual Studio. https://learn.microsoft.com/en-us/cpp/code-quality/clang-tidy?view=visualstudio
 
 [S16] Windows Performance Recorder. https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-recorder
 
 [S17] RenderDoc и поддержка API. https://github.com/baldurk/renderdoc
 
-[S18] Visual Studio GPU Usage. https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage
+[S18] Visual Studio GPU Usage. https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio
 
 [S19] ImGui-SFML. https://github.com/SFML/imgui-sfml
 
@@ -2189,7 +2189,7 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S21] xxHash. https://github.com/Cyan4973/xxHash
 
-[S22] zstd. https://github.com/facebook/zstd
+[S22] zstd. https://github.com/meta/zstd
 
 [S23] reflect-cpp и поддерживаемые форматы. https://github.com/munich-data-engineering/reflect-cpp
 

@@ -14,94 +14,94 @@
 <title>__start_0</title>
 <ellipse fill="#1e8a62" stroke="#1e8a62" stroke-width="1.6" cx="294.8" cy="-374" rx="6" ry="6"/>
 </g>
-<!-- Свободна -->
+<!-- Free -->
 <g id="node5" class="node">
-<title>Свободна</title>
+<title>Free</title>
 <path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M323.8,-325C323.8,-325 265.8,-325 265.8,-325 259.8,-325 253.8,-319 253.8,-313 253.8,-313 253.8,-301 253.8,-301 253.8,-295 259.8,-289 265.8,-289 265.8,-289 323.8,-289 323.8,-289 329.8,-289 335.8,-295 335.8,-301 335.8,-301 335.8,-313 335.8,-313 335.8,-319 329.8,-325 323.8,-325"/>
-<text text-anchor="middle" x="294.8" y="-303.9" font-family="Arial" font-size="12.00">Свободна</text>
+<text text-anchor="middle" x="294.8" y="-303.9" font-family="Arial" font-size="12.00">Free</text>
 </g>
-<!-- __start_0&#45;&gt;Свободна -->
+<!-- __start_0&#45;&gt;Free -->
 <g id="edge1" class="edge">
-<title>__start_0&#45;&gt;Свободна</title>
+<title>__start_0&#45;&gt;Free</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M294.8,-367.9C294.8,-360.37 294.8,-345.76 294.8,-332.86"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="297.43,-332.62 294.8,-325.12 292.18,-332.62 297.43,-332.62"/>
 </g>
-<!-- Двойное_закрепление -->
+<!-- Двойное_anchor -->
 <g id="node2" class="node">
-<title>Двойное_закрепление</title>
+<title>Двойное_anchor</title>
 <path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M218.3,-136C218.3,-136 93.3,-136 93.3,-136 87.3,-136 81.3,-130 81.3,-124 81.3,-124 81.3,-112 81.3,-112 81.3,-106 87.3,-100 93.3,-100 93.3,-100 218.3,-100 218.3,-100 224.3,-100 230.3,-106 230.3,-112 230.3,-112 230.3,-124 230.3,-124 230.3,-130 224.3,-136 218.3,-136"/>
-<text text-anchor="middle" x="155.8" y="-114.9" font-family="Arial" font-size="12.00">Двойное закрепление</text>
+<text text-anchor="middle" x="155.8" y="-114.9" font-family="Arial" font-size="12.00">Dual anchor</text>
 </g>
 <!-- Закреплена_вручную -->
 <g id="node3" class="node">
 <title>Закреплена_вручную</title>
 <path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M148.8,-236C148.8,-236 28.8,-236 28.8,-236 22.8,-236 16.8,-230 16.8,-224 16.8,-224 16.8,-212 16.8,-212 16.8,-206 22.8,-200 28.8,-200 28.8,-200 148.8,-200 148.8,-200 154.8,-200 160.8,-206 160.8,-212 160.8,-212 160.8,-224 160.8,-224 160.8,-230 154.8,-236 148.8,-236"/>
-<text text-anchor="middle" x="88.8" y="-214.9" font-family="Arial" font-size="12.00">Закреплена вручную</text>
+<text text-anchor="middle" x="88.8" y="-214.9" font-family="Arial" font-size="12.00">Manual anchor</text>
 </g>
-<!-- Двойное_закрепление&#45;&gt;Закреплена_вручную -->
+<!-- Двойное_anchor&#45;&gt;Закреплена_вручную -->
 <g id="edge8" class="edge">
-<title>Двойное_закрепление&#45;&gt;Закреплена_вручную</title>
+<title>Двойное_anchor&#45;&gt;Закреплена_вручную</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M158.67,-136.03C159.92,-148.78 159.63,-166.16 151.8,-179 147.87,-185.46 142.38,-190.97 136.26,-195.62"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="134.64,-193.55 129.98,-199.98 137.64,-197.86 134.64,-193.55"/>
-<text text-anchor="middle" x="218.3" y="-165.5" font-family="Arial" font-size="10.00">краска очищена до порога</text>
+<text text-anchor="middle" x="218.3" y="-165.5" font-family="Arial" font-size="10.00">paint cleaned below threshold</text>
 </g>
 <!-- Закреплена_краской -->
 <g id="node4" class="node">
 <title>Закреплена_краской</title>
 <path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M369.8,-36C369.8,-36 253.8,-36 253.8,-36 247.8,-36 241.8,-30 241.8,-24 241.8,-24 241.8,-12 241.8,-12 241.8,-6 247.8,0 253.8,0 253.8,0 369.8,0 369.8,0 375.8,0 381.8,-6 381.8,-12 381.8,-12 381.8,-24 381.8,-24 381.8,-30 375.8,-36 369.8,-36"/>
-<text text-anchor="middle" x="311.8" y="-14.9" font-family="Arial" font-size="12.00">Закреплена краской</text>
+<text text-anchor="middle" x="311.8" y="-14.9" font-family="Arial" font-size="12.00">Paint anchored</text>
 </g>
-<!-- Двойное_закрепление&#45;&gt;Закреплена_краской -->
+<!-- Двойное_anchor&#45;&gt;Закреплена_краской -->
 <g id="edge9" class="edge">
-<title>Двойное_закрепление&#45;&gt;Закреплена_краской</title>
+<title>Двойное_anchor&#45;&gt;Закреплена_краской</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M111.72,-99.94C89.5,-88.83 69.92,-73.39 83.8,-57 102.92,-34.44 175.59,-25.26 233.82,-21.53"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="234.25,-24.14 241.57,-21.06 233.93,-18.9 234.25,-24.14"/>
-<text text-anchor="middle" x="139.8" y="-71" font-family="Arial" font-size="10.00">игрок освободил ручное</text>
-<text text-anchor="middle" x="139.8" y="-60" font-family="Arial" font-size="10.00">закрепление</text>
+<text text-anchor="middle" x="139.8" y="-71" font-family="Arial" font-size="10.00">player released manual</text>
+<text text-anchor="middle" x="139.8" y="-60" font-family="Arial" font-size="10.00">anchor</text>
 </g>
-<!-- Закреплена_вручную&#45;&gt;Двойное_закрепление -->
+<!-- Закреплена_вручную&#45;&gt;Двойное_anchor -->
 <g id="edge7" class="edge">
-<title>Закреплена_вручную&#45;&gt;Двойное_закрепление</title>
+<title>Закреплена_вручную&#45;&gt;Двойное_anchor</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M34.79,-199.95C10.89,-189.5 -9.02,-174.74 4.8,-157 13.96,-145.26 43.2,-136.58 73.54,-130.51"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="74.4,-133.02 81.26,-129.02 73.4,-127.87 74.4,-133.02"/>
-<text text-anchor="middle" x="76.3" y="-171" font-family="Arial" font-size="10.00">краска достигла приграничного</text>
-<text text-anchor="middle" x="76.3" y="-160" font-family="Arial" font-size="10.00">порога</text>
+<text text-anchor="middle" x="76.3" y="-171" font-family="Arial" font-size="10.00">paint reached boundary</text>
+<text text-anchor="middle" x="76.3" y="-160" font-family="Arial" font-size="10.00">threshold</text>
 </g>
-<!-- Закреплена_вручную&#45;&gt;Свободна -->
+<!-- Закреплена_вручную&#45;&gt;Free -->
 <g id="edge5" class="edge">
-<title>Закреплена_вручную&#45;&gt;Свободна</title>
+<title>Закреплена_вручную&#45;&gt;Free</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M127.05,-236.05C148.64,-245.6 176.16,-257.63 200.8,-268 215.58,-274.22 231.75,-280.82 246.44,-286.75"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="245.58,-289.24 253.52,-289.6 247.54,-284.37 245.58,-289.24"/>
-<text text-anchor="middle" x="280.3" y="-260" font-family="Arial" font-size="10.00">отдельная команда освобождения</text>
+<text text-anchor="middle" x="280.3" y="-260" font-family="Arial" font-size="10.00">explicit release command</text>
 </g>
-<!-- Закреплена_краской&#45;&gt;Двойное_закрепление -->
+<!-- Закреплена_краской&#45;&gt;Двойное_anchor -->
 <g id="edge6" class="edge">
-<title>Закреплена_краской&#45;&gt;Двойное_закрепление</title>
+<title>Закреплена_краской&#45;&gt;Двойное_anchor</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M274.36,-36.06C261.84,-42.2 247.98,-49.48 235.8,-57 217.33,-68.42 197.8,-83.01 182.66,-94.94"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="180.7,-93.15 176.46,-99.88 183.96,-97.26 180.7,-93.15"/>
-<text text-anchor="middle" x="297.8" y="-65.5" font-family="Arial" font-size="10.00">игрок закрепил ту же точку</text>
+<text text-anchor="middle" x="297.8" y="-65.5" font-family="Arial" font-size="10.00">player anchored same point</text>
 </g>
-<!-- Закреплена_краской&#45;&gt;Свободна -->
+<!-- Закреплена_краской&#45;&gt;Free -->
 <g id="edge3" class="edge">
-<title>Закреплена_краской&#45;&gt;Свободна</title>
+<title>Закреплена_краской&#45;&gt;Free</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M363.94,-36.1C429.4,-60.76 529.52,-110.95 497.8,-179 468.93,-240.95 393.41,-275.71 343.07,-292.65"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="342.15,-290.19 335.84,-295.02 343.78,-295.18 342.15,-290.19"/>
-<text text-anchor="middle" x="578.8" y="-165.5" font-family="Arial" font-size="10.00">очистка до порога освобождения</text>
+<text text-anchor="middle" x="578.8" y="-165.5" font-family="Arial" font-size="10.00">cleaned below release threshold</text>
 </g>
-<!-- Свободна&#45;&gt;Закреплена_вручную -->
+<!-- Free&#45;&gt;Закреплена_вручную -->
 <g id="edge4" class="edge">
-<title>Свободна&#45;&gt;Закреплена_вручную</title>
+<title>Free&#45;&gt;Закреплена_вручную</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M253.56,-306.77C182.96,-307.12 43.57,-303.19 12.8,-268 3.13,-256.93 10.71,-247.4 24.21,-239.77"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="25.77,-241.91 31.26,-236.17 23.39,-237.24 25.77,-241.91"/>
-<text text-anchor="middle" x="86.8" y="-260" font-family="Arial" font-size="10.00">ПКМ и принятая команда игрока</text>
+<text text-anchor="middle" x="86.8" y="-260" font-family="Arial" font-size="10.00">accepted right-click command</text>
 </g>
-<!-- Свободна&#45;&gt;Закреплена_краской -->
+<!-- Free&#45;&gt;Закреплена_краской -->
 <g id="edge2" class="edge">
-<title>Свободна&#45;&gt;Закреплена_краской</title>
+<title>Free&#45;&gt;Закреплена_краской</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M335.96,-292.34C346.93,-286.61 357.47,-278.71 363.8,-268 387.66,-227.63 385.03,-98.81 363.8,-57 360.68,-50.85 356.04,-45.46 350.8,-40.81"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="352.41,-38.74 344.92,-36.07 349.11,-42.82 352.41,-38.74"/>
-<text text-anchor="middle" x="435.3" y="-171" font-family="Arial" font-size="10.00">порог краски и минимум</text>
-<text text-anchor="middle" x="435.3" y="-160" font-family="Arial" font-size="10.00">соседних точек</text>
+<text text-anchor="middle" x="435.3" y="-171" font-family="Arial" font-size="10.00">paint threshold and</text>
+<text text-anchor="middle" x="435.3" y="-160" font-family="Arial" font-size="10.00">adjacent-point minimum</text>
 </g>
 </g>
 </svg>

@@ -1,7 +1,7 @@
 stateDiagram-v2
-    [*] --> Чистый
-    Чистый --> Перекраска_запрещена: попадание отравленной основной кляксой / контакт с ядом платформы
-    Перекраска_запрещена --> Только_очистка: прошло 2 раунда
-    Только_очистка --> Чистый: прошло 3 раунда
-    Перекраска_запрещена --> Перекраска_запрещена: повторное отравленное попадание / перезапуск 2 раундов
-    Только_очистка --> Перекраска_запрещена: повторное отравленное попадание / перезапуск 2 раундов
+    [*] --> Clean
+    Clean --> Repaint_blocked: poisoned blob hit / platform poison contact
+    Repaint_blocked --> Cleanse_only: 2 rounds elapsed
+    Cleanse_only --> Clean: 3 rounds elapsed
+    Repaint_blocked --> Repaint_blocked: repeat poisoned hit resets 2 rounds
+    Cleanse_only --> Repaint_blocked: repeat poisoned hit resets 2 rounds
