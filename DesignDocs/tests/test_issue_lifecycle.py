@@ -38,6 +38,16 @@ def run() -> None:
     assert all(item.get("reason") and item.get("replacement") and item.get("retiredIn") for item in retired), \
         "Every retired question needs a release, reason, and replacement location."
 
+    user_resolved = {6, 8, 10, 12, 13, 14}
+    assert user_resolved <= set(retired_ids), "User-resolved canvas/round questions must remain in retired history."
+    for phrase in (
+        "число перемещений холста в течение матча не ограничено",
+        "Холст перемещается только по вертикали и не растягивается",
+        "техническое пересечение холста с территорией или окнами персонажей исключено",
+        "это не блокирует перемещение холста",
+    ):
+        assert phrase in gdd, f"Resolved user decision is missing from GDD: {phrase}"
+
     active_gdd = issue_ids(gdd)
     active_tdd = issue_ids(tdd)
     active = active_gdd | active_tdd
