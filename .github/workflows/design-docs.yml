@@ -34,7 +34,7 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: Lint editor and host tests
-        run: ruff check tests/test_reading_progress.py tests/test_source_citations.py
+        run: ruff check editor/tools editor/tests tests
 
       - name: Remove lint cache from the validated workspace
         run: rm -rf .ruff_cache

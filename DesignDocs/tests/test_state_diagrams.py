@@ -1,5 +1,6 @@
 """Static SVG rendering checks for Mermaid state-diagram sources."""
 from __future__ import annotations
+
 import subprocess
 import sys
 from pathlib import Path

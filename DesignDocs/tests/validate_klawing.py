@@ -1,9 +1,9 @@
-#!/usr/bin/env python3
 """Validate Klawing-only mathematical and presentation invariants."""
 from __future__ import annotations
 
 import re
 from pathlib import Path
+
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +22,7 @@ def main() -> int:
     errors: list[str] = []
 
     if "SoilingAfterOwnClean" in source or "SoilingAfterSelfShot" in source:
-        if not re.search(r"Индекс этапа\s+<math[^>]*>.*?</math>.*?значения `0`, `1` и `2`.*?скалярных состоян", source, re.S):
+        if not re.search(r"Индекс этапа\s+<math[^>]*>.*?</math>.*?значения `0`, `1` и `2`.*?скалярных состоян", source, re.DOTALL):
             errors.append("Staged soiling states must define the complete scalar-state index domain i = 0, 1, 2.")
         if re.search(r"c_\{\text\{dirt\}\}\^\{\text\{(?:cln|ss)\}\}", source):
             errors.append("Soiling state labels must not be split-word superscript indices.")

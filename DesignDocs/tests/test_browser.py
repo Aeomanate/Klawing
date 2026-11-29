@@ -1,10 +1,8 @@
-#!/usr/bin/env python3
 """Browser smoke tests for the offline DesignDocs review editor and section navigation."""
-from __future__ import annotations
+from __future__ import annotations  # noqa: I001
 
 import json
 import os
-import re
 import shutil
 import sys
 import tempfile
@@ -18,10 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 EDITOR_ROOT = ROOT / "editor"
 sys.path.insert(0, str(EDITOR_ROOT / "tools"))
 DATA = ROOT / "data"
-from reviews.store import review_state_hash
 
 PROJECT = json.loads((DATA / "project.json").read_text(encoding="utf-8"))
 REVIEW_FILE = DATA / "reviews" / "TDD.json"
+GDD_REVIEW_FILE = DATA / "reviews" / "GDD.json"
 PIXEL = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8//8/AwMDEwMDAwMDAwAkBgMB/DXemwAAAABJRU5ErkJggg=="
 
 
@@ -167,6 +165,10 @@ def run() -> None:
     require(all(docs[key]["version"] == PROJECT["documentVersion"] for key in ("gdd", "tdd")),
             "GDD and TDD must share the document version")
 
+    gdd_review = json.loads(GDD_REVIEW_FILE.read_text(encoding="utf-8"))
+    gdd_open_count = sum(patch.get("status") == "open" for patch in gdd_review.get("patches", []))
+    gdd_closed_count = len(gdd_review.get("patches", [])) - gdd_open_count
+
     historical_review = REVIEW_FILE.is_file()
     if historical_review:
         review_path = REVIEW_FILE
@@ -227,6 +229,16 @@ def run() -> None:
                 and f'Aeo DesignFlow {PROJECT["editorVersion"]}' in version_label
                 and f'GDD {docs["gdd"]["version"]}' in version_label,
                 f"Toolbar does not display all release components: {version_label}")
+        require(page.locator(".brand-block #document-nav").count() == 1,
+                "Document navigation should share the compact brand row")
+        require(page.locator("#save-reviews").inner_text().strip() == "Save to project",
+                "The persistent review-save action must be clearly labelled")
+        toolbar_rows = page.evaluate("""() => {
+            const selectors = [".brand-block", ".language-switch-wrap", ".toolbar-actions"];
+            const tops = selectors.map(selector => document.querySelector(selector).getBoundingClientRect().top);
+            return Math.max(...tops) - Math.min(...tops);
+        }""")
+        require(toolbar_rows < 12, "Main desktop toolbar controls should share one compact row")
         require(page.locator("#review-mode-toggle").count() == 0, "Obsolete edit-mode control is still present")
         require(page.locator("#translation-status").is_visible(), "Translation status must remain visible while controls are collapsed")
         require(page.locator("#translation-all").count() == 1, "One document-wide translation action is missing")
@@ -235,6 +247,73 @@ def run() -> None:
         require(page.locator("#translation-toolbar").is_visible(), "Translation menu button did not reveal the controls")
         page.locator("#translation-menu-toggle").click()
         require(page.locator("#translation-toolbar").is_hidden(), "Translation menu button did not collapse the controls")
+
+        parameter_table = page.locator(".doc-table.table-parameters").first
+        require(parameter_table.count() > 0, "GDD tester-parameter tables are missing")
+        column_widths = parameter_table.locator("colgroup col").evaluate_all(
+            "columns => columns.map(column => column.getBoundingClientRect().width)"
+        )
+        require(len(column_widths) == 9, "Tester-parameter tables must have nine columns")
+        require(column_widths[7] > column_widths[2] * 2
+                and column_widths[8] > column_widths[3] * 2,
+                "Effect and tuning columns must be wider than compact metadata columns")
+        desktop_table_metrics = parameter_table.evaluate("""table => {
+            const wrapper = table.closest(".table-scroll");
+            return wrapper && {
+                clientWidth: wrapper.clientWidth,
+                scrollWidth: wrapper.scrollWidth,
+                tableWidth: table.getBoundingClientRect().width
+            };
+        }""")
+        require(desktop_table_metrics is not None
+                and desktop_table_metrics["scrollWidth"] >= desktop_table_metrics["clientWidth"],
+                "Parameter tables must use their own horizontal scroll container")
+        page.set_viewport_size({"width": 390, "height": 1100})
+        mobile_table_metrics = parameter_table.evaluate("""table => {
+            const wrapper = table.closest(".table-scroll");
+            return wrapper && {
+                clientWidth: wrapper.clientWidth,
+                scrollWidth: wrapper.scrollWidth,
+                documentWidth: document.documentElement.scrollWidth
+            };
+        }""")
+        require(mobile_table_metrics is not None
+                and mobile_table_metrics["scrollWidth"] > mobile_table_metrics["clientWidth"],
+                "Narrow screens must scroll the parameter table inside its wrapper")
+        require(mobile_table_metrics["documentWidth"] <= 390,
+                "A wide parameter table must not create page-wide mobile overflow")
+        page.set_viewport_size({"width": 1440, "height": 1100})
+        gdd_binding_summary = page.evaluate("""() => {
+            const seed = JSON.parse(document.querySelector("#review-seed").textContent || "[]");
+            const patches = Array.isArray(seed) ? seed : (seed.patches || []);
+            const root = document.querySelector("#doc-content");
+            const clean = (value, limit = 900) => String(value ?? "").replace(/\\s+/g, " ").trim().slice(0, limit);
+            const index = window.DesignDocsReviewIndex.create(root, clean);
+            const open = patches.filter(patch => patch.status === "open");
+            const results = open.map(patch => window.DesignDocsReviewIndex.resolve(patch, index));
+            return {
+                total: patches.length,
+                open: open.length,
+                closed: patches.length - open.length,
+                linked: results.filter(result => result?.linked).length,
+                unlinked: results.filter(result => !result?.linked).length,
+                unlinkedIds: open.filter((patch, index) => !results[index]?.linked).map(patch => patch.id)
+            };
+        }""")
+        require(gdd_binding_summary["total"] == gdd_open_count + gdd_closed_count
+                and gdd_binding_summary["open"] == gdd_open_count
+                and gdd_binding_summary["closed"] == gdd_closed_count
+                and gdd_binding_summary["linked"] == gdd_open_count
+                and gdd_binding_summary["unlinked"] == 0,
+                f"All open GDD discussions must resolve to their block or chapter: {gdd_binding_summary}")
+        page.locator("#review-panel-toggle").click()
+        page.locator(".review-card").first.wait_for()
+        require(page.locator("#review-linked-count").inner_text() == str(gdd_open_count)
+                and page.locator("#review-unlinked-count").inner_text() == "0"
+                and page.locator("#review-closed-count").inner_text() == str(gdd_closed_count),
+                "The GDD review panel must preserve every linked, unlinked, and closed discussion")
+        print(f"PASS: GDD review bindings: {gdd_open_count} linked; 0 unlinked; {gdd_closed_count} closed")
+        page.locator("#review-panel-toggle").click()
         require(page.locator(".chapter-read-control").count() == page.locator("#doc-content h1").count(), "Every chapter must have a read checkbox")
         require(page.locator(".revision-marker--e").count() > 0, "Edited blocks in previously read chapters must receive E markers")
         require(page.locator(".revision-marker--n").count() > 0, "New paragraphs or table rows in previously read chapters must receive N markers")
@@ -618,7 +697,6 @@ def run() -> None:
         require(translation_page.locator(".translation-trigger").count() == translation_page.locator("#doc-content [data-translation-target]").count(), "Every translatable block must have its own translation button")
         require(translation_page.locator(".translation-trigger").first.inner_text() == "T", "Per-block translation action must fit its compact gutter control")
         require(translation_page.locator(".translation-missing").count() == 0, "Untranslated paragraphs must not receive a missing-state outline class")
-        static_anchor = translation_page.locator("[data-anchor-id='static-cache-fixture']")
         translation_page.locator("#language-switch").select_option("en")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('EN ready')")
         require(translation_page.locator("#translation-all").is_enabled(), "Selecting a target language should expose the translation action after cache hydration")
@@ -670,6 +748,14 @@ def run() -> None:
         require(translation_export["documentVersion"] == PROJECT["documentVersion"], "Translation cache export must retain document provenance")
         require(translation_export["schemaVersion"] == 2, "Translation cache export must use the content-addressed v2 schema")
         translation_export_path.unlink(missing_ok=True)
+        translation_page.locator("#language-switch").select_option("uk")
+        translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('UK ready')")
+        ukrainian_label = translation_page.locator("#translation-all").inner_text()
+        translation_page.locator("#language-switch").select_option("en")
+        translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('EN ready')")
+        english_label = translation_page.locator("#translation-all").inner_text()
+        require("UK" in ukrainian_label and "EN" in english_label and english_label != ukrainian_label,
+                "The document-wide translation label did not update when the language changed")
         print("PASS: sequential per-block translation, immediate source replacement, preserved markup, local-cache export, and translation snapshot versioning")
 
         # The glossary is reference material, not translation payload. Only relevant terms may enter other prompts.

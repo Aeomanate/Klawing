@@ -1,5 +1,6 @@
 """Reproducibility and source-coverage checks for code-generated schematics."""
 from __future__ import annotations
+
 import json
 import re
 import subprocess
@@ -13,8 +14,11 @@ def test_every_scene_has_a_generated_svg_and_is_reproducible():
     scenes = sorted((ROOT / "data" / "res" / "diagrams").rglob("*.json"))
     assert scenes, "At least one diagram scene should be registered"
     for scene_path in scenes:
+        assert scene_path.stem.isascii(), f"Diagram scene filename must be English: {scene_path.name}"
         scene = json.loads(scene_path.read_text(encoding="utf-8"))
-        output = ROOT / scene["output"]
+        output_relative = Path(scene["output"])
+        assert output_relative.name.isascii(), f"Generated diagram filename must be English: {output_relative.name}"
+        output = ROOT / output_relative
         assert output.is_file(), f"Missing generated output for {scene_path.name}"
         svg = output.read_text(encoding="utf-8")
         assert "<svg " in svg and "<title" in svg and "<desc" in svg

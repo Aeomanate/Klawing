@@ -1,7 +1,9 @@
 """The technical document must retain a complete, unique numbered formula set."""
 from __future__ import annotations
-from bs4 import BeautifulSoup
+
 from pathlib import Path
+
+from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 

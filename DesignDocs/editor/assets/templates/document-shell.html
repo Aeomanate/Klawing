@@ -28,8 +28,8 @@
     <div class="brand-block">
       <a class="brand" id="project-brand" href="#"><span id="project-name"></span><span class="brand-product">Aeo DesignFlow</span></a>
       <span class="workspace-version" id="workspace-version"></span>
+      <nav class="document-nav" id="document-nav" aria-label="Documents"></nav>
     </div>
-    <nav class="document-nav" id="document-nav" aria-label="Documents"></nav>
     <div class="language-switch-wrap">
       <label for="language-switch">Language</label>
       <input id="language-search" type="search" list="language-options" autocomplete="off"
@@ -45,7 +45,7 @@
       <button type="button" class="tool-button primary" id="add-selection-review">＋ Comment</button>
       <button type="button" class="tool-button" id="review-panel-toggle">Reviews <span id="review-count" class="count-badge">0</span></button>
       <button type="button" class="tool-button" id="copy-reviews">Copy reviews</button>
-      <button type="button" class="tool-button primary" id="save-reviews">Save</button>
+      <button type="button" class="tool-button primary" id="save-reviews" title="Write all discussions to the project review file" aria-label="Save to project">Save to project</button>
       <button type="button" class="tool-button" id="translation-menu-toggle" aria-expanded="false" aria-controls="translation-toolbar">☰ Translation</button>
     </div>
     <div class="translation-toolbar" id="translation-toolbar" hidden>
@@ -63,7 +63,7 @@
         <input type="file" id="translation-import-file" accept="application/json,.json" hidden>
       </div>
     </div>
-    <div class="app-status" id="app-status" role="status" aria-live="polite"><span id="translation-status" role="status" aria-live="polite">Loading translation interface…</span><span id="model-status" class="model-status" role="status" aria-live="polite"></span><span id="reading-status" class="reading-status"></span><span id="project-status">Review edits have a browser recovery copy. Use Save to write the Git-managed review file.</span><span id="draft-status" class="draft-status"></span></div>
+    <div class="app-status" id="app-status" role="status" aria-live="polite"><span id="translation-status" role="status" aria-live="polite">Loading translation interface…</span><span id="model-status" class="model-status" role="status" aria-live="polite"></span><span id="reading-status" class="reading-status"></span><span id="project-status">Review edits have a browser recovery copy. Use Save to project to write data/reviews/GDD.json or TDD.json.</span><span id="draft-status" class="draft-status"></span></div>
   </header>
   <div class="document-layout">
     <main id="doc-content" class="doc-content"></main>

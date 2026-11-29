@@ -358,11 +358,22 @@ def test_new_chapter_can_be_read_progressively_from_its_first_paragraph():
 
 def test_saved_six_chapter_baselines_are_migrated_without_resetting_them():
     state = json.loads((ROOT / "data" / "reviews" / "GDD.reading.json").read_text(encoding="utf-8"))
+    expected_chapters = [
+        "Klawing",
+        "Термины",
+        "Концепция игры",
+        "Холст, территория и окна",
+        "Раунд и действия игрока",
+        "Движение персонажа и платформы",
+    ]
     assert state["schemaVersion"] == 2
-    assert len(state["readChapters"]) == 6
-    assert set(state["readParagraphs"]) == set(state["readChapters"])
+    assert state["readChapters"] == expected_chapters
+    assert set(state["readParagraphs"]) == set(expected_chapters)
     assert sum(len(items) for items in state["readParagraphs"].values()) == 55
-    assert state["baselineRevision"] == "2.43.87"
+    assert state["baselineRevisions"] == {
+        chapter: "2.43.87" for chapter in expected_chapters
+    }
+    assert set(state["baselineBlocks"]) == set(expected_chapters)
 
 
 def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():

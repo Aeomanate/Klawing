@@ -39,12 +39,59 @@ def get_rows(table: Tag) -> list[Tag]:
     return table.find_all('tr')
 
 
+def _parameter_column_min_widths(table: Tag, column_count: int) -> list[float]:
+    """Estimate readable per-column widths for the nine-column tester configuration table."""
+    rows = get_rows(table)
+    if not rows or column_count <= 0:
+        return [1.0] * max(0, column_count)
+
+    headers = [text(cell).casefold() for cell in direct_cells(rows[0])]
+    columns: list[list[str]] = [[] for _ in range(column_count)]
+    for row in rows:
+        for index, cell in enumerate(direct_cells(row)[:column_count]):
+            columns[index].append(text(cell))
+
+    def clamp(value: float, minimum: float, maximum: float) -> float:
+        return max(minimum, min(maximum, value))
+
+    widths: list[float] = []
+    for index, values in enumerate(columns):
+        header = headers[index] if index < len(headers) else ""
+        tokens = [token for value in values for token in re.findall(r"[^\s]+", value)]
+        longest_token = max((len(token) for token in tokens), default=0)
+        average_body_length = (
+            sum(len(value) for value in values[1:]) / max(1, len(values) - 1)
+        )
+
+        if index == 0:
+            # Parameter labels wrap at spaces; size this column for the longest word.
+            width = clamp(longest_token + 2, 10, 18)
+        elif "json" in header or "ключ json" in header:
+            width = clamp(longest_token + 2, 12, 24)
+        elif "ед." in header or "unit" in header:
+            width = clamp(longest_token + 2, 5, 11)
+        elif "знач" in header or "value" in header:
+            width = clamp(longest_token + 2, 6, 13)
+        elif "диапаз" in header or "range" in header:
+            width = clamp(longest_token + 2, 9, 18)
+        elif "сторон" in header or "authority" in header:
+            width = clamp(longest_token + 2, 7, 12)
+        elif "изменен" in header or "lifecycle" in header:
+            width = clamp(longest_token + 2, 7, 12)
+        elif any(marker in header for marker in ("эффект", "зачем", "effect", "intent", "purpose")):
+            width = clamp(20 + average_body_length ** 0.5 * 1.1, 28, 36)
+        else:
+            width = clamp(max(longest_token + 2, len(header) + 2), 8, 20)
+        widths.append(width)
+    return widths
+
+
 def calculate_column_widths(table: Tag, column_count: int) -> list[float]:
-    """Use compact metadata columns for tester parameters; keep other tables equal-width."""
+    """Use content-driven widths for tester parameters and equal widths for other tables."""
     if column_count <= 0:
         return []
     if classify_table(table) == "parameters" and column_count == 9:
-        weights = [1.30, 1.55, 0.70, 0.75, 1.00, 0.60, 0.60, 1.80, 1.70]
+        weights = _parameter_column_min_widths(table, column_count)
         total = sum(weights)
         return [round(weight * 100 / total, 3) for weight in weights]
     width = 100.0 / column_count
@@ -491,10 +538,10 @@ def _decorate_tables(soup: BeautifulSoup, main: Tag, doc_id: str, state: dict) -
                 value = re.sub(r'https?://\S+', '', text(cell))
                 tokens.extend(re.findall(r'[^\s]+', value))
             longest = max((len(token) for token in tokens), default=0)
-            # Equal-width columns must still fit the longest unbroken identifier or word.
-            # The browser can scroll this table horizontally when its content needs space.
+            # Nine-column tester tables use the sum of their content-derived minimums.
+            # Long descriptions wrap; compact metadata stays narrow; the wrapper scrolls if needed.
             if kind == "parameters" and ncols == 9:
-                min_width_ch = max(112, longest * 1.55 + ncols * 2)
+                min_width_ch = max(112, sum(_parameter_column_min_widths(table, ncols)))
             else:
                 min_width_ch = max(68, ncols * 28, longest * ncols + ncols * 4)
             table['style'] = f'--table-min-width: {min_width_ch}ch'

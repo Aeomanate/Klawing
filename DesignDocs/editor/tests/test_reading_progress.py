@@ -8,7 +8,7 @@ from pathlib import Path
 
 EDITOR_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(EDITOR_ROOT / "tools"))
-from reviews.reading import clean_state, load_reading_state, save_reading_state
+from reviews.reading import clean_state, load_reading_state, save_reading_state  # noqa: E402
 
 
 class ReadingProgressTests(unittest.TestCase):
