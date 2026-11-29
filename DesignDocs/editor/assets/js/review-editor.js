@@ -339,6 +339,17 @@
       if (parsed.format === 'designdocs-review-draft' && parsed.schemaVersion === 1) return parsed;
       return null;
     } catch (error) {
+      try {
+        const raw = localStorage.getItem(storageKey + ':emergency');
+        const recovered = raw ? JSON.parse(raw) : null;
+        if (recovered?.projectId === projectId && recovered?.documentId === documentId
+          && recovered.baseSeedHash === currentSeedHash && Array.isArray(recovered.patches)) {
+          if (ui.draftStatus) ui.draftStatus.textContent = 'Recovered unsaved review changes from the browser emergency copy.';
+          return recovered;
+        }
+      } catch (recoveryError) {
+        console.error('Could not restore emergency review recovery copy:', recoveryError);
+      }
       storageAvailable = false;
       if (ui.draftStatus) ui.draftStatus.textContent = `Could not load browser recovery copy: ${error.message}`;
       return null;
@@ -788,8 +799,7 @@
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
       currentSeedHash = result.stateHash;
-      localStorage.removeItem(storageKey + ':emergency');
-      void saveDraft({ quiet: true, skipProjectSave: true });
+      void saveDraft({ quiet: true, skipProjectSave: true }).then(() => localStorage.removeItem(storageKey + ':emergency'));
       if (!quiet) {
         const elapsed = Number(result.elapsedMs ?? (performance.now() - startedAt));
         showToast(`Saved ${result.patchCount} discussions to ${result.path}.`);
@@ -875,7 +885,7 @@
         if (!existing) { merged.set(id, fresh); continue; }
         const messages = new Map(existing.discussion.map(message => [message.id, message]));
         for (const message of fresh.discussion || []) messages.set(message.id, message);
-        merged.set(id, { ...existing, ...fresh, status: existing.status,
+        merged.set(id, { ...existing, ...fresh,
           discussion: [...messages.values()].sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || '')) });
       }
       patches = [...merged.values()];
