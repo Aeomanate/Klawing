@@ -491,9 +491,11 @@ CanvasPaintPolicy хранит две независимые карты непр
 
 На незакреплённом пикселе шаг кисти q_pnt при наличии противоположного цвета делится через `OppositePaintSplitFraction` из GDD. Доля параметра уменьшает непрозрачность чужого цвета, оставшаяся часть увеличивает собственную непрозрачность. При значении 0.50 шаг 0.10 снимает 0.05 чужой непрозрачности и добавляет 0.05 своей. Если противоположного цвета нет, весь шаг добавляется в собственную карту. Ограничения непрозрачности применяются к каждой карте отдельно. Если доля очистки превышает оставшуюся чужую непрозрачность, неиспользованный остаток шага не переносится в добавление своего цвета.
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δα</mi><mo>_</mo><mi>enemy</mi><mo>=</mo><mi>min</mi><mo>(</mo><msub><mi>α</mi><mi>enemy</mi></msub><mo>;</mo><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>13</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{enemy}=\min(\alpha_{enemy};q_{pnt}\cdot\text{OppositePaintSplitFraction})</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δα</mi><mo>_</mo><mi>opp</mi><mo>=</mo><mi>min</mi><mo>(</mo><msub><mi>α</mi><mi>opp</mi></msub><mo>;</mo><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>13</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{opp}=\min(\alpha_{opp};q_{pnt}\cdot\text{OppositePaintSplitFraction})</annotation></semantics></math>
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δα</mi><mo>_</mo><mi>own</mi><mo>=</mo><msub><mi>q</mi><mi>pnt</mi></msub><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>14</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{own}=q_{pnt}\cdot(1-\text{OppositePaintSplitFraction})</annotation></semantics></math>
+
+Здесь `α_opp` — текущая непрозрачность противоположного цвета, `q_pnt` — величина шага кисти, а `OppositePaintSplitFraction` — доля шага, направленная на очистку. Для своей карты используется оставшаяся часть шага; если чужой непрозрачности меньше расчётной доли очистки, неиспользованный остаток не переносится в добавление своего цвета.
 
 CanvasPixelOwner имеет состояния:
 
@@ -510,6 +512,8 @@ CanvasPixelOwner имеет состояния:
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>A</mi></msub><mo>=</mo><mi>I</mi><mo>(</mo><mi mathvariant="normal">CanvasPixelOwner</mi><mo>=</mo><mi>PlayerA</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>15</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_A=I(CanvasPixelOwner=PlayerA)</annotation></semantics></math>
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>B</mi></msub><mo>=</mo><mi>I</mi><mo>(</mo><mi mathvariant="normal">CanvasPixelOwner</mi><mo>=</mo><mi>PlayerB</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>16</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_B=I(CanvasPixelOwner=PlayerB)</annotation></semantics></math>
+
+Здесь `s_A` и `s_B` равны единице только для закреплённого владельца соответствующего игрока. При `CanvasPixelOwner=None` обе доли игроков равны нулю, а весь пиксель остаётся нейтральным.
 
 | **Пиксель** | **Доля A** | **Нейтрально** | **Доля B** |
 | --- | ---: | ---: | ---: |
@@ -531,7 +535,7 @@ CanvasPixelOwner имеет состояния:
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑠 </mi> <mtext mathvariant="normal"> p,i </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{s}_{\text{p,i}} </annotation> </semantics> </math>** | доля данного пикселя для игрока <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math>; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math> принимает A или B, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="i"><mi>i</mi></math> — от 0 до <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="N sub pix minus 1"><mrow><msub><mi>N</mi><mtext mathvariant="normal">pix</mtext></msub><mo>−</mo><mn>1</mn></mrow></math>. |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mtext mathvariant="normal"> Score </mtext> <mtext mathvariant="normal"> p </mtext> </msub> <annotation encoding="application/x-tex"> \text{Score}_{\text{p}} </annotation> </semantics> </math> **ScorePercent** | процент всего холста, принадлежащий игроку по площади закреплённых пикселей |
 
-Физические блики и смешивание готовых RGB-цветов не меняют владельца пикселя или игровой результат. Нейтральная доля равна единице для CanvasPixelOwner=None и нулю для закреплённого пикселя.
+Физические блики и смешивание готовых RGB-цветов не меняют владельца пикселя или игровой результат. Нейтральная доля равна единице для `CanvasPixelOwner=None` и нулю для закреплённого пикселя.
 
 Полоса результата получает рассчитанные доли обоих игроков и нейтральный остаток. Корона доступна на стадии улучшения графики и при полировке. Условие её показа:
 
