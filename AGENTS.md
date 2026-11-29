@@ -1,0 +1,55 @@
+# Klawing repository workflow
+
+These rules cover repository-wide work. Design-document content and editor-specific rules remain local to their directories.
+
+## Sources of truth
+
+- Read this file before repository work.
+- Before editing GDD/TDD, read [DesignDocs/AGENTS.md](DesignDocs/AGENTS.md), [DesignDocs/README.md](DesignDocs/README.md), the current review-state files, and the relevant quality backlog.
+- `DesignDocs/data/source/GDD.md` and `DesignDocs/data/source/TDD.md` are canonical. Generated HTML and release ZIPs are build outputs.
+- Keep project-specific document rules in `DesignDocs/AGENTS.md`; keep reusable editor rules in `DesignDocs/editor/README.md`.
+- Do not invent a WORK_STATUS file or duplicate status summaries. The current open quality backlog and release changelog are the maintained project records.
+
+## Repository snapshot
+
+For a new work session, obtain an exact Git Data API snapshot through the GitHub Connector and materialize it with `.ai/harness/fetch_repo_snapshot.sh`.
+
+1. Ask the Connector for the requested branch ref, its commit, and the recursive root tree.
+2. Run the script's `prepare` action with the Connector's commit and tree JSON responses.
+3. Call Connector `fetch_blob` for each unique SHA in `blob_requests.tsv`; pass the UTF-8 responses to the script's `ingest` action.
+4. Run `status`, then `materialize` into an empty directory.
+5. Treat the manifest's commit and tree SHAs as the snapshot identity. Never use `git clone`, `curl`, or an unpinned archive as a substitute for this workflow.
+
+The script has no network client and never receives Connector credentials. Keep snapshot bundles outside the repository and do not commit them.
+
+## Branch and review workflow
+
+- Work on one dedicated branch per session; do not commit directly to `main`.
+- Keep changes reviewable and preserve the repository's existing history.
+- Create or update one pull request for the session. Do not merge it on the user's behalf.
+- Before finishing, inspect the complete diff, report which checks actually ran, and distinguish CI-pending checks from completed checks.
+- Never change the status of a user review item to accepted or rejected without the user's explicit decision.
+
+## Reading progress
+
+The chapter-read checkbox represents whether the user has read the current content, not whether the document structure is identical.
+
+- Any changed existing content block or newly added content block invalidates the chapter's read checkbox.
+- A pure deletion of complete blocks does not invalidate it.
+- Reordering unchanged blocks does not invalidate it.
+- A chapter-title-only rename preserves its read state when the chapter's remaining content is identical; do not guess when more than one chapter could match.
+- Preserve the user's existing reading baseline. Never refresh it merely because a new document revision is published.
+
+Implementation details and regression cases belong with the reading-progress editor code and the host tests.
+
+## One-shot CI release archive
+
+GitHub Actions validates every push and pull request. It creates and uploads a release ZIP only when `.ci/BUILD_RELEASE_ARCHIVE` exists in the exact triggering commit.
+
+From a clean worktree on a non-main branch, run:
+
+```bash
+bash DesignDocs/editor/tools/trigger_release_archive.sh
+```
+
+The script commits and pushes the trigger file, then removes it in a separate follow-up commit and pushes again. The first run tests and packages the triggering snapshot; the deletion commit runs validation but skips packaging. Download the artifact from that first run under GitHub Actions → Artifacts. Do not leave the trigger file in the repository.
