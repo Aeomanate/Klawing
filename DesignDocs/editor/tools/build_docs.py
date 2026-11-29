@@ -634,7 +634,7 @@ def _prepare_images(main: Tag, doc: dict) -> None:
     for image in main.select('img[src]'):
         src = image.get('src', '')
         if src.startswith(('http://', 'https://', '/', 'file://')):
-            raise ValueError(f"External/absolute image path in {doc_id}: {src}")
+            raise ValueError(f"External/absolute image path in {doc.get("id", "<unknown>")}: {src}")
         image['loading'] = 'lazy'
         image['decoding'] = 'async'
         image['class'] = list(dict.fromkeys((image.get('class') or []) + ['doc-image', 'zoomable-image']))
