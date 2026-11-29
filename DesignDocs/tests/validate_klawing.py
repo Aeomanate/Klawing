@@ -112,6 +112,8 @@ def main() -> int:
         errors.append("Release archive name must use project.json releaseVersion, not the triggering commit SHA.")
     if "В первом прототипе значение 0.50" in gdd or "В прототипе значение 0.50" not in gdd:
         errors.append("The OppositePaintSplitFraction example must use the document-wide prototype wording.")
+    if "Канал ограничен пользовательской сессией" in tdd or "logon SID" not in tdd or "DACL" not in tdd:
+        errors.append("Named-pipe IPC must explicitly restrict the current logon session through its DACL; it is not session-isolated by default.")
     bibliography_heading = "# Официальные материалы для реализации"
     if bibliography_heading not in source:
         errors.append("TDD must retain its official and technical bibliography.")
