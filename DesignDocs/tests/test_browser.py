@@ -818,6 +818,8 @@ def run() -> None:
         first_button.click()
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture\"]:not([hidden])') && document.querySelector('[data-anchor-id=\"static-cache-fixture\"]').classList.contains('translation-source-hidden')")
         translation_page.wait_for_function("document.querySelector('#translation-status')?.textContent.includes('Translation complete:')")
+        require("Translated EN text" in translation_page.locator(".translation-result-host[data-translation-for='static-cache-fixture'][data-language='en']").inner_text(),
+                "The first English paragraph translation must contain its translated text before switching languages")
         second_button = translation_page.locator(".translation-trigger[data-translation-for='static-cache-fixture-next']")
         second_button.click()
         translation_page.wait_for_function("document.querySelector('.translation-result-host[data-translation-for=\"static-cache-fixture-next\"]:not([hidden])') && document.querySelector('[data-anchor-id=\"static-cache-fixture-next\"]').classList.contains('translation-source-hidden')")
@@ -868,6 +870,14 @@ def run() -> None:
         translation_export = json.loads(translation_export_path.read_text(encoding="utf-8"))
         require(translation_export["format"] == "designdocs-translation-cache", "Translation cache export has the wrong format")
         require(len(translation_export["translations"]) == 4, "Translation cache should preserve each sequential paragraph and table record")
+        english_paragraph_record = next((item for item in translation_export["translations"]
+                                         if item.get("anchorId") == "static-cache-fixture" and item.get("targetLanguageCode") == "en"), None)
+        english_table_record = next((item for item in translation_export["translations"]
+                                     if item.get("anchorId") == "translation-table-fixture" and item.get("targetLanguageCode") == "en"), None)
+        require(english_paragraph_record and "Translated EN text" in english_paragraph_record.get("translation", ""),
+                "The English paragraph translation must remain in the exported cache")
+        require(english_table_record and any("Translated EN cell" in cell.get("translation", "") for cell in english_table_record.get("cells", [])),
+                "The English table cells must remain in the exported cache")
         require(translation_export["documentVersion"] == PROJECT["documentVersion"], "Translation cache export must retain document provenance")
         require(translation_export["schemaVersion"] == 2, "Translation cache export must use the content-addressed v2 schema")
         translation_export_path.unlink(missing_ok=True)
