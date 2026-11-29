@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Paint accumulation and ownership</title><desc id="desc">The diagram separates accumulated opacity, fixation threshold, and contested ownership.</desc>
+<title id="title">Independent paint-layer accumulation</title><desc id="desc">Each sample illustrates multiple paint layers accumulating in one pixel without removing earlier paint.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
 <circle cx="190" cy="245" r="72" fill="#13a89e" stroke="#ffffff" stroke-width="3"/>
 <circle cx="190" cy="245" r="48" fill="#fde1ed" stroke="#ffffff" stroke-width="3"/>

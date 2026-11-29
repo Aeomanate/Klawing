@@ -1,8 +1,8 @@
 {
   "width": 1200,
   "height": 520,
-  "title": "Paint accumulation and ownership",
-  "description": "The diagram separates accumulated opacity, fixation threshold, and contested ownership.",
+  "title": "Independent paint-layer accumulation",
+  "description": "Each sample illustrates multiple paint layers accumulating in one pixel without removing earlier paint.",
   "output": "data/res/media/gdd/paint-accumulation-anchoring-and-tie-pixel-handling.svg",
   "shapes": [
     {

@@ -7,7 +7,7 @@
 <circle cx="202" cy="255" r="5" fill="#183247" stroke="#ffffff" stroke-width="2"/>
 <circle cx="238" cy="255" r="5" fill="#183247" stroke="#ffffff" stroke-width="2"/>
 <line x1="210" y1="292" x2="230" y2="292" stroke="#183247" stroke-width="3"/>
-<text x="220" y="390" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#183247">ABOVE THRESHOLD</text>
+<text x="220" y="390" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="650" fill="#183247">AT OR BELOW THRESHOLD</text>
 <text x="600" y="110" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#183247">CROWN</text>
 <circle cx="600" cy="270" r="65" fill="#13a89e" stroke="#13a89e" stroke-width="2"/>
 <circle cx="582" cy="255" r="5" fill="#183247" stroke="#ffffff" stroke-width="2"/>

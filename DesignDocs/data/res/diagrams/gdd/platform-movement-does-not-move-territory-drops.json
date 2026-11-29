@@ -48,6 +48,46 @@
       "weight": 650
     },
     {
+      "type": "text",
+      "x": 255,
+      "y": 150,
+      "text": "TERRITORY PAINT",
+      "size": 15,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 255,
+      "y": 170,
+      "text": "PLATFORM PAINT",
+      "size": 15,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 945,
+      "y": 150,
+      "text": "TERRITORY PAINT",
+      "size": 15,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 945,
+      "y": 170,
+      "text": "PLATFORM PAINT",
+      "size": 15,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
       "type": "rect",
       "x": 145,
       "y": 190,
@@ -60,7 +100,7 @@
     },
     {
       "type": "rect",
-      "x": 835,
+      "x": 865,
       "y": 190,
       "w": 220,
       "h": 170,
@@ -89,19 +129,19 @@
     },
     {
       "type": "circle",
-      "x": 920,
+      "x": 950,
       "y": 275,
       "r": 42,
-      "fill": "teal",
+      "fill": "pink",
       "stroke": "white",
       "sw": 3
     },
     {
       "type": "circle",
-      "x": 990,
+      "x": 1020,
       "y": 240,
       "r": 17,
-      "fill": "teal",
+      "fill": "pink",
       "stroke": "white",
       "sw": 3
     },
@@ -114,6 +154,24 @@
       "stroke": "orange",
       "sw": 6,
       "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 255,
+      "y": 385,
+      "r": 13,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 945,
+      "y": 385,
+      "r": 13,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
     }
   ]
 }
