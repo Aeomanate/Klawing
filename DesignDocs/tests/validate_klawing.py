@@ -81,6 +81,10 @@ def main() -> int:
         errors.append("TDD equations (100)-(105) must remain present for their documented references.")
     if not all(term in source for term in ("ConfigChangeRequest", "ExpectedConfigRevision", "ConfigChanged", "PresentationConfigHash")):
         errors.append("Server and presentation configuration-change contracts must remain documented.")
+    if any(f"<mn>{number}</mn>" not in source for number in range(1, 112)):
+        errors.append("The numbered TDD formula sequence (1)-(111) must remain complete.")
+    if re.search(r'`[^`\n]*(?:[αβγΔΣπρλ≤≥≈∑√∫−×÷]|\\\\(?:alpha|beta|Delta|le|ge|cdot|frac|sqrt|sum)|<math)[^`\n]*`', source):
+        errors.append("Mathematical notation must use MathML, not code spans.")
     headings = {
         "gdd": set(re.findall(r"^# (.+)$", gdd, re.MULTILINE)),
         "tdd": set(re.findall(r"^# (.+)$", source, re.MULTILINE)),
@@ -96,6 +100,10 @@ def main() -> int:
         for title in headings[document_id]:
             if title not in linked:
                 errors.append(f"Unlinked H1 chapter: {document_id} / {title}")
+    for patch in tdd_reviews.get("patches", []):
+        title = patch.get("target", {}).get("chapterTitle")
+        if patch.get("status") == "open" and title and title not in headings["tdd"]:
+            errors.append(f"Open TDD review target has no chapter anchor: {title}")
     if "steps.release.outputs.version" not in workflow or "GITHUB_SHA}.zip" in workflow:
         errors.append("Release archive name must use project.json releaseVersion, not the triggering commit SHA.")
     if errors:
