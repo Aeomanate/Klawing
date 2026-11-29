@@ -3,35 +3,35 @@
 <style>@keyframes shader-sweep{0%{transform:translateX(-100px);opacity:.2}50%{opacity:.85}100%{transform:translateX(100px);opacity:.2}}.shader-sweep{animation:shader-sweep 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.shader-sweep{animation:none;opacity:.28}}</style>
 <title id="title">Как незакреплённый пиксель перекрашивается и закрепляется</title><desc id="desc">Две независимые карты непрозрачности. Шаг кисти очищает чужой цвет и увеличивает свой; первое достижение 100 процентов закрепляет пиксель. Сумма непрозрачностей не определяет владельца.</desc>
 <rect width="1200" height="590" rx="24" fill="#f8fbfd"/>
-<rect x="28" y="28" width="1144" height="534" rx="22" fill="#ffffff" opacity="1" stroke="#9bb1c0" stroke-width="2"/>
+<rect x="28" y="28" width="1144" height="534" rx="22" fill="#ffffff" stroke="#9bb1c0" stroke-width="2"/>
 <text x="600" y="76" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="700" fill="#183247">Перекраска одного игрового пикселя</text>
-<rect x="60" y="115" width="310" height="280" rx="16" fill="#d9eefb" opacity="1" stroke="#2b83c6" stroke-width="2"/>
+<rect x="60" y="115" width="310" height="280" rx="16" fill="#d9eefb" stroke="#2b83c6" stroke-width="2"/>
 <text x="215" y="155" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="600" fill="#183247">До шага</text>
 <text x="95" y="205" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#13a89e">Цвет A · 35%</text>
-<rect x="95" y="220" width="240" height="24" rx="8" fill="#e8eef2" opacity="1" stroke="#9bb1c0" stroke-width="1"/>
-<rect x="95" y="220" width="84" height="24" rx="8" fill="#13a89e" opacity="1" stroke="#13a89e" stroke-width="1"/>
+<rect x="95" y="220" width="240" height="24" rx="8" fill="#e8eef2" stroke="#9bb1c0" stroke-width="1"/>
+<rect x="95" y="220" width="84" height="24" rx="8" fill="#13a89e" stroke="#13a89e" stroke-width="1"/>
 <text x="95" y="280" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#e84d91">Цвет B · 40%</text>
-<rect x="95" y="295" width="240" height="24" rx="8" fill="#e8eef2" opacity="1" stroke="#9bb1c0" stroke-width="1"/>
-<rect x="95" y="295" width="96" height="24" rx="8" fill="#e84d91" opacity="1" stroke="#e84d91" stroke-width="1"/>
+<rect x="95" y="295" width="240" height="24" rx="8" fill="#e8eef2" stroke="#9bb1c0" stroke-width="1"/>
+<rect x="95" y="295" width="96" height="24" rx="8" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
 <text x="215" y="365" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#617789">Ещё нейтральный</text>
 <line x1="382" y1="255" x2="423" y2="255" stroke="#617789" stroke-width="4" marker-end="url(#arrow)"/>
-<rect x="430" y="115" width="340" height="280" rx="16" fill="#fff0d6" opacity="1" stroke="#e59b38" stroke-width="2"/>
+<rect x="430" y="115" width="340" height="280" rx="16" fill="#fff0d6" stroke="#e59b38" stroke-width="2"/>
 <text x="600" y="155" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#183247">Шаг кисти A · q = 0.10</text>
 <text x="600" y="202" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#e84d91">0.05 очищает цвет B</text>
 <text x="600" y="246" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#13a89e">0.05 добавляет цвет A</text>
 <rect x="475" y="275" width="250" height="54" rx="12" fill="url(#shaderGradient)" opacity="0.9" stroke="#e59b38" stroke-width="1" class="shader-sweep" data-animated="true"/>
 <text x="600" y="366" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#617789">Сумма не решает, кто владелец</text>
 <line x1="782" y1="255" x2="823" y2="255" stroke="#617789" stroke-width="4" marker-end="url(#arrow)"/>
-<rect x="830" y="115" width="310" height="280" rx="16" fill="#d8f4f0" opacity="1" stroke="#13a89e" stroke-width="2"/>
+<rect x="830" y="115" width="310" height="280" rx="16" fill="#d8f4f0" stroke="#13a89e" stroke-width="2"/>
 <text x="985" y="155" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="600" fill="#183247">После шага</text>
 <text x="865" y="205" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#13a89e">Цвет A · 40%</text>
-<rect x="865" y="220" width="240" height="24" rx="8" fill="#e8eef2" opacity="1" stroke="#9bb1c0" stroke-width="1"/>
-<rect x="865" y="220" width="96" height="24" rx="8" fill="#13a89e" opacity="1" stroke="#13a89e" stroke-width="1"/>
+<rect x="865" y="220" width="240" height="24" rx="8" fill="#e8eef2" stroke="#9bb1c0" stroke-width="1"/>
+<rect x="865" y="220" width="96" height="24" rx="8" fill="#13a89e" stroke="#13a89e" stroke-width="1"/>
 <text x="865" y="280" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#e84d91">Цвет B · 35%</text>
-<rect x="865" y="295" width="240" height="24" rx="8" fill="#e8eef2" opacity="1" stroke="#9bb1c0" stroke-width="1"/>
-<rect x="865" y="295" width="84" height="24" rx="8" fill="#e84d91" opacity="1" stroke="#e84d91" stroke-width="1"/>
+<rect x="865" y="295" width="240" height="24" rx="8" fill="#e8eef2" stroke="#9bb1c0" stroke-width="1"/>
+<rect x="865" y="295" width="84" height="24" rx="8" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
 <text x="985" y="365" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#617789">Пиксель всё ещё нейтрален</text>
-<rect x="190" y="425" width="820" height="105" rx="16" fill="#def5e9" opacity="1" stroke="#269b72" stroke-width="2"/>
+<rect x="190" y="425" width="820" height="105" rx="16" fill="#def5e9" stroke="#269b72" stroke-width="2"/>
 <text x="600" y="462" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#183247">Закрепление</text>
 <text x="600" y="495" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#269b72">A достигает 100% первым → владелец A; дальнейший рост B запрещён</text>
 </svg>
