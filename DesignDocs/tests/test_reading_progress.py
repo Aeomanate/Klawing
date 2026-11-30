@@ -121,7 +121,7 @@ def _run_reading_fixture(
             route.fulfill(
                 status=200,
                 content_type="application/json",
-                body=json.dumps({"saved": True, "path": "data/reviews/GDD.reading.json", "bytesWritten": 100, "stateHash": "fixture-hash"}),
+                body=json.dumps({"saved": True, "path": "data/reviews/GDD.reading/events/", "bytesWritten": 100, "stateHash": "fixture-hash"}),
             )
 
         page.route("**/api/reading-progress", save_progress)
