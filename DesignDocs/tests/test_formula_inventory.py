@@ -35,3 +35,24 @@ def test_layer_opacity_combines_selected_paint_and_spatial_factors():
     assert 'LayerPaintShare = 1 / LayerCount' in source
     assert 'K_expl' in source and 'ExplosionOpacityFactor' in source
     assert 'D_spot' in source and '2 × PaintSupportRadius' in source
+
+
+def test_platform_solver_epsilon_is_a_tdd_length_tolerance():
+    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    assert '`PlatformSolverEpsilon` из GDD' not in source
+    assert '`PlatformSolverEpsilon` из внутренней таблицы технических параметров TDD' in source
+    epsilon_row = next(line for line in source.splitlines() if line.startswith('|') and '`PlatformSolverEpsilon`' in line)
+    assert 'игровых пикселях' in epsilon_row
+
+
+def test_platform_motion_reference_uses_accepted_character_speed():
+    gdd = (ROOT / 'data' / 'source' / 'GDD.md').read_text(encoding='utf-8')
+    tdd = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    assert 'скорости фактического движения персонажа, при которой платформа достигает полного упреждения' in gdd
+    assert 'модуль скорости фактического принятого движения персонажа' in tdd
+
+
+def test_auto_shrink_speed_scope_does_not_hide_residual_inertia():
+    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    assert 'а не суммарное перемещение узла' in source
+    assert 'затухающее свободное смещение' in source
