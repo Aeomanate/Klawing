@@ -76,6 +76,38 @@
 
   function safeText(value) { return typeof value === 'string' ? value : String(value ?? ''); }
 
+  function cleanTarget(target) {
+    const source = target && typeof target === 'object' ? target : {};
+    const sectionPath = (Array.isArray(source.sectionPath) ? source.sectionPath : [])
+      .filter(item => item && typeof item.title === 'string' && item.title.trim())
+      .map(item => ({ level: Math.max(1, Math.min(6, Number.parseInt(item.level, 10) || 1)), title: item.title.trim() }));
+    let chapterTitle = safeText(source.manualChapterTitle || source.chapterTitle).trim();
+    if (!chapterTitle) chapterTitle = sectionPath.find(item => item.level === 1)?.title || sectionPath[0]?.title || '';
+    if (!chapterTitle && source.section) chapterTitle = safeText(source.section).split(' › ')[0].trim();
+    const cleanText = (value, limit) => {
+      const text = safeText(value).trim();
+      return text.length <= limit ? text : text.slice(0, limit).trimEnd() + '…';
+    };
+    const positiveInt = value => {
+      const number = Number(value);
+      return Number.isInteger(number) && number > 0 ? number : null;
+    };
+    const result = {
+      chapterTitle,
+      chapterNumber: positiveInt(source.chapterNumber),
+      paragraphNumber: positiveInt(source.paragraphNumber),
+      sectionPath,
+      blockText: cleanText(source.blockText, 1600),
+      selectedText: cleanText(source.selectedText, 600),
+    };
+    const blockHash = safeText(source.blockHash).toLowerCase();
+    if (/^[0-9a-f]{8}$/.test(blockHash)) result.blockHash = blockHash;
+    const blockType = cleanText(source.blockType, 32);
+    if (blockType) result.blockType = blockType;
+    if (source.manualChapterTitle) result.manualChapterTitle = safeText(source.manualChapterTitle).trim();
+    return result;
+  }
+
   function normaliseText(value, limit = 900) {
     const text = safeText(value).replace(/\s+/g, ' ').trim();
     return text.length > limit ? `${text.slice(0, limit).trimEnd()}…` : text;
@@ -474,7 +506,7 @@
       id: makeId(`${documentId}-patch`),
       kind: activeKind,
       status: 'open',
-      target: activeTarget,
+      target: cleanTarget(activeTarget),
       discussion: [{
         id: makeId('message'),
         authorRole: 'user',
@@ -760,11 +792,12 @@
           events.push({ type: 'message', patchId: patch.id, message });
         }
       }
-      if (JSON.stringify(existing.target) !== JSON.stringify(patch.target)) {
+      const target = cleanTarget(patch.target);
+      if (JSON.stringify(existing.target) !== JSON.stringify(target)) {
         events.push({
           type: 'target',
           id: 'target-' + patch.id + '-' + eventStamp(patch.updatedAt) + '-' + shortHash(JSON.stringify(patch.target)),
-          patchId: patch.id, target: patch.target, createdAt: patch.updatedAt || nowIso(),
+          patchId: patch.id, target, createdAt: patch.updatedAt || nowIso(),
         });
       }
       if (existing.status !== patch.status) {
