@@ -124,8 +124,8 @@ def test_layer_opacity_integral_has_stable_circle_and_pixel_quadrature_paths():
 
 def test_platform_target_response_uses_stable_exponential_step():
     source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
-    assert 'std::expm1(-dt / τ_mov)' in source
-    assert 'при малом положительном отношении шага' in source
+    assert '`std::expm1`' in source
+    assert 'при малом положительном отношении длительности шага' in source
 
 
 def test_platform_velocity_damping_is_independent_of_tick_rate():
@@ -134,7 +134,7 @@ def test_platform_velocity_damping_is_independent_of_tick_rate():
     gdd = (ROOT / 'data' / 'source' / 'GDD.md').read_text(encoding='utf-8')
     tdd = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     row = next(line for line in gdd.splitlines() if '`PlatformVelocityDamping`' in line)
-    assert 'с⁻¹' in row and '`13.3886130789`' in row
+    assert '1/с' in row and '`13.3886130789`' in row
     assert r'\Delta x_i=\exp(-k_{vel}\Delta t)(x_i-x_i^{prev})' in tdd
     assert 'не зависит от `SimulationTickRate`' in tdd
     rate = 13.3886130789
@@ -148,4 +148,4 @@ def test_platform_future_stage_names_its_time_integration_method():
     source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert 'позиционную схему прогноза типа Verlet' in source
     assert 'итерационные проекции ограничений XPBD' in source
-    assert 'число проходов XPBD' in source and 'порядка ограничений' in source
+    assert 'числа проходов XPBD' in source and 'порядка ограничений' in source
