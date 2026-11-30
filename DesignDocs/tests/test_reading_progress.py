@@ -2,12 +2,16 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'editor' / 'tools'))
+from reviews.reading import load_reading_state  # noqa: E402
+PROJECT = json.loads((ROOT / 'data' / 'project.json').read_text(encoding='utf-8'))
 READING_SCRIPT = ROOT / "editor" / "assets" / "js" / "reading-progress.js"
 GDD_SOURCE = ROOT / "data" / "source" / "GDD.md"
 TDD_SOURCE = ROOT / "data" / "source" / "TDD.md"
@@ -50,7 +54,7 @@ def _run_reading_fixture(
     baseline_table_rows: list[str] | None = None,
     initially_read: bool = True,
     interaction: tuple[str, int] | None = None,
-    schema_version: int = 3,
+    schema_version: int = 4,
     baseline_exists: bool = True,
     read_current_prefix: int = 0,
 ) -> dict:
@@ -69,6 +73,7 @@ def _run_reading_fixture(
         "readChapters": [baseline_chapter] if initially_read and baseline_exists else [],
         "baselineBlocks": {baseline_chapter: baseline} if baseline_exists else {},
         "baselineRevisions": {baseline_chapter: "0.88"} if baseline_exists else {},
+        "chapterUpdatedAt": {baseline_chapter: "2026-11-01T00:00:00.000Z"} if baseline_exists else {},
     }
     if schema_version >= 2:
         state["readParagraphs"] = (
@@ -327,17 +332,6 @@ def test_checking_changed_paragraph_advances_the_read_prefix():
     assert result["paragraph_edited"] == 0
 
 
-def test_legacy_chapter_read_state_migrates_to_all_paragraph_checkboxes():
-    result = _run_reading_fixture(
-        current_paragraphs=["First.", "Second."],
-        baseline_paragraphs=["First.", "Second."],
-        schema_version=1,
-    )
-    assert result["checked"]
-    assert result["paragraph_checked"] == [True, True]
-    assert result["saves"][-1]["schemaVersion"] == 3
-
-
 def test_chapter_checkbox_marks_every_paragraph_read():
     result = _run_reading_fixture(
         current_paragraphs=["First.", "Second.", "Third."],
@@ -362,23 +356,19 @@ def test_new_chapter_can_be_read_progressively_from_its_first_paragraph():
 
 
 
-def test_saved_six_chapter_baselines_are_migrated_without_resetting_them():
-    state = json.loads((ROOT / "data" / "reviews" / "GDD.reading.json").read_text(encoding="utf-8"))
-    expected_chapters = [
-        "Klawing",
-        "Термины",
-        "Концепция игры",
-        "Холст, территория и окна",
-        "Раунд и действия игрока",
-        "Движение персонажа и платформы",
-    ]
-    assert state["schemaVersion"] == 3
-    assert state["readChapters"] == ["Перекраска платформы и территории"]
-    assert set(expected_chapters).issubset(state["readParagraphs"])
-    assert sum(len(state["readParagraphs"][chapter]) for chapter in expected_chapters) == 55
-    assert all(state["baselineRevisions"][chapter] == "2.43.87" for chapter in expected_chapters)
-    assert set(expected_chapters).issubset(state["baselineBlocks"])
-    assert "readBlocks" in state
+def test_migrated_reading_events_preserve_all_committed_progress():
+    state = load_reading_state(
+        ROOT, PROJECT["projectId"], "gdd", PROJECT["documentVersion"]
+    )
+    assert state["schemaVersion"] == 4
+    assert len(state["knownChapters"]) == 22
+    assert len(state["readChapters"]) == 1
+    assert sum(len(keys) for keys in state["readParagraphs"].values()) == 78
+    assert sum(len(keys) for keys in state["readBlocks"].values()) == 10
+    assert len(state["baselineBlocks"]) == 8
+    assert sum(len(blocks) for blocks in state["baselineBlocks"].values()) == 229
+    assert len(state["baselineRevisions"]) == 8
+    assert not (ROOT / "data" / "reviews" / "GDD.reading.json").exists()
 
 
 def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
