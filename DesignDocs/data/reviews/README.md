@@ -18,7 +18,7 @@ retired_questions.json remains a separate permanent registry of removed issue ID
 
 ## Reading progress
 
-GDD.reading/events/<event-id>.json stores one immutable reading change: chapter-known state, last-read baseline, chapter completion, paragraph mark, or table-row mark. A paragraph or row toggle does not rewrite other marks or another chapter. The runtime materializes the current state for the browser from these events. TDD does not use reading-progress events.
+GDD.reading/events/<event-id>.json stores one immutable reading change: chapter-known state, last-read baseline, chapter completion, paragraph mark, or table-row mark. A paragraph or row toggle does not rewrite other marks or another chapter. The runtime materializes the current state for the browser from these events. When a save response arrives, the browser applies only edits made after that request's snapshot onto the complete server state, per chapter field and paragraph/row key; it never replaces a whole chapter from a stale local copy. TDD does not use reading-progress events.
 
 A baseline event stores block kinds and hashes from the last user-read state plus the document revision at which the chapter was marked read. A changed chapter is automatically unchecked; changed/new paragraphs and table rows receive E/N markers. Existing marks and baselines survive document revision changes.
 
