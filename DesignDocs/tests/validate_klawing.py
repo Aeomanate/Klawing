@@ -144,9 +144,9 @@ def main() -> int:
     if "LayerCount - 1" not in source or "при `LayerCount = 1` оба массива пусты" not in source:
         errors.append("TDD must define the LayerCount-dependent center-array length, including the one-layer case.")
     self_shot_section = source.split("# Выстрел под себя и усиленная очистка", 1)[1].split("# Загрязнение и ограничение за раунд", 1)[0]
-    if "BaseLandingRadius" not in self_shot_section or "SelfShotBaseRadiusMultiplier" not in self_shot_section or "L_tot = 0" not in self_shot_section:
+    if "BaseLandingRadius" not in self_shot_section or "SelfShotBaseRadiusMultiplier" not in self_shot_section or "потери в полёте отсутствуют" not in self_shot_section:
         errors.append("TDD must map the self-shot base-radius multiplier and explicitly exclude projectile flight losses.")
-    if "умножает `BaseLandingRadiusDiameters`" not in gdd:
+    if "Умножает `BaseLandingRadiusDiameters`" not in gdd:
         errors.append("GDD must define SelfShotBaseRadiusMultiplier relative to the shared base landing radius.")
     if "Проблема #109" not in gdd or "GDD #109" not in source or "до первого выстрела раунда" in source:
         errors.append("All-In activation timing and repeat-enable restrictions must remain linked to open GDD #109, not be silently enforced by TDD.")
@@ -187,7 +187,7 @@ def main() -> int:
         errors.append("Post-round centering and off-screen recovery must remain distinct window-layout triggers.")
     surface_scene = json.loads((ROOT / "data" / "res" / "diagrams" / "gdd" / "gameplay-surface-and-bottom-control-panel.json").read_text(encoding="utf-8"))
     surface_labels = {shape.get("text") for shape in surface_scene["shapes"] if shape["type"] == "text"}
-    if not {"TITLE / DRAG HANDLE", "CANVAS", "STATS", "CAPTURE • TIMER • MENU"}.issubset(surface_labels):
+    if not {"TITLE / DRAG HANDLE", "CANVAS", "STATS", "CAPTURE / TIMER / MENU"}.issubset(surface_labels):
         errors.append("The GDD window-layout figure must show the title, canvas, stats, and lower controls described by GDD/TDD.")
     shot_scene = json.loads((ROOT / "data" / "res" / "diagrams" / "gdd" / "confirmed-shot-presentation-stages.json").read_text(encoding="utf-8"))
     shot_labels = [shape.get("text") for shape in shot_scene["shapes"] if shape["type"] == "text"]
@@ -201,7 +201,7 @@ def main() -> int:
         errors.append("All GDD player input and liquid-presentation settings must have explicit TDD technical scope.")
     if "Увеличение усиливает или расширяет описанный эффект" in source:
         errors.append("Technical configuration rows must not contain duplicated generic tuning filler.")
-    median_row = next((line for line in source.splitlines() if "`MedianPaletteSampleCount`" in line), "")
+    median_row = next((line for line in source.splitlines() if "MedianPaletteSampleCount" in line), "")
     if "медианного цвета" not in median_row or "декоративного сияния короны" not in median_row:
         errors.append("MedianPaletteSampleCount must explain its role in the palette's crown-glow color.")
     if errors:

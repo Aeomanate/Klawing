@@ -5,6 +5,7 @@
 - Повторный workflow 2.58.130 остановился на Ruff до тестов: неверный порядок imports в `test_formula_inventory.py`; исправлено.
 - Следующий host suite дал 56 passed / 1 failed: diagram assertion продолжал ожидать Unicode minus после нормализации SVG; ожидание обновлено на ASCII hyphen.
 - После синхронизации diagram expectation host suite прошёл (57/57); Klawing invariant script обнаружил последний snapshot-era вызов `.get('patches')` на list[dict] из `load_reviews`. Checker переведён на прямую итерацию материализованных review cards.
+- Следующий invariant run выявил четыре устаревших строковых ожидания: `L_tot = 0` вместо явного текста об отсутствии потерь самовыстрела, регистр `Умножает`, прежний Unicode label и поиск `MedianPaletteSampleCount` только в backticks. Checker синхронизирован с текущим MathML/текстом/ASCII label; требования сохранены.
 - Критерий завершения: полный workflow 2.58.130 должен пройти lint, build, document validation, diagram checks, editor/host tests, Klawing invariants, issue lifecycle, browser tests и публикацию ZIP-артефакта.
 
 ## Выполнено в аудиторском проходе 2026-11-30 — внешние источники S1–S34
