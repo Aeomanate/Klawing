@@ -60,10 +60,10 @@ def main() -> int:
         errors.append("AimCircleRadius must be server-authoritative because the arbiter computes force from DragDistance under RuleVersion.")
     if "AimCircleRadius` является серверным параметром Match" not in tdd or "активную `RuleVersion`" not in tdd:
         errors.append("AimCircleRadius must be documented as an authoritative RuleVersion parameter.")
-    force_gradient_row = next((line for line in gdd.splitlines() if "`ForceGradientMidpointFraction`" in line), "")
+    force_gradient_row = next((line for line in gdd.splitlines() if "**Положение жёлтой точки градиента**" in line and "`ForceGradientMidpointFraction`" in line), "")
     if not force_gradient_row or "| Клиент | Матч |" not in force_gradient_row:
         errors.append("ForceGradientMidpointFraction must be a client-side Match presentation parameter.")
-    if "`ForceGradientMidpointFraction` относится к этому набору" not in tdd or "локальном `PresentationConfigHash`" not in tdd:
+    if "`ForceGradientMidpointFraction` относится к этому набору" not in tdd or "локальный `PresentationConfigHash`" not in tdd:
         errors.append("ForceGradientMidpointFraction must remain local presentation state outside authoritative simulation configuration.")
     if "Перед вычислением смещение указателя переводится из экранных координат" not in tdd:
         errors.append("Pointer coordinates must be converted to the game coordinate frame before aiming projections.")
