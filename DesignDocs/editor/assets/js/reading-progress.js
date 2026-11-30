@@ -51,17 +51,6 @@
     );
   }
 
-  // Schema v1 chapter confirmations migrate to all paragraph identities in their saved baseline.
-  if (state.schemaVersion === 1) {
-    for (const title of readSet) {
-      if (Array.isArray(state.readParagraphs[title])) continue;
-      const hashes = (state.baselineBlocks[title] || [])
-        .filter(item => item.kind === 'paragraph')
-        .map(item => item.hash);
-      state.readParagraphs[title] = paragraphKeysFromHashes(hashes);
-    }
-  }
-
   function textOf(node) {
     const visible = String(node.innerText || node.textContent || '').trim();
     const media = [...(node.querySelectorAll?.('img') || [])]
@@ -448,6 +437,7 @@
       ...(source.knownChapters || []), ...(source.readChapters || []),
       ...Object.keys(source.baselineBlocks || {}), ...Object.keys(source.baselineRevisions || {}),
       ...Object.keys(source.readParagraphs || {}), ...Object.keys(source.readBlocks || {}),
+      ...Object.keys(source.chapterUpdatedAt || {}),
     ])].sort();
   }
 
