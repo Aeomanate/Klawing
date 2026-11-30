@@ -2,7 +2,7 @@
 
 The canonical design documentation for **Klawing**: the Game Design Document (GDD) and Technical Design Document (TDD), maintained together as one versioned document set.
 
-**Current release: 2.54.122** — corrected the aim-drag ratio's unit conversion and continued the formula audit.
+**Current release: 2.54.123** — corrected the paint-support radius conversion from character diameters to game pixels.
 
 The workspace uses [Aeo DesignFlow](editor/README.md), a reusable documentation review and revision editor. The editor is kept in its own directory so it can be extracted into a separate repository and attached here as a Git submodule without moving Klawing's documents or project data.
 
