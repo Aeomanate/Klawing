@@ -19,7 +19,7 @@ from translation.block import translate_block
 from translation.table import translate_table
 from translation.languages import available_languages, validate_language_pair
 from translation.cache_store import TranslationCacheStore
-from reviews.store import save_reviews
+from reviews.store import save_review_events
 from reviews.reading import save_reading_state
 from runtime.project_paths import EDITOR_ROOT, resolve_project_root
 
@@ -204,9 +204,9 @@ class DesignDocsHandler(SimpleHTTPRequestHandler):
                 document_version = str(document['version'])
                 if payload.get('projectId') != project_id or payload.get('documentVersion') != document_version:
                     raise ValueError('Review request belongs to another project or document revision.')
-                if payload.get('format') != 'designdocs-reviews' or payload.get('schemaVersion') != 1:
-                    raise ValueError('Unsupported review-state save format.')
-                result = save_reviews(ROOT, payload, project_id, document_id, document_version)
+                if payload.get('format') != 'designdocs-review-events' or payload.get('schemaVersion') != 1:
+                    raise ValueError('Unsupported review-event save format.')
+                result = save_review_events(ROOT, payload, project_id, document_id, document_version)
             elif route == '/api/reading-progress':
                 project = json.loads(PROJECT_FILE.read_text(encoding='utf-8'))
                 document_id = str(payload.get('documentId', ''))
