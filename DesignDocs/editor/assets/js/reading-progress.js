@@ -12,6 +12,8 @@
   const documentVersion = document.body.dataset.documentVersion || '';
   const statusNode = document.getElementById('reading-status');
   const readSet = new Set(state.readChapters || []);
+  state.chapterUpdatedAt ||= {};
+  let persistedState = structuredClone(state);
   state.knownChapters ||= [];
   state.baselineBlocks ||= {};
   state.baselineRevisions ||= {};
@@ -429,35 +431,151 @@
     }
   }
 
+  function chapterSnapshot(source, title) {
+    return {
+      known: (source.knownChapters || []).includes(title),
+      read: (source.readChapters || []).includes(title),
+      hasBaseline: Object.prototype.hasOwnProperty.call(source.baselineBlocks || {}, title),
+      baselineBlocks: source.baselineBlocks?.[title] || [],
+      baselineRevision: source.baselineRevisions?.[title] || '',
+      paragraphs: [...(source.readParagraphs?.[title] || [])].sort(),
+      blocks: [...(source.readBlocks?.[title] || [])].sort(),
+    };
+  }
+
+  function allChapterTitles(source) {
+    return [...new Set([
+      ...(source.knownChapters || []), ...(source.readChapters || []),
+      ...Object.keys(source.baselineBlocks || {}), ...Object.keys(source.baselineRevisions || {}),
+      ...Object.keys(source.readParagraphs || {}), ...Object.keys(source.readBlocks || {}),
+    ])].sort();
+  }
+
+  function mergeReadingStates(local, remote) {
+    const merged = {
+      ...remote,
+      knownChapters: [], readChapters: [], readParagraphs: {}, readBlocks: {},
+      baselineBlocks: {}, baselineRevisions: {}, chapterUpdatedAt: {},
+    };
+    const titles = [...new Set([...allChapterTitles(local), ...allChapterTitles(remote)])];
+    const order = new Map();
+    for (const title of titles) {
+      const localStamp = local.chapterUpdatedAt?.[title] || '';
+      const remoteStamp = remote.chapterUpdatedAt?.[title] || '';
+      const localView = chapterSnapshot(local, title);
+      const remoteView = chapterSnapshot(remote, title);
+      const localWins = localStamp > remoteStamp
+        || (localStamp === remoteStamp && JSON.stringify(localView) > JSON.stringify(remoteView));
+      const source = localWins ? local : remote;
+      const view = localWins ? localView : remoteView;
+      if (view.known) {
+        merged.knownChapters.push(title);
+        order.set(title, (source.knownChapters || []).indexOf(title));
+      }
+      if (view.read) merged.readChapters.push(title);
+      if (view.hasBaseline) {
+        merged.baselineBlocks[title] = view.baselineBlocks;
+        merged.baselineRevisions[title] = view.baselineRevision;
+      }
+      if (view.paragraphs.length) merged.readParagraphs[title] = view.paragraphs;
+      if (view.blocks.length) merged.readBlocks[title] = view.blocks;
+      const stamp = source.chapterUpdatedAt?.[title] || '';
+      if (stamp) merged.chapterUpdatedAt[title] = stamp;
+    }
+    merged.knownChapters.sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0) || a.localeCompare(b));
+    merged.readChapters = merged.readChapters.filter(title => merged.knownChapters.includes(title));
+    return merged;
+  }
+
+  function prepareReadingPayload() {
+    const titles = [...new Set([...allChapterTitles(state), ...allChapterTitles(persistedState)])];
+    const events = [];
+    const stamp = new Date().toISOString();
+    for (const title of titles) {
+      const before = chapterSnapshot(persistedState, title);
+      const after = chapterSnapshot(state, title);
+      if (JSON.stringify(before) === JSON.stringify(after)) continue;
+      if (!state.chapterUpdatedAt[title]) state.chapterUpdatedAt[title] = stamp;
+      const createdAt = state.chapterUpdatedAt[title];
+      const order = Math.max(0, state.knownChapters.indexOf(title));
+      if (before.known !== after.known) {
+        events.push({ id: makeReadingId(), type: 'known', chapterTitle: title, known: after.known, order, createdAt });
+      }
+      if (before.hasBaseline !== after.hasBaseline
+        || JSON.stringify(before.baselineBlocks) !== JSON.stringify(after.baselineBlocks)
+        || before.baselineRevision !== after.baselineRevision) {
+        events.push({
+          id: makeReadingId(), type: 'baseline', chapterTitle: title,
+          clear: !after.hasBaseline, blocks: after.baselineBlocks,
+          revision: after.baselineRevision, createdAt,
+        });
+      }
+      if (before.read !== after.read) {
+        events.push({ id: makeReadingId(), type: 'chapter', chapterTitle: title, read: after.read, createdAt });
+      }
+      const paragraphKeys = new Set([...before.paragraphs, ...after.paragraphs]);
+      for (const key of paragraphKeys) {
+        const wasRead = before.paragraphs.includes(key);
+        const isRead = after.paragraphs.includes(key);
+        if (wasRead !== isRead) {
+          events.push({ id: makeReadingId(), type: 'paragraph', chapterTitle: title, key, read: isRead, createdAt });
+        }
+      }
+      const blockKeys = new Set([...before.blocks, ...after.blocks]);
+      for (const key of blockKeys) {
+        const wasRead = before.blocks.includes(key);
+        const isRead = after.blocks.includes(key);
+        if (wasRead !== isRead) {
+          events.push({ id: makeReadingId(), type: 'block', chapterTitle: title, key, read: isRead, createdAt });
+        }
+      }
+    }
+    return {
+      format: 'designdocs-reading-events', schemaVersion: 1,
+      projectId: state.projectId, documentId, documentVersion,
+      events,
+    };
+  }
+
+  function makeReadingId() {
+    const random = (globalThis.crypto && typeof crypto.randomUUID === 'function')
+      ? crypto.randomUUID()
+      : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+    return 'reading-' + random;
+  }
+
   function saveState() {
     state.format = 'designdocs-reading-progress';
-    state.schemaVersion = 3;
+    state.schemaVersion = 4;
     state.projectId = document.body.dataset.projectId;
     state.documentId = documentId;
     state.documentVersion = documentVersion;
     state.readChapters = [...readSet];
+    const payload = prepareReadingPayload();
+    if (!payload.events.length) return saveQueue;
     try {
       localStorage.setItem(emergencyKey, JSON.stringify({
-        baseStateHash: document.body.dataset.readingStateHash || '', state, savedAt: Date.now()
+        state, savedAt: Date.now(),
       }));
     } catch (error) { console.error('Could not write emergency reading progress:', error); }
-    const payload = JSON.stringify(state);
+    const payloadText = JSON.stringify(payload);
     saveQueue = saveQueue.then(async () => {
       if (statusNode) statusNode.textContent = 'Saving reading progress…';
       const response = await fetch('/api/reading-progress', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: payload,
+        body: payloadText,
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || 'HTTP ' + response.status);
-      if (result.stateHash) {
-        document.body.dataset.readingStateHash = result.stateHash;
-        if (JSON.stringify(state) === payload) {
-          try { localStorage.removeItem(emergencyKey); }
-          catch (error) { console.warn('Could not clear local reading recovery copy:', error); }
-        }
+      if (result.state) {
+        persistedState = result.state;
+        state = mergeReadingStates(state, result.state);
+        readSet.clear();
+        (state.readChapters || []).forEach(title => readSet.add(title));
       }
+      if (result.stateHash) document.body.dataset.readingStateHash = result.stateHash;
       if (statusNode) statusNode.textContent = 'Reading progress saved · ' + result.path;
+      if (JSON.stringify(state) !== JSON.stringify(persistedState)) saveState();
     }).catch(error => {
       if (statusNode) statusNode.textContent = 'Could not save reading progress: ' + error.message;
       console.error(error);
@@ -517,30 +635,28 @@
 
   try {
     const emergency = JSON.parse(localStorage.getItem(emergencyKey) || 'null');
-    if (emergency && emergency.baseStateHash === (document.body.dataset.readingStateHash || '')
-      && emergency.state?.projectId === state.projectId && emergency.state?.documentId === documentId) {
-      state = emergency.state;
-      state.readBlocks ||= {};
+    if (emergency?.state?.projectId === state.projectId && emergency.state?.documentId === documentId) {
+      state = mergeReadingStates(state, emergency.state);
       readSet.clear();
       (state.readChapters || []).forEach(title => readSet.add(title));
     }
   } catch (error) { console.warn('Could not restore local reading progress:', error); }
 
   window.addEventListener('pagehide', () => {
-    const payload = JSON.stringify(state);
+    const payload = JSON.stringify(prepareReadingPayload());
     try {
-      localStorage.setItem(emergencyKey, JSON.stringify({
-        baseStateHash: document.body.dataset.readingStateHash || '', state, savedAt: Date.now()
-      }));
+      localStorage.setItem(emergencyKey, JSON.stringify({ state, savedAt: Date.now() }));
     } catch (error) { console.error('Could not store local reading recovery copy:', error); }
     try {
-      if (navigator.sendBeacon) navigator.sendBeacon('/api/reading-progress', new Blob([payload], { type: 'application/json' }));
+      if (JSON.parse(payload).events.length && navigator.sendBeacon) {
+        navigator.sendBeacon('/api/reading-progress', new Blob([payload], { type: 'application/json' }));
+      }
     } catch (error) { console.error('Could not send reading progress on exit:', error); }
   });
 
   applyMarkers();
-  if (state.schemaVersion !== 3 || !state.knownChapters.length) {
-    state.schemaVersion = 3;
+  if (state.schemaVersion !== 4 || !state.knownChapters.length) {
+    state.schemaVersion = 4;
     saveState();
   }
 })();
