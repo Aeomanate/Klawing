@@ -102,6 +102,14 @@ def run() -> None:
     gdd_review = load_reviews(ROOT, PROJECT["projectId"], "gdd", docs["gdd"]["version"])
     gdd_open_count = sum(patch.get("status") == "open" for patch in gdd_review)
     gdd_closed_count = len(gdd_review) - gdd_open_count
+    require(len(gdd_review) == 75, "All 75 GDD review cards must survive migration")
+    require(sum(len(patch.get("discussion", [])) for patch in gdd_review) == 122,
+            "All GDD discussion messages must survive migration")
+    require(sum(patch.get("status") == "accepted" for patch in gdd_review) == 5,
+            "Accepted GDD review decisions must survive migration")
+    require(not (DATA / "reviews" / "GDD.json").exists()
+            and not (DATA / "reviews" / "TDD.json").exists(),
+            "Monolithic review snapshots must be removed")
 
     review = load_reviews(ROOT, PROJECT["projectId"], "tdd", docs["tdd"]["version"])
     require(len(review) == 17, "The supplied review must retain all 17 cards")
