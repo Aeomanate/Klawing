@@ -476,7 +476,6 @@
     for (const title of titles) {
       const before = chapterSnapshot(base, title);
       const after = chapterSnapshot(local, title);
-      const remoteView = chapterSnapshot(remote, title);
       if (before.known !== after.known) {
         merged.knownChapters = updateMembership(merged.knownChapters, title, after.known);
       }
@@ -511,10 +510,6 @@
       const baseStamp = base.chapterUpdatedAt?.[title] || '';
       const localStamp = local.chapterUpdatedAt?.[title] || '';
       if (localStamp !== baseStamp && localStamp) merged.chapterUpdatedAt[title] = localStamp;
-      else if (!merged.chapterUpdatedAt[title] && remoteView) {
-        const remoteStamp = remote.chapterUpdatedAt?.[title] || '';
-        if (remoteStamp) merged.chapterUpdatedAt[title] = remoteStamp;
-      }
     }
     const knownOrder = new Map((remote.knownChapters || []).map((title, index) => [title, index]));
     for (const [index, title] of (local.knownChapters || []).entries()) {
