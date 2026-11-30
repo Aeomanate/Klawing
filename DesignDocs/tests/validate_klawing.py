@@ -63,8 +63,8 @@ def main() -> int:
     force_gradient_row = next((line for line in gdd.splitlines() if "**Положение жёлтой точки градиента**" in line and "`ForceGradientMidpointFraction`" in line), "")
     if not force_gradient_row or "| Клиент | Матч |" not in force_gradient_row:
         errors.append("ForceGradientMidpointFraction must be a client-side Match presentation parameter.")
-    if "`ForceGradientMidpointFraction` относится к этому набору" not in tdd or "локальный `PresentationConfigHash`" not in tdd:
-        errors.append("ForceGradientMidpointFraction must remain local presentation state outside authoritative simulation configuration.")
+    if "`ForceGradientMidpointFraction` и `AllInDesaturatedLiquidFraction` относятся к этому набору" not in tdd or "локальный `PresentationConfigHash`" not in tdd:
+        errors.append("Aiming-gradient and All-In fuel-gauge parameters must remain local presentation state outside authoritative simulation configuration.")
     all_in_display_row = next((line for line in gdd.splitlines() if "**Обесцвечиваемый объём**" in line and "`AllInDesaturatedLiquidFraction`" in line), "")
     if not all_in_display_row or "| Клиент | Матч |" not in all_in_display_row:
         errors.append("AllInDesaturatedLiquidFraction must be a client-side Match presentation parameter.")
