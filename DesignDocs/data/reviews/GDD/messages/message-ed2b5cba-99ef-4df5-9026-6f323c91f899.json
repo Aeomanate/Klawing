@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-f62707da-50b0-4839-b182-2eebdd2a6587",
+  "id": "message-ed2b5cba-99ef-4df5-9026-6f323c91f899",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Ок. Убирай все завершённые вопросы. Добавляй их решения, если ещё не добавлено, в соответствующие главы",
+  "createdAt": "2026-11-08T14:48:13.501Z"
+}

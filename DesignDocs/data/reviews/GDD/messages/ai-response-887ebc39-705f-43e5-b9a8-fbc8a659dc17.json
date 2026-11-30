@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-691862b2-b4d1-49d4-821b-d2bc3f46bcde",
+  "id": "ai-response-887ebc39-705f-43e5-b9a8-fbc8a659dc17",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Во всех конфигурационных таблицах человекочитаемое название отделено от JSON-ключа.",
+  "createdAt": "2026-11-10T21:17:09Z"
+}

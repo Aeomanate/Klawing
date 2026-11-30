@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-438b475b-41c0-46c9-a203-e9b05e31b475",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Холст, территория и окна",
+    "chapterNumber": 4,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Холст, территория и окна"
+      },
+      {
+        "level": 2,
+        "title": "Настраиваемые параметры"
+      }
+    ],
+    "blockText": "Подложка платформы Синий, 20% непрозрачности Показывается для зелёного персонажа и не входит в карты игровой краски.",
+    "selectedText": "не входит в карты игровой краски.",
+    "blockHash": "f923a1a1"
+  },
+  "createdAt": "2026-11-08T14:30:13.566Z",
+  "updatedAt": "2026-11-10T21:17:11Z"
+}

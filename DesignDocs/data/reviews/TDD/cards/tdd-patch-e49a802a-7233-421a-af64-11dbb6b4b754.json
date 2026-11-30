@@ -1,0 +1,23 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-e49a802a-7233-421a-af64-11dbb6b4b754",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Четыре слоя и смешанная краска",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Четыре слоя и смешанная краска"
+      }
+    ],
+    "blockText": "Четыре слоя и смешанная краска",
+    "selectedText": "",
+    "blockHash": "d24da926"
+  },
+  "createdAt": "2026-10-31T23:45:07.304Z",
+  "updatedAt": "2026-11-10T21:17:00Z"
+}

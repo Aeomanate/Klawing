@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-e49a802a-7233-421a-af64-11dbb6b4b754",
+  "id": "message-e2120e7a-02f5-4597-9d5c-c0aaff905508",
+  "authorRole": "user",
+  "author": "Пользователь",
+  "text": "Стиль \"цитирования\" заголовка при отображении правки кривой, слева нет отступа",
+  "createdAt": "2026-10-31T23:45:07.304Z"
+}

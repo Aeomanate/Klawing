@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-50d7ab24-3d9f-4f24-ac28-5b90e065ab23",
+  "id": "ai-response-67b2f624-1ee7-4499-8273-04e75feb7e60",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Категорию назначает ИИ при обработке обмена. Пользователь вводит только текст; все 41 GDD-запись получили категории по смыслу.",
+  "createdAt": "2026-11-10T21:17:06Z"
+}

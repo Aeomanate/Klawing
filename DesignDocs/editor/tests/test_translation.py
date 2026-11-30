@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
 """Unit tests for the Python-owned translation pipeline."""
 from __future__ import annotations
-import unittest
-import json
+
 import hashlib
-import threading
-from http.server import ThreadingHTTPServer
-from urllib.request import Request, urlopen
-from unittest.mock import patch
-from pathlib import Path
+import json
 import sys
+import tempfile
+import threading
+import unittest
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from unittest.mock import patch
+from urllib.request import Request, urlopen
+
+from bs4 import BeautifulSoup
+
 EDITOR_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(EDITOR_ROOT / "tools"))
-import tempfile
-from translation.prompt import build_prompt
-from translation.validation import is_target_language, validate_tokens, validate_translation
-from translation.block import translate_block
-from translation.table import translate_table
-from bs4 import BeautifulSoup
-from build_docs import calculate_column_widths
-from serve_docs import DesignDocsHandler
-import serve_docs
+
+import serve_docs  # noqa: E402
+from build_docs import calculate_column_widths  # noqa: E402
+from serve_docs import DesignDocsHandler  # noqa: E402
+from translation.block import translate_block  # noqa: E402
+from translation.prompt import build_prompt  # noqa: E402
+from translation.table import translate_table  # noqa: E402
+from translation.validation import is_target_language, validate_tokens, validate_translation  # noqa: E402
 
 
 
@@ -260,11 +264,11 @@ class WorkspaceApiTests(unittest.TestCase):
                     self.assertEqual(json.loads(response.read())["snapshot"]["status"], "complete")
 
                 review_payload = {
-                    "format": "designdocs-reviews", "schemaVersion": 1,
+                    "format": "designdocs-review-events", "schemaVersion": 1,
                     "projectId": project["projectId"], "documentId": "design",
-                    "documentVersion": project["documentVersion"], "patches": [],
+                    "documentVersion": project["documentVersion"], "events": [],
                 }
-                with patch("serve_docs.save_reviews", return_value={"saved": True, "path": "data/reviews/DESIGN.json", "patchCount": 0}) as save:
+                with patch("serve_docs.save_review_events", return_value={"saved": True, "path": "data/reviews/DESIGN/", "patchCount": 0}) as save:
                     request = Request(base + "/api/reviews", data=json.dumps(review_payload).encode(),
                                       headers={"Content-Type": "application/json"}, method="POST")
                     with urlopen(request, timeout=3) as response:
@@ -272,13 +276,11 @@ class WorkspaceApiTests(unittest.TestCase):
                     save.assert_called_once()
 
                 reading_payload = {
-                    "format": "designdocs-reading-progress", "schemaVersion": 1,
+                    "format": "designdocs-reading-events", "schemaVersion": 1,
                     "projectId": project["projectId"], "documentId": "design", "documentVersion": "0.1",
-                    "knownChapters": ["Test"], "readChapters": ["Test"],
-                    "baselineBlocks": {"Test": [{"kind": "paragraph", "hash": "a1b2c3d4"}]},
-                    "baselineRevisions": {"Test": "0.1"},
+                    "events": [],
                 }
-                with patch("serve_docs.save_reading_state", return_value={"saved": True, "path": "data/reviews/DESIGN.reading.json"}) as save_reading:
+                with patch("serve_docs.save_reading_events", return_value={"saved": True, "path": "data/reviews/DESIGN.reading/events/"}) as save_reading:
                     request = Request(base + "/api/reading-progress", data=json.dumps(reading_payload).encode(),
                                       headers={"Content-Type": "application/json"}, method="POST")
                     with urlopen(request, timeout=3) as response:

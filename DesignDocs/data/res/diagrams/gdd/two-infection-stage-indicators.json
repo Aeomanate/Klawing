@@ -1,115 +1,143 @@
 {
   "width": 1200,
   "height": 520,
-  "title": "Two poison stages",
-  "description": "The two poison stages have distinct visual indicators.",
+  "title": "Distinct visual indicators for the two poison stages",
+  "description": "The first infection stage shows the enemy-colour ring while repainting is blocked. The second stage shows the player's own-colour ring while enemy paint can only be removed.",
   "output": "data/res/media/gdd/two-infection-stage-indicators.svg",
   "shapes": [
     {
+      "type": "rect",
+      "x": 45,
+      "y": 55,
+      "w": 525,
+      "h": 410,
+      "r": 22,
+      "fill": "panel",
+      "stroke": "line",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 307,
+      "y": 105,
+      "text": "STAGE 1",
+      "size": 27,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
       "type": "circle",
-      "x": 180,
-      "y": 250,
-      "r": 55,
+      "x": 307,
+      "y": 245,
+      "r": 78,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 4
+    },
+    {
+      "type": "circle",
+      "x": 307,
+      "y": 245,
+      "r": 59,
+      "fill": "blue_light",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 307,
+      "y": 245,
+      "r": 34,
       "fill": "blue",
       "stroke": "white",
       "sw": 3
     },
     {
       "type": "text",
-      "x": 180,
-      "y": 340,
-      "text": "IDLE",
-      "size": 18,
+      "x": 307,
+      "y": 370,
+      "text": "ENEMY COLOUR RING",
+      "size": 20,
       "fill": "ink",
       "anchor": "middle",
-      "weight": 650
+      "weight": 700
     },
     {
-      "type": "arrow",
-      "x1": 245,
-      "y1": 250,
-      "x2": 395,
-      "y2": 250,
+      "type": "text",
+      "x": 307,
+      "y": 410,
+      "text": "repainting is blocked",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle"
+    },
+    {
+      "type": "rect",
+      "x": 630,
+      "y": 55,
+      "w": 525,
+      "h": 410,
+      "r": 22,
+      "fill": "panel",
       "stroke": "line",
-      "sw": 5,
-      "dash": false
-    },
-    {
-      "type": "circle",
-      "x": 460,
-      "y": 250,
-      "r": 55,
-      "fill": "orange",
-      "stroke": "white",
       "sw": 3
     },
     {
       "type": "text",
-      "x": 460,
-      "y": 340,
-      "text": "ACTIVE",
-      "size": 18,
-      "fill": "ink",
+      "x": 892,
+      "y": 105,
+      "text": "STAGE 2",
+      "size": 27,
+      "fill": "teal",
       "anchor": "middle",
-      "weight": 650
-    },
-    {
-      "type": "arrow",
-      "x1": 525,
-      "y1": 250,
-      "x2": 675,
-      "y2": 250,
-      "stroke": "line",
-      "sw": 5,
-      "dash": false
+      "weight": 700
     },
     {
       "type": "circle",
-      "x": 740,
-      "y": 250,
-      "r": 55,
-      "fill": "pink",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "text",
-      "x": 740,
-      "y": 340,
-      "text": "HELD",
-      "size": 18,
-      "fill": "ink",
-      "anchor": "middle",
-      "weight": 650
-    },
-    {
-      "type": "arrow",
-      "x1": 805,
-      "y1": 250,
-      "x2": 955,
-      "y2": 250,
-      "stroke": "line",
-      "sw": 5,
-      "dash": false
-    },
-    {
-      "type": "circle",
-      "x": 1020,
-      "y": 250,
-      "r": 55,
+      "x": 892,
+      "y": 245,
+      "r": 78,
       "fill": "teal",
       "stroke": "white",
+      "sw": 4
+    },
+    {
+      "type": "circle",
+      "x": 892,
+      "y": 245,
+      "r": 59,
+      "fill": "blue_light",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 892,
+      "y": 245,
+      "r": 34,
+      "fill": "blue",
+      "stroke": "white",
       "sw": 3
     },
     {
       "type": "text",
-      "x": 1020,
-      "y": 340,
-      "text": "RELEASED",
-      "size": 18,
+      "x": 892,
+      "y": 370,
+      "text": "OWN COLOUR RING",
+      "size": 20,
       "fill": "ink",
       "anchor": "middle",
-      "weight": 650
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 892,
+      "y": 410,
+      "text": "enemy paint removal only",
+      "size": 17,
+      "fill": "muted",
+      "anchor": "middle"
     }
   ]
 }

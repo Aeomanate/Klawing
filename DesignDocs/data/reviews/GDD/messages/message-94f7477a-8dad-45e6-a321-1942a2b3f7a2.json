@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-6aa1bd43-32c9-4127-a475-c8040806cb46",
+  "id": "message-94f7477a-8dad-45e6-a321-1942a2b3f7a2",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Translate into UK (285 left)\nСтрока не меняется при изменении языка. Отдельно проверь, не повредился ли модуль перевода. Со стартом сайта старт нейронки почему-то не происходит в этой версии",
+  "createdAt": "2026-11-15T15:14:57.819Z"
+}

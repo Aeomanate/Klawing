@@ -19,8 +19,8 @@ from translation.block import translate_block
 from translation.table import translate_table
 from translation.languages import available_languages, validate_language_pair
 from translation.cache_store import TranslationCacheStore
-from reviews.store import save_reviews
-from reviews.reading import save_reading_state
+from reviews.store import save_review_events
+from reviews.reading import save_reading_events
 from runtime.project_paths import EDITOR_ROOT, resolve_project_root
 
 try:
@@ -51,16 +51,29 @@ def build_inputs(project: dict) -> list[Path]:
         EDITOR_ROOT / 'tools' / 'translation' / 'languages.py',
         EDITOR_ROOT / 'assets' / 'templates' / 'document-shell.html',
         EDITOR_ROOT / 'assets' / 'js' / 'reading-progress.js',
+        EDITOR_ROOT / 'assets' / 'js' / 'review-editor.js',
     ]
+    reviews_root = DATA / 'reviews'
+    if reviews_root.exists():
+        paths.append(reviews_root)
     for item in project.get('documents', []):
         source = (DATA / item['source']).resolve()
         if DATA.resolve() not in source.parents:
             raise ValueError(f"Document source escapes data/: {item['source']}")
         paths.append(source)
-        reading_state = DATA / 'reviews' / f"{str(item['id']).upper()}.reading.json"
-        if reading_state.is_file():
-            paths.append(reading_state)
-        paths.append(ROOT / 'data' / 'reviews' / f"{item['id'].upper()}.json")
+        review_root = reviews_root / str(item['id']).upper()
+        if review_root.exists():
+            paths.append(review_root)
+            for category in ('cards', 'messages', 'changes'):
+                category_path = review_root / category
+                if category_path.exists():
+                    paths.append(category_path)
+        reading_root = reviews_root / (str(item['id']).upper() + '.reading')
+        if reading_root.exists():
+            paths.append(reading_root)
+            events_path = reading_root / 'events'
+            if events_path.exists():
+                paths.append(events_path)
     return paths
 
 
@@ -77,7 +90,7 @@ def build_outputs(project: dict) -> list[Path]:
 def build_is_stale(project: dict) -> bool:
     inputs = build_inputs(project)
     outputs = build_outputs(project)
-    if not outputs or any(not path.is_file() for path in inputs):
+    if not outputs or any(not path.exists() for path in inputs):
         raise FileNotFoundError('A Markdown source, project manifest, or document template is missing.')
     if any(not path.is_file() for path in outputs):
         return True
@@ -204,9 +217,9 @@ class DesignDocsHandler(SimpleHTTPRequestHandler):
                 document_version = str(document['version'])
                 if payload.get('projectId') != project_id or payload.get('documentVersion') != document_version:
                     raise ValueError('Review request belongs to another project or document revision.')
-                if payload.get('format') != 'designdocs-reviews' or payload.get('schemaVersion') != 1:
-                    raise ValueError('Unsupported review-state save format.')
-                result = save_reviews(ROOT, payload, project_id, document_id, document_version)
+                if payload.get('format') != 'designdocs-review-events' or payload.get('schemaVersion') != 1:
+                    raise ValueError('Unsupported review-event save format.')
+                result = save_review_events(ROOT, payload, project_id, document_id, document_version)
             elif route == '/api/reading-progress':
                 project = json.loads(PROJECT_FILE.read_text(encoding='utf-8'))
                 document_id = str(payload.get('documentId', ''))
@@ -215,7 +228,9 @@ class DesignDocsHandler(SimpleHTTPRequestHandler):
                     raise ValueError('Unknown document ID.')
                 project_id = str(project['projectId'])
                 document_version = str(document['version'])
-                result = save_reading_state(ROOT, payload, project_id, document_id, document_version)
+                if payload.get('format') != 'designdocs-reading-events' or payload.get('schemaVersion') != 1:
+                    raise ValueError('Unsupported reading-event save format.')
+                result = save_reading_events(ROOT, payload, project_id, document_id, document_version)
             elif route in {'/api/translation-cache', '/api/translation-cache/touch', '/api/translation-snapshot'}:
                 project = json.loads(PROJECT_FILE.read_text(encoding='utf-8'))
                 if payload.get('projectId') != project.get('projectId'):

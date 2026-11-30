@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-332662df-5c07-4b6c-92d4-c24f5fadec45",
+  "id": "message-f3b4c037-d97a-4fdb-a3ff-ec6948a8c86d",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Твоя папка диаграм не лежит в ресурсах. Исправь",
+  "createdAt": "2026-11-15T15:11:22.445Z"
+}

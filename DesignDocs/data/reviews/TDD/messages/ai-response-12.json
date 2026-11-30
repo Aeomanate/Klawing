@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-c92b4f19-7bc3-4132-8e97-bdb5c47129b9",
+  "id": "ai-response-12",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Для проблемы #81 поле «Проблема» теперь описывает само затруднение отдельно от вопроса, который ведёт к решению. Номер и короткое название добавлены в метку проблемы.",
+  "createdAt": "2026-11-01T02:00:00.000Z"
+}

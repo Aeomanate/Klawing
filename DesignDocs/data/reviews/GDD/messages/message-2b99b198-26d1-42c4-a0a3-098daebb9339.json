@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-eadd51ae-02ef-400a-a801-ebcd70fd0125",
+  "id": "message-2b99b198-26d1-42c4-a0a3-098daebb9339",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Комментарий не прикрепился и к изображению. Исправь прикрепление комментариев по хешу абзаца. Если абзац менялся, значит к названию главы, как сейчас",
+  "createdAt": "2026-11-08T14:45:28.398Z"
+}

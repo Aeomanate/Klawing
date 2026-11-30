@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-42fa8259-565f-468f-adc6-f82231ac6d68",
+  "id": "message-ca98899d-4a3c-4179-a3d8-c80d8d6871aa",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Бред. Холст всегда двигается. Персонажи могут блокироваться на платформах. Удаляй вопрос.",
+  "createdAt": "2026-11-08T14:37:05.808Z"
+}

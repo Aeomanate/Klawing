@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-52381168-cbc9-4d66-b5af-2be772319ee5",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Перекраска платформы и территории",
+    "chapterNumber": 7,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Перекраска платформы и территории"
+      },
+      {
+        "level": 2,
+        "title": "Параметры игры для тестирования"
+      }
+    ],
+    "blockText": "Желаемый шаг кисти SurfaceBrushDesiredOpacity доля непрозрачности 0.10 (0; 1] Сервер Старт Задаёт, сколько краски добавляется или снимается за одно действие по игровому участку. Увеличение ускоряет перекраску, но делает отдельные шаги заметнее; уменьшение позволяет менять цвет постепенно. Подбирать скорость перекраски и заметность изменения цвета.",
+    "selectedText": "SurfaceBrushDesiredOpacity",
+    "blockHash": "8d1d57c3",
+    "blockType": "table-row"
+  },
+  "createdAt": "2026-11-29T11:39:05.962Z",
+  "updatedAt": "2026-11-29T11:39:05.962Z"
+}

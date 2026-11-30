@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-80384e82-984b-4bf1-8cb2-40bf22ccf314",
+  "id": "message-efdd8d4a-0f9c-4e05-86d7-370afbd9f825",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Выбираем кто ходит случайно. При начале хода окно противника растворяется визуально. Начальные позиции - центры территорий и платформ.",
+  "createdAt": "2026-11-08T14:47:24.672Z"
+}

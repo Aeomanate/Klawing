@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-0c6e2483-f7d9-4500-afa1-7a0338765333",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Конфиг, наблюдение и применение параметров",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Конфиг, наблюдение и применение параметров"
+      },
+      {
+        "level": 2,
+        "title": "Имена и единицы параметров"
+      }
+    ],
+    "blockText": "PlatformAnchorImpactRippleDurationSeconds 0,20 — предложение секунды Длительность короткой ряби при новом закреплении на стадии улучшения графики. Относится только к следующему этапу эластичной платформы; в прототипе не используется.",
+    "selectedText": "",
+    "blockHash": "0c871bfc"
+  },
+  "createdAt": "2026-10-31T23:58:02.290Z",
+  "updatedAt": "2026-11-10T21:17:10Z"
+}

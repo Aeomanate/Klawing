@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-18aa1dd5-43b8-431c-8d5c-185303238895",
+  "id": "ai-response-fe83f981-0442-4fdd-8ad0-541a8250fed6",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Таблицы конфигурации GDD теперь ориентированы на тестера: добавлены эффект и цель настройки.",
+  "createdAt": "2026-11-10T21:17:04Z"
+}

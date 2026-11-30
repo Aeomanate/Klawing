@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-af7f8462-5d8e-4096-a9f3-b425e75f422e",
+  "id": "ai-response-708c500a-2695-4893-a3ce-e8ae273ebcd7",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Удалил завершённый вопрос о свободном перемещении холста и закрепил правило в главе движения холста.",
+  "createdAt": "2026-11-10T21:17:14Z"
+}

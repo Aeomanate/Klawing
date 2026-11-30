@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-a0db9d1b-1341-4b3f-8f75-33ff90a2aef7",
+  "id": "message-03c2d467-cd64-428b-bcfa-b2d5df6bcff6",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Это требует введения параметра. Снимать закрепление при интенсивности меньше 30%? Ровно при 0%? Пусть это будет параметром для настройки о время игры для тестеров",
+  "createdAt": "2026-11-08T15:22:29.224Z"
+}

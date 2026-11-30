@@ -1,19 +1,36 @@
-# Current review state
+# Review and reading-state storage
 
-`GDD.json` and `TDD.json` are the only current discussion snapshots. Save from the browser with **Save to project** and commit the changed file. `retired_questions.json` is a separate permanent registry of removed issue IDs; it is not a discussion snapshot and must be updated whenever a question card is removed. Never reuse a retired ID or reference it from current GDD/TDD sources. Git stores discussion history; do not add timestamped copies or an `archive/` of repeated snapshots.
+Review history and reading progress are append-only Git records. The editor never rewrites a document-wide JSON snapshot.
 
-For AI review, copy only open discussions from the browser as context. Apply accepted corrections directly to the canonical Markdown documents and update the discussion text/status through the normal review workflow. There is no AI-response import step. Closed discussions remain stored but are excluded from chapter/paragraph matching and inline annotations.
+## Review discussions
 
-The compact format intentionally omits document revision (it lives in `data/project.json` and is attached only to AI exchange packets), generated HTML anchors, table/row indexes, repeated project/document fields on each patch, export timestamps, and duplicate chapter labels. New targets store the normalized source-block hash and semantic block type; legacy targets may omit the type until they are re-saved. Chapter paths and paragraph numbers are dynamic hints; the chapter title is the durable association. Matching verifies the block hash and text inside that chapter, including table rows and image alt text. If the source block changes, the discussion falls back to the chapter heading.
+Each document has its own record directory:
 
+- GDD/cards/<review-id>.json and TDD/cards/<review-id>.json store immutable card identity, kind, initial status, target, and creation time.
+- GDD/messages/<message-id>.json and TDD/messages/<message-id>.json store one discussion message each, including author, role, text, and timestamp.
+- GDD/changes/<event-id>.json and TDD/changes/<event-id>.json store status changes, target rebindings, and deletion tombstones.
+
+The browser sends only new records. Existing card/message files are never rewritten. Concurrent comments add different paths and merge normally; a reused ID with different content is rejected instead of overwriting history. When two branches change the same status, both events survive and the materialized view deterministically selects the latest timestamp, then event ID.
+
+The editor materializes these records when building a document. Closed discussions remain stored but are excluded from chapter/paragraph matching and inline annotations. Copy open reviews for AI exports only open discussions as temporary chat context; that export is not canonical storage.
+
+retired_questions.json remains a separate permanent registry of removed issue IDs. Never reuse a retired ID or reference it from current GDD/TDD sources.
 
 ## Reading progress
 
-`GDD.reading.json` stores the user's chapter checkboxes and per-chapter baseline hashes. It is separate from discussion patches but is also Git-tracked. `baselineBlocks` stores hashes and block kinds for the last user-read state; `baselineRevisions` records the document revision at which each chapter was last marked read. The first six GDD chapters were marked read against revision `2.43.87`; later chapters remain unread. A changed chapter is automatically unchecked, and changed/new paragraphs and table rows receive `E`/`N` markers. Checking a chapter records its current hashes as the new baseline. TDD does not use this GDD reading-progress file.
+GDD.reading/events/<event-id>.json stores one immutable reading change: chapter-known state, last-read baseline, chapter completion, paragraph mark, or table-row mark. A paragraph or row toggle does not rewrite other marks or another chapter. The runtime materializes the current state for the browser from these events. When a save response arrives, the browser applies only edits made after that request's snapshot onto the complete server state, per chapter field and paragraph/row key; it never replaces a whole chapter from a stale local copy. TDD does not use reading-progress events.
 
-The browser's **Save** button writes discussion changes immediately to the canonical `GDD.json` or `TDD.json` using an atomic, pretty-printed JSON write. Reading checkboxes are saved immediately to `GDD.reading.json`. The copied AI exchange is temporary context only; it is never the canonical storage file.
+A baseline event stores block kinds and hashes from the last user-read state plus the document revision at which the chapter was marked read. A changed chapter is automatically unchecked; changed/new paragraphs and table rows receive E/N markers. Existing marks and baselines survive document revision changes.
 
+## Migration record
 
-## Review workflow and formatting
+The initial migration moved all committed review data without dropping IDs or discussion messages:
 
-Discussion messages are stored as separate JSON objects with their original `text` including hard newline characters. The canonical file is pretty-printed with two-space indentation and saved atomically; the browser recovery draft is asynchronous IndexedDB only and is not a substitute for the project file. Do not import a copied AI exchange as a replacement for the canonical review history.
+- GDD: 75 cards.
+- TDD: 17 cards.
+- Total: 92 cards and 177 messages (87 open, 5 accepted).
+- GDD reading progress: 119 events covering 22 known chapters, 1 read chapter, 78 read paragraphs, 10 read table rows, and 8 baselines containing 229 blocks.
+
+The former GDD.json, TDD.json, and GDD.reading.json monolithic snapshots are removed. There is no runtime compatibility or fallback reader for those formats.
+
+The browser keeps an asynchronous IndexedDB recovery draft and a synchronous localStorage emergency copy. These are recovery aids, not canonical project state. Git is the collaboration and merge layer.

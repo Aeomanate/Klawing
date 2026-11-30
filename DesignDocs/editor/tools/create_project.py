@@ -13,8 +13,8 @@ from pathlib import Path
 EDITOR_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(EDITOR_ROOT / "tools"))
 TEMPLATE_ROOT = EDITOR_ROOT / "templates" / "project-root"
-SOLUTION_VERSION = "3"
-EDITOR_VERSION = "45"
+SOLUTION_VERSION = "2"
+EDITOR_VERSION = 58
 DOCUMENT_VERSION = "0.1"
 RELEASE_VERSION = f"{SOLUTION_VERSION}.{EDITOR_VERSION}.1"
 
@@ -120,8 +120,19 @@ def main() -> int:
         encoding="utf-8",
     )
     shutil.copy2(EDITOR_ROOT / "AGENTS_TEMPLATE.md", output / "AGENTS.md")
-    (output / "data" / "reviews" / "README.md").write_text(
-        "# Current review state\n\n`GDD.json` and `TDD.json` are the only current discussion states. `retired_questions.json` is the permanent registry of removed issue IDs; never reuse those IDs or reference them from current documents. Git stores review history; do not create timestamped copies. Only open discussions are mapped.\n",
+    review_root = output / "data" / "reviews"
+    for document_id in ("GDD", "TDD"):
+        for record_type in ("cards", "messages", "changes"):
+            (review_root / document_id / record_type).mkdir(parents=True, exist_ok=True)
+    (review_root / "GDD.reading" / "events").mkdir(parents=True, exist_ok=True)
+    (review_root / "README.md").write_text(
+        "# Append-only review state\n\n"
+        "Current discussion state is materialized from immutable records: `GDD/cards`, "
+        "`GDD/messages`, `GDD/changes` and the corresponding `TDD` directories. "
+        "GDD reading progress is stored in `GDD.reading/events`. "
+        "`retired_questions.json` is the permanent registry of removed issue IDs; "
+        "never reuse those IDs or reference them from current documents. "
+        "Do not create monolithic GDD/TDD snapshots or timestamped copies.\n",
         encoding="utf-8",
     )
     (output / "data" / "translation" / "cache" / "README.md").write_text(
@@ -137,14 +148,6 @@ def main() -> int:
     (output / "data" / "reviews" / "retired_questions.json").write_text(
         json.dumps(retired_registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    for document_id in ("gdd", "tdd"):
-        review_state = {
-            "format": "designdocs-reviews", "schemaVersion": 1,
-            "projectId": slug, "documentId": document_id, "patches": [],
-        }
-        (output / "data" / "reviews" / f"{document_id.upper()}.json").write_text(
-            json.dumps(review_state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
     generic_config = json.loads((TEMPLATE_ROOT / "designdocs.config.example.json").read_text(encoding="utf-8"))
     (output / "designdocs.config.json").write_text(json.dumps(generic_config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "README.md").write_text(

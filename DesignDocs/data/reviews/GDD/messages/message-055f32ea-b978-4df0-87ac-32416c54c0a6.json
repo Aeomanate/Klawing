@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-c9d38ca9-8e36-4366-bfdd-c44a8da240ba",
+  "id": "message-055f32ea-b978-4df0-87ac-32416c54c0a6",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Переформулируй этот абзац. Слишком сложный термин. Введи слово понятнее",
+  "createdAt": "2026-11-08T15:23:53.279Z"
+}

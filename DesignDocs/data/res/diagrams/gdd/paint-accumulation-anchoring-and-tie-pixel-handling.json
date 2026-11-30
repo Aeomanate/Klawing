@@ -1,157 +1,308 @@
 {
+  "title": "How an unowned pixel is repainted and locked",
+  "description": "Two independent opacity maps. An unowned pixel stays neutral for scoring while neither colour has reached 100%. A brush step removes opposing colour and increases the player's own colour; repeated steps can make the first colour reach 100%, locking the pixel. Opacity sums do not determine ownership.",
   "width": 1200,
-  "height": 520,
-  "title": "Paint accumulation and ownership",
-  "description": "The diagram separates accumulated opacity, fixation threshold, and contested ownership.",
+  "height": 590,
   "output": "data/res/media/gdd/paint-accumulation-anchoring-and-tie-pixel-handling.svg",
   "shapes": [
     {
-      "type": "circle",
-      "x": 190,
-      "y": 245,
-      "r": 72,
-      "fill": "teal",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "circle",
-      "x": 190,
-      "y": 245,
-      "r": 48,
-      "fill": "pink_light",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "circle",
-      "x": 190,
-      "y": 245,
-      "r": 24,
-      "fill": "teal",
-      "stroke": "white",
-      "sw": 3
+      "type": "rect",
+      "x": 28,
+      "y": 28,
+      "w": 1144,
+      "h": 534,
+      "r": 22,
+      "fill": "panel",
+      "stroke": "line",
+      "sw": 2
     },
     {
       "type": "text",
-      "x": 190,
-      "y": 365,
-      "text": "LAYER 1",
+      "x": 600,
+      "y": 76,
+      "text": "Repainting one game pixel",
+      "size": 30,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 60,
+      "y": 115,
+      "w": 310,
+      "h": 280,
+      "r": 16,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 215,
+      "y": 155,
+      "text": "Before",
+      "size": 22,
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 95,
+      "y": 205,
+      "text": "Colour A - 35%",
+      "anchor": "start",
       "size": 17,
-      "fill": "muted",
-      "anchor": "middle",
-      "weight": 650
+      "fill": "teal"
     },
     {
-      "type": "circle",
-      "x": 410,
-      "y": 245,
-      "r": 72,
+      "type": "rect",
+      "x": 95,
+      "y": 220,
+      "w": 240,
+      "h": 24,
+      "r": 8,
+      "fill": "grey",
+      "stroke": "line",
+      "sw": 1
+    },
+    {
+      "type": "rect",
+      "x": 95,
+      "y": 220,
+      "w": 84,
+      "h": 24,
+      "r": 8,
+      "fill": "teal",
+      "stroke": "teal",
+      "sw": 1
+    },
+    {
+      "type": "text",
+      "x": 95,
+      "y": 280,
+      "text": "Colour B - 40%",
+      "anchor": "start",
+      "size": 17,
+      "fill": "pink"
+    },
+    {
+      "type": "rect",
+      "x": 95,
+      "y": 295,
+      "w": 240,
+      "h": 24,
+      "r": 8,
+      "fill": "grey",
+      "stroke": "line",
+      "sw": 1
+    },
+    {
+      "type": "rect",
+      "x": 95,
+      "y": 295,
+      "w": 96,
+      "h": 24,
+      "r": 8,
       "fill": "pink",
-      "stroke": "white",
-      "sw": 3
+      "stroke": "pink",
+      "sw": 1
     },
     {
-      "type": "circle",
-      "x": 410,
-      "y": 245,
-      "r": 48,
+      "type": "text",
+      "x": 215,
+      "y": 365,
+      "text": "Unowned for score",
+      "size": 17,
+      "fill": "muted"
+    },
+    {
+      "type": "arrow",
+      "x1": 382,
+      "y1": 255,
+      "x2": 423,
+      "y2": 255,
+      "stroke": "muted",
+      "sw": 4
+    },
+    {
+      "type": "rect",
+      "x": 430,
+      "y": 115,
+      "w": 340,
+      "h": 280,
+      "r": 16,
+      "fill": "orange_light",
+      "stroke": "orange",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 155,
+      "text": "Brush step A - q = 0.10",
+      "size": 20,
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 202,
+      "text": "0.05 removes colour B",
+      "size": 18,
+      "fill": "pink"
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 246,
+      "text": "0.05 adds colour A",
+      "size": 18,
+      "fill": "teal"
+    },
+    {
+      "type": "rect",
+      "x": 475,
+      "y": 275,
+      "w": 250,
+      "h": 54,
+      "r": 12,
+      "fill": "shader",
+      "stroke": "orange",
+      "sw": 1,
+      "opacity": 0.9,
+      "shaderSweep": true
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 366,
+      "text": "Opacity sum does not decide ownership",
+      "size": 15,
+      "fill": "muted"
+    },
+    {
+      "type": "arrow",
+      "x1": 782,
+      "y1": 255,
+      "x2": 823,
+      "y2": 255,
+      "stroke": "muted",
+      "sw": 4
+    },
+    {
+      "type": "rect",
+      "x": 830,
+      "y": 115,
+      "w": 310,
+      "h": 280,
+      "r": 16,
       "fill": "teal_light",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "circle",
-      "x": 410,
-      "y": 245,
-      "r": 24,
-      "fill": "pink",
-      "stroke": "white",
-      "sw": 3
+      "stroke": "teal",
+      "sw": 2
     },
     {
       "type": "text",
-      "x": 410,
-      "y": 365,
-      "text": "LAYER 2",
-      "size": 17,
-      "fill": "muted",
-      "anchor": "middle",
-      "weight": 650
+      "x": 985,
+      "y": 155,
+      "text": "After",
+      "size": 22,
+      "fill": "ink"
     },
     {
-      "type": "circle",
-      "x": 630,
-      "y": 245,
-      "r": 72,
+      "type": "text",
+      "x": 865,
+      "y": 205,
+      "text": "Colour A - 40%",
+      "anchor": "start",
+      "size": 17,
+      "fill": "teal"
+    },
+    {
+      "type": "rect",
+      "x": 865,
+      "y": 220,
+      "w": 240,
+      "h": 24,
+      "r": 8,
+      "fill": "grey",
+      "stroke": "line",
+      "sw": 1
+    },
+    {
+      "type": "rect",
+      "x": 865,
+      "y": 220,
+      "w": 96,
+      "h": 24,
+      "r": 8,
       "fill": "teal",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "circle",
-      "x": 630,
-      "y": 245,
-      "r": 48,
-      "fill": "pink_light",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "circle",
-      "x": 630,
-      "y": 245,
-      "r": 24,
-      "fill": "teal",
-      "stroke": "white",
-      "sw": 3
+      "stroke": "teal",
+      "sw": 1
     },
     {
       "type": "text",
-      "x": 630,
-      "y": 365,
-      "text": "LAYER 3",
+      "x": 865,
+      "y": 280,
+      "text": "Colour B - 35%",
+      "anchor": "start",
       "size": 17,
-      "fill": "muted",
-      "anchor": "middle",
-      "weight": 650
+      "fill": "pink"
     },
     {
-      "type": "circle",
-      "x": 850,
-      "y": 245,
-      "r": 72,
+      "type": "rect",
+      "x": 865,
+      "y": 295,
+      "w": 240,
+      "h": 24,
+      "r": 8,
+      "fill": "grey",
+      "stroke": "line",
+      "sw": 1
+    },
+    {
+      "type": "rect",
+      "x": 865,
+      "y": 295,
+      "w": 84,
+      "h": 24,
+      "r": 8,
       "fill": "pink",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "circle",
-      "x": 850,
-      "y": 245,
-      "r": 48,
-      "fill": "teal_light",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "circle",
-      "x": 850,
-      "y": 245,
-      "r": 24,
-      "fill": "pink",
-      "stroke": "white",
-      "sw": 3
+      "stroke": "pink",
+      "sw": 1
     },
     {
       "type": "text",
-      "x": 850,
+      "x": 985,
       "y": 365,
-      "text": "LAYER 4",
+      "text": "Unowned for score",
+      "size": 15,
+      "fill": "muted"
+    },
+    {
+      "type": "rect",
+      "x": 190,
+      "y": 425,
+      "w": 820,
+      "h": 105,
+      "r": 16,
+      "fill": "green_light",
+      "stroke": "green",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 462,
+      "text": "After repeated A steps",
+      "size": 20,
+      "fill": "ink"
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 495,
+      "text": "A reaches 100% first -> owner A; B is blocked",
       "size": 17,
-      "fill": "muted",
-      "anchor": "middle",
-      "weight": 650
+      "fill": "green"
     }
   ]
 }

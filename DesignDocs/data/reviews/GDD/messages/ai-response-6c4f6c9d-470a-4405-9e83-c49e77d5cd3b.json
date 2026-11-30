@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-eadd51ae-02ef-400a-a801-ebcd70fd0125",
+  "id": "ai-response-6c4f6c9d-470a-4405-9e83-c49e77d5cd3b",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Для изображений добавил текстовый fallback по alt/title. Если прежний блок отсутствует или изменился, привязка выполняется к главе.",
+  "createdAt": "2026-11-10T21:17:23Z"
+}

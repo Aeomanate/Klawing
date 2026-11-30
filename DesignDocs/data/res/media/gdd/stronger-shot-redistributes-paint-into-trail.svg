@@ -1,11 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Projectile strength and paint trail</title><desc id="desc">A stronger projectile redistributes paint along a wider trail.</desc>
+<title id="title">Force changes trail width and impact density</title><desc id="desc">Both shots emit the same configured number of droplets. Higher force spreads those droplets across a wider trail, increases trail loss, and produces a larger but less opaque landing spot.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
-<rect x="120" y="150" width="960" height="230" rx="20" fill="#f8fbfd" stroke="#9bb1c0" stroke-width="3"/>
-<circle cx="220" cy="265" r="28" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
-<line x1="255" y1="265" x2="870" y2="265" stroke="#e59b38" stroke-width="7" marker-end="url(#arrow)"/>
-<circle cx="900" cy="265" r="55" fill="#d8f4f0" stroke="#13a89e" stroke-width="5"/>
-<circle cx="900" cy="265" r="15" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
-<text x="600" y="485" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#617789">PROJECTILE STRENGTH AND PAINT TRAIL</text>
+<rect x="35" y="45" width="1130" height="190" rx="18" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<text x="105" y="90" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#269b72">LOW FORCE</text>
+<line x1="165" y1="150" x2="900" y2="150" stroke="#9bb1c0" stroke-width="3" stroke-dasharray="10 8"/>
+<circle cx="145" cy="150" r="18" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
+<line x1="165" y1="150" x2="895" y2="150" stroke="#e59b38" stroke-width="6" marker-end="url(#arrow)"/>
+<circle cx="310" cy="142" r="7" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="455" cy="157" r="7" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="600" cy="145" r="7" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="745" cy="154" r="7" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<circle cx="900" cy="150" r="31" fill="#13a89e" stroke="#13a89e" stroke-width="4"/>
+<circle cx="900" cy="150" r="12" fill="#e84d91" stroke="#ffffff" stroke-width="2"/>
+<text x="1030" y="145" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#269b72">COMPACT / DENSE</text>
+<rect x="35" y="270" width="1130" height="190" rx="18" fill="#ffffff" stroke="#9bb1c0" stroke-width="3"/>
+<text x="105" y="315" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#d85b61">HIGH FORCE</text>
+<line x1="165" y1="365" x2="900" y2="365" stroke="#9bb1c0" stroke-width="3" stroke-dasharray="10 8"/>
+<circle cx="145" cy="365" r="18" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
+<line x1="165" y1="365" x2="895" y2="365" stroke="#e59b38" stroke-width="6" marker-end="url(#arrow)"/>
+<circle cx="310" cy="315" r="7" fill="#fde1ed" stroke="#e84d91" stroke-width="2"/>
+<circle cx="455" cy="415" r="7" fill="#fde1ed" stroke="#e84d91" stroke-width="2"/>
+<circle cx="600" cy="330" r="7" fill="#fde1ed" stroke="#e84d91" stroke-width="2"/>
+<circle cx="745" cy="405" r="7" fill="#fde1ed" stroke="#e84d91" stroke-width="2"/>
+<circle cx="900" cy="365" r="49" fill="#d8f4f0" stroke="#13a89e" stroke-width="4"/>
+<circle cx="900" cy="365" r="12" fill="#fde1ed" stroke="#ffffff" stroke-width="2"/>
+<text x="1050" y="360" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#d85b61">WIDE / LESS OPAQUE</text>
+<text x="600" y="495" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#617789">SAME DROP COUNT; HIGHER FORCE WIDENS THE TRAIL AND REDUCES THE MAIN-SPOT INTENSITY</text>
 </svg>

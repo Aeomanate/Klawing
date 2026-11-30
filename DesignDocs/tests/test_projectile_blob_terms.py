@@ -1,0 +1,38 @@
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GDD = (ROOT / "data" / "source" / "GDD.md").read_text(encoding="utf-8")
+TDD = (ROOT / "data" / "source" / "TDD.md").read_text(encoding="utf-8")
+
+
+def test_gdd_distinguishes_projectile_from_impact_blob() -> None:
+    assert "**Клякса**" in GDD
+    assert "В полёте клякса не существует как отдельный летящий объект." in GDD
+    assert "**Снаряд**" in GDD
+    assert "игровой объект, который летит" in GDD
+    assert "На стадии полировки вращается визуальный рисунок кляксы на снаряде" in GDD
+    assert "В полёте отравленный снаряд отличается" in GDD
+    assert "клякса запускается" not in GDD
+    assert "На стадии полировки вращается и сама клякса" not in GDD
+    assert "В полёте отравленную кляксу отличает" not in GDD
+    assert "снаряд запускается" in GDD
+
+
+def test_tdd_uses_projectile_for_flight_and_blob_for_impact() -> None:
+    forbidden = (
+        "принятые кляксы завершают полёт",
+        "принятая клякса летит",
+        "запускает кляксу",
+        "незавершённые кляксы",
+        "признак отравленной кляксы",
+    )
+    assert all(term not in TDD for term in forbidden)
+    required = (
+        "принятые снаряды завершают полёт",
+        "Пока принятый снаряд находится в полёте",
+        "запускает снаряд",
+        "незавершённые снаряды",
+        "признак отравленного выстрела",
+        "Визуальное вращение рисунка кляксы на снаряде",
+    )
+    assert all(term in TDD for term in required)
