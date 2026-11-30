@@ -1,14 +1,11 @@
-## В работе — завершение CI для редакции 2.58.130
+## Выполнено в проходе 2.58.130 — завершение CI и выпуск архива
 
-- Прогон 2.58.129 прошёл lint, build, document validation, все 47 diagram checks и reusable editor tests; host suite выявил 12 устаревших ожиданий: пять формульных проверок предполагали code spans вместо MathML annotations, пять reading-progress проверок читали старые snapshot payloads, две проверки диаграмм расходились с текущими labels.
-- В 2.58.130 host tests переведены на MathML annotations и append-only reading events; формула k(alpha) уже присутствует как формула (6), а тест теперь корректно декодирует HTML entities. Диаграммы получили ASCII-разделители вместо Unicode bullet/minus; SVG обновлены из JSON scenes.
-- Повторный workflow 2.58.130 остановился на Ruff до тестов: неверный порядок imports в `test_formula_inventory.py`; исправлено.
-- Следующий host suite дал 56 passed / 1 failed: проверка `LayerPaintShare = 1 / LayerCount` искала значение в TDD после того, как дублирующее описание было удалено и единственным источником настройки остался GDD; тест переводится на проверку междокументной ссылки и определения в GDD.
-- После синхронизации diagram expectation host suite прошёл (57/57); Klawing invariant script обнаружил последний snapshot-era вызов `.get('patches')` на list[dict] из `load_reviews`. Checker переведён на прямую итерацию материализованных review cards.
-- Следующий invariant run выявил четыре устаревших строковых ожидания: `L_tot = 0` вместо явного текста об отсутствии потерь самовыстрела, регистр `Умножает`, прежний Unicode label и поиск `MedianPaletteSampleCount` только в backticks. Checker синхронизирован с текущим MathML/текстом/ASCII label; требования сохранены.
-- Повторный invariant run оставил одно несовпадение формулировки: TDD корректно пишет «в декоративном сиянии короны», checker ожидал другую падежную форму. Проверка приведена к фактической формулировке без изменения документа.
-- Issue-lifecycle checker теперь проходит review-record проверку, но выявил дублирование GDD default `LayerPaintShare` в TDD-таблице. Значение и правило оставлены в GDD; TDD ссылается на конфигурацию и проверку нормировки без повторения default.
-- Критерий завершения: полный workflow 2.58.130 должен пройти lint, build, document validation, diagram checks, editor/host tests, Klawing invariants, issue lifecycle, browser tests и публикацию ZIP-артефакта.
+- Исправлены устаревшие host assertions: формулы MathML проверяются по annotations с декодированием HTML entities; чтение — по append-only event payloads; diagram tests согласованы с ASCII labels и текущими scene JSON.
+- Удалено дублирование `LayerPaintShare` из TDD: GDD остаётся единственным источником tester-facing значения и правила распределения; TDD ссылается на параметр и проверку нормировки. Регрессионный тест теперь проверяет междокументный контракт.
+- Полный GitHub Actions workflow **успешен** на commit `836710cecaf4bce4a22194d15c65b40353d037e4`: Ruff; сборка GDD/TDD; document validation (0 errors, 0 warnings); 47 diagram checks; reusable editor 72/72; host suite 57/57; Klawing invariants; issue lifecycle/configuration; browser integration (без JS errors).
+- Создан и загружен точный release artifact `DesignDocs-2.58.130.zip` (6,968,560 bytes; artifact ID `15389796604`). CI trigger marker удалён отдельным follow-up commit; в рабочей ветке нет временного marker-файла.
+- Открытый CI-критерий этого прохода закрыт. Остальные явно отмеченные ниже задачи и нерешённый вопрос об инерции остаются открытыми.
+
 
 ## Выполнено в аудиторском проходе 2026-11-30 — внешние источники S1–S34
 
