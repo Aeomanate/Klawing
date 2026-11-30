@@ -92,3 +92,10 @@ def test_platform_body_diameter_parameters_convert_to_world_pixels():
     assert 'его значение переводится умножением на `D_cpx` из формулы (110)' in source
     assert 'PlatformManualAnchorSelectionRadius`, переведённом в игровые пиксели умножением на `D_cpx`' in source
     assert 'PlatformAnchorWaveSpeed` задана в диаметрах тела в секунду и переводится в игровые пиксели в секунду' in source
+
+
+def test_full_enemy_cell_movement_cost_unit_matches_formula_108():
+    gdd = (ROOT / 'data' / 'source' / 'GDD.md').read_text(encoding='utf-8')
+    row = next(line for line in gdd.splitlines() if '`PlatformFullEnemyCellMovementFuelCost`' in line)
+    assert 'единицы топлива / полностью чужую ячейку / диаметр движения' in row
+    assert 'Каждая полностью чужая ячейка добавляет расход' in row
