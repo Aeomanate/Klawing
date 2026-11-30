@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from importlib import import_module
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -16,7 +17,7 @@ CSS = ROOT / "editor" / "assets" / "css" / "design-docs.css"
 WORKFLOW = ROOT.parent / ".github" / "workflows" / "design-docs.yml"
 PROJECT = ROOT / "data" / "project.json"
 sys.path.insert(0, str(ROOT / "editor" / "tools"))
-from reviews.store import load_reviews  # noqa: E402
+load_reviews = import_module("reviews.store").load_reviews
 
 
 def main() -> int:
