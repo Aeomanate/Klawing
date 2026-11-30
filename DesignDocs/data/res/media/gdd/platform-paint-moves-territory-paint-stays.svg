@@ -12,9 +12,9 @@
 <circle cx="300" cy="240" r="17" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
 <circle cx="920" cy="275" r="42" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
 <circle cx="990" cy="240" r="17" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
+<line x1="430" y1="275" x2="730" y2="275" stroke="#e59b38" stroke-width="6" marker-end="url(#arrow)"/>
 <circle cx="790" cy="275" r="42" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
 <circle cx="810" cy="240" r="17" fill="#e84d91" stroke="#ffffff" stroke-width="3"/>
 <text x="820" y="400" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="650" fill="#e84d91">TERRITORY STAYS</text>
 <text x="990" y="400" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="650" fill="#e84d91">PLATFORM MOVES</text>
-<line x1="430" y1="275" x2="730" y2="275" stroke="#e59b38" stroke-width="6" marker-end="url(#arrow)"/>
 </svg>
