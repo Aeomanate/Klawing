@@ -65,6 +65,11 @@ def main() -> int:
         errors.append("ForceGradientMidpointFraction must be a client-side Match presentation parameter.")
     if "`ForceGradientMidpointFraction` относится к этому набору" not in tdd or "локальный `PresentationConfigHash`" not in tdd:
         errors.append("ForceGradientMidpointFraction must remain local presentation state outside authoritative simulation configuration.")
+    all_in_display_row = next((line for line in gdd.splitlines() if "**Обесцвечиваемый объём**" in line and "`AllInDesaturatedLiquidFraction`" in line), "")
+    if not all_in_display_row or "| Клиент | Матч |" not in all_in_display_row:
+        errors.append("AllInDesaturatedLiquidFraction must be a client-side Match presentation parameter.")
+    if "`AllInDesaturatedLiquidFraction` относятся к этому набору" not in tdd or "не меняет его доступность или расход" not in tdd:
+        errors.append("AllInDesaturatedLiquidFraction must affect only local fuel-gauge presentation, not authoritative fuel state.")
     if "Перед вычислением смещение указателя переводится из экранных координат" not in tdd:
         errors.append("Pointer coordinates must be converted to the game coordinate frame before aiming projections.")
     if "конечное представимое значение" not in tdd:
