@@ -148,6 +148,16 @@ def main() -> int:
         errors.append("All-In activation timing and repeat-enable restrictions must remain linked to open GDD #109, not be silently enforced by TDD.")
     if "Проблема #110" not in gdd or "GDD #110" not in source or "формула стоимости и равномерного ослабления" not in source:
         errors.append("All-In shortage scaling must remain explicitly unresolved until its fuel-cost formula is defined.")
+    input_section = source.split("## Окна, ввод и представление", 1)[1].split("##", 1)[0]
+    if "`MouseSensitivity`" not in input_section or "`ControlBindings`" not in input_section:
+        errors.append("Local mouse sensitivity and control bindings must be defined by the TDD input contract.")
+    if "`MouseSensitivity`" not in source or "`ControlBindings`" not in source or "`LiquidMovementEnabled`" not in source:
+        errors.append("All GDD player input and liquid-presentation settings must have explicit TDD technical scope.")
+    if "Увеличение усиливает или расширяет описанный эффект" in source:
+        errors.append("Technical configuration rows must not contain duplicated generic tuning filler.")
+    median_row = next((line for line in source.splitlines() if "`MedianPaletteSampleCount`" in line), "")
+    if "медианного цвета" not in median_row or "декоративного сияния короны" not in median_row:
+        errors.append("MedianPaletteSampleCount must explain its role in the palette's crown-glow color.")
     if errors:
         for error in errors:
             print(f"ERROR: {error}")
