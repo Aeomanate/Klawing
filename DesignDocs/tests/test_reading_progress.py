@@ -58,6 +58,7 @@ def _run_reading_fixture(
     schema_version: int = 4,
     baseline_exists: bool = True,
     read_current_prefix: int = 0,
+    server_state: dict | None = None,
 ) -> dict:
     current_table_rows = current_table_rows or []
     baseline_table_rows = baseline_table_rows or []
@@ -119,10 +120,13 @@ def _run_reading_fixture(
 
         def save_progress(route):
             saves.append(json.loads(route.request.post_data or "{}"))
+            response = {"saved": True, "path": "data/reviews/GDD.reading/events/", "bytesWritten": 100, "stateHash": "fixture-hash"}
+            if server_state is not None:
+                response["state"] = server_state
             route.fulfill(
                 status=200,
                 content_type="application/json",
-                body=json.dumps({"saved": True, "path": "data/reviews/GDD.reading/events/", "bytesWritten": 100, "stateHash": "fixture-hash"}),
+                body=json.dumps(response),
             )
 
         page.route("**/api/reading-progress", save_progress)
@@ -166,6 +170,34 @@ def _run_reading_fixture(
         }
         browser.close()
     return result
+
+
+def test_server_merge_preserves_concurrent_marks_in_the_same_chapter():
+    paragraphs = ["First paragraph.", "Second paragraph.", "Third paragraph."]
+    baseline = [{"kind": "heading", "hash": _hash("Chapter A")}]
+    baseline.extend({"kind": "paragraph", "hash": _hash(text)} for text in paragraphs)
+    server_state = {
+        "format": "designdocs-reading-progress",
+        "schemaVersion": 4,
+        "projectId": "reading-progress-test",
+        "documentId": "gdd",
+        "documentVersion": "0.90",
+        "knownChapters": ["Chapter A"],
+        "readChapters": [],
+        "readParagraphs": {"Chapter A": _paragraph_keys(paragraphs[:2])},
+        "readBlocks": {},
+        "baselineBlocks": {"Chapter A": baseline},
+        "baselineRevisions": {"Chapter A": "0.88"},
+        "chapterUpdatedAt": {"Chapter A": "2026-11-02T00:00:00.000Z"},
+    }
+    result = _run_reading_fixture(
+        current_paragraphs=paragraphs,
+        baseline_paragraphs=paragraphs,
+        initially_read=False,
+        interaction=("check", 1),
+        server_state=server_state,
+    )
+    assert result["paragraph_checked"] == [True, True, False]
 
 
 def test_deleting_only_a_paragraph_does_not_uncheck_the_read_chapter():
