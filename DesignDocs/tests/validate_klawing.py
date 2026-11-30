@@ -161,6 +161,10 @@ def main() -> int:
         errors.append("The ImGui-SFML v3 candidate must retain its documented SFML and Dear ImGui compatibility window.")
     if "https://github.com/getml/reflect-cpp" in source or "https://github.com/munich-data-engineering/reflect-cpp" not in source:
         errors.append("reflect-cpp references must use the current canonical Munich Data Engineering repository.")
+    if "Candidate Recommendation Draft, 21 March 2024" not in source:
+        errors.append("The W3C blending source must be identified as a Candidate Recommendation Draft, not a final Recommendation.")
+    if "OpenGL 3.2–4.6 Core" not in source or "OpenGL 1.0–2.0 Compatibility" not in source:
+        errors.append("RenderDoc API support must retain the documented OpenGL Core and compatibility-profile limits.")
     if "восемь линий вращаются" in source or "SpinAimDiameterLineCount" not in source:
         errors.append("Spin-aim presentation tests must follow the configurable line count, not hard-code the default of eight.")
     parameter_keys = set()

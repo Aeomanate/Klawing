@@ -10,7 +10,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.118 · 30 ноября 2026 · Русская исходная версия
+Ревизия 0.119 · 30 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -138,7 +138,7 @@ format: designdocs-markdown
 |  **xxHash** | контрольные суммы канонически записанного состояния при проверке повторов и синхронизации. Кандидат для диагностики | [S21](https://github.com/Cyan4973/xxHash) |
 |  **zstd** | сжатие снимков карт и записей матчей при заметном объёме данных. Кандидат для следующего этапа | [S22](https://github.com/meta/zstd) |
 
-Конфигурацию предлагается читать через reflect-cpp. Его модуль TOML использует соответствующую зависимость; отдельный параллельный слой конфигурации не требуется [S23](https://github.com/getml/reflect-cpp). Boost.Asio может обслуживать и именованные каналы Windows через windows::stream\_handle [S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html).
+Конфигурацию предлагается читать через reflect-cpp. Его модуль TOML использует соответствующую зависимость; отдельный параллельный слой конфигурации не требуется [S23](https://github.com/munich-data-engineering/reflect-cpp). Boost.Asio может обслуживать и именованные каналы Windows через windows::stream\_handle [S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html).
 
 ## Стратегия рендеринга и возможный Vulkan
 
@@ -316,7 +316,7 @@ IServerBootstrap отвечает за жизненный цикл сервер�
 
 Вес только первого цвета равен <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mi>A</mi></msub><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>a</mi><mi>B</mi></msub><mo>)</mo></mrow></math>, только второго — <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mi>B</mi></msub><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>a</mi><mi>A</mi></msub><mo>)</mo></mrow></math>, пересечения — <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>a</mi><mi>A</mi></msub><mo>·</mo><msub><mi>a</mi><mi>B</mi></msub></math>. Общая непрозрачность равна <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>a</mi><mi>A</mi></msub><mo>)</mo><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>a</mi><mi>B</mi></msub><mo>)</mo></mrow></math>. Итоговый RGB — сумма трёх взвешенных цветов, делённая на общую непрозрачность; при нулевой общей непрозрачности пиксель прозрачен. Для `Normal` цвет пересечения равен среднему RGB обоих игроков: это симметричная игровая адаптация обычного режима, поскольку у двух игроков нет постоянного порядка слоёв. `Dissolve` сначала детерминированно превращает альфу каждого игрока в 0 или 1 по сравнению хеша пикселя с исходной альфой, затем использует ту же композицию.
 
-Для режимов, входящих в CSS/W3C Blend Mode set, используются формулы W3C Compositing and Blending [S31](https://www.w3.org/TR/compositing-1/); дополнительные Photoshop-режимы используют соответствующие определения Adobe [S30](https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html). Симметричное усреднение двух порядков наложения — собственное правило Klawing, введённое для равноправия игроков. `Behind` и `Clear` из Adobe Normal group не включены в `PaintBlendMode`, потому что это операции рисования, а не режимы смешивания двух слоёв; `Pass Through` относится к группам слоёв.
+Для режимов, входящих в CSS/W3C Blend Mode set, используются формулы W3C Compositing and Blending Level 1 [S31](https://www.w3.org/TR/compositing-1/), опубликованного как Candidate Recommendation Draft 21 марта 2024 года, а не как финальная Recommendation; дополнительные Photoshop-режимы используют соответствующие определения Adobe [S30](https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html). Симметричное усреднение двух порядков наложения — собственное правило Klawing, введённое для равноправия игроков. `Behind` и `Clear` из Adobe Normal group не включены в `PaintBlendMode`, потому что это операции рисования, а не режимы смешивания двух слоёв; `Pass Through` относится к группам слоёв.
 
 Порядок вычисления для каждого пикселя:
 
@@ -1953,7 +1953,7 @@ UDP и BLE требуют собственных гарантий порядка
 ## Графика и шейдеры
 
 -  **RenderDoc — Windows и Linux —**
-  разбор кадра и ресурсов при поддерживаемом графическом API. Перед выбором проверить фактический профиль OpenGL, создаваемый SFML: RenderDoc указывает поддержку OpenGL Core определённых версий, а старые compatibility-профили не поддерживает. Источник [S17](https://github.com/baldurk/renderdoc).
+  разбор кадра и ресурсов при поддерживаемом графическом API. RenderDoc поддерживает OpenGL 3.2–4.6 Core на Windows/Linux, но не OpenGL 1.0–2.0 Compatibility. Перед выбором проверить фактический профиль и версию контекста, создаваемого SFML. Источник [S17](https://github.com/baldurk/renderdoc).
 -  **Visual Studio GPU Usage —**
   ориентирован на Direct3D и не поддерживает OpenGL. Для графики SFML выбирать совместимый инструмент после проверки контекста. Источник [S18](https://learn.microsoft.com/en-us/visualstudio/profiling/gpu-usage?view=visualstudio).
 -  **Зоны графического времени Tracy —**
@@ -2239,7 +2239,7 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S30](https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html) Adobe. Blending mode descriptions in Photoshop.
 
-[S31](https://www.w3.org/TR/compositing-1/) W3C. Compositing and Blending Level 1.
+[S31](https://www.w3.org/TR/compositing-1/) W3C. Compositing and Blending Level 1. Candidate Recommendation Draft, 21 March 2024.
 
 [S32](https://github.com/beltoforion/muparser) muParser — C++ expression parser.
 [S33](https://github.com/ArashPartow/exprtk) ExprTk — C++ mathematical expression toolkit.
