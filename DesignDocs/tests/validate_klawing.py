@@ -70,6 +70,8 @@ def main() -> int:
         errors.append("AllInDesaturatedLiquidFraction must be a client-side Match presentation parameter.")
     if "`AllInDesaturatedLiquidFraction` относятся к этому набору" not in tdd or "не меняет его доступность или расход" not in tdd:
         errors.append("AllInDesaturatedLiquidFraction must affect only local fuel-gauge presentation, not authoritative fuel state.")
+    if "Фактический остаток, доступность порции и расход не меняются." not in gdd:
+        errors.append("The All-In fuel-gauge parameter must explicitly state that it does not change gameplay fuel state.")
     if "Перед вычислением смещение указателя переводится из экранных координат" not in tdd:
         errors.append("Pointer coordinates must be converted to the game coordinate frame before aiming projections.")
     if "конечное представимое значение" not in tdd:
