@@ -3,8 +3,8 @@ from __future__ import annotations
 import json
 import re
 import sys
-from importlib import import_module
 import unicodedata
+from importlib import import_module
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
