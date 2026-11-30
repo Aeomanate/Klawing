@@ -102,13 +102,13 @@ These rules apply to the reusable editor in this directory. Host-project content
 1. Keep the editor independent of any one host project's document content, illustrations, review records, project manifest, and machine-local configuration.
 2. Resolve the host project through the project-path resolver or an explicit `--project-root`. Resolve editor assets relative to the editor installation. Never hardcode `<project-root>/editor` as the editor location.
 3. Python owns configuration, path resolution, Markdown parsing/building, validation, review persistence/merging, translation prompts/validation/provider transport, and process lifecycle.
-4. Browser JavaScript owns DOM extraction/restoration, rendering, browser events, clipboard, navigation, and UI orchestration. Review edits auto-save to the Git-managed JSON file after each mutation. Recovery uses asynchronous IndexedDB plus a synchronous localStorage emergency copy, and page exit attempts a final beacon; the visible Save to project button remains an immediate manual flush. Translation records are persisted by the Python SQLite service; do not add a persistent translation cache to browser storage.
+4. Browser JavaScript owns DOM extraction/restoration, rendering, browser events, clipboard, navigation, and UI orchestration. Review edits auto-save as independent immutable card/message/change records. The browser sends only deltas; recovery uses asynchronous IndexedDB plus a synchronous localStorage emergency copy, and page exit attempts a final beacon. The visible Save to project button flushes pending records. Translation records are persisted by the Python SQLite service; do not add a persistent translation cache to browser storage.
 5. Each module has one cohesive responsibility and a narrow interface. Do not split code into meaningless one-function files; extract a module when its responsibility has an independent contract and test boundary.
 6. Keep one source of truth for every setting. Derive URLs, paths, ports, and other dependent values rather than duplicating them.
 
 ### Host-project contract
 
-The host project supplies `data/project.json`, `data/source/`, `data/res/`, `data/reviews/`, root config, launcher, and project-level instructions. The editor supplies build/runtime code, browser assets, schemas, reusable templates, and tests. Generated HTML belongs to the host project's `data/`: it is reproducible and ignored by Git, but included in complete release ZIPs for immediate local viewing.
+The host project supplies `data/project.json`, `data/source/`, `data/res/`, `data/reviews/` (append-only review and reading events), root config, launcher, and project-level instructions. The editor supplies build/runtime code, browser assets, schemas, reusable templates, and tests. Generated HTML belongs to the host project's `data/`: it is reproducible and ignored by Git, but included in complete release ZIPs for immediate local viewing.
 
 Do not add host-specific documents, image assets, current review-state JSON, model paths, or project IDs to this directory. Generic starter content and reusable templates are allowed.
 
@@ -117,7 +117,7 @@ Do not add host-specific documents, image assets, current review-state JSON, mod
 - Preserve Markdown as the canonical document source. Generate IDs, paragraph/table indexes, wrappers, widths, and visual styles at build time.
 - Keep document metadata minimal; generate derived values.
 - Keep translation validation strict: reject prompt/context leakage, invalid language direction, missing/reordered/duplicated protected tokens, and malformed table-cell boundaries. A failed block must not abort the rest of a document queue.
-- Keep translation persistence local under `.local/translation/`; Git versions canonical Markdown and review state, while content/context hashes and per-revision translation snapshots preserve reusable local work. Never commit the local SQLite database or translation exports.
+- Keep translation persistence local under `.local/translation/`; Git versions canonical Markdown and append-only review/reading events, while content/context hashes and per-revision translation snapshots preserve reusable local work. Never commit the local SQLite database or translation exports.
 - Keep document/page IDs stable. Translation identity must be based on page ID, source/context hashes, target language, and prompt version, not the current document revision number.
 - Review matching must build one document index and resolve only open discussions. Closed discussions remain stored but are never mapped or annotated.
 - Never silently discard data during migration, merge, import, or save. Preserve stable discussion/message IDs, authorship, timestamps, and status.
