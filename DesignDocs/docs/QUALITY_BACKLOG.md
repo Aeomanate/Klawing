@@ -1,3 +1,9 @@
+## В работе — устранение ошибок полного CI для редакции 2.57.128
+
+- Полный прогон 2.56.127 завершился ошибкой в валидаторе: 38 ошибок, включая несоответствие source revision, некорректные статусы пяти карточек GDD, математические обозначения в code spans и устаревшую проверку удалённых монолитных review snapshots.
+- В 2.57.128 исправлены исходные обозначения и статусы; валидатор переведён на материализацию append-only review/reading records и допускает CMake-опцию `REFLECTCPP_TOML=ON` как программную настройку, а не математический символ.
+- Критерий завершения: полный workflow 2.57.128 должен пройти build, document validation, diagram checks, editor/host tests, Klawing invariants, issue lifecycle, browser tests и публикацию ZIP-артефакта.
+
 ## Выполнено в аудиторском проходе 2026-11-30 — внешние источники S1–S34
 
 - Проверены все 34 ссылочных идентификатора TDD: каждый используется в техническом утверждении и имеет разрешимый URL; сверены актуальные страницы Clang/LLVM, Microsoft, Valgrind, Tracy, perf, heaptrack, Intel VTune, Visual Studio, WPR/WPA, RenderDoc, ImGui-SFML, efsw, xxHash, zstd, reflect-cpp v0.26.2, Boost.Asio, SFML 3.1, Vulkan Guide, CMake FindVulkan, XPBD, Adobe, W3C, muParser и ExprTk.

@@ -2,7 +2,7 @@
 
 The canonical design documentation for **Klawing**: the Game Design Document (GDD) and Technical Design Document (TDD), maintained together as one versioned document set.
 
-**Current release: 2.56.127** — documented safe config reload, reflect-cpp TOML integration, and non-cryptographic state-hash boundaries.
+**Current release: 2.57.128** — append-only review validation, consistent MathML, and corrected GDD/TDD source revisions.
 
 The workspace uses [Aeo DesignFlow](editor/README.md), a reusable documentation review and revision editor. The editor is kept in its own directory so it can be extracted into a separate repository and attached here as a Git submodule without moving Klawing's documents or project data.
 

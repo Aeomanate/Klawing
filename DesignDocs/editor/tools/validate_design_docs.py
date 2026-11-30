@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 from markdown_source import load_source, main_content
+from reviews.reading import load_reading_state
 from reviews.store import load_reviews, review_state_hash
 from runtime.project_paths import EDITOR_ROOT, resolve_project_root
 
@@ -113,7 +114,7 @@ def validate_document(project: dict, doc: dict) -> set[str]:
 
     # Keep mathematical variables in MathML. Code spans are reserved for literal
     # program identifiers, JSON keys, and configuration names.
-    math_code_allowlist = {"TargetPosition_i", "AnchorWorldPosition_i"}
+    math_code_allowlist = {"TargetPosition_i", "AnchorWorldPosition_i", "REFLECTCPP_TOML=ON"}
     math_symbol_code = {"i", "p", "P", "m", "M", "n", "N", "j", "dt", "ε", "λ", "A", "B", "aA", "aB"}
     math_like_code = re.compile(r"(?:[A-Za-zΑ-Ωα-ω∇Δ][A-Za-z0-9Α-Ωα-ωΔ]*_(?:[A-Za-z0-9]+|\{[^}]+\})(?:\^[A-Za-z0-9]+)?(?:\([^`]+\))?|[A-Za-zΑ-Ωα-ω][₀-₉ᵢ]+)")
     in_fence = False
@@ -455,65 +456,47 @@ def _table_groups(soup):
 
 def validate_reviews(project: dict, docs: dict[str, set[str]]) -> None:
     review_dir = DATA_ROOT / "reviews"
-    expected_files = {f"{document_id.upper()}.json" for document_id in docs}
-    allowed_files = expected_files | {"retired_questions.json", "GDD.reading.json"}
-    actual_files = {path.name for path in review_dir.glob("*.json")}
-    missing_files = expected_files - actual_files
-    unexpected_files = actual_files - allowed_files
-    if missing_files:
-        fail(f"Missing current review states: {sorted(missing_files)}")
+    if not review_dir.is_dir():
+        fail("Missing append-only review directory: data/reviews")
+        return
+
+    # Only the retired-question registry remains at the root. Review and
+    # reading state are materialized from immutable per-record directories.
+    allowed_root_files = {"retired_questions.json"}
+    actual_root_files = {path.name for path in review_dir.glob("*.json")}
+    unexpected_files = actual_root_files - allowed_root_files
     if unexpected_files:
-        fail(f"Unsupported JSON files in review directory: {sorted(unexpected_files)}")
+        fail(f"Legacy or unsupported root-level review snapshots: {sorted(unexpected_files)}")
+
     retired_registry = review_dir / "retired_questions.json"
-    if retired_registry.is_file():
+    if not retired_registry.is_file():
+        fail("Missing permanent retired-question registry: data/reviews/retired_questions.json")
+    else:
         retired_data = load_json(retired_registry)
         if not isinstance(retired_data, dict) or retired_data.get("format") != "klawing-retired-questions" or retired_data.get("schemaVersion") != 1:
             fail("retired_questions.json: expected klawing-retired-questions schema v1")
         elif not isinstance(retired_data.get("questions"), list):
             fail("retired_questions.json: questions must be an array")
+
     for doc_id in docs:
-        path = review_dir / f"{doc_id.upper()}.json"
-        if not path.is_file():
-            fail(f"Missing current review state: {path.relative_to(ROOT)}")
-            continue
-        data = load_json(path)
-        if not isinstance(data, dict):
-            continue
-        if data.get("format") != "designdocs-reviews" or data.get("schemaVersion") != 1:
-            fail(f"{path.name}: expected compact designdocs-reviews schema v1")
-            continue
-        if data.get("projectId") != project["projectId"] or data.get("documentId") != doc_id:
-            fail(f"{path.name}: project/document identity mismatch")
-        if set(data) != {"format", "schemaVersion", "projectId", "documentId", "patches"}:
-            fail(f"{path.name}: review envelope contains redundant or unsupported metadata")
-        seen_patches = set()
-        seen_messages = set()
-        for number, patch in enumerate(data.get("patches", []), start=1):
-            if not isinstance(patch, dict):
-                fail(f"{path.name}: patch {number} is not an object")
-                continue
-            patch_id = patch.get("id")
-            if not patch_id or patch_id in seen_patches:
-                fail(f"{path.name}: missing/duplicate patch ID at item {number}")
-            seen_patches.add(patch_id)
-            if set(patch) - {"id", "kind", "status", "target", "discussion", "createdAt", "updatedAt"}:
-                fail(f"{path.name}: patch {patch_id} contains redundant fields")
-            if patch.get("status") not in {"open", "accepted", "rejected"}:
-                fail(f"{path.name}: patch {patch_id} has invalid status")
-            if patch.get("kind") not in {"suggestion", "correction", "question", "note", "decision"}:
-                fail(f"{path.name}: patch {patch_id} has invalid kind")
-            target = patch.get("target", {})
-            if set(target) - {"chapterTitle", "chapterNumber", "paragraphNumber", "sectionPath", "blockText", "blockHash", "blockType", "selectedText", "manualChapterTitle"}:
-                fail(f"{path.name}: patch {patch_id} target contains generated/redundant metadata")
-            if "anchorId" in target or any("anchorId" in item for item in target.get("sectionPath", [])):
-                fail(f"{path.name}: patch {patch_id} stores a generated HTML anchor")
-            for message in patch.get("discussion", []):
-                message_id = message.get("id")
-                if not message_id or message_id in seen_messages:
-                    fail(f"{path.name}: missing/duplicate message ID in patch {patch_id}")
-                seen_messages.add(message_id)
-                if set(message) != {"id", "authorRole", "author", "text", "createdAt"}:
-                    fail(f"{path.name}: message {message_id} contains redundant fields")
+        try:
+            patches = load_reviews(ROOT, project["projectId"], doc_id, str(project["documentVersion"]))
+            digest = review_state_hash(patches)
+            if not re.fullmatch(r"[0-9a-f]{64}", digest):
+                fail(f"data/reviews/{doc_id.upper()}: invalid materialized review-state hash")
+        except Exception as error:
+            fail(f"data/reviews/{doc_id.upper()}: invalid append-only review records: {error}")
+
+    if "gdd" in docs:
+        try:
+            load_reading_state(ROOT, project["projectId"], "gdd", str(project["documentVersion"]))
+        except Exception as error:
+            fail(f"data/reviews/GDD.reading/events: invalid append-only reading records: {error}")
+
+    # TDD has no reading-progress stream by design.
+    tdd_reading = review_dir / "TDD.reading" / "events"
+    if tdd_reading.exists() and any(tdd_reading.glob("*.json")):
+        fail("TDD must not store reading-progress events")
 
 
 def main() -> int:
