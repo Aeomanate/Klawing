@@ -55,6 +55,9 @@ class ReviewStoreTests(unittest.TestCase):
             self.assertFalse((root / "data" / "reviews" / "DESIGN.json").exists())
             self.assertEqual(result["patchCount"], 1)
             self.assertEqual(result["patches"][0]["discussion"][0]["text"], "Проверь формулу")
+            repeated = self.save(root, self.create_events())
+            self.assertEqual(repeated["recordsAdded"], 0)
+            self.assertEqual(repeated["patchCount"], 1)
 
     def test_independent_review_creations_merge_without_overwriting(self):
         with tempfile.TemporaryDirectory() as temporary:
