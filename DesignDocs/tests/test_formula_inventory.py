@@ -110,3 +110,13 @@ def test_full_enemy_cell_movement_cost_unit_matches_formula_108():
     assert 'Каждая полностью чужая ячейка добавляет расход' in row
     assert 'количество полностью чужих ячеек на платформе' in tdd
     assert 'расход на одну такую ячейку за один диаметр движения' in tdd
+
+
+def test_layer_opacity_integral_has_stable_circle_and_pixel_quadrature_paths():
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
+    assert 'J(k*q) / J(k)' in source
+    assert 'H(k*q) / H(k)' in source
+    assert 'return -expm1(-z) - z * exp(-z)' in source
+    assert 'r_min' in source and 'exp(-k*(r-r_min))' in source
+    assert 'компенсированным суммированием' in source
+    assert 'нельзя задавать малое фиксированное число итераций' in source
