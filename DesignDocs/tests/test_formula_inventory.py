@@ -84,3 +84,11 @@ def test_launch_speed_converts_character_diameters_to_game_pixels():
     assert r'v_{\text{lpx}}=D_{\text{cpx}}\cdot\left(v_{\min}+(v_{\max}-v_{\min})s_{\text{frc}}\right)' in source
     assert 'LaunchSpeedPixelsPerSecond' in source
     assert 'v_min` и `v_max` остаются в диаметрах тела в секунду' in source
+
+
+def test_platform_body_diameter_parameters_convert_to_world_pixels():
+    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    assert 'PlatformSafetyMargin` задаёт минимальное расстояние' in source
+    assert 'его значение переводится умножением на `D_cpx` из формулы (110)' in source
+    assert 'PlatformManualAnchorSelectionRadius`, переведённом в игровые пиксели умножением на `D_cpx`' in source
+    assert 'PlatformAnchorWaveSpeed` задана в диаметрах тела в секунду и переводится в игровые пиксели в секунду' in source
