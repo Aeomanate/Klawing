@@ -10,7 +10,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.134 · 30 ноября 2026 · Русская исходная версия
+Ревизия 0.135 · 30 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -907,9 +907,9 @@ SpinAimMaterial в прототипе рисует число пунктирны
 -  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> lnch </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{v}_{\text{lnch}} </annotation> </semantics> </math>
   — скорость запуска в игровых пикселях за секунду после перевода через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub><annotation encoding="application/x-tex">D_{\text{cpx}}</annotation></semantics></math> по формуле (110). В программе: LaunchSpeedPixelsPerSecond.
 -  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> min </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{v}_{\text{min}} </annotation> </semantics> </math>
-  — скорость слабого броска из GDD, в диаметрах тела за секунду; предлагается восемь. В программе: MinimumLaunchSpeed.
+  — минимальная скорость из GDD, в диаметрах тела за секунду; базовое значение — 8. В программе: MinimumLaunchSpeed.
 -  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> max </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{v}_{\text{max}} </annotation> </semantics> </math>
-  — предел скорости из GDD, в диаметрах тела за секунду; предлагается двадцать. В программе: MaximumLaunchSpeed.
+  — максимальная скорость из GDD, в диаметрах тела за секунду; базовое значение — 20, не меньше `MinimumLaunchSpeed`. В программе: MaximumLaunchSpeed.
 
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝑣</mi><mtext mathvariant="normal">min</mtext></msub><annotation encoding="application/x-tex">\mathit{v}_{\text{min}}</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝑣</mi><mtext mathvariant="normal">max</mtext></msub><annotation encoding="application/x-tex">\mathit{v}_{\text{max}}</annotation></semantics></math> остаются в диаметрах тела в секунду, как параметры GDD; умножение на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub><annotation encoding="application/x-tex">D_{\text{cpx}}</annotation></semantics></math> переводит результат в игровые пиксели в секунду для движения в мировых координатах. Экспонента ввода сохраняет чувствительность силы. После перегруза скорость ограничена максимумом. Затухание после контакта задаётся отдельно. Срок жизни также настраивается отдельно. Прицел использует те же значения; количество краски скорость не меняет.
 
@@ -1833,7 +1833,7 @@ UDP и BLE требуют собственных гарантий порядка
 |  **Ввод** | допустимые отведение и угол. |
 |  **Цена пикселя** | согласованность расхода с ёмкостью топлива. |
 |  **Выражения** | ограниченная грамматика без файлового и системного доступа. |
-|  **Межпараметрические зависимости** | `ScatterRadiusMaxDiameters` не меньше `BaseScatterRadiusDiameters`; `SpinAngleDeadZoneDegrees` не превышает `SpinAngleMaximumDegrees`; `TotalTrailLossMaximumFraction` строго меньше единицы. |
+|  **Межпараметрические зависимости** | `ScatterRadiusMaxDiameters` не меньше `BaseScatterRadiusDiameters`; `SpinAngleDeadZoneDegrees` не превышает `SpinAngleMaximumDegrees`; `TotalTrailLossMaximumFraction` строго меньше единицы; `MaximumLaunchSpeed` не меньше `MinimumLaunchSpeed`. |
 |  **Сложность выражений** | пределы длины и глубины. |
 |  **Ошибочные значения** | отклонение NaN и Inf. |
 

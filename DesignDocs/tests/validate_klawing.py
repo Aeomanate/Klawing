@@ -91,8 +91,19 @@ def main() -> int:
         errors.append("Spin angle must use the magnitude of horizontal drag in atan2.")
     if r"d_{\text{back}}\leq 0" not in tdd or "положительной проекции `BackwardProjection`" not in tdd:
         errors.append("Spin angle must be zero without positive backward drag, including lateral-only and forward drag.")
+    spin_command_row = next((line for line in gdd.splitlines() if "`SignedSpinAngleDegrees`" in line), "")
+    if "положительном отведении назад" not in spin_command_row or "угол равен нулю" not in spin_command_row:
+        errors.append("The GDD shot-command table must state the positive-backward-drag requirement for spin.")
+    if "Без положительного отведения назад угол кручения нулевой" not in gdd:
+        errors.append("The GDD spin mechanic must explain that lateral-only and forward drag do not create spin.")
     if "`std::expm1`" not in tdd or "`expm1(TrailLossExponent)` должны быть конечными и положительными" not in tdd:
         errors.append("Exponential spread/loss configuration must be finite, and TrailLossExponent must use stable expm1 evaluation.")
+    min_speed_row = next((line for line in gdd.splitlines() if "`MinimumLaunchSpeed`" in line), "")
+    max_speed_row = next((line for line in gdd.splitlines() if "`MaximumLaunchSpeed`" in line), "")
+    if not min_speed_row or "(0; +∞)" not in min_speed_row or not max_speed_row or "`MinimumLaunchSpeed`" not in max_speed_row:
+        errors.append("Launch-speed parameters must retain a positive minimum and a maximum bounded below by that minimum.")
+    if "`MaximumLaunchSpeed` не меньше `MinimumLaunchSpeed`" not in tdd:
+        errors.append("The TDD configuration dependencies must enforce MaximumLaunchSpeed >= MinimumLaunchSpeed.")
     if r"\mathit{k}_{\text{area}}" not in tdd or r"k_{imp}" not in tdd:
         errors.append("Impact area and impact opacity must use separate coefficients.")
     if "GDD #106" not in tdd or "GDD #107" not in tdd or "Проблема #106" not in gdd or "Проблема #107" not in gdd:
