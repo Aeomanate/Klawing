@@ -202,7 +202,7 @@ def main() -> int:
     if "Увеличение усиливает или расширяет описанный эффект" in source:
         errors.append("Technical configuration rows must not contain duplicated generic tuning filler.")
     median_row = next((line for line in source.splitlines() if "MedianPaletteSampleCount" in line), "")
-    if "медианного цвета" not in median_row or "декоративного сияния короны" not in median_row:
+    if "медианного цвета" not in median_row or "декоративном сиянии короны" not in median_row:
         errors.append("MedianPaletteSampleCount must explain its role in the palette's crown-glow color.")
     if errors:
         for error in errors:
