@@ -120,3 +120,32 @@ def test_layer_opacity_integral_has_stable_circle_and_pixel_quadrature_paths():
     assert 'minimum_layer_radius' in source and 'pixel_weight = pixel_coverage * exp(-k * (pixel_radius - minimum_layer_radius))' in source
     assert 'компенсированным суммированием' in source
     assert 'нельзя задавать малое фиксированное число итераций' in source
+
+
+def test_platform_target_response_uses_stable_exponential_step():
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
+    assert 'std::expm1(-dt / τ_mov)' in source
+    assert 'при малом положительном отношении шага' in source
+
+
+def test_platform_velocity_damping_is_independent_of_tick_rate():
+    import math
+
+    gdd = (ROOT / 'data' / 'source' / 'GDD.md').read_text(encoding='utf-8')
+    tdd = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
+    row = next(line for line in gdd.splitlines() if '`PlatformVelocityDamping`' in line)
+    assert 'с⁻¹' in row and '`13.3886130789`' in row
+    assert r'\Delta x_i=\exp(-k_{vel}\Delta t)(x_i-x_i^{prev})' in tdd
+    assert 'не зависит от `SimulationTickRate`' in tdd
+    rate = 13.3886130789
+    for tick_rate in (30, 60, 120, 144):
+        per_tick = math.exp(-rate / tick_rate)
+        assert math.isclose(per_tick ** tick_rate, math.exp(-rate), rel_tol=1e-12)
+    assert math.isclose(math.exp(-rate / 60), 0.8, rel_tol=1e-9)
+
+
+def test_platform_future_stage_names_its_time_integration_method():
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
+    assert 'позиционную схему прогноза типа Verlet' in source
+    assert 'итерационные проекции ограничений XPBD' in source
+    assert 'число проходов XPBD' in source and 'порядка ограничений' in source
