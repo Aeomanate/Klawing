@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import subprocess
 import sys
@@ -51,17 +52,32 @@ def test_all_in_desaturation_diagram_uses_area_proportional_reserve():
     assert "HALF OF REMAINING LIQUID IS DESATURATED" in svg
 
 
-def test_four_layer_contamination_diagram_matches_area_shares():
+def test_four_layer_contamination_diagram_matches_opacity_weighted_shares():
     scene_path = ROOT / "data" / "res" / "diagrams" / "gdd" / "own-and-enemy-paint-across-four-layers.json"
     scene = json.loads(scene_path.read_text(encoding="utf-8"))
     circles = [shape for shape in scene["shapes"] if shape["type"] == "circle"]
     outer = next(shape for shape in circles if shape["x"] == 450 and shape["y"] == 205 and shape["fill"] == "teal")
     enemy = next(shape for shape in circles if shape["x"] == 450 and shape["y"] == 205 and shape["fill"] == "pink")
-    enemy_share = (enemy["r"] / outer["r"]) ** 2 * 25
-    assert abs(enemy_share - 10) < 0.1
-    assert "one layer is split into 15% own paint and 10% enemy paint" in scene["description"]
+    k = math.log(100)
+    low, high = 0.0, 1.0
+    for _ in range(80):
+        q = (low + high) / 2
+        weighted_share = (1 - (1 + k * q) * math.exp(-k * q)) / (1 - (1 + k) * math.exp(-k))
+        if weighted_share < 0.4:
+            low = q
+        else:
+            high = q
+    expected_radius = outer["r"] * ((low + high) / 2)
+    actual_q = enemy["r"] / outer["r"]
+    actual_weighted_share = (1 - (1 + k * actual_q) * math.exp(-k * actual_q)) / (1 - (1 + k) * math.exp(-k))
+    geometric_layer_share = actual_q ** 2 * 100
+    assert abs(enemy["r"] - expected_radius) < 0.001
+    assert abs(actual_weighted_share - 0.4) < 1e-8
+    assert abs(geometric_layer_share - 8.1221) < 0.01
+    assert "40% of the first layer's opacity-weighted contribution" in scene["description"]
+    assert "8.12% of that layer's geometric area" in scene["description"]
     svg = (ROOT / scene["output"]).read_text(encoding="utf-8")
-    assert 'cx="450" cy="205" r="34.8"' in svg
+    assert f'r="{enemy["r"]}"' in svg
     assert "10% total contamination" in svg
 
 

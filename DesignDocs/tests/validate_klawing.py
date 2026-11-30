@@ -130,6 +130,15 @@ def main() -> int:
             errors.append("Bibliography source IDs must be unique.")
     if "Проблема #108" not in gdd or "GDD #108" not in tdd or "SpinProjectileDensityMultiplier" not in tdd:
         errors.append("Spin density and bounce response must remain explicitly cross-linked as unresolved GDD #108.")
+    layer_section = gdd.split("# Четыре слоя кляксы", 1)[1].split("# Очистительные выстрелы", 1)[0]
+    fixed_grid_section = gdd.split("### Первая реализация после прототипа: фиксированная прямоугольная сетка", 1)[1].split("### Более поздний этап", 1)[0]
+    grid_reference = "../res/media/gdd/next-stage-17x17-platform-grid.svg"
+    if grid_reference in layer_section or grid_reference not in fixed_grid_section:
+        errors.append("The 17x17 platform-grid figure must be placed in the fixed-grid platform section, not the four-layer paint section.")
+    if "`LayerCenterOffset[1..LayerCount-1]`" not in gdd or "`LayerCenterAxis[1..LayerCount-1]`" not in gdd:
+        errors.append("Layer-center configuration arrays must contain one entry per transition between adjacent layers.")
+    if "LayerCount - 1" not in source or "при `LayerCount = 1` оба массива пусты" not in source:
+        errors.append("TDD must define the LayerCount-dependent center-array length, including the one-layer case.")
     if errors:
         for error in errors:
             print(f"ERROR: {error}")
