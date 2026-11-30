@@ -51,16 +51,18 @@ def build_inputs(project: dict) -> list[Path]:
         EDITOR_ROOT / 'tools' / 'translation' / 'languages.py',
         EDITOR_ROOT / 'assets' / 'templates' / 'document-shell.html',
         EDITOR_ROOT / 'assets' / 'js' / 'reading-progress.js',
+        EDITOR_ROOT / 'assets' / 'js' / 'review-editor.js',
     ]
     for item in project.get('documents', []):
         source = (DATA / item['source']).resolve()
         if DATA.resolve() not in source.parents:
             raise ValueError(f"Document source escapes data/: {item['source']}")
         paths.append(source)
-        reading_state = DATA / 'reviews' / f"{str(item['id']).upper()}.reading.json"
-        if reading_state.is_file():
-            paths.append(reading_state)
-        paths.append(ROOT / 'data' / 'reviews' / f"{item['id'].upper()}.json")
+        review_root = DATA / 'reviews' / str(item['id']).upper()
+        for category in ('cards', 'messages', 'changes'):
+            paths.extend(sorted((review_root / category).glob('*.json')))
+        reading_events = DATA / 'reviews' / (str(item['id']).upper() + '.reading') / 'events'
+        paths.extend(sorted(reading_events.glob('*.json')))
     return paths
 
 
