@@ -5,7 +5,7 @@
 <text x="170" y="120" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#e84d91">10% CONTAMINATION</text>
 <text x="170" y="310" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#e84d91">50% CONTAMINATION</text>
 <circle cx="450" cy="205" r="55" fill="#13a89e" stroke="#13a89e" stroke-width="2"/>
-<circle cx="450" cy="205" r="15.67465" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
+<circle cx="450" cy="205" r="15.6746487611" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
 <text x="450" y="293" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="650" fill="#13a89e">15% OWN</text>
 <text x="450" y="315" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="650" fill="#e84d91">10% ENEMY</text>
 <circle cx="650" cy="205" r="55" fill="#13a89e" stroke="#13a89e" stroke-width="2"/>
