@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from importlib import import_module
 import unicodedata
 from pathlib import Path
 
@@ -10,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'editor' / 'tools'))
-from reviews.reading import load_reading_state  # noqa: E402
+load_reading_state = import_module("reviews.reading").load_reading_state
 PROJECT = json.loads((ROOT / 'data' / 'project.json').read_text(encoding='utf-8'))
 READING_SCRIPT = ROOT / "editor" / "assets" / "js" / "reading-progress.js"
 GDD_SOURCE = ROOT / "data" / "source" / "GDD.md"
