@@ -5,7 +5,6 @@ import json
 import os
 import shutil
 import sys
-import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -18,7 +17,6 @@ sys.path.insert(0, str(EDITOR_ROOT / "tools"))
 DATA = ROOT / "data"
 
 PROJECT = json.loads((DATA / "project.json").read_text(encoding="utf-8"))
-sys.path.insert(0, str(EDITOR_ROOT / "tools"))
 from reviews.store import load_reviews  # noqa: E402
 PIXEL = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8//8/AwMDEwMDAwMDAwAkBgMB/DXemwAAAABJRU5ErkJggg=="
 
@@ -89,72 +87,6 @@ def js_hash(value: str) -> str:
         h ^= code_unit
         h = (h * 16777619) & 0xFFFFFFFF
     return f"{h:08x}"
-
-
-def create_fixture_review() -> tuple[Path, str, int, int]:
-    """Create a minimal project-neutral review when a new project has no history yet."""
-    soup = BeautifulSoup((DATA / "TDD.html").read_text(encoding="utf-8"), "html.parser")
-    heading = soup.select_one("#doc-content h1[data-anchor-id]")
-    paragraph = soup.select_one("#doc-content p[data-anchor-id]")
-    require(heading is not None and paragraph is not None, "TDD needs an H1 and a paragraph for the browser fixture")
-    anchor = paragraph.get("data-anchor-id")
-    text_content = paragraph.get_text(" ", strip=True)
-    patch_id = "browser-fixture-patch"
-    message_id = "browser-fixture-message"
-    now = "2026-11-01T00:00:00.000Z"
-    review = {
-        "format": "design-doc-review-export",
-        "schemaVersion": 3,
-        "releaseVersion": PROJECT["releaseVersion"],
-        "solutionVersion": PROJECT["solutionVersion"],
-        "editorVersion": PROJECT["editorVersion"],
-        "documentVersion": PROJECT["documentVersion"],
-        "projectId": PROJECT["projectId"],
-        "documentId": "tdd",
-        "documentTitle": "Technical Design Document (TDD)",
-        "sourceDocument": "TDD.html",
-        "sourceRevision": PROJECT["documentVersion"],
-        "exportedAt": now,
-        "patches": [{
-            "id": patch_id,
-            "projectId": PROJECT["projectId"],
-            "documentId": "tdd",
-            "sourceRevision": PROJECT["documentVersion"],
-            "documentVersion": PROJECT["documentVersion"],
-            "kind": "correction",
-            "status": "open",
-            "target": {
-                "anchorId": anchor,
-                "blockType": "paragraph",
-                "blockText": text_content,
-                "selectedText": "",
-                "prefix": "",
-                "suffix": "",
-                "sectionPath": [{
-                    "level": 1,
-                    "title": heading.get_text(" ", strip=True),
-                    "anchorId": heading.get("data-anchor-id"),
-                }],
-                "section": heading.get_text(" ", strip=True),
-                "tableIndex": None,
-                "rowIndex": None,
-                "tableKind": None,
-            },
-            "proposedText": "",
-            "discussion": [{
-                "id": message_id,
-                "authorRole": "user",
-                "author": "Пользователь",
-                "text": "Browser smoke-test fixture.",
-                "createdAt": now,
-            }],
-            "createdAt": now,
-            "updatedAt": now,
-        }],
-    }
-    path = Path(tempfile.gettempdir()) / f"designdocs-review-fixture-{os.getpid()}.json"
-    path.write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return path, anchor, 1, 1
 
 
 def run() -> None:
