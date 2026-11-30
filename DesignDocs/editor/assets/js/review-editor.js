@@ -617,8 +617,13 @@
     remove.type = 'button';
     remove.addEventListener('click', () => {
       if (!window.confirm('Delete this review and its entire discussion?')) return;
-      if (persistedPatches.some(item => item.id === patch.id) || inFlightCreateIds.has(patch.id)) {
-        pendingDeletedReviews.push({ id: makeId('delete'), patchId: patch.id, createdAt: nowIso() });
+      const alreadyPersisted = persistedPatches.some(item => item.id === patch.id);
+      const createIsInFlight = inFlightCreateIds.has(patch.id);
+      if (alreadyPersisted || createIsInFlight) {
+        pendingDeletedReviews.push({
+          id: makeId('delete'), patchId: patch.id, createdAt: nowIso(),
+          ...(!alreadyPersisted && createIsInFlight ? { patchSnapshot: structuredClone(patch) } : {}),
+        });
       }
       patches = patches.filter((item) => item.id !== patch.id);
       saveDraft();
@@ -767,7 +772,11 @@
   function buildEventPayload(sourcePatches = patches, deletedReviews = pendingDeletedReviews) {
     const events = [];
     const saved = new Map(persistedPatches.map(patch => [patch.id, patch]));
-    for (const patch of sourcePatches) {
+    const sourceIds = new Set(sourcePatches.map(patch => patch.id));
+    const pendingCreates = deletedReviews
+      .filter(item => item.patchSnapshot && !saved.has(item.patchId) && !sourceIds.has(item.patchId))
+      .map(item => item.patchSnapshot);
+    for (const patch of [...sourcePatches, ...pendingCreates]) {
       const existing = saved.get(patch.id);
       if (!existing) {
         events.push({
@@ -809,8 +818,9 @@
       }
     }
     for (const item of deletedReviews) {
-      if (saved.has(item.patchId) || sourcePatches.some(patch => patch.id === item.patchId)) {
-        events.push({ type: 'delete', ...item });
+      if (saved.has(item.patchId) || sourceIds.has(item.patchId) || item.patchSnapshot) {
+        const { patchSnapshot, ...deleteEvent } = item;
+        events.push({ type: 'delete', ...deleteEvent });
       }
     }
     return {
