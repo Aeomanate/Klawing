@@ -796,7 +796,7 @@
       if (JSON.stringify(existing.target) !== JSON.stringify(target)) {
         events.push({
           type: 'target',
-          id: 'target-' + patch.id + '-' + eventStamp(patch.updatedAt) + '-' + shortHash(JSON.stringify(patch.target)),
+          id: 'target-' + patch.id + '-' + eventStamp(patch.updatedAt) + '-' + shortHash(JSON.stringify(target)),
           patchId: patch.id, target, createdAt: patch.updatedAt || nowIso(),
         });
       }
@@ -935,9 +935,7 @@
       renderPatches();
     } catch (error) {
       if (!quiet) showToast('Could not save discussions to the project: ' + error.message);
-      pendingDeletedReviews = pendingDeletedReviews.filter(item =>
-        persistedPatches.some(patch => patch.id === item.patchId));
-      if (ui.draftStatus) ui.draftStatus.textContent = 'Project autosave pending: ' + error.message + '. Recovery copy retained.';
+      if (ui.draftStatus) ui.draftStatus.textContent = 'Project autosave pending: ' + error.message + '. Recovery copy retained; queued deletions will be retried.';
     } finally {
       inFlightCreateIds.clear();
       projectSavePending = false;
