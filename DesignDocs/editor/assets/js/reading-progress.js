@@ -615,16 +615,18 @@
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || 'HTTP ' + response.status);
+      let markersChanged = false;
       if (result.state) {
         persistedState = result.state;
         state = mergeReadingStates(sentState, state, result.state);
         lastObservedState = structuredClone(state);
         readSet.clear();
         (state.readChapters || []).forEach(title => readSet.add(title));
+        markersChanged = applyMarkers();
       }
       if (result.stateHash) document.body.dataset.readingStateHash = result.stateHash;
       if (statusNode) statusNode.textContent = 'Reading progress saved · ' + result.path;
-      if (result.state && JSON.stringify(state) !== JSON.stringify(persistedState)) saveState();
+      if (result.state && !markersChanged && JSON.stringify(state) !== JSON.stringify(persistedState)) saveState();
     }).catch(error => {
       if (statusNode) statusNode.textContent = 'Could not save reading progress: ' + error.message;
       console.error(error);
