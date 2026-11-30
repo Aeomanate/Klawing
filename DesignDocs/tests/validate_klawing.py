@@ -155,6 +155,18 @@ def main() -> int:
         errors.append("Partial fuel refill semantics must remain cross-linked as open GDD #113.")
     if "Базовая политика `Draw` завершает матч ничьей" not in source or "альтернативный `ExtraRounds` остаётся" not in source:
         errors.append("TDD must distinguish the selected Draw baseline from the optional ExtraRounds policy.")
+    if "восемь линий вращаются" in source or "SpinAimDiameterLineCount" not in source:
+        errors.append("Spin-aim presentation tests must follow the configurable line count, not hard-code the default of eight.")
+    parameter_keys = set()
+    for line in gdd.splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) == 9 and re.fullmatch(r"`[A-Za-z][A-Za-z0-9_.]*`", cells[1]):
+            parameter_keys.add(cells[1][1:-1])
+    missing_parameter_refs = sorted(key for key in parameter_keys if key not in source)
+    if missing_parameter_refs:
+        errors.append("TDD is missing GDD tester-parameter references: " + ", ".join(missing_parameter_refs))
     if "включая таймеры эффектов" not in gdd or "включая таймеры эффектов" not in source:
         errors.append("Explicit pause must stop effect timers in both GDD and TDD.")
     if "После завершения раунда центральное окно возвращается" not in source or "а не обычное центрирование после завершения раунда" not in source:
