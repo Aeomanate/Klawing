@@ -10,7 +10,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.123 · 30 ноября 2026 · Русская исходная версия
+Ревизия 0.124 · 30 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -896,16 +896,16 @@ SpinAimMaterial в прототипе рисует число пунктирны
 
 Предлагаемая скорость запуска зависит от нормированной силы:
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> lnch </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> min </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> + </mtext> <mspace width="0.333em"> </mspace> </mrow> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> max </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> − </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> min </mtext> </msub> <mo form="postfix" stretchy="true"> ) </mo> </mrow> <msub> <mi> 𝑠 </mi> <mtext mathvariant="normal"> frc </mtext> </msub><mspace width="1em"/><mo>(</mo><mn>51</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{v}_{\text{lnch}}\text{ = }\mathit{v}_{\text{min}}\text{ + }\left( \mathit{v}_{\text{max}}\text{ − }\mathit{v}_{\text{min}} \right)\mathit{s}_{\text{frc}} </annotation> </semantics> </math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mtext>lpx</mtext></msub><mo>=</mo><msub><mi>D</mi><mtext>cpx</mtext></msub><mo>·</mo><mo>(</mo><msub><mi>v</mi><mtext>min</mtext></msub><mo>+</mo><mo>(</mo><msub><mi>v</mi><mtext>max</mtext></msub><mo>−</mo><msub><mi>v</mi><mtext>min</mtext></msub><mo>)</mo><msub><mi>s</mi><mtext>frc</mtext></msub><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>51</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">v_{\text{lpx}}=D_{\text{cpx}}\cdot\left(v_{\min}+(v_{\max}-v_{\min})s_{\text{frc}}\right)</annotation></semantics></math>
 
 -  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> lnch </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{v}_{\text{lnch}} </annotation> </semantics> </math>
-  — скорость запуска в диаметрах тела за секунду. В программе: LaunchSpeed.
+  — скорость запуска в игровых пикселях за секунду после перевода через `D_cpx` по формуле (110). В программе: LaunchSpeedPixelsPerSecond.
 -  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> min </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{v}_{\text{min}} </annotation> </semantics> </math>
-  — скорость слабого броска; предлагается восемь диаметров в секунду. В программе: MinimumLaunchSpeed.
+  — скорость слабого броска из GDD, в диаметрах тела за секунду; предлагается восемь. В программе: MinimumLaunchSpeed.
 -  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑣 </mi> <mtext mathvariant="normal"> max </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{v}_{\text{max}} </annotation> </semantics> </math>
-  — предел скорости; предлагается двадцать диаметров в секунду. В программе: MaximumLaunchSpeed.
+  — предел скорости из GDD, в диаметрах тела за секунду; предлагается двадцать. В программе: MaximumLaunchSpeed.
 
-Экспонента ввода сохраняет чувствительность силы. После перегруза скорость ограничена максимумом. Затухание после контакта задаётся отдельно. Срок жизни также настраивается отдельно. Прицел использует те же значения; количество краски скорость не меняет.
+`v_min` и `v_max` остаются в диаметрах тела в секунду, как параметры GDD; умножение на `D_cpx` переводит результат в игровые пиксели в секунду для движения в мировых координатах. Экспонента ввода сохраняет чувствительность силы. После перегруза скорость ограничена максимумом. Затухание после контакта задаётся отдельно. Срок жизни также настраивается отдельно. Прицел использует те же значения; количество краски скорость не меняет.
 
 PaintAllocationPolicy распределяет одну выбранную порцию между брызгами и контактными пятнами. Предложенные доли ContactPaintWeights:
 
