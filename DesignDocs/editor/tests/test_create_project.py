@@ -51,6 +51,16 @@ def test_create_project_defaults_to_english(tmp_path: Path) -> None:
     assert retired["format"] == "klawing-retired-questions"
     assert retired["projectId"] == "sample-project"
     assert retired["questions"] == []
+    review_root = output / "data" / "reviews"
+    for document_id in ("GDD", "TDD"):
+        for record_type in ("cards", "messages", "changes"):
+            assert (review_root / document_id / record_type).is_dir()
+        assert not (review_root / f"{document_id}.json").exists()
+    assert (review_root / "GDD.reading" / "events").is_dir()
+    assert not (review_root / "GDD.reading.json").exists()
+    assert "append-only" in (review_root / "README.md").read_text(encoding="utf-8")
+    assert project["solutionVersion"] == "2"
+    assert isinstance(project["editorVersion"], int)
     assert (output / "data" / "source" / "GDD.md").read_text(encoding="utf-8").startswith(
         "# Game Design Document (GDD)"
     )
