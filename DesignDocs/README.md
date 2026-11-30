@@ -19,7 +19,7 @@ The workspace uses [Aeo DesignFlow](editor/README.md), a reusable documentation 
 - [GDD source](data/source/GDD.md) — gameplay, mechanics, states, and player experience.
 - [TDD source](data/source/TDD.md) — technical model, algorithms, architecture, data, and verification.
 - [Project manifest](data/project.json) — project identity, document revisions, language direction, and chapter relations.
-- [Current GDD discussions](data/reviews/GDD.json) and [TDD discussions](data/reviews/TDD.json) — one current state per document; Git stores their history. See [review-state rules](data/reviews/README.md).
+- [Review and reading records](data/reviews/README.md) — append-only per-card, per-message, status-change, and reading-progress events; independent files merge without rewriting a document-wide snapshot.
 - [Translation cache policy](data/translation/cache/README.md) — how completed translations are persisted and reviewed.
 - [Environment and setup guides](docs/README.md) — local llama.cpp build record and reusable setup instructions.
 - [Host-project tests](tests/README.md) — integration checks and Klawing-specific invariants.
