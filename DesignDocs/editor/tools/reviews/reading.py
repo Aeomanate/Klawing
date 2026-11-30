@@ -204,7 +204,6 @@ def load_reading_state(root: Path, project_id: str, document_id: str, document_v
             order_by_title[title] = latest.get("order", 0) if latest else 0
             known_chapters.append(title)
     known_chapters.sort(key=lambda title: (order_by_title.get(title, 0), title))
-    active = set(known_chapters)
 
     read_chapters, read_paragraphs, read_blocks = [], {}, {}
     baseline_blocks, baseline_revisions, updated_at = {}, {}, {}
