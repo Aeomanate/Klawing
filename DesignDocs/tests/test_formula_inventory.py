@@ -48,7 +48,7 @@ def test_platform_solver_epsilon_is_a_tdd_length_tolerance():
 def test_platform_motion_reference_uses_accepted_character_speed():
     gdd = (ROOT / 'data' / 'source' / 'GDD.md').read_text(encoding='utf-8')
     tdd = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
-    assert 'скорости фактического движения персонажа, при которой платформа достигает полного упреждения' in gdd
+    assert 'скорость фактического движения персонажа, при которой платформа достигает полного упреждения' in gdd
     assert 'модуль скорости фактического принятого движения персонажа' in tdd
 
 
