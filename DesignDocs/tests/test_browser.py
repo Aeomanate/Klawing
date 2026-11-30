@@ -18,8 +18,8 @@ sys.path.insert(0, str(EDITOR_ROOT / "tools"))
 DATA = ROOT / "data"
 
 PROJECT = json.loads((DATA / "project.json").read_text(encoding="utf-8"))
-REVIEW_FILE = DATA / "reviews" / "TDD.json"
-GDD_REVIEW_FILE = DATA / "reviews" / "GDD.json"
+sys.path.insert(0, str(EDITOR_ROOT / "tools"))
+from reviews.store import load_reviews  # noqa: E402
 PIXEL = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8//8/AwMDEwMDAwMDAwAkBgMB/DXemwAAAABJRU5ErkJggg=="
 
 
@@ -166,28 +166,19 @@ def run() -> None:
     require(all(docs[key]["version"] == PROJECT["documentVersion"] for key in ("gdd", "tdd")),
             "GDD and TDD must share the document version")
 
-    gdd_review = json.loads(GDD_REVIEW_FILE.read_text(encoding="utf-8"))
-    gdd_open_count = sum(patch.get("status") == "open" for patch in gdd_review.get("patches", []))
-    gdd_closed_count = len(gdd_review.get("patches", [])) - gdd_open_count
+    gdd_review = load_reviews(ROOT, PROJECT["projectId"], "gdd", docs["gdd"]["version"])
+    gdd_open_count = sum(patch.get("status") == "open" for patch in gdd_review)
+    gdd_closed_count = len(gdd_review) - gdd_open_count
 
-    historical_review = REVIEW_FILE.is_file()
-    if historical_review:
-        review_path = REVIEW_FILE
-        review = json.loads(review_path.read_text(encoding="utf-8"))
-        require(review["format"] == "designdocs-reviews" and review["schemaVersion"] == 1,
-                "Current review state must use the compact v1 format")
-        require("documentVersion" not in review, "Canonical review state must not duplicate the project revision")
-        require(len(review["patches"]) == 17, "The supplied review must retain all 17 patches")
-        require(sum(len(patch.get("discussion", [])) for patch in review["patches"]) == 55,
-                "The supplied review discussion history is incomplete")
-        require(all(patch.get("status") == "open" for patch in review["patches"]), "Review statuses must remain open")
-        require(all("anchorId" not in patch["target"] for patch in review["patches"]),
-                "Current review state must not store generated HTML anchors")
-        initial_patch_count = len(review["patches"])
-        initial_message_count = sum(len(patch.get("discussion", [])) for patch in review["patches"])
-    else:
-        review_path, _, initial_patch_count, initial_message_count = create_fixture_review()
-        review = json.loads(review_path.read_text(encoding="utf-8"))
+    review = load_reviews(ROOT, PROJECT["projectId"], "tdd", docs["tdd"]["version"])
+    require(len(review) == 17, "The supplied review must retain all 17 cards")
+    require(sum(len(patch.get("discussion", [])) for patch in review) == 55,
+            "The supplied review discussion history is incomplete")
+    require(all(patch.get("status") == "open" for patch in review), "TDD review statuses must remain open")
+    require(all("anchorId" not in patch["target"] for patch in review),
+            "Materialized review state must not store generated HTML anchors")
+    initial_patch_count = len(review)
+    initial_message_count = sum(len(patch.get("discussion", [])) for patch in review)
 
     browser_options = {"headless": True, "args": ["--no-sandbox"]}
     executable = os.environ.get("DESIGNDOCS_CHROMIUM")
@@ -206,7 +197,7 @@ def run() -> None:
         context = browser.new_context(viewport={"width": 1440, "height": 1100}, accept_downloads=True)
         reading_saves = []
         context.route("**/api/reading-progress", lambda route: (reading_saves.append(json.loads(route.request.post_data or "{}")),
-                       route.fulfill(status=200, content_type="application/json", body=json.dumps({"saved": True, "path": "data/reviews/GDD.reading.json", "bytesWritten": 100, "stateHash": "mock-reading-hash"}))))
+                       route.fulfill(status=200, content_type="application/json", body=json.dumps({"saved": True, "path": "data/reviews/GDD.reading/events/", "bytesWritten": 100, "stateHash": "mock-reading-hash"}))))
         context.add_init_script("""(() => {
           Object.defineProperty(Navigator.prototype, 'clipboard', {
             configurable: true,
@@ -320,7 +311,11 @@ def run() -> None:
             require(row_inputs.evaluate_all("nodes => nodes.filter(node => node.checked).length") == row_inputs.count(),
                     "Canvas-result table checkbox must restore all row confirmations")
         page.wait_for_timeout(100)
-        saved_canvas_rows = reading_saves[-1].get("readBlocks", {}).get("Покраска холста и результат", [])
+        saved_canvas_rows = [
+            event for event in reading_saves[-1].get("events", [])
+            if event.get("type") == "block" and event.get("chapterTitle") == "Покраска холста и результат"
+            and event.get("read") is True
+        ]
         require(len(saved_canvas_rows) == target_table_rows_total,
                 "Canvas-result row confirmations must persist to the canonical reading-state payload")
         print("PASS: both canvas-result tables expose visible, synchronized, persistent table and row read controls")
@@ -474,9 +469,10 @@ def run() -> None:
         first_table.locator(".table-row-read-control input").first.check()
         page.wait_for_timeout(100)
         saved_reading = reading_saves[-1]
-        require(saved_reading.get("schemaVersion") == 3 and "readBlocks" in saved_reading
-                and any(saved_reading["readBlocks"].values()),
-                "Table-row confirmations must persist in reading-state schema v3")
+        require(saved_reading.get("format") == "designdocs-reading-events"
+                and saved_reading.get("schemaVersion") == 1
+                and any(event.get("type") == "block" and event.get("read") for event in saved_reading.get("events", [])),
+                "Table-row confirmations must persist as independent reading events")
         beacon = page.evaluate("""() => {
           const sent = [];
           Object.defineProperty(navigator, 'sendBeacon', { configurable: true,
@@ -569,7 +565,7 @@ def run() -> None:
                 and page.locator("#review-unlinked-count").inner_text() == "0",
                 "Archived discussions must be resolved into the linked list at startup")
         require(page.locator("#review-open-only").is_checked(), "Open-only review filter must be a boolean enabled by default")
-        first_patch_id = review["patches"][0]["id"]
+        first_patch_id = review[0]["id"]
         first_status = page.locator(f'.review-card[data-patch-id="{first_patch_id}"] select').first
         first_status.select_option("accepted")
         page.wait_for_function(f"document.querySelector('#review-linked-count')?.textContent === '{initial_patch_count - 1}'")
@@ -703,23 +699,27 @@ def run() -> None:
 
         save_requests = []
         page.route("**/api/reviews", lambda route: (save_requests.append(json.loads(route.request.post_data or "{}")),
-                   route.fulfill(status=200, content_type="application/json", body=json.dumps({"saved": True, "path": "data/reviews/TDD.json", "patchCount": current_patch_count, "stateHash": "mock-state-hash", "elapsedMs": 4.2}))))
+                   route.fulfill(status=200, content_type="application/json", body=json.dumps({"saved": True, "path": "data/reviews/TDD/", "patchCount": current_patch_count, "stateHash": "mock-state-hash", "elapsedMs": 4.2, "recordsAdded": len(save_requests[-1].get("events", []))}))))
         page.locator("#save-reviews").click()
-        page.wait_for_function("document.querySelector('#project-status')?.textContent.includes('Project file saved')")
+        page.wait_for_function("document.querySelector('#project-status')?.textContent.includes('Saved')")
         saved = save_requests[0]
-        require(saved["format"] == "designdocs-reviews" and len(saved["patches"]) == current_patch_count,
-                "Save to project must persist the complete current review state")
-        require("anchorId" not in saved["patches"][0]["target"], "Saved review state must omit generated anchors")
+        require(saved["format"] == "designdocs-review-events" and saved["schemaVersion"] == 1
+                and any(event.get("type") == "create" for event in saved["events"]),
+                "Save to project must persist only independent review changes")
+        require(all("anchorId" not in event.get("target", {}) for event in saved["events"]
+                    if event.get("type") in {"create", "target"}),
+                "Saved review events must omit generated anchors")
         first_review = page.locator(".review-card").first
         first_review.locator(".review-reply textarea").fill("Autosave regression message")
         autosave_count = len(save_requests)
         first_review.locator(".review-reply button[type=submit]").click()
         page.wait_for_timeout(900)
         require(len(save_requests) > autosave_count, "A new discussion message must trigger project autosave")
-        require(any(any(message.get("text") == "Autosave regression message"
-                        for patch in request["patches"] for message in patch.get("discussion", []))
-                    for request in save_requests),
-                "Review discussion edits must auto-save to the project without the manual button")
+        require(any(event.get("type") == "message" and event.get("message", {}).get("text") == "Autosave regression message"
+                    for request in save_requests for event in request.get("events", [])),
+                "Review discussion edits must auto-save as independent message records")
+        first_review.locator(".review-reply textarea").fill("Page-exit recovery message.")
+        first_review.locator(".review-reply button[type=submit]").click()
         review_beacons = page.evaluate("""() => {
           const sent = [];
           Object.defineProperty(navigator, 'sendBeacon', { configurable: true,
