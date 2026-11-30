@@ -6,7 +6,7 @@ The exchange is manual: local browser ↔ ordinary chat. Do not use API keys, cl
 
 1. Click **Copy open reviews for AI** in the relevant document.
 2. Paste the compact JSON into the chat as context. It contains open discussions for one document and its current revision only.
-3. Do not attach the full repository review-state file unless explicitly requested; closed history is not needed for routine review. The clipboard JSON is not a file to import back into the editor.
+3. Do not attach the full record directories unless explicitly requested; closed history is not needed for routine review. The clipboard JSON is temporary context, not a file to import back into the editor.
 
 ## AI processing rules
 
@@ -21,8 +21,8 @@ The exchange is manual: local browser ↔ ordinary chat. Do not use API keys, cl
 
 1. Make approved changes directly in canonical Markdown and relevant editor source files.
 2. When the discussion text or status itself changes, update the corresponding review card in the editor and use **Save to project**.
-3. Commit canonical Markdown, editor changes, tests, and the single current review-state file. Git stores previous versions; do not create timestamped exports or duplicate snapshots.
+3. Commit canonical Markdown, editor changes, tests, and the new independent record files. Never replace a review directory with a copied export or a full-state snapshot.
 
 ## Stored review format
 
-The repository stores one compact snapshot per document. It contains only project/document identity, discussion IDs and statuses, chapter path and dynamic chapter/paragraph numbers, a short source quotation, source-block hash/type, and messages with authorship and timestamps. Generated HTML anchors, table indexes, duplicate version fields, export timestamps, and redundant section labels are not stored. Chapter and paragraph matching is recalculated at runtime.
+A review card, each message, and each status/target/delete change are separate immutable JSON records. Stable IDs preserve authorship, timestamps, and discussion history. Generated HTML anchors, table indexes, duplicate version fields, export timestamps, and redundant section labels are not stored. Chapter and paragraph matching is recalculated at runtime.
