@@ -55,6 +55,20 @@ def main() -> int:
         errors.append("Movement fuel cost for fully enemy-painted cells must be documented.")
     if "PlatformCellSplitStretchRatio" not in gdd or "PlatformCellMergeCompressionRatio" not in gdd:
         errors.append("Adaptive split/merge thresholds must be configurable.")
+    aim_radius_row = next((line for line in gdd.splitlines() if "`AimCircleRadius`" in line), "")
+    if not aim_radius_row or "| Сервер | Матч |" not in aim_radius_row:
+        errors.append("AimCircleRadius must be server-authoritative because the arbiter computes force from DragDistance under RuleVersion.")
+    if "AimCircleRadius` является серверным параметром Match" not in tdd or "активную `RuleVersion`" not in tdd:
+        errors.append("AimCircleRadius must be documented as an authoritative RuleVersion parameter.")
+    if "Перед вычислением смещение указателя переводится из экранных координат" not in tdd:
+        errors.append("Pointer coordinates must be converted to the game coordinate frame before aiming projections.")
+    if "конечное представимое значение" not in tdd:
+        errors.append("ForceAtOverload must be checked for finite representability before RuleVersion activation.")
+    overload_row = next((line for line in gdd.splitlines() if "`OverloadDragRatio`" in line), "")
+    if not overload_row or "| (1; +∞) |" not in overload_row:
+        errors.append("OverloadDragRatio must keep the dashed overload boundary outside the main aiming circle.")
+    if "Неотрицательная осевая проекция отведения назад" not in gdd:
+        errors.append("GDD shot strength must use the nonnegative backward axial projection.")
     if "TensionVisualIntensity=clamp" not in tdd or "<mn>111</mn>" not in tdd or "TensionVisualIntensity_i" in tdd:
         errors.append("Tension visual intensity must be one bounded scalar, not an indexed anchor value.")
     if r"q_{pnt}\cdot k(\alpha_{opp})" not in tdd:

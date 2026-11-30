@@ -10,7 +10,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.131 · 30 ноября 2026 · Русская исходная версия
+Ревизия 0.132 · 30 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -653,6 +653,8 @@ CanvasPixelOwner имеет состояния:
 -  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑑 </mi> <mtext mathvariant="normal"> pull </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{d}_{\text{pull}} </annotation> </semantics> </math>
   — неотрицательное осевое оттягивание. В программе: DragDistance.
 
+Перед вычислением смещение указателя переводится из экранных координат в ту же игровую систему координат, что и `p_tgt` и `p_char`; экранную ось Y, направленную вниз, нельзя подставлять напрямую.
+
 Без доступного кручения поперечная составляющая игнорируется. При доступном кручении она задаёт угол по разделу «Получение и ввод кручения». Первая точка внутри рамки тела включает выстрел под себя: там сила берётся из полной длины отведения в любую сторону. Совмещение этого режима с кручением остаётся отдельным открытым решением; хранение и расход возможности описаны в правилах хранения и расхода возможности кручения.
 
 Экспоненциальная модель преобразует оттягивание в силу. Параметры выбираются конфигом.
@@ -660,6 +662,8 @@ CanvasPixelOwner имеет состояния:
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mtext mathvariant="normal">drag</mtext></msub><mo>=</mo><mfrac><msub><mi>d</mi><mtext mathvariant="normal">pull</mtext></msub><mrow><msub><mi>r</mi><mtext mathvariant="normal">aim</mtext></msub><mo>·</mo><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub></mrow></mfrac><mspace width="1em"/><mo>(</mo><mn>25</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\mathit{x}_{\text{drag}}\text{ = }\frac{\mathit{d}_{\text{pull}}}{\mathit{r}_{\text{aim}}\cdot D_{\text{cpx}}}</annotation></semantics></math>
 
 Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝑑</mi><mtext mathvariant="normal">pull</mtext></msub><annotation encoding="application/x-tex">\mathit{d}_{\text{pull}}</annotation></semantics></math> измеряется в игровых пикселях; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝑟</mi><mtext mathvariant="normal">aim</mtext></msub><annotation encoding="application/x-tex">\mathit{r}_{\text{aim}}</annotation></semantics></math> соответствует `AimCircleRadius` из GDD и измеряется в диаметрах персонажа; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub><annotation encoding="application/x-tex">D_{\text{cpx}}</annotation></semantics></math> — число игровых пикселей на один эквивалентный диаметр `CharacterMask`, вычисляемое по формуле (110). Поэтому знаменатель формулы (25) измеряется в игровых пикселях, а <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝑥</mi><mtext mathvariant="normal">drag</mtext></msub><annotation encoding="application/x-tex">\mathit{x}_{\text{drag}}</annotation></semantics></math> является безразмерной величиной.
+
+Поскольку `DragDistance` передаётся арбитру в игровых пикселях, `AimCircleRadius` является серверным параметром Match и входит в активную `RuleVersion`; клиент отображает круг по этому согласованному значению. Локальное изменение радиуса не может менять нормировку силы.
 
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <mtext mathvariant="normal"> Force </mtext> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑀 </mi> <mtext mathvariant="normal"> frc </mtext> </msub> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <msup> <mtext mathvariant="normal"> e </mtext> <mrow> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> frc </mtext> </msub> <msub> <mi> 𝑥 </mi> <mtext mathvariant="normal"> drag </mtext> </msub> </mrow> </msup> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> − 1 </mtext> </mrow> <mo form="postfix" stretchy="true"> ) </mo> </mrow><mspace width="1em"/><mo>(</mo><mn>26</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \text{Force}\text{ = }\mathit{M}_{\text{frc}}\left( \text{e}^{\mathit{k}_{\text{frc}}\mathit{x}_{\text{drag}}}\text{ − 1} \right) </annotation> </semantics> </math>
@@ -676,6 +680,8 @@ CanvasPixelOwner имеет состояния:
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mtext mathvariant="normal"> Force </mtext> <mtext mathvariant="normal"> ovld </mtext> </msub> <annotation encoding="application/x-tex"> \text{Force}_{\text{ovld}} </annotation> </semantics> </math> **ForceAtOverload** | вычисленная сила на границе перегруза при `OverloadDragRatio` |
 
 Отведение ограничивается до вычисления экспоненты, чтобы не допустить переполнения. Граница отведения задаётся `OverloadDragRatio`; `ForceScale` и `ForceExponent` задают масштаб и форму экспоненциальной кривой в GDD.
+
+При активации `RuleVersion` сервер проверяет, что формула (27) для `ForceAtOverload` даёт конечное представимое значение для текущих `ForceScale`, `ForceExponent` и `OverloadDragRatio`; конфигурация, приводящая к переполнению, отклоняется. Ограничение пользовательского отведения само по себе не защищает от переполнения из-за чрезмерных значений конфигурации.
 
 Для очистительного выстрела вне тела состояние прицеливания хранит:
 
