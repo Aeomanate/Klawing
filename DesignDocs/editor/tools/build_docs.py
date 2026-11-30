@@ -289,7 +289,7 @@ def build_relation_index(project: dict, docs: list[dict]) -> dict[str, dict[str,
 
 
 def load_review_seed(project: dict, document_id: str) -> list[dict]:
-    """Load the single current Git-tracked review state for this document."""
+    """Materialize the append-only Git-tracked review records for this document."""
     return load_reviews(
         ROOT,
         str(project["projectId"]),
