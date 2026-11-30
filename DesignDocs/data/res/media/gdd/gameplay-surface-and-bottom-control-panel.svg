@@ -10,5 +10,5 @@
 <rect x="140" y="330" width="920" height="35" rx="8" fill="#e8eef2" stroke="#9bb1c0" stroke-width="2"/>
 <text x="600" y="353" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="650" fill="#617789">STATS</text>
 <rect x="140" y="375" width="920" height="55" rx="8" fill="#d8f4f0" stroke="#13a89e" stroke-width="2"/>
-<text x="600" y="408" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="650" fill="#183247">CAPTURE • TIMER • MENU</text>
+<text x="600" y="408" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="650" fill="#183247">CAPTURE / TIMER / MENU</text>
 </svg>

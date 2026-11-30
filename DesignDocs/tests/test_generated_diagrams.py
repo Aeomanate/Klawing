@@ -78,7 +78,7 @@ def test_four_layer_contamination_diagram_matches_opacity_weighted_shares():
     assert "8.12% of that layer's geometric area" in scene["description"]
     svg = (ROOT / scene["output"]).read_text(encoding="utf-8")
     assert f'r="{enemy["r"]}"' in svg
-    assert "10% total contamination" in svg
+    assert "10% CONTAMINATION" in svg and "50% CONTAMINATION" in svg
 
 
 def test_capture_band_numeric_example_matches_labeled_percentages():

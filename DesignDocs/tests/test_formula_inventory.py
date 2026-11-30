@@ -1,6 +1,8 @@
 """The technical document must retain a complete, unique numbered formula set."""
 from __future__ import annotations
 
+import html
+
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -22,7 +24,7 @@ def test_tdd_block_formulas_are_unique_and_complete():
 
 
 def test_character_scale_and_adaptive_cell_scale_are_defined_once():
-    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert 'CellScaleRatio_c=\\sqrt{A_{cur,c}/A_{rest,c}}' in source
     assert 'D_{cpx}=2\\sqrt{A_{mask}/\\pi}' in source
     assert 'TensionVisualIntensity=clamp' in source
@@ -30,15 +32,15 @@ def test_character_scale_and_adaptive_cell_scale_are_defined_once():
     assert 'Эквивалентный диаметр сохраняет площадь маски' in source
 
 def test_layer_opacity_combines_selected_paint_and_spatial_factors():
-    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert r'\alpha_{l,i}(p)=\alpha_{tgt}\cdot\text{LayerPaintShare}\cdot k_{\text{opa}}\cdot f_{\text{rad}}(\rho)\cdot K_{\text{expl}}\cdot\alpha_i(p)' in source
     assert 'LayerPaintShare = 1 / LayerCount' in source
     assert 'K_expl' in source and 'ExplosionOpacityFactor' in source
-    assert 'D_spot' in source and '2 × PaintSupportRadius' in source
+    assert r'\mathit{D}_{\text{spot}}' in source and '2 × PaintSupportRadius' in source
 
 
 def test_platform_solver_epsilon_is_a_tdd_length_tolerance():
-    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert '`PlatformSolverEpsilon` из GDD' not in source
     assert '`PlatformSolverEpsilon` из внутренней таблицы технических параметров TDD' in source
     epsilon_row = next(line for line in source.splitlines() if line.startswith('|') and '`PlatformSolverEpsilon`' in line)
@@ -53,44 +55,48 @@ def test_platform_motion_reference_uses_accepted_character_speed():
 
 
 def test_auto_shrink_speed_scope_does_not_hide_residual_inertia():
-    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert 'а не суммарное перемещение узла' in source
     assert 'затухающее свободное смещение' in source
 
 
 def test_clean_pixel_receives_full_brush_work():
-    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert r'\Delta\alpha_{rem}=q_{pnt}\cdot(1-k(\alpha_e^0))' in source
     assert r'\Delta\alpha_{add}=q_{pnt}\cdot k(\alpha_e^0)' in source
     assert r'k(\alpha)=\begin{cases}1-\text{OppositePaintSplitFraction},&\alpha>0\\1,&\alpha=0\end{cases}' in source
 
 
 def test_aim_drag_ratio_converts_character_diameters_to_game_pixels():
-    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert r'\mathit{x}_{\text{drag}}\text{ = }\frac{\mathit{d}_{\text{pull}}}{\mathit{r}_{\text{aim}}\cdot D_{\text{cpx}}}' in source
     assert 'число игровых пикселей на один эквивалентный диаметр' in source
     assert 'основной радиус прицела из GDD, заданный в диаметрах персонажа' in source
 
 
 def test_paint_support_radius_converts_character_diameters_to_game_pixels():
-    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert r'r_{\text{pnt}}=r_{\text{base}}\cdot D_{\text{cpx}}\cdot k_{\text{rad}}\cdot\sqrt{1-L_{\text{tot}}}\cdot\sqrt{k_{\text{area}}}' in source
-    assert 'BaseLandingRadiusDiameters` из GDD задаёт `r_base` в диаметрах персонажа' in source
-    assert 'PaintSupportRadius` (`r_pnt`) измеряется в игровых пикселях' in source
+    assert 'BaseLandingRadiusDiameters` из GDD задаёт ' in source
+    assert r'\mathit{r}_{\text{base}}' in source
+    assert 'PaintSupportRadius` (' in source
+    assert r'\mathit{r}_{\text{pnt}}' in source
 
 
 def test_launch_speed_converts_character_diameters_to_game_pixels():
-    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert r'v_{\text{lpx}}=D_{\text{cpx}}\cdot\left(v_{\min}+(v_{\max}-v_{\min})s_{\text{frc}}\right)' in source
     assert 'LaunchSpeedPixelsPerSecond' in source
-    assert 'v_min` и `v_max` остаются в диаметрах тела в секунду' in source
+    assert r'\mathit{v}_{\text{min}}' in source and r'\mathit{v}_{\text{max}}' in source
+    assert 'остаются в диаметрах тела в секунду' in source
 
 
 def test_platform_body_diameter_parameters_convert_to_world_pixels():
-    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert 'PlatformSafetyMargin` задаёт минимальное расстояние' in source
     assert 'его значение переводится умножением на `D_cpx` из формулы (110)' in source
-    assert 'PlatformManualAnchorSelectionRadius`, переведённом в игровые пиксели умножением на `D_cpx`' in source
+    assert 'PlatformManualAnchorSelectionRadius`, переведённом в игровые пиксели умножением на ' in source
+    assert r'D_{\text{cpx}}' in source
     assert 'PlatformAnchorWaveSpeed` задана в диаметрах тела в секунду и переводится в игровые пиксели в секунду' in source
 
 

@@ -172,6 +172,14 @@ def _run_reading_fixture(
     return result
 
 
+def _saved_events(result: dict) -> list[dict]:
+    assert result["saves"], "Expected an append-only reading-event save"
+    payload = result["saves"][-1]
+    assert payload["format"] == "designdocs-reading-events"
+    assert payload["schemaVersion"] == 1
+    return payload["events"]
+
+
 def test_server_merge_preserves_concurrent_marks_in_the_same_chapter():
     paragraphs = ["First paragraph.", "Second paragraph.", "Third paragraph."]
     baseline = [{"kind": "heading", "hash": _hash("Chapter A")}]
@@ -241,7 +249,8 @@ def test_adding_a_paragraph_unchecks_the_read_chapter_and_marks_new_content():
     )
     assert not result["checked"]
     assert result["paragraph_new"] == 1
-    assert result["saves"] and result["saves"][-1]["readChapters"] == []
+    events = _saved_events(result)
+    assert any(event["type"] == "chapter" and event["chapterTitle"] == "Chapter A" and event["read"] is False for event in events)
 
 
 def test_editing_paragraph_text_unchecks_the_read_chapter_and_marks_edited_content():
@@ -285,10 +294,12 @@ def test_renaming_a_chapter_with_identical_content_preserves_its_read_state():
     assert not result["heading_new"]
     assert not result["heading_edited"]
     assert result["saves"]
-    saved = result["saves"][-1]
-    assert saved["readChapters"] == ["Chapter B"]
-    assert "Chapter B" in saved["baselineBlocks"]
-    assert "Chapter A" not in saved["baselineBlocks"]
+    events = _saved_events(result)
+    assert any(event["type"] == "known" and event["chapterTitle"] == "Chapter A" and event["known"] is False for event in events)
+    assert any(event["type"] == "known" and event["chapterTitle"] == "Chapter B" and event["known"] is True for event in events)
+    assert any(event["type"] == "baseline" and event["chapterTitle"] == "Chapter A" and event["clear"] is True for event in events)
+    assert any(event["type"] == "baseline" and event["chapterTitle"] == "Chapter B" and event["clear"] is False for event in events)
+    assert any(event["type"] == "chapter" and event["chapterTitle"] == "Chapter B" and event["read"] is True for event in events)
 
 
 def test_chapter_rename_with_changed_content_invalidates_the_read_state():
@@ -314,9 +325,10 @@ def test_unique_chapter_rename_preserves_partial_paragraph_progress():
     )
     assert result["paragraph_checked"] == [True, False]
     assert not result["checked"]
-    saved = result["saves"][-1]
-    assert "Chapter B" in saved["readParagraphs"]
-    assert "Chapter A" not in saved["readParagraphs"]
+    events = _saved_events(result)
+    first_key = _hash("Changed first.") + ":1"
+    assert any(event["type"] == "paragraph" and event["chapterTitle"] == "Chapter B" and event["key"] == first_key and event["read"] is True for event in events)
+    assert any(event["type"] == "paragraph" and event["chapterTitle"] == "Chapter A" and event["key"] == first_key and event["read"] is False for event in events)
 
 
 
@@ -329,9 +341,14 @@ def test_checking_paragraph_n_checks_every_paragraph_from_one_through_n():
     )
     assert result["paragraph_checked"] == [True, True, True, False]
     assert not result["checked"]
-    assert result["saves"][-1]["readParagraphs"]["Chapter A"] == [
+    events = _saved_events(result)
+    read_keys = {
+        event["key"] for event in events
+        if event["type"] == "paragraph" and event["chapterTitle"] == "Chapter A" and event["read"] is True
+    }
+    assert read_keys == {
         _hash("First.") + ":1", _hash("Second.") + ":1", _hash("Third.") + ":1"
-    ]
+    }
 
 
 def test_unchecking_paragraph_n_clears_n_and_every_later_paragraph():
