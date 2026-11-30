@@ -69,6 +69,25 @@ class ReviewStoreTests(unittest.TestCase):
             self.assertEqual({patch["discussion"][0]["text"] for patch in patches},
                              {"Первое замечание", "Второе замечание"})
 
+
+    def test_concurrent_replies_to_one_card_are_both_retained(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.save(root, self.create_events())
+            reply_a = {"type": "message", "patchId": "patch-1", "message": {
+                "id": "message-a", "authorRole": "user", "author": "User",
+                "text": "Ответ из первой ветки", "createdAt": "2026-11-02T00:00:00Z",
+            }}
+            reply_b = {"type": "message", "patchId": "patch-1", "message": {
+                "id": "message-b", "authorRole": "assistant", "author": "ИИ",
+                "text": "Ответ из второй ветки", "createdAt": "2026-11-02T00:01:00Z",
+            }}
+            self.save(root, [reply_a])
+            self.save(root, [reply_b])
+            patch = load_reviews(root, self.project_id, self.document_id, self.version)[0]
+            self.assertEqual({message["id"] for message in patch["discussion"]},
+                             {"message-1", "message-a", "message-b"})
+
     def test_message_and_status_updates_are_append_only_and_idempotent(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
