@@ -979,8 +979,8 @@
   persistedPatches = structuredClone(seed);
   async function initializeReviewState() {
     const draft = await loadDraft();
-    if (draft?.patches?.length) {
-      patches = mergePatchSets(patches, draft.patches);
+    if (draft && (draft.patches?.length || draft.deletedReviews?.length)) {
+      patches = mergePatchSets(patches, draft.patches || []);
       pendingDeletedReviews = Array.isArray(draft.deletedReviews) ? draft.deletedReviews : [];
       const deletedIds = new Set(pendingDeletedReviews.map(item => item.patchId));
       patches = patches.filter(patch => !deletedIds.has(patch.id));
