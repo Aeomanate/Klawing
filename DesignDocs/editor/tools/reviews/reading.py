@@ -1,6 +1,7 @@
 """Append-only reading progress, stored as independent chapter events."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
