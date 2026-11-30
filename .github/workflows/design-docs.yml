@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - ".ci/BUILD_RELEASE_ARCHIVE"
+      - ".ci/BUILD_REPO_SNAPSHOT"
 
 permissions:
   contents: read
@@ -22,6 +23,8 @@ jobs:
     steps:
       - name: Check out the exact triggering commit
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -85,3 +88,22 @@ jobs:
           path: ${{ runner.temp }}/DesignDocs_${{ steps.release.outputs.version }}.zip
           if-no-files-found: error
           retention-days: 14
+
+      - name: Package exact full-repository snapshot
+        if: hashFiles('.ci/BUILD_REPO_SNAPSHOT') != ''
+        run: |
+          snapshot_sha="$(git rev-parse HEAD^)"
+          snapshot_dir="$RUNNER_TEMP/Klawing-snapshot"
+          mkdir -p "$snapshot_dir"
+          git archive --format=tar "$snapshot_sha" | tar -xf - -C "$snapshot_dir"
+          printf 'repository=Aeomanate/Klawing\ncommit=%s\nref=%s\nsnapshot=exact tracked Git tree before one-shot trigger\n' "$snapshot_sha" "$GITHUB_REF_NAME" > "$snapshot_dir/_snapshot_manifest.txt"
+          tar -czf "$RUNNER_TEMP/Klawing-repo-snapshot-${snapshot_sha}.tar.gz" -C "$snapshot_dir" .
+
+      - name: Upload exact full-repository snapshot
+        if: hashFiles('.ci/BUILD_REPO_SNAPSHOT') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: Klawing-repo-snapshot-${{ github.sha }}
+          path: ${{ runner.temp }}/Klawing-repo-snapshot-${{ github.sha }}.tar.gz
+          if-no-files-found: error
+          retention-days: 7
