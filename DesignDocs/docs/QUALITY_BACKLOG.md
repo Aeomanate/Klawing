@@ -1,8 +1,8 @@
-## В работе — устранение ошибок полного CI для редакции 2.57.128
+## В работе — устранение ошибок полного CI для редакции 2.57.129
 
-- Полный прогон 2.56.127 завершился ошибкой в валидаторе: 38 ошибок, включая несоответствие source revision, некорректные статусы пяти карточек GDD, математические обозначения в code spans и устаревшую проверку удалённых монолитных review snapshots.
-- В 2.57.128 исправлены исходные обозначения и статусы; валидатор переведён на материализацию append-only review/reading records и допускает CMake-опцию `REFLECTCPP_TOML=ON` как программную настройку, а не математический символ.
-- Критерий завершения: полный workflow 2.57.128 должен пройти build, document validation, diagram checks, editor/host tests, Klawing invariants, issue lifecycle, browser tests и публикацию ZIP-артефакта.
+- Прогон 2.56.127 выявил 38 ошибок; прогон 2.57.128 сократил их до одной: самостоятельное равенство `L_tot=0` было оформлено как inline MathML. Равенство избыточно, поскольку отсутствие потерь уже выражено текстом; оно заменено прямой формулировкой.
+- В 2.57.129 сохранены исправления source revision, issue-status labels, MathML, append-only review/reading validation и allowlist для CMake-опции `REFLECTCPP_TOML=ON`.
+- Критерий завершения: полный workflow 2.57.129 должен пройти build, document validation, diagram checks, editor/host tests, Klawing invariants, issue lifecycle, browser tests и публикацию ZIP-артефакта.
 
 ## Выполнено в аудиторском проходе 2026-11-30 — внешние источники S1–S34
 
