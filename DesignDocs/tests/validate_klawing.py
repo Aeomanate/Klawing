@@ -144,6 +144,10 @@ def main() -> int:
         errors.append("TDD must map the self-shot base-radius multiplier and explicitly exclude projectile flight losses.")
     if "умножает `BaseLandingRadiusDiameters`" not in gdd:
         errors.append("GDD must define SelfShotBaseRadiusMultiplier relative to the shared base landing radius.")
+    if "Проблема #109" not in gdd or "GDD #109" not in source or "до первого выстрела раунда" in source:
+        errors.append("All-In activation timing and repeat-enable restrictions must remain linked to open GDD #109, not be silently enforced by TDD.")
+    if "Проблема #110" not in gdd or "GDD #110" not in source or "формула стоимости и равномерного ослабления" not in source:
+        errors.append("All-In shortage scaling must remain explicitly unresolved until its fuel-cost formula is defined.")
     if errors:
         for error in errors:
             print(f"ERROR: {error}")
