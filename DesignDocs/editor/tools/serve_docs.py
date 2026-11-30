@@ -53,16 +53,27 @@ def build_inputs(project: dict) -> list[Path]:
         EDITOR_ROOT / 'assets' / 'js' / 'reading-progress.js',
         EDITOR_ROOT / 'assets' / 'js' / 'review-editor.js',
     ]
+    reviews_root = DATA / 'reviews'
+    if reviews_root.exists():
+        paths.append(reviews_root)
     for item in project.get('documents', []):
         source = (DATA / item['source']).resolve()
         if DATA.resolve() not in source.parents:
             raise ValueError(f"Document source escapes data/: {item['source']}")
         paths.append(source)
-        review_root = DATA / 'reviews' / str(item['id']).upper()
-        for category in ('cards', 'messages', 'changes'):
-            paths.extend(sorted((review_root / category).glob('*.json')))
-        reading_events = DATA / 'reviews' / (str(item['id']).upper() + '.reading') / 'events'
-        paths.extend(sorted(reading_events.glob('*.json')))
+        review_root = reviews_root / str(item['id']).upper()
+        if review_root.exists():
+            paths.append(review_root)
+            for category in ('cards', 'messages', 'changes'):
+                category_path = review_root / category
+                if category_path.exists():
+                    paths.append(category_path)
+        reading_root = reviews_root / (str(item['id']).upper() + '.reading')
+        if reading_root.exists():
+            paths.append(reading_root)
+            events_path = reading_root / 'events'
+            if events_path.exists():
+                paths.append(events_path)
     return paths
 
 
@@ -79,7 +90,7 @@ def build_outputs(project: dict) -> list[Path]:
 def build_is_stale(project: dict) -> bool:
     inputs = build_inputs(project)
     outputs = build_outputs(project)
-    if not outputs or any(not path.is_file() for path in inputs):
+    if not outputs or any(not path.exists() for path in inputs):
         raise FileNotFoundError('A Markdown source, project manifest, or document template is missing.')
     if any(not path.is_file() for path in outputs):
         return True
