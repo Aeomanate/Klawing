@@ -1,0 +1,23 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-dfacc443-ad42-4c34-9344-cf7af8e60a3c",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Окна, представление и непрерывная раскладка",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Окна, представление и непрерывная раскладка"
+      }
+    ],
+    "blockText": "Exit выход из приложения.",
+    "selectedText": "",
+    "blockHash": "ab2c12a3"
+  },
+  "createdAt": "2026-10-31T23:54:25.006Z",
+  "updatedAt": "2026-11-10T21:17:07Z"
+}

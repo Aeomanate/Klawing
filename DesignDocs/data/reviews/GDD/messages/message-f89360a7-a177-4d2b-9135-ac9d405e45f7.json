@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-bd61ae9a-6e39-4e86-af07-7e0e659a3270",
+  "id": "message-f89360a7-a177-4d2b-9135-ac9d405e45f7",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Столбец значение часто бессмысленнен. Раздели на ед. измерения и в значении пиши реально то, что тестер будет изменять.",
+  "createdAt": "2026-11-08T14:24:18.072Z"
+}

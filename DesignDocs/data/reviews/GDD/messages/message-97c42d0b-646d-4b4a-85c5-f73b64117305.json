@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-99eaef5e-0a67-46e8-801a-9442cb61dc16",
+  "id": "message-97c42d0b-646d-4b4a-85c5-f73b64117305",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Да, может. Не решаем тут за игрока. Просто показываем шейдером закреплённость границ (типа наложение решётки или другого эффекта на границу, или камни, что угодно)",
+  "createdAt": "2026-11-15T14:45:27.241Z"
+}

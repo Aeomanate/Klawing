@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-691862b2-b4d1-49d4-821b-d2bc3f46bcde",
+  "id": "message-03420e57-f45e-4841-b774-f858c97f6f49",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Это название переменной из конфига. Проверь, чтобы все названия так же были на нормальном языке в отдельной колонке",
+  "createdAt": "2026-11-08T14:29:04.726Z"
+}

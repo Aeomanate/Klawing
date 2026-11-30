@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-715f030d-2db9-43bc-a430-21b32faac6b2",
+  "id": "ai-response-23511ec4-2d2a-4b07-942a-54f3240dc0c7",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Ссылки `[S…]` преобразуются в кликабельные внешние ссылки с проверкой URL и открытием в новой вкладке.",
+  "createdAt": "2026-11-10T21:17:13Z"
+}

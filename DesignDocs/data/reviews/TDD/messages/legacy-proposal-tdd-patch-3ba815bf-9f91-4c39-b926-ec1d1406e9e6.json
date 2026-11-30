@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-3ba815bf-9f91-4c39-b926-ec1d1406e9e6",
+  "id": "legacy-proposal-tdd-patch-3ba815bf-9f91-4c39-b926-ec1d1406e9e6",
+  "authorRole": "user",
+  "author": "Пользователь",
+  "text": "Это поле вообще лишнее, мне нужен только одно поле для ввода.",
+  "createdAt": "2026-10-31T22:36:47.123Z"
+}

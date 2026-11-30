@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-ad2c86f2-1e1f-49a6-8867-e0165efea342",
+  "id": "ai-response-a47289c5-194f-44a6-ad93-1c23b4b1c041",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Заменил неоднозначные слова на термины «персонаж», «платформа», «территория» и «холст».",
+  "createdAt": "2026-11-10T21:17:07Z"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-0eb61db9-5a0a-4e2e-a504-4350d4a5795e",
+  "id": "message-f82a5a71-a904-4f52-8031-51cfa14dc8db",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Технически исключено. Удаляй вопрос",
+  "createdAt": "2026-11-08T14:35:59.769Z"
+}

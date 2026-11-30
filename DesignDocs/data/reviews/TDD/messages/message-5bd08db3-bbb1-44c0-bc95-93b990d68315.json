@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-715f030d-2db9-43bc-a430-21b32faac6b2",
+  "id": "message-5bd08db3-bbb1-44c0-bc95-93b990d68315",
+  "authorRole": "user",
+  "author": "Пользователь",
+  "text": "Все ссылки на S должны быть кликабельны. Раз это преимущественно внешние ссылки, делай адекватную гиперссылку при упоминании этого S.",
+  "createdAt": "2026-11-01T00:01:16.242Z"
+}

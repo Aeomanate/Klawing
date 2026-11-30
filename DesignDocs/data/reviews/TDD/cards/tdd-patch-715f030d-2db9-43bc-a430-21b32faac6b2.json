@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-715f030d-2db9-43bc-a430-21b32faac6b2",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Официальные материалы для реализации",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Официальные материалы для реализации"
+      },
+      {
+        "level": 2,
+        "title": "Источники по стеку и диагностике"
+      }
+    ],
+    "blockText": "[S7] Valgrind Tool Suite. https://valgrind.org/info/tools.html",
+    "selectedText": "",
+    "blockHash": "0853e8aa"
+  },
+  "createdAt": "2026-11-01T00:01:16.242Z",
+  "updatedAt": "2026-11-10T21:17:13Z"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-c7a830fb-75c5-4b10-aaa1-d96e756a864d",
+  "id": "message-f634b4e0-9fcb-4f59-b093-4f3a18b84a91",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Под вопросом. Должно быть настраиваемо: 3, 2 или 1. Или 4 соседних.",
+  "createdAt": "2026-11-08T15:08:03.951Z"
+}

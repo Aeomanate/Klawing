@@ -1,0 +1,88 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "migrate-000027",
+  "type": "baseline",
+  "chapterTitle": "Раунд и действия игрока",
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "fcac27c2"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "66c08f9a"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "1b3f0aa8"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "baa0d10c"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "400f9881"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "0e484036"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "5cdb5908"
+    },
+    {
+      "kind": "heading",
+      "hash": "6638a51a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "13183a5d"
+    },
+    {
+      "kind": "table-row",
+      "hash": "13d7d664"
+    },
+    {
+      "kind": "table-row",
+      "hash": "48d9d55f"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e6de7ed9"
+    },
+    {
+      "kind": "table-row",
+      "hash": "86bdf47e"
+    },
+    {
+      "kind": "table-row",
+      "hash": "8b43cb38"
+    },
+    {
+      "kind": "table-row",
+      "hash": "dcdff202"
+    },
+    {
+      "kind": "table-row",
+      "hash": "397dbae8"
+    },
+    {
+      "kind": "table-row",
+      "hash": "3ce6ce63"
+    },
+    {
+      "kind": "table-row",
+      "hash": "71876455"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "e6262fdb"
+    }
+  ],
+  "revision": "2.43.87",
+  "clear": false
+}

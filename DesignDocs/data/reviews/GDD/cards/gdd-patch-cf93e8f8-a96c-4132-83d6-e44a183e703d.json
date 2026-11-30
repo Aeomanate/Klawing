@@ -1,0 +1,23 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-cf93e8f8-a96c-4132-83d6-e44a183e703d",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Термины",
+    "chapterNumber": 2,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Термины"
+      }
+    ],
+    "blockText": "Штрафов ослабляют выстрел после рывков и ударов.",
+    "selectedText": "Штрафов ослабляют выстрел после рывков и ударов.",
+    "blockHash": "36eed7c2"
+  },
+  "createdAt": "2026-11-08T14:16:11.672Z",
+  "updatedAt": "2026-11-10T21:17:00Z"
+}

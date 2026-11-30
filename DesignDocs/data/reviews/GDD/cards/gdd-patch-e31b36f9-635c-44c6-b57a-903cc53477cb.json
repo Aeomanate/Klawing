@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-e31b36f9-635c-44c6-b57a-903cc53477cb",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Холст, территория и окна",
+    "chapterNumber": 4,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Холст, территория и окна"
+      },
+      {
+        "level": 2,
+        "title": "Настраиваемые параметры"
+      }
+    ],
+    "blockText": "Вертикальный диапазон холста Холст целиком на экране допустимое перемещение вверх и вниз.",
+    "selectedText": "допустимое перемещение вверх и вниз.",
+    "blockHash": "e9a716f7"
+  },
+  "createdAt": "2026-11-08T14:25:48.416Z",
+  "updatedAt": "2026-11-10T21:17:06Z"
+}

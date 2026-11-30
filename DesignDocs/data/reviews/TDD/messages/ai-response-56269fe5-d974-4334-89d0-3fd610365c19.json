@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-dfacc443-ad42-4c34-9344-cf7af8e60a3c",
+  "id": "ai-response-56269fe5-d974-4334-89d0-3fd610365c19",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Все колонки таблицы теперь равной ширины; для таблиц меню это даёт одинаковую ширину `Команда меню` и `Действие`.",
+  "createdAt": "2026-11-10T21:17:07Z"
+}

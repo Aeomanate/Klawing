@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-8e651038-75f5-4eb7-bbf2-4554eff65d74",
+  "id": "message-c039d941-8a4c-496e-bc7c-a43351a4ab44",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Повтор. Убедись, что каждая механика описана в одном месте только один раз. И делай это каждый раз при введении или редактировании механики или их смешивания",
+  "createdAt": "2026-11-08T15:10:08.142Z"
+}

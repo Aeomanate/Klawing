@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-89cf8ec5-cec5-47e1-8ea3-c6639ff98c7f",
+  "id": "ai-response-4f5e4003-3971-48de-8658-e99f0c306dee",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Удалил из конфигурации строки без настраиваемого значения; фиксированные правила перенесены в описание механики.",
+  "createdAt": "2026-11-10T21:17:10Z"
+}

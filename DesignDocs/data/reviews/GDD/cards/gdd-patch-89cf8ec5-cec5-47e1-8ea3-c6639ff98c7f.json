@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-89cf8ec5-cec5-47e1-8ea3-c6639ff98c7f",
+  "kind": "question",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Холст, территория и окна",
+    "chapterNumber": 4,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Холст, территория и окна"
+      },
+      {
+        "level": 2,
+        "title": "Настраиваемые параметры"
+      }
+    ],
+    "blockText": "Платформа прототипа Прямоугольник Цельная поверхность без сетки и локальной деформации; эластичная сетка — следующий этап.",
+    "selectedText": "Платформа прототипа Прямоугольник Цельная поверхность без сетки и локальной деформации; эластичная сетка — следующий этап.",
+    "blockHash": "2ccbe2ca"
+  },
+  "createdAt": "2026-11-08T14:29:39.367Z",
+  "updatedAt": "2026-11-10T21:17:10Z"
+}

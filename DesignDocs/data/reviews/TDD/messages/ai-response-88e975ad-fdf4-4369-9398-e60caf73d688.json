@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-89e930a4-2383-4002-bfa7-54f69066b9ba",
+  "id": "ai-response-88e975ad-fdf4-4369-9398-e60caf73d688",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Увеличил блочные MathML-формулы до 3em и индексы; увеличил inline-формулы и символы в таблицах.",
+  "createdAt": "2026-11-10T21:17:02Z"
+}

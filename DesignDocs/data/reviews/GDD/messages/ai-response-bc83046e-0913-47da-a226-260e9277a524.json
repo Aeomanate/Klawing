@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-849aa785-af07-48ab-9fb9-cbb98822df03",
+  "id": "ai-response-bc83046e-0913-47da-a226-260e9277a524",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Зафиксировал: холст не растягивается, перемещается только вертикально и не заходит на территории.",
+  "createdAt": "2026-11-10T21:17:15Z"
+}
