@@ -1,7 +1,7 @@
 ## В работе — завершение CI для редакции 2.58.130
 
 - Прогон 2.58.129 прошёл lint, build, document validation, все 47 diagram checks и reusable editor tests; host suite выявил 12 устаревших ожиданий: пять формульных проверок предполагали code spans вместо MathML annotations, пять reading-progress проверок читали старые snapshot payloads, две проверки диаграмм расходились с текущими labels.
-- В 2.58.130 host tests переведены на MathML annotations и append-only reading events; формула k(alpha) уже присутствует как формула (6), а тест теперь корректно декодирует HTML entities. Одна диаграмма получила ASCII-разделитель вместо Unicode bullet; SVG обновлён из JSON scene.
+- В 2.58.130 host tests переведены на MathML annotations и append-only reading events; формула k(alpha) уже присутствует как формула (6), а тест теперь корректно декодирует HTML entities. Диаграммы получили ASCII-разделители вместо Unicode bullet/minus; SVG обновлены из JSON scenes.
 - Повторный workflow 2.58.130 остановился на Ruff до тестов: неверный порядок imports в `test_formula_inventory.py`; исправлено.
 - Критерий завершения: полный workflow 2.58.130 должен пройти lint, build, document validation, diagram checks, editor/host tests, Klawing invariants, issue lifecycle, browser tests и публикацию ZIP-артефакта.
 
