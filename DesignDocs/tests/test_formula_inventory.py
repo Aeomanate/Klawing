@@ -70,3 +70,10 @@ def test_aim_drag_ratio_converts_character_diameters_to_game_pixels():
     assert r'\mathit{x}_{\text{drag}}\text{ = }\frac{\mathit{d}_{\text{pull}}}{\mathit{r}_{\text{aim}}\cdot D_{\text{cpx}}}' in source
     assert 'число игровых пикселей на один эквивалентный диаметр' in source
     assert 'основной радиус прицела из GDD, заданный в диаметрах персонажа' in source
+
+
+def test_paint_support_radius_converts_character_diameters_to_game_pixels():
+    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    assert r'r_{\text{pnt}}=r_{\text{base}}\cdot D_{\text{cpx}}\cdot k_{\text{rad}}\cdot\sqrt{1-L_{\text{tot}}}\cdot\sqrt{k_{\text{area}}}' in source
+    assert 'BaseLandingRadiusDiameters` из GDD задаёт `r_base` в диаметрах персонажа' in source
+    assert 'PaintSupportRadius` (`r_pnt`) измеряется в игровых пикселях' in source
