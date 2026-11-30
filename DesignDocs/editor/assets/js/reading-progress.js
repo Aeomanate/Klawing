@@ -188,6 +188,10 @@
         state.readParagraphs[chapter.title] = state.readParagraphs[oldTitle];
         delete state.readParagraphs[oldTitle];
       }
+      if (Object.prototype.hasOwnProperty.call(state.readBlocks, oldTitle)) {
+        state.readBlocks[chapter.title] = state.readBlocks[oldTitle];
+        delete state.readBlocks[oldTitle];
+      }
       const knownIndex = state.knownChapters.indexOf(oldTitle);
       if (knownIndex >= 0) state.knownChapters[knownIndex] = chapter.title;
       if (readSet.delete(oldTitle)) readSet.add(chapter.title);
@@ -368,6 +372,7 @@
               else read.delete(row.blockKey);
             }
             state.readBlocks[chapter.title] = [...read];
+            if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
             const paragraphs = paragraphKeys(current);
             const paragraphsRead = new Set(state.readParagraphs[chapter.title] || []);
             const allRows = current.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
@@ -403,6 +408,7 @@
             if (input.checked) read.add(currentBlock.blockKey);
             else read.delete(currentBlock.blockKey);
             state.readBlocks[chapter.title] = [...read];
+            if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
             const paragraphs = paragraphKeys(current);
             const paragraphsRead = new Set(state.readParagraphs[chapter.title] || []);
             const allRows = current.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
