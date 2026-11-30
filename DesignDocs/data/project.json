@@ -1,10 +1,10 @@
 {
   "projectId": "klawing",
   "projectName": "Klawing",
-  "releaseVersion": "2.54.111",
+  "releaseVersion": "2.54.112",
   "solutionVersion": "2",
   "editorVersion": 54,
-  "documentVersion": "0.111",
+  "documentVersion": "0.112",
   "documents": [
     {
       "id": "gdd",
@@ -13,7 +13,7 @@
       "source": "source/GDD.md",
       "output": "GDD.html",
       "requiresMathML": false,
-      "version": "0.111",
+      "version": "0.112",
       "navGroup": "GDD",
       "navOrder": 10,
       "parentId": null
@@ -25,7 +25,7 @@
       "source": "source/TDD.md",
       "output": "TDD.html",
       "requiresMathML": true,
-      "version": "0.111",
+      "version": "0.112",
       "navGroup": "TDD",
       "navOrder": 20,
       "parentId": null

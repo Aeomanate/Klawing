@@ -1527,6 +1527,8 @@ CPU сервера решает игровую геометрию и автор�
 
 Система страдания хранит два независимых штрафа:
 
+Обновление `AreaFatigueFraction` / `OpacityFatigueFraction`, их преобразование в `ImpactAreaFactor` / `ImpactOpacityFactor` и точный момент восстановления или сброса пока не определены. GDD #112 фиксирует этот пробел. Формулы (29) и (43) используют уже зафиксированные значения множителей, но сами по себе не задают накопление штрафов.
+
 |  **Штраф** | **Условие и действие** |
 | --- | --- |
 |  **AreaFatigueFraction** | накопленное ослабление площади из-за вынужденного пути и ударов. |
@@ -1544,6 +1546,8 @@ CPU сервера решает игровую геометрию и автор�
 |  **ContactNormalSpeed** | нормальная к краю составляющая скорости удара в момент контакта. Функция перевода её в площадь контактного пятна, опорная скорость и верхний предел не определены; см. GDD #106. |
 |  **PlatformSurface** | игровая поверхность внутри окна персонажа. В прототипе это осевой прямоугольник, геометрия которого задаётся PlatformRectState. |
 |  **Territory** | принимает открытую территориальную часть. |
+
+При касании точной прямой границы круглая маска режется границей поровну: 50% контактного пятна относится к `PlatformSurface`, 50% — к `Territory`. Это правило задаёт распределение по поверхностям, но не радиус; функция площади по `ContactNormalSpeed` остаётся открытой по GDD #106.
 
 Прототип рисует простой круг непосредственно в момент касания.
 
@@ -1661,7 +1665,7 @@ ShotCommand — команда подтверждения выстрела. Он
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mtext mathvariant="normal">rel</mtext></msub><mo>=</mo><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><msub><mi>v</mi><mtext mathvariant="normal">drag</mtext></msub><mo>−</mo><msub><mi>v</mi><mtext mathvariant="normal">shk</mtext></msub><mo>)</mo><mo>·</mo><msub><mi>k</mi><mtext mathvariant="normal">tran</mtext></msub><mspace width="1em"/><mo>(</mo><mn>101</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">v_{\text{rel}}=\max(0,v_{\text{drag}}-v_{\text{shk}})\cdot k_{\text{tran}}</annotation></semantics></math>
 
-Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mtext mathvariant="normal">drag</mtext></msub></math> — модуль скорости ручного переноса окна; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mtext mathvariant="normal">shk</mtext></msub></math> — порог из формулы (98); <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mtext mathvariant="normal">rel</mtext></msub></math> — модуль относительной скорости тела относительно платформы, направленный по движению окна. При скорости окна не выше порога передаваемая скорость равна нулю. Коэффициент <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>k</mi><mtext mathvariant="normal">tran</mtext></msub></math> из формулы (99) безразмерен; он использует `InertiaTransferGain` из GDD и эффективную липкость из формулы (71).
+Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mtext mathvariant="normal">drag</mtext></msub></math> — модуль скорости ручного переноса окна; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mtext mathvariant="normal">shk</mtext></msub></math> — порог из формулы (98); <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mtext mathvariant="normal">rel</mtext></msub></math> — модуль относительной скорости тела относительно платформы, направленный по движению окна. При скорости окна не выше порога передаваемая скорость равна нулю. Коэффициент <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>k</mi><mtext mathvariant="normal">tran</mtext></msub></math> из формулы (99) безразмерен; он использует `InertiaTransferGain` из GDD и эффективную липкость из формулы (71). Величина `v_drag` нормирована на текущий диаметр тела и выражена в диаметрах тела в секунду, как `BaseShakeSpeed` в GDD; сравнение в формулах (98) и (101) выполняется в одинаковых единицах.
 
 ## Формулы концентрации и ограничения полностью чужой ячейки
 

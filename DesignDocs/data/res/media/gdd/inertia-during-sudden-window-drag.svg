@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Window drag and character inertia</title><desc id="desc">A normal window drag follows the character below the shake threshold. A sudden drag may detach the character through inertia; after detachment, ordinary character movement cannot stretch the platform.</desc>
+<title id="title">Window drag and character inertia</title><desc id="desc">A normal window drag follows the character below the shake threshold. A sudden drag transfers part of the excess speed through inertia; if the character reaches the platform edge, one impact event occurs. Physical collision keeps the character inside the platform.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
 <rect x="35" y="90" width="180" height="80" rx="18" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
 <text x="125.0" y="137.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">REST</text>
@@ -23,5 +23,5 @@
 <line x1="1025" y1="240" x2="785" y2="370" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
 <line x1="785" y1="372" x2="905" y2="342" stroke="#e84d91" stroke-width="4" marker-end="url(#arrow)"/>
 <line x1="905" y1="342" x2="1025" y2="240" stroke="#13a89e" stroke-width="4" marker-end="url(#arrow)"/>
-<text x="600" y="485" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#183247">Detached character: no platform stretch from normal movement</text>
+<text x="600" y="485" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#183247">Physical collision keeps the character inside the platform</text>
 </svg>
