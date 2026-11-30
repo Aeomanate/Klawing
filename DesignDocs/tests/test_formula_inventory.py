@@ -117,6 +117,6 @@ def test_layer_opacity_integral_has_stable_circle_and_pixel_quadrature_paths():
     assert 'J(k*q) / J(k)' in source
     assert 'H(k*q) / H(k)' in source
     assert 'return -expm1(-z) - z * exp(-z)' in source
-    assert 'r_min' in source and 'exp(-k*(r-r_min))' in source
+    assert 'minimum_layer_radius' in source and 'pixel_weight = pixel_coverage * exp(-k * (pixel_radius - minimum_layer_radius))' in source
     assert 'компенсированным суммированием' in source
     assert 'нельзя задавать малое фиксированное число итераций' in source
