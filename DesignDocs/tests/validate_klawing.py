@@ -108,7 +108,7 @@ def main() -> int:
         for title in headings[document_id]:
             if title not in linked:
                 errors.append(f"Unlinked H1 chapter: {document_id} / {title}")
-    for patch in tdd_reviews.get("patches", []):
+    for patch in tdd_reviews:
         title = patch.get("target", {}).get("chapterTitle")
         if patch.get("status") == "open" and title and title not in headings["tdd"]:
             errors.append(f"Open TDD review target has no chapter anchor: {title}")

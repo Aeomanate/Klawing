@@ -4,6 +4,7 @@
 - В 2.58.130 host tests переведены на MathML annotations и append-only reading events; формула k(alpha) уже присутствует как формула (6), а тест теперь корректно декодирует HTML entities. Диаграммы получили ASCII-разделители вместо Unicode bullet/minus; SVG обновлены из JSON scenes.
 - Повторный workflow 2.58.130 остановился на Ruff до тестов: неверный порядок imports в `test_formula_inventory.py`; исправлено.
 - Следующий host suite дал 56 passed / 1 failed: diagram assertion продолжал ожидать Unicode minus после нормализации SVG; ожидание обновлено на ASCII hyphen.
+- После синхронизации diagram expectation host suite прошёл (57/57); Klawing invariant script обнаружил последний snapshot-era вызов `.get('patches')` на list[dict] из `load_reviews`. Checker переведён на прямую итерацию материализованных review cards.
 - Критерий завершения: полный workflow 2.58.130 должен пройти lint, build, document validation, diagram checks, editor/host tests, Klawing invariants, issue lifecycle, browser tests и публикацию ZIP-артефакта.
 
 ## Выполнено в аудиторском проходе 2026-11-30 — внешние источники S1–S34
