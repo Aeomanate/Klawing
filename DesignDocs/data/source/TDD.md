@@ -10,7 +10,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.120 · 30 ноября 2026 · Русская исходная версия
+Ревизия 0.121 · 30 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -432,9 +432,9 @@ DeterministicGridPolicy задаёт одинаковые индексы игр�
 
 Желаемая интенсивность кисти задаёт работу по одному игровому пикселю. При чужой краске `OppositePaintSplitFraction` задаёт долю работы, снимающую её непрозрачность; оставшаяся доля добавляет свой цвет. В чистом пикселе вся работа увеличивает свой цвет.
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δα</mi><mtext>rem</mtext></msub><mo>=</mo><msub><mi>q</mi><mtext>pnt</mtext></msub><mo>·</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mspace width="1em"/><mo>(</mo><mn>2</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{rem}=q_{pnt}\cdot\text{OppositePaintSplitFraction}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δα</mi><mtext>rem</mtext></msub><mo>=</mo><msub><mi>q</mi><mtext>pnt</mtext></msub><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>k</mi><mo>(</mo><msubsup><mi>α</mi><mi>e</mi><mn>0</mn></msubsup><mo>)</mo><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>2</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{rem}=q_{pnt}\cdot(1-k(\alpha_e^0))</annotation></semantics></math>
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δα</mi><mtext>add</mtext></msub><mo>=</mo><msub><mi>q</mi><mtext>pnt</mtext></msub><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">OppositePaintSplitFraction</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>3</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{add}=q_{pnt}\cdot(1-\text{OppositePaintSplitFraction})</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δα</mi><mtext>add</mtext></msub><mo>=</mo><msub><mi>q</mi><mtext>pnt</mtext></msub><mo>·</mo><mi>k</mi><mo>(</mo><msubsup><mi>α</mi><mi>e</mi><mn>0</mn></msubsup><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>3</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\Delta\alpha_{add}=q_{pnt}\cdot k(\alpha_e^0)</annotation></semantics></math>
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msubsup> <mi> 𝛼 </mi> <mtext mathvariant="normal"> e </mtext> <mtext mathvariant="normal"> 1 </mtext> </msubsup> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <mtext mathvariant="normal"> max </mtext> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <mtext mathvariant="normal"> 0 </mtext> <mrow> <mtext mathvariant="normal"> ; </mtext> <mspace width="0.333em"> </mspace> </mrow> <msubsup> <mi> 𝛼 </mi> <mtext mathvariant="normal"> e </mtext> <mtext mathvariant="normal"> 0 </mtext> </msubsup> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> − </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mrow> <mi> 𝛥 </mi> <mi> 𝛼 </mi> </mrow> <mtext mathvariant="normal"> rem </mtext> </msub> <mo form="postfix" stretchy="true"> ) </mo> </mrow><mspace width="1em"/><mo>(</mo><mn>4</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{\alpha}_{\text{e}}^{\text{1}}\text{ = }\text{max}\left( \text{0}\text{; }\mathit{\alpha}_{\text{e}}^{\text{0}}\text{ − }\mathit{\Delta\alpha}_{\text{rem}} \right) </annotation> </semantics> </math>
 
