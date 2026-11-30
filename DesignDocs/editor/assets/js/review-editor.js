@@ -772,7 +772,7 @@
       if (!existing) {
         events.push({
           type: 'create', patchId: patch.id, kind: patch.kind,
-          target: patch.target, createdAt: patch.createdAt,
+          target: cleanTarget(patch.target), createdAt: patch.createdAt,
         });
         for (const message of patch.discussion || []) {
           events.push({ type: 'message', patchId: patch.id, message });
