@@ -110,7 +110,7 @@ These rules apply to the reusable editor in this directory. Host-project content
 
 The host project supplies `data/project.json`, `data/source/`, `data/res/`, `data/reviews/` (append-only review and reading events), root config, launcher, and project-level instructions. The editor supplies build/runtime code, browser assets, schemas, reusable templates, and tests. Generated HTML belongs to the host project's `data/`: it is reproducible and ignored by Git, but included in complete release ZIPs for immediate local viewing.
 
-Do not add host-specific documents, image assets, current review-state JSON, model paths, or project IDs to this directory. Generic starter content and reusable templates are allowed.
+Do not add host-specific documents, image assets, append-only review/reading record files, model paths, or project IDs to this directory. Generic starter content and reusable templates are allowed.
 
 ### Code quality
 
