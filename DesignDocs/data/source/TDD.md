@@ -10,7 +10,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.121 · 30 ноября 2026 · Русская исходная версия
+Ревизия 0.122 · 30 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -657,7 +657,10 @@ CanvasPixelOwner имеет состояния:
 
 Экспоненциальная модель преобразует оттягивание в силу. Параметры выбираются конфигом.
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑥 </mi> <mtext mathvariant="normal"> drag </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <mfrac> <msub> <mi> 𝑑 </mi> <mtext mathvariant="normal"> pull </mtext> </msub> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> aim </mtext> </msub> </mfrac><mspace width="1em"/><mo>(</mo><mn>25</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{x}_{\text{drag}}\text{ = }\frac{\mathit{d}_{\text{pull}}}{\mathit{r}_{\text{aim}}} </annotation> </semantics> </math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mtext mathvariant="normal">drag</mtext></msub><mo>=</mo><mfrac><msub><mi>d</mi><mtext mathvariant="normal">pull</mtext></msub><mrow><msub><mi>r</mi><mtext mathvariant="normal">aim</mtext></msub><mo>·</mo><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub></mrow></mfrac><mspace width="1em"/><mo>(</mo><mn>25</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\mathit{x}_{\text{drag}}\text{ = }\frac{\mathit{d}_{\text{pull}}}{\mathit{r}_{\text{aim}}\cdot D_{\text{cpx}}}</annotation></semantics></math>
+
+Здесь `d_pull` измеряется в игровых пикселях; `r_aim` соответствует `AimCircleRadius` из GDD и измеряется в диаметрах персонажа; `D_cpx` — число игровых пикселей на один эквивалентный диаметр `CharacterMask`, вычисляемое по формуле (110). Поэтому знаменатель формулы (25) измеряется в игровых пикселях, а `x_drag` является безразмерной величиной.
+
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <mtext mathvariant="normal"> Force </mtext> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑀 </mi> <mtext mathvariant="normal"> frc </mtext> </msub> <mrow> <mo form="prefix" stretchy="true"> ( </mo> <msup> <mtext mathvariant="normal"> e </mtext> <mrow> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> frc </mtext> </msub> <msub> <mi> 𝑥 </mi> <mtext mathvariant="normal"> drag </mtext> </msub> </mrow> </msup> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> − 1 </mtext> </mrow> <mo form="postfix" stretchy="true"> ) </mo> </mrow><mspace width="1em"/><mo>(</mo><mn>26</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \text{Force}\text{ = }\mathit{M}_{\text{frc}}\left( \text{e}^{\mathit{k}_{\text{frc}}\mathit{x}_{\text{drag}}}\text{ − 1} \right) </annotation> </semantics> </math>
 
@@ -666,7 +669,7 @@ CanvasPixelOwner имеет состояния:
 |  **Обозначение / поле программы** | **Смысл** |
 | --- | --- |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑥 </mi> <mtext mathvariant="normal"> drag </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{x}_{\text{drag}} </annotation> </semantics> </math> **DragRatio** | отношение оттягивания к радиусу прицела |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> aim </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{r}_{\text{aim}} </annotation> </semantics> </math> **AimCircleRadius** | основной радиус прицела |
+|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> aim </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{r}_{\text{aim}} </annotation> </semantics> </math> **AimCircleRadius** | основной радиус прицела из GDD, заданный в диаметрах персонажа; перевод в игровые пиксели выполняется через `D_cpx` по формуле (110) |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑀 </mi> <mtext mathvariant="normal"> frc </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{M}_{\text{frc}} </annotation> </semantics> </math> **ForceScale** | масштаб силы; значение задаётся в GDD. |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> frc </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{k}_{\text{frc}} </annotation> </semantics> </math> **ForceExponent** | показатель экспоненциального роста; значение задаётся в GDD. |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mtext mathvariant="normal"> Force </mtext> <annotation encoding="application/x-tex"> \text{Force} </annotation> </semantics> </math> **ForceValue** | полученная сила броска |

@@ -63,3 +63,10 @@ def test_clean_pixel_receives_full_brush_work():
     assert r'\Delta\alpha_{rem}=q_{pnt}\cdot(1-k(\alpha_e^0))' in source
     assert r'\Delta\alpha_{add}=q_{pnt}\cdot k(\alpha_e^0)' in source
     assert r'k(\alpha)=\begin{cases}1-\text{OppositePaintSplitFraction},&\alpha>0\\1,&\alpha=0\end{cases}' in source
+
+
+def test_aim_drag_ratio_converts_character_diameters_to_game_pixels():
+    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    assert r'\mathit{x}_{\text{drag}}\text{ = }\frac{\mathit{d}_{\text{pull}}}{\mathit{r}_{\text{aim}}\cdot D_{\text{cpx}}}' in source
+    assert 'число игровых пикселей на один эквивалентный диаметр' in source
+    assert 'основной радиус прицела из GDD, заданный в диаметрах персонажа' in source
