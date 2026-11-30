@@ -20,7 +20,7 @@ from translation.table import translate_table
 from translation.languages import available_languages, validate_language_pair
 from translation.cache_store import TranslationCacheStore
 from reviews.store import save_review_events
-from reviews.reading import save_reading_state
+from reviews.reading import save_reading_events
 from runtime.project_paths import EDITOR_ROOT, resolve_project_root
 
 try:
@@ -215,7 +215,9 @@ class DesignDocsHandler(SimpleHTTPRequestHandler):
                     raise ValueError('Unknown document ID.')
                 project_id = str(project['projectId'])
                 document_version = str(document['version'])
-                result = save_reading_state(ROOT, payload, project_id, document_id, document_version)
+                if payload.get('format') != 'designdocs-reading-events' or payload.get('schemaVersion') != 1:
+                    raise ValueError('Unsupported reading-event save format.')
+                result = save_reading_events(ROOT, payload, project_id, document_id, document_version)
             elif route in {'/api/translation-cache', '/api/translation-cache/touch', '/api/translation-snapshot'}:
                 project = json.loads(PROJECT_FILE.read_text(encoding='utf-8'))
                 if payload.get('projectId') != project.get('projectId'):
