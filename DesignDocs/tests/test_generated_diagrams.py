@@ -145,7 +145,7 @@ def test_aiming_schematics_show_distinct_target_and_control_mechanics():
 
     control_shapes = controls["shapes"]
     control_labels = {shape["text"] for shape in control_shapes if shape["type"] == "text"}
-    assert {"+", "−", "PAINT AMOUNT", "SHOT STRENGTH", "LOW", "MID", "HIGH"} <= control_labels
+    assert {"+", "-", "PAINT AMOUNT", "SHOT STRENGTH", "LOW", "MID", "HIGH"} <= control_labels
     assert sum(shape["type"] == "path" for shape in control_shapes) == 2
     assert any(shape["type"] == "line" and shape["stroke"] == "green" for shape in control_shapes)
     assert any(shape["type"] == "line" and shape["stroke"] == "orange" for shape in control_shapes)
