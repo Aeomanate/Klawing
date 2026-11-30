@@ -64,7 +64,7 @@ def main() -> int:
         errors.append("Pointer coordinates must be converted to the game coordinate frame before aiming projections.")
     if "конечное представимое значение" not in tdd:
         errors.append("ForceAtOverload must be checked for finite representability before RuleVersion activation.")
-    overload_row = next((line for line in gdd.splitlines() if "`OverloadDragRatio`" in line), "")
+    overload_row = next((line for line in gdd.splitlines() if "**Граница перегруза**" in line and "`OverloadDragRatio`" in line), "")
     if not overload_row or "| (1; +∞) |" not in overload_row:
         errors.append("OverloadDragRatio must keep the dashed overload boundary outside the main aiming circle.")
     if "Неотрицательная осевая проекция отведения назад" not in gdd:
