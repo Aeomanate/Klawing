@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Shooter window presentation</title><desc id="desc">The shooter window is shown at three moments around a confirmed shot.</desc>
+<title id="title">Confirmed shot presentation stages</title><desc id="desc">The shooter window is shown across four stages of a confirmed shot.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
 <circle cx="150" cy="245" r="34" fill="#2b83c6" stroke="#ffffff" stroke-width="3"/>
 <text x="150" y="330" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="650" fill="#183247">START</text>

@@ -148,6 +148,19 @@ def main() -> int:
         errors.append("All-In activation timing and repeat-enable restrictions must remain linked to open GDD #109, not be silently enforced by TDD.")
     if "Проблема #110" not in gdd or "GDD #110" not in source or "формула стоимости и равномерного ослабления" not in source:
         errors.append("All-In shortage scaling must remain explicitly unresolved until its fuel-cost formula is defined.")
+    if "включая таймеры эффектов" not in gdd or "включая таймеры эффектов" not in source:
+        errors.append("Explicit pause must stop effect timers in both GDD and TDD.")
+    if "После завершения раунда центральное окно возвращается" not in source or "а не обычное центрирование после завершения раунда" not in source:
+        errors.append("Post-round centering and off-screen recovery must remain distinct window-layout triggers.")
+    surface_scene = json.loads((ROOT / "data" / "res" / "diagrams" / "gdd" / "gameplay-surface-and-bottom-control-panel.json").read_text(encoding="utf-8"))
+    surface_labels = {shape.get("text") for shape in surface_scene["shapes"] if shape["type"] == "text"}
+    if not {"TITLE / DRAG HANDLE", "CANVAS", "STATS", "CAPTURE • TIMER • MENU"}.issubset(surface_labels):
+        errors.append("The GDD window-layout figure must show the title, canvas, stats, and lower controls described by GDD/TDD.")
+    shot_scene = json.loads((ROOT / "data" / "res" / "diagrams" / "gdd" / "confirmed-shot-presentation-stages.json").read_text(encoding="utf-8"))
+    shot_labels = [shape.get("text") for shape in shot_scene["shapes"] if shape["type"] == "text"]
+    if "four stages" not in shot_scene["description"] or shot_labels != ["START", "MOVE", "HIT", "RESULT"]:
+        errors.append("The confirmed-shot presentation figure must describe its four depicted stages.")
+
     input_section = source.split("## Окна, ввод и представление", 1)[1].split("##", 1)[0]
     if "`MouseSensitivity`" not in input_section or "`ControlBindings`" not in input_section:
         errors.append("Local mouse sensitivity and control bindings must be defined by the TDD input contract.")

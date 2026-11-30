@@ -1,9 +1,9 @@
 {
   "width": 1200,
   "height": 520,
-  "title": "Shooter window presentation",
-  "description": "The shooter window is shown at three moments around a confirmed shot.",
-  "output": "data/res/media/gdd/three-shot-window-presentation-moments.svg",
+  "title": "Confirmed shot presentation stages",
+  "description": "The shooter window is shown across four stages of a confirmed shot.",
+  "output": "data/res/media/gdd/confirmed-shot-presentation-stages.svg",
   "shapes": [
     {
       "type": "circle",
