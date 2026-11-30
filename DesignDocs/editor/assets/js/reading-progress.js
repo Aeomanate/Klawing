@@ -14,6 +14,7 @@
   const readSet = new Set(state.readChapters || []);
   state.chapterUpdatedAt ||= {};
   let persistedState = structuredClone(state);
+  let lastObservedState = structuredClone(state);
   state.knownChapters ||= [];
   state.baselineBlocks ||= {};
   state.baselineRevisions ||= {};
@@ -484,37 +485,44 @@
   }
 
   function prepareReadingPayload() {
-    const titles = [...new Set([...allChapterTitles(state), ...allChapterTitles(persistedState)])];
+    const titles = [...new Set([...allChapterTitles(state), ...allChapterTitles(persistedState), ...allChapterTitles(lastObservedState)])];
     const events = [];
-    const stamp = new Date().toISOString();
+    for (const title of titles) {
+      const observed = chapterSnapshot(lastObservedState, title);
+      const current = chapterSnapshot(state, title);
+      if (JSON.stringify(observed) !== JSON.stringify(current)) {
+        const previous = Date.parse(state.chapterUpdatedAt[title] || '') || 0;
+        state.chapterUpdatedAt[title] = new Date(Math.max(Date.now(), previous + 1)).toISOString();
+      }
+    }
+    lastObservedState = structuredClone(state);
     for (const title of titles) {
       const before = chapterSnapshot(persistedState, title);
       const after = chapterSnapshot(state, title);
       if (JSON.stringify(before) === JSON.stringify(after)) continue;
-      if (!state.chapterUpdatedAt[title]) state.chapterUpdatedAt[title] = stamp;
-      const createdAt = state.chapterUpdatedAt[title];
+      const createdAt = state.chapterUpdatedAt[title] || new Date().toISOString();
       const order = Math.max(0, state.knownChapters.indexOf(title));
       if (before.known !== after.known) {
-        events.push({ id: makeReadingId(), type: 'known', chapterTitle: title, known: after.known, order, createdAt });
+        appendReadingEvent(events, { type: 'known', chapterTitle: title, known: after.known, order, createdAt });
       }
       if (before.hasBaseline !== after.hasBaseline
         || JSON.stringify(before.baselineBlocks) !== JSON.stringify(after.baselineBlocks)
         || before.baselineRevision !== after.baselineRevision) {
-        events.push({
-          id: makeReadingId(), type: 'baseline', chapterTitle: title,
+        appendReadingEvent(events, {
+          type: 'baseline', chapterTitle: title,
           clear: !after.hasBaseline, blocks: after.baselineBlocks,
           revision: after.baselineRevision, createdAt,
         });
       }
       if (before.read !== after.read) {
-        events.push({ id: makeReadingId(), type: 'chapter', chapterTitle: title, read: after.read, createdAt });
+        appendReadingEvent(events, { type: 'chapter', chapterTitle: title, read: after.read, createdAt });
       }
       const paragraphKeys = new Set([...before.paragraphs, ...after.paragraphs]);
       for (const key of paragraphKeys) {
         const wasRead = before.paragraphs.includes(key);
         const isRead = after.paragraphs.includes(key);
         if (wasRead !== isRead) {
-          events.push({ id: makeReadingId(), type: 'paragraph', chapterTitle: title, key, read: isRead, createdAt });
+          appendReadingEvent(events, { type: 'paragraph', chapterTitle: title, key, read: isRead, createdAt });
         }
       }
       const blockKeys = new Set([...before.blocks, ...after.blocks]);
@@ -522,7 +530,7 @@
         const wasRead = before.blocks.includes(key);
         const isRead = after.blocks.includes(key);
         if (wasRead !== isRead) {
-          events.push({ id: makeReadingId(), type: 'block', chapterTitle: title, key, read: isRead, createdAt });
+          appendReadingEvent(events, { type: 'block', chapterTitle: title, key, read: isRead, createdAt });
         }
       }
     }
@@ -533,11 +541,16 @@
     };
   }
 
-  function makeReadingId() {
-    const random = (globalThis.crypto && typeof crypto.randomUUID === 'function')
-      ? crypto.randomUUID()
-      : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
-    return 'reading-' + random;
+  function appendReadingEvent(events, event) {
+    const text = JSON.stringify(event);
+    let first = 2166136261;
+    let second = 2246822519;
+    for (let i = 0; i < text.length; i += 1) {
+      first = Math.imul(first ^ text.charCodeAt(i), 16777619) >>> 0;
+      second = Math.imul(second ^ text.charCodeAt(i), 3266489917) >>> 0;
+    }
+    const id = 'reading-' + first.toString(16).padStart(8, '0') + second.toString(16).padStart(8, '0');
+    events.push({ id, ...event });
   }
 
   function saveState() {
@@ -566,6 +579,7 @@
       if (result.state) {
         persistedState = result.state;
         state = mergeReadingStates(state, result.state);
+        lastObservedState = structuredClone(state);
         readSet.clear();
         (state.readChapters || []).forEach(title => readSet.add(title));
       }
@@ -634,6 +648,7 @@
     if (emergency?.state?.format === 'designdocs-reading-progress' && emergency.state?.schemaVersion === 4
       && emergency.state?.projectId === state.projectId && emergency.state?.documentId === documentId) {
       state = mergeReadingStates(state, emergency.state);
+      lastObservedState = structuredClone(state);
       readSet.clear();
       (state.readChapters || []).forEach(title => readSet.add(title));
     }
@@ -652,8 +667,6 @@
   });
 
   applyMarkers();
-  if (state.schemaVersion !== 4 || !state.knownChapters.length) {
-    state.schemaVersion = 4;
-    saveState();
-  }
+  if (state.schemaVersion !== 4) state.schemaVersion = 4;
+  if (JSON.stringify(state) !== JSON.stringify(persistedState)) saveState();
 })();
