@@ -585,7 +585,7 @@
       }
       if (result.stateHash) document.body.dataset.readingStateHash = result.stateHash;
       if (statusNode) statusNode.textContent = 'Reading progress saved · ' + result.path;
-      if (JSON.stringify(state) !== JSON.stringify(persistedState)) saveState();
+      if (result.state && JSON.stringify(state) !== JSON.stringify(persistedState)) saveState();
     }).catch(error => {
       if (statusNode) statusNode.textContent = 'Could not save reading progress: ' + error.message;
       console.error(error);
