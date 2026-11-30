@@ -17,9 +17,18 @@ def test_tdd_block_formulas_are_unique_and_complete():
         values = [node.get_text(strip=True) for node in formula.find_all('mn')]
         assert values and values[-1].isdigit(), f'Block formula has no final number: {formula}'
         numbers.append(int(values[-1]))
-    assert len(numbers) == 111
-    assert set(numbers) == set(range(1, 112))
+    assert len(numbers) == 113
+    assert set(numbers) == set(range(1, 114))
     assert len(numbers) == len(set(numbers))
+
+
+def test_projectile_baseline_uses_constant_speed_and_specular_reflection():
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
+    assert r'\mathbf{p}(t)=\mathbf{p}_0+\mathbf{v}_0t' in source
+    assert r'\mathbf{v}_{\text{out}}=\mathbf{v}_{\text{in}}-2(\mathbf{v}_{\text{in}}\cdot\mathbf{n})\mathbf{n}' in source
+    assert 'с постоянной скоростью по прямому отрезку между контактами' in source
+    assert 'Формула сохраняет модуль скорости' in source
+    assert 'CharacterContact' in source
 
 
 def test_character_scale_and_adaptive_cell_scale_are_defined_once():
