@@ -77,3 +77,10 @@ def test_paint_support_radius_converts_character_diameters_to_game_pixels():
     assert r'r_{\text{pnt}}=r_{\text{base}}\cdot D_{\text{cpx}}\cdot k_{\text{rad}}\cdot\sqrt{1-L_{\text{tot}}}\cdot\sqrt{k_{\text{area}}}' in source
     assert 'BaseLandingRadiusDiameters` из GDD задаёт `r_base` в диаметрах персонажа' in source
     assert 'PaintSupportRadius` (`r_pnt`) измеряется в игровых пикселях' in source
+
+
+def test_launch_speed_converts_character_diameters_to_game_pixels():
+    source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+    assert r'v_{\text{lpx}}=D_{\text{cpx}}\cdot\left(v_{\min}+(v_{\max}-v_{\min})s_{\text{frc}}\right)' in source
+    assert 'LaunchSpeedPixelsPerSecond' in source
+    assert 'v_min` и `v_max` остаются в диаметрах тела в секунду' in source
