@@ -3,5 +3,5 @@ stateDiagram-v2
     Clean --> Repaint_blocked: poisoned blob hit / platform poison contact
     Repaint_blocked --> Cleanse_only: 2 rounds elapsed
     Cleanse_only --> Clean: 3 rounds elapsed
-    Repaint_blocked --> Repaint_blocked: repeat poisoned hit resets 2 rounds
-    Cleanse_only --> Repaint_blocked: repeat poisoned hit resets 2 rounds
+    Repaint_blocked --> Repaint_blocked: repeat poisoned main-blob hit resets 2 rounds
+    Cleanse_only --> Repaint_blocked: repeat poisoned main-blob hit resets 2 rounds

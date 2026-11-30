@@ -4,6 +4,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCENE_PATH = ROOT / "data" / "res" / "diagrams" / "gdd" / "central-poison-marker-color-inversion.json"
 STAGES_PATH = ROOT / "data" / "res" / "diagrams" / "gdd" / "two-infection-stage-indicators.json"
+STATE_SOURCE = ROOT / "data" / "res" / "diagrams" / "state" / "gdd-infection-state.mmd"
+STATE_SVG = ROOT / "data" / "res" / "media" / "gdd" / "infection-state.svg"
 
 
 def test_poison_marker_scene_matches_surface_specific_rules() -> None:
@@ -21,6 +23,14 @@ def test_poison_stage_indicators_match_the_two_stage_rules() -> None:
     assert {"STAGE 1", "ENEMY COLOUR RING", "repainting is blocked", "STAGE 2", "OWN COLOUR RING", "enemy paint removal only"} <= labels
     assert not {"IDLE", "ACTIVE", "HELD", "RELEASED"} & labels
 
+
+
+def test_reinfection_transition_is_limited_to_poisoned_main_blob_hits() -> None:
+    source = STATE_SOURCE.read_text(encoding="utf-8")
+    svg = STATE_SVG.read_text(encoding="utf-8")
+    assert source.count("repeat poisoned main-blob hit resets 2 rounds") == 2
+    assert "repeat poisoned hit resets 2 rounds" not in source
+    assert svg.count("main-blob hit resets") == 2
 
 def test_scene_text_labels_do_not_embed_unsupported_line_breaks() -> None:
     scene_root = ROOT / "data" / "res" / "diagrams"
