@@ -133,6 +133,25 @@ class ReviewStoreTests(unittest.TestCase):
             self.assertEqual(repeated["recordsAdded"], 0)
             self.assertEqual(repeated["patchCount"], 0)
 
+    def test_in_flight_creation_can_be_retried_with_its_deletion_tombstone(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            events = self.create_events()
+            self.save(root, events[:1])
+            deletion = {
+                "type": "delete", "id": "delete-after-create",
+                "patchId": "patch-1", "createdAt": "2026-11-02T00:00:00Z",
+            }
+            result = self.save(root, events + [deletion])
+            base = root / "data/reviews/DESIGN"
+            self.assertEqual(load_reviews(root, self.project_id, self.document_id, self.version), [])
+            self.assertTrue((base / "cards/patch-1.json").is_file())
+            self.assertTrue((base / "messages/message-1.json").is_file())
+            self.assertTrue((base / "changes/delete-after-create.json").is_file())
+            repeated = self.save(root, events + [deletion])
+            self.assertEqual(repeated["recordsAdded"], 0)
+            self.assertEqual(repeated["patchCount"], 0)
+
     def test_message_ids_cannot_be_reused_with_different_content(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
