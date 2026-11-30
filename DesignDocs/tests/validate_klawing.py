@@ -89,6 +89,10 @@ def main() -> int:
         errors.append("Canvas own-paint formula must use the shared k(alpha_opp) rule.")
     if r"\left|d_{\text{back}}\right|" not in tdd or r"\operatorname{atan2}(d_{\text{up}};" not in tdd:
         errors.append("Spin angle must use the magnitude of horizontal drag in atan2.")
+    if r"d_{\text{back}}\leq 0" not in tdd or "положительной проекции `BackwardProjection`" not in tdd:
+        errors.append("Spin angle must be zero without positive backward drag, including lateral-only and forward drag.")
+    if "`std::expm1`" not in tdd or "`expm1(TrailLossExponent)` должны быть конечными и положительными" not in tdd:
+        errors.append("Exponential spread/loss configuration must be finite, and TrailLossExponent must use stable expm1 evaluation.")
     if r"\mathit{k}_{\text{area}}" not in tdd or r"k_{imp}" not in tdd:
         errors.append("Impact area and impact opacity must use separate coefficients.")
     if "GDD #106" not in tdd or "GDD #107" not in tdd or "Проблема #106" not in gdd or "Проблема #107" not in gdd:
