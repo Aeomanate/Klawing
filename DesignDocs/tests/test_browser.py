@@ -5,6 +5,7 @@ import json
 import os
 import shutil
 import sys
+from importlib import import_module
 import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
@@ -18,7 +19,7 @@ sys.path.insert(0, str(EDITOR_ROOT / "tools"))
 DATA = ROOT / "data"
 
 PROJECT = json.loads((DATA / "project.json").read_text(encoding="utf-8"))
-from reviews.store import load_reviews  # noqa: E402
+load_reviews = import_module("reviews.store").load_reviews
 PIXEL = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8//8/AwMDEwMDAwMDAwAkBgMB/DXemwAAAABJRU5ErkJggg=="
 
 
