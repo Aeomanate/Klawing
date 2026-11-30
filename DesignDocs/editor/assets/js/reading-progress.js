@@ -631,7 +631,8 @@
 
   try {
     const emergency = JSON.parse(localStorage.getItem(emergencyKey) || 'null');
-    if (emergency?.state?.projectId === state.projectId && emergency.state?.documentId === documentId) {
+    if (emergency?.state?.format === 'designdocs-reading-progress' && emergency.state?.schemaVersion === 4
+      && emergency.state?.projectId === state.projectId && emergency.state?.documentId === documentId) {
       state = mergeReadingStates(state, emergency.state);
       readSet.clear();
       (state.readChapters || []).forEach(title => readSet.add(title));
