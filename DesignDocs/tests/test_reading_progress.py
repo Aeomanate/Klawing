@@ -260,7 +260,8 @@ def test_editing_paragraph_text_unchecks_the_read_chapter_and_marks_edited_conte
     )
     assert not result["checked"]
     assert result["paragraph_edited"] == 1
-    assert result["saves"] and result["saves"][-1]["readChapters"] == []
+    events = _saved_events(result)
+    assert any(event["type"] == "chapter" and event["chapterTitle"] == "Chapter A" and event["read"] is False for event in events)
 
 
 def test_punctuation_and_case_changes_count_as_content_changes():

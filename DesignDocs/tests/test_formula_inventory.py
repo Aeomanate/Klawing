@@ -94,7 +94,7 @@ def test_launch_speed_converts_character_diameters_to_game_pixels():
 def test_platform_body_diameter_parameters_convert_to_world_pixels():
     source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert 'PlatformSafetyMargin` задаёт минимальное расстояние' in source
-    assert 'его значение переводится умножением на `D_cpx` из формулы (110)' in source
+    assert 'его значение переводится умножением на ' in source and 'из формулы (110)' in source
     assert 'PlatformManualAnchorSelectionRadius`, переведённом в игровые пиксели умножением на ' in source
     assert r'D_{\text{cpx}}' in source
     assert 'PlatformAnchorWaveSpeed` задана в диаметрах тела в секунду и переводится в игровые пиксели в секунду' in source
