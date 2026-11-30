@@ -10,7 +10,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.116 · 30 ноября 2026 · Русская исходная версия
+Ревизия 0.117 · 30 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -132,7 +132,7 @@ format: designdocs-markdown
 
 |  **Кандидат** | **Возможное применение** | **Репозиторий** |
 | --- | --- | --- |
-|  **Dear ImGui и ImGui-SFML** | панель редактирования настроек и просмотра состояния симуляции. Подбирать совместимую пару версий. Кандидат для инструментов разработчика | [S19](https://github.com/SFML/imgui-sfml) |
+|  **Dear ImGui и ImGui-SFML** | панель редактирования настроек и просмотра состояния симуляции. В актуальной ветке ImGui-SFML v3 требуется SFML ≥3.0.0 и Dear ImGui ≥1.91.1, но <1.92.0; SFML 3.1.0 подходит. Кандидат для инструментов разработчика, не выбранная зависимость | [S19](https://github.com/SFML/imgui-sfml) |
 |  **efsw** | уведомления об изменениях файла конфига. Кандидат для наблюдения и горячей перезагрузки | [S20](https://github.com/SpartanJ/efsw) |
 |  **Tracy** | профилирование процессора и графики; помогает измерять стоимость покраски и отрисовки. Кандидат по мере появления проблем производительности | https://github.com/wolfpld/tracy |
 |  **xxHash** | контрольные суммы канонически записанного состояния при проверке повторов и синхронизации. Кандидат для диагностики | [S21](https://github.com/Cyan4973/xxHash) |
@@ -213,7 +213,7 @@ IServerBootstrap отвечает за жизненный цикл сервер�
 |  **BluetoothTransport** | • Classic RFCOMM на Android.; BLE как отдельный эксперимент. | Для Classic проверить сопряжение, разрешения и обрыв. Для BLE заранее проверить роли устройств, размер пакетов, фрагментацию и достаточность канала [3](https://developer.android.com/develop/connectivity/bluetooth). |
 |  **WiFiDirectLink** | • Обнаружение — поиск доступного устройства.; Согласование группы — создание соединения Wi-Fi Direct.; IP-транспорт — обмен игровыми сообщениями после подключения. | Вариант Android с проверкой аппаратной поддержки. Поставщик соединения не выбирает игровые правила [4](https://developer.android.com/develop/connectivity/wifi/wifip2p). |
 |  **NfcInvite** | • NDEF метка с приглашением.; исследование reader/HCE между совместимыми Android устройствами. | Передавать ID комнаты и данные присоединения; продолжать матч через BT или Wi-Fi. Возможность конкретного обмена проверяется на паре устройств [5](https://developer.android.com/develop/connectivity/nfc). |
-|  **PlatformNearby** | • Apple Network framework.; проверка Multipeer Connectivity и совместимости. | Исследовать доступные API и поддержку текущего SDK по официальной документации [6](https://developer.apple.com/documentation/technotes/tn3213-moving-from-multipeer-connectivity-to-network-framework). Совместимость с Android и работа без Wi-Fi проверяются на целевой паре устройств. |
+|  **PlatformNearby** | • Apple Network.framework с явным включением peer-to-peer Wi-Fi при необходимости.; проверка совместимости с текущим SDK. | Multipeer Connectivity помечен Apple как deprecated в 2026 году; для новой реализации не выбирать его, а использовать Network.framework. Проверять совместимость с Android и работу без инфраструктурного Wi-Fi на целевой паре устройств по [6](https://developer.apple.com/documentation/technotes/tn3213-moving-from-multipeer-connectivity-to-network-framework). |
 
 ## Окна, ввод и представление
 

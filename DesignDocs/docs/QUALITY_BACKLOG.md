@@ -1,5 +1,13 @@
 # Quality Backlog
 
+## Выполнено в проходе 2.54.117 — проверка сетевых и UI-кандидатов по официальным источникам
+
+- Сверены Android Wi-Fi Direct/Bluetooth/NFC, SFML 3.1.0 WindowBase/RenderWindow и Apple TN3213. Apple пометила Multipeer Connectivity как deprecated в 2026 году; TDD теперь запрещает выбирать его для новой реализации и указывает Network.framework с opt-in peer-to-peer Wi-Fi.
+- По README ImGui-SFML уточнено ограничение текущей ветки v3: SFML ≥3.0.0 и Dear ImGui ≥1.91.1, но <1.92.0. Это остаётся кандидатом, а не выбранной зависимостью.
+- Ссылки на Apple TN3213 и ImGui-SFML уже присутствуют в списке источников; добавлены регрессионные проверки, чтобы статус deprecated и диапазон совместимости не потерялись.
+- Claim-level аудит остальных инструментальных, графических и сериализационных источников продолжается; этот проход не считается завершением аудита.
+
+**Остаются открытыми:** полный скан всех блоков обоих документов, claim-level аудит оставшихся внешних источников, локальный TranslateGemma-проход, релизный CI и визуальная проверка итогового архива.
 ## Выполнено в проходе 2.54.116 — параметры прицеливания, обучения и стадии
 
 - Сопоставлены все 123 JSON-ключа из девятиколоночных таблиц GDD с техническими ссылками TDD. Найдены шесть отсутствующих связей: FuelSelectionStepFraction, InitialShotFuelFraction, TutorialPulseFrequencyHz, SpinAimDiameterLineCount, DevelopmentStage и MaximumWindowSpeed.

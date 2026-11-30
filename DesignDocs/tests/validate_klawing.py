@@ -155,6 +155,10 @@ def main() -> int:
         errors.append("Partial fuel refill semantics must remain cross-linked as open GDD #113.")
     if "Базовая политика `Draw` завершает матч ничьей" not in source or "альтернативный `ExtraRounds` остаётся" not in source:
         errors.append("TDD must distinguish the selected Draw baseline from the optional ExtraRounds policy.")
+    if "Multipeer Connectivity помечен Apple как deprecated в 2026 году" not in source or "Network.framework" not in source:
+        errors.append("Apple peer discovery must use Network.framework for new work and mark Multipeer Connectivity deprecated.")
+    if "SFML ≥3.0.0" not in source or "Dear ImGui ≥1.91.1, но <1.92.0" not in source:
+        errors.append("The ImGui-SFML v3 candidate must retain its documented SFML and Dear ImGui compatibility window.")
     if "восемь линий вращаются" in source or "SpinAimDiameterLineCount" not in source:
         errors.append("Spin-aim presentation tests must follow the configurable line count, not hard-code the default of eight.")
     parameter_keys = set()
