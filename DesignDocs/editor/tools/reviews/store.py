@@ -241,14 +241,15 @@ def save_review_events(root: Path, payload: dict, project_id: str, document_id: 
     prepared: list[tuple[Path, dict]] = []
     with _STORE_LOCK:
         current = load_reviews(root, project_id, document_id, document_version)
-        known_ids = {patch["id"] for patch in current}
+        active_ids = {patch["id"] for patch in current}
+        existing_card_ids = {_safe_id(card.get("id"), "review") for card in _read_records(store / "cards")}
         create_ids = {
             _safe_id(event.get("patchId"), "review")
             for event in events if isinstance(event, dict) and event.get("type") == "create"
         }
         if len(create_ids) != sum(1 for event in events if isinstance(event, dict) and event.get("type") == "create"):
             raise ValueError("Duplicate review creation event.")
-        allowed_ids = known_ids | create_ids
+        allowed_ids = active_ids | create_ids
 
         for event in events:
             if not isinstance(event, dict):
@@ -277,7 +278,10 @@ def save_review_events(root: Path, payload: dict, project_id: str, document_id: 
                 }
                 prepared.append((store / "messages" / (message["id"] + ".json"), record))
             elif event_type in {"status", "target", "delete"}:
-                if patch_id not in allowed_ids:
+                if event_type == "delete":
+                    if patch_id not in existing_card_ids and patch_id not in create_ids:
+                        raise ValueError(f"Review change references unknown review: {patch_id}")
+                elif patch_id not in allowed_ids:
                     raise ValueError(f"Review change references unknown review: {patch_id}")
                 event_id = _safe_id(event.get("id"), "change")
                 record = {
