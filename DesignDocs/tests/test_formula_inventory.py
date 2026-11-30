@@ -33,7 +33,10 @@ def test_character_scale_and_adaptive_cell_scale_are_defined_once():
 def test_layer_opacity_combines_selected_paint_and_spatial_factors():
     source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
     assert r'\alpha_{l,i}(p)=\alpha_{tgt}\cdot\text{LayerPaintShare}\cdot k_{\text{opa}}\cdot f_{\text{rad}}(\rho)\cdot K_{\text{expl}}\cdot\alpha_i(p)' in source
-    assert 'LayerPaintShare = 1 / LayerCount' in source
+    assert 'LayerPaintShare`, заданному в GDD' in source
+    gdd = html.unescape((ROOT / 'data' / 'source' / 'GDD.md').read_text(encoding='utf-8'))
+    assert 'вычисляется как `1 / LayerCount`' in gdd
+    assert '0.25 (25% при `LayerCount = 4`)' in gdd
     assert 'K_expl' in source and 'ExplosionOpacityFactor' in source
     assert r'\mathit{D}_{\text{spot}}' in source and '2 × PaintSupportRadius' in source
 
