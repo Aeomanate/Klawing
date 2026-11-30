@@ -2,6 +2,7 @@
 
 - Прогон 2.57.129 прошёл lint, сборку GDD/TDD, валидацию документов и проверку 47 диаграмм; editor tests завершились двумя ошибками. Генератор нового проекта всё ещё создавал монолитные GDD/TDD review snapshots, а translation test подменял удалённые `save_reviews` и `save_reading_state`.
 - В 2.58.129 шаблон нового проекта переведён на append-only каталоги и event-based reading progress; версия решения возвращена к 2, editorVersion обновлён до 58, типы версий приведены к manifest. Translation test использует `save_review_events` и `save_reading_events`.
+- Прогон 2.58.129 прошёл lint, build, document validation и diagram checks; editor tests дали 71 passed / 1 failed из-за регистрозависимой проверки заголовка `Append-only`. Исправление теста приведено к регистронезависимому сравнению; требуется повторный полный прогон.
 - Критерий завершения: полный workflow 2.58.129 должен пройти build, document validation, diagram checks, editor/host tests, Klawing invariants, issue lifecycle, browser tests и публикацию ZIP-артефакта.
 
 ## Выполнено в аудиторском проходе 2026-11-30 — внешние источники S1–S34

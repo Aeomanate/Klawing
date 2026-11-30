@@ -58,7 +58,7 @@ def test_create_project_defaults_to_english(tmp_path: Path) -> None:
         assert not (review_root / f"{document_id}.json").exists()
     assert (review_root / "GDD.reading" / "events").is_dir()
     assert not (review_root / "GDD.reading.json").exists()
-    assert "append-only" in (review_root / "README.md").read_text(encoding="utf-8")
+    assert "append-only" in (review_root / "README.md").read_text(encoding="utf-8").lower()
     assert project["solutionVersion"] == "2"
     assert isinstance(project["editorVersion"], int)
     assert (output / "data" / "source" / "GDD.md").read_text(encoding="utf-8").startswith(
