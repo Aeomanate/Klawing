@@ -96,6 +96,9 @@ def test_platform_body_diameter_parameters_convert_to_world_pixels():
 
 def test_full_enemy_cell_movement_cost_unit_matches_formula_108():
     gdd = (ROOT / 'data' / 'source' / 'GDD.md').read_text(encoding='utf-8')
+    tdd = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
     row = next(line for line in gdd.splitlines() if '`PlatformFullEnemyCellMovementFuelCost`' in line)
     assert 'единицы топлива / полностью чужую ячейку / диаметр движения' in row
     assert 'Каждая полностью чужая ячейка добавляет расход' in row
+    assert 'количество полностью чужих ячеек на платформе' in tdd
+    assert 'расход на одну такую ячейку за один диаметр движения' in tdd
