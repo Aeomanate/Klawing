@@ -157,6 +157,7 @@ def load_reading_state(root: Path, project_id: str, document_id: str, document_v
     events = _read_events(root, document_id)
     grouped: dict[tuple[str, str, str], list[dict]] = {}
     seen: set[str] = set()
+    chapter_timestamps: dict[str, str] = {}
     for event in events:
         if event.get("format") != EVENT_FORMAT or event.get("schemaVersion") != 1:
             raise ValueError("Unsupported reading event format.")
@@ -167,6 +168,9 @@ def load_reading_state(root: Path, project_id: str, document_id: str, document_v
         title = event.get("chapterTitle")
         if not isinstance(title, str) or not title or len(title) > 200:
             raise ValueError("Reading event has an invalid chapter title.")
+        stamp = str(event.get("createdAt") or "")
+        if stamp > chapter_timestamps.get(title, ""):
+            chapter_timestamps[title] = stamp
         event_type = event.get("type")
         if event_type not in {"known", "baseline", "chapter", "paragraph", "block"}:
             raise ValueError("Unsupported reading event type: " + str(event_type))
@@ -221,10 +225,8 @@ def load_reading_state(root: Path, project_id: str, document_id: str, document_v
                     keys.append(key)
             if keys:
                 destination[title] = sorted(keys)
-        stamps = [event.get("createdAt", "") for (chapter, _, _), records in grouped.items()
-                  if chapter == title for event in records]
-        if stamps:
-            updated_at[title] = max(stamps)
+        if chapter_timestamps.get(title):
+            updated_at[title] = chapter_timestamps[title]
 
     return clean_state({
         "format": READING_FORMAT, "schemaVersion": READING_SCHEMA_VERSION,
