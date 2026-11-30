@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -14,7 +15,8 @@ TDD_HTML = ROOT / "data" / "TDD.html"
 CSS = ROOT / "editor" / "assets" / "css" / "design-docs.css"
 WORKFLOW = ROOT.parent / ".github" / "workflows" / "design-docs.yml"
 PROJECT = ROOT / "data" / "project.json"
-TDD_REVIEWS = ROOT / "data" / "reviews" / "TDD.json"
+sys.path.insert(0, str(ROOT / "editor" / "tools"))
+from reviews.store import load_reviews  # noqa: E402
 
 
 def main() -> int:
@@ -25,7 +27,8 @@ def main() -> int:
     css = CSS.read_text(encoding="utf-8")
     workflow = WORKFLOW.read_text(encoding="utf-8")
     project = json.loads(PROJECT.read_text(encoding="utf-8"))
-    tdd_reviews = json.loads(TDD_REVIEWS.read_text(encoding="utf-8"))
+    tdd_version = next(item["version"] for item in project["documents"] if item["id"] == "tdd")
+    tdd_reviews = load_reviews(ROOT, project["projectId"], "tdd", tdd_version)
     errors: list[str] = []
 
     if "SoilingAfterOwnClean" in source or "SoilingAfterSelfShot" in source:
