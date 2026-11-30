@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import html
-
 from pathlib import Path
 
 from bs4 import BeautifulSoup
