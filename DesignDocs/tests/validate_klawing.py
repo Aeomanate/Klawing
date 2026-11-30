@@ -148,6 +148,13 @@ def main() -> int:
         errors.append("All-In activation timing and repeat-enable restrictions must remain linked to open GDD #109, not be silently enforced by TDD.")
     if "Проблема #110" not in gdd or "GDD #110" not in source or "формула стоимости и равномерного ослабления" not in source:
         errors.append("All-In shortage scaling must remain explicitly unresolved until its fuel-cost formula is defined.")
+    expected_revision = f"Ревизия {project['documentVersion']}"
+    if expected_revision not in gdd or expected_revision not in source:
+        errors.append("GDD and TDD source revision lines must match the manifest documentVersion.")
+    if "Проблема #113" not in gdd or "GDD #113" not in source or "`FuelRefillFraction`" not in source:
+        errors.append("Partial fuel refill semantics must remain cross-linked as open GDD #113.")
+    if "Базовая политика `Draw` завершает матч ничьей" not in source or "альтернативный `ExtraRounds` остаётся" not in source:
+        errors.append("TDD must distinguish the selected Draw baseline from the optional ExtraRounds policy.")
     if "включая таймеры эффектов" not in gdd or "включая таймеры эффектов" not in source:
         errors.append("Explicit pause must stop effect timers in both GDD and TDD.")
     if "После завершения раунда центральное окно возвращается" not in source or "а не обычное центрирование после завершения раунда" not in source:
