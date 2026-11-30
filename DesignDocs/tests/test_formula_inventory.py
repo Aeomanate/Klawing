@@ -60,6 +60,6 @@ def test_auto_shrink_speed_scope_does_not_hide_residual_inertia():
 
 def test_clean_pixel_receives_full_brush_work():
     source = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
-    assert r'\\Delta\\alpha_{rem}=q_{pnt}\\cdot(1-k(\\alpha_e^0))' in source
-    assert r'\\Delta\\alpha_{add}=q_{pnt}\\cdot k(\\alpha_e^0)' in source
-    assert r'k(\\alpha)=\\begin{cases}1-\\text{OppositePaintSplitFraction},&\\alpha>0\\\\1,&\\alpha=0\\end{cases}' in source
+    assert r'\Delta\alpha_{rem}=q_{pnt}\cdot(1-k(\alpha_e^0))' in source
+    assert r'\Delta\alpha_{add}=q_{pnt}\cdot k(\alpha_e^0)' in source
+    assert r'k(\alpha)=\begin{cases}1-\text{OppositePaintSplitFraction},&\alpha>0\\1,&\alpha=0\end{cases}' in source
