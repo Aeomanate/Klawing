@@ -104,6 +104,12 @@ class ReviewStoreTests(unittest.TestCase):
             self.assertEqual(load_reviews(root, self.project_id, self.document_id, self.version), [])
             self.assertTrue((root / "data/reviews/DESIGN/changes/target-1.json").is_file())
             self.assertTrue((root / "data/reviews/DESIGN/changes/delete-1.json").is_file())
+            repeated = self.save(root, [
+                {"type": "delete", "id": "delete-1", "patchId": "patch-1",
+                 "createdAt": "2026-11-03T00:00:00Z"},
+            ])
+            self.assertEqual(repeated["recordsAdded"], 0)
+            self.assertEqual(repeated["patchCount"], 0)
 
     def test_message_ids_cannot_be_reused_with_different_content(self):
         with tempfile.TemporaryDirectory() as temporary:
