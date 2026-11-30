@@ -139,6 +139,11 @@ def main() -> int:
         errors.append("Layer-center configuration arrays must contain one entry per transition between adjacent layers.")
     if "LayerCount - 1" not in source or "при `LayerCount = 1` оба массива пусты" not in source:
         errors.append("TDD must define the LayerCount-dependent center-array length, including the one-layer case.")
+    self_shot_section = source.split("# Выстрел под себя и усиленная очистка", 1)[1].split("# Загрязнение и ограничение за раунд", 1)[0]
+    if "BaseLandingRadius" not in self_shot_section or "SelfShotBaseRadiusMultiplier" not in self_shot_section or "L_tot = 0" not in self_shot_section:
+        errors.append("TDD must map the self-shot base-radius multiplier and explicitly exclude projectile flight losses.")
+    if "умножает `BaseLandingRadiusDiameters`" not in gdd:
+        errors.append("GDD must define SelfShotBaseRadiusMultiplier relative to the shared base landing radius.")
     if errors:
         for error in errors:
             print(f"ERROR: {error}")

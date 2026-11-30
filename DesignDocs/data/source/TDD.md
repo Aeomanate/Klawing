@@ -1183,6 +1183,8 @@ Territory использует яд только как визуально от�
 
 SelfShot начинается, когда первая точка лежит в CharacterBoundingBox. Отведение в любую сторону определяет NormalizedForce, порция меняется обычными +/−. Нет рикошета и потерь в полёте. Разлив получает ForceSpreadRadiusFactor и RadialOpacityFactor из общего раздела покраски. Маска может пересечь край платформы; видимая часть внутри неё получает PlatformSurface, остальная открытая часть — Territory. Край окна не обрезает весь разлив.
 
+Базовый радиус самовыстрела до расширения от силы равен `BaseLandingRadius` из формулы (43), умноженному на `SelfShotBaseRadiusMultiplier` из GDD. Для самовыстрела `L_tot = 0`: потери в полёте отсутствуют. Затем применяются общий `ForceSpreadRadiusFactor` и радиальный профиль `RadialOpacityFactor`; геометрия и цветовая интенсивность остаются раздельными. Общий коэффициент площади `ImpactAreaFactor` сохраняет действие по формуле (43), если он изменён после страдания персонажа.
+
 Доля топлива самовыстрела использует ту же нормированную долю, что и обычный выстрел:
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>pnt</mi></msub><mo>=</mo><mfrac><msub><mi>Fuel</mi><mi>shot</mi></msub><msub><mi>Fuel</mi><mi>cap</mi></msub></mfrac><mspace width="1em"/><mo>(</mo><mn>74</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">f_{pnt}=\frac{Fuel_{shot}}{Fuel_{cap}}</annotation></semantics></math>
