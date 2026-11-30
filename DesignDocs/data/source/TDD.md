@@ -10,7 +10,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.117 · 30 ноября 2026 · Русская исходная версия
+Ревизия 0.118 · 30 ноября 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -118,7 +118,7 @@ format: designdocs-markdown
 | --- | --- | --- |
 |  **SFML 3.1.0** | окна и ввод [2](https://www.sfml-dev.org/tutorials/3.1/window/events/); графика и звук | https://github.com/SFML/SFML.git |
 |  **GTest v1.18.0** | Google Test: модульные и интеграционные проверки | https://github.com/google/googletest.git |
-|  **reflect-cpp v0.26.2** | чтение и проверка конфигурации через отражение структур | https://github.com/getml/reflect-cpp |
+|  **reflect-cpp v0.26.2** | чтение и проверка конфигурации через отражение структур; release tag v0.26.2 | https://github.com/munich-data-engineering/reflect-cpp/releases/tag/v0.26.2 |
 |  **Protobuf v36.2** | Protocol Buffers: схема и сериализация сообщений общего игрового протокола | https://github.com/protocolbuffers/protobuf.git |
 |  **spdlog v1.17.0** | журналы клиента и сервера с понятными идентификаторами событий | https://github.com/gabime/spdlog.git |
 |  **CLI11 v2.7.2** | параметры запуска клиента и серверного процесса | https://github.com/CLIUtils/CLI11.git |
@@ -2223,7 +2223,7 @@ UDP и BLE требуют собственных гарантий порядка
 
 [S22](https://github.com/meta/zstd) zstd.
 
-[S23](https://github.com/getml/reflect-cpp) reflect-cpp и поддерживаемые форматы.
+[S23](https://github.com/munich-data-engineering/reflect-cpp) reflect-cpp и поддерживаемые форматы; репозиторий перенесён в организацию Munich Data Engineering.
 
 [S24](https://www.boost.org/doc/libs/latest/doc/html/boost_asio/overview/windows/stream_handle.html) Boost.Asio Windows stream handles.
 

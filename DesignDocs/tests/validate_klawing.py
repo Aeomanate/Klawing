@@ -159,6 +159,8 @@ def main() -> int:
         errors.append("Apple peer discovery must use Network.framework for new work and mark Multipeer Connectivity deprecated.")
     if "SFML ≥3.0.0" not in source or "Dear ImGui ≥1.91.1, но <1.92.0" not in source:
         errors.append("The ImGui-SFML v3 candidate must retain its documented SFML and Dear ImGui compatibility window.")
+    if "https://github.com/getml/reflect-cpp" in source or "https://github.com/munich-data-engineering/reflect-cpp" not in source:
+        errors.append("reflect-cpp references must use the current canonical Munich Data Engineering repository.")
     if "восемь линий вращаются" in source or "SpinAimDiameterLineCount" not in source:
         errors.append("Spin-aim presentation tests must follow the configurable line count, not hard-code the default of eight.")
     parameter_keys = set()
