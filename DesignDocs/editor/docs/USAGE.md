@@ -69,7 +69,7 @@ Host projects may add their own browser integration tests under `tests/`. Genera
 
 ## Git policy
 
-Commit canonical Markdown, illustrations, source code, tests, schemas, project metadata, the configuration example, current review-state files, and concise release notes. Do not commit translation cache databases, snapshots, or exported cache files. Do not commit the machine-local `designdocs.config.json`, generated HTML, Python bytecode/cache, virtual environments, temporary logs, model benchmark experiments, model weights, or the separate llama.cpp/OpenSSL source checkouts.
+Commit canonical Markdown, illustrations, source code, tests, schemas, project metadata, the configuration example, independent review/reading event records, and concise release notes. Do not commit translation cache databases, snapshots, or exported cache files. Do not commit the machine-local `designdocs.config.json`, generated HTML, Python bytecode/cache, virtual environments, temporary logs, model benchmark experiments, model weights, or the separate llama.cpp/OpenSSL source checkouts.
 
 `.gitignore` does not untrack files already committed in an older revision. If the local config or generated HTML was previously tracked, remove it from the index once while keeping the local file:
 
