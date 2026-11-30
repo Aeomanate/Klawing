@@ -448,38 +448,81 @@
     ])].sort();
   }
 
-  function mergeReadingStates(local, remote) {
-    const merged = {
-      ...remote,
-      knownChapters: [], readChapters: [], readParagraphs: {}, readBlocks: {},
-      baselineBlocks: {}, baselineRevisions: {}, chapterUpdatedAt: {},
+  function mergeReadingStates(base, local, remote) {
+    const merged = structuredClone(remote);
+    merged.knownChapters ||= [];
+    merged.readChapters ||= [];
+    merged.readParagraphs ||= {};
+    merged.readBlocks ||= {};
+    merged.baselineBlocks ||= {};
+    merged.baselineRevisions ||= {};
+    merged.chapterUpdatedAt ||= {};
+    const titles = [...new Set([...allChapterTitles(base), ...allChapterTitles(local), ...allChapterTitles(remote)])];
+    const updateMembership = (collection, title, enabled) => {
+      const values = new Set(collection);
+      if (enabled) values.add(title);
+      else values.delete(title);
+      return [...values];
     };
-    const titles = [...new Set([...allChapterTitles(local), ...allChapterTitles(remote)])];
-    const order = new Map();
+    const updateKeys = (map, title, keys, enabled) => {
+      const values = new Set(map[title] || []);
+      for (const key of keys) {
+        if (enabled.has(key)) values.add(key);
+        else values.delete(key);
+      }
+      if (values.size) map[title] = [...values].sort();
+      else delete map[title];
+    };
     for (const title of titles) {
-      const localStamp = local.chapterUpdatedAt?.[title] || '';
-      const remoteStamp = remote.chapterUpdatedAt?.[title] || '';
-      const localView = chapterSnapshot(local, title);
+      const before = chapterSnapshot(base, title);
+      const after = chapterSnapshot(local, title);
       const remoteView = chapterSnapshot(remote, title);
-      const localWins = localStamp > remoteStamp
-        || (localStamp === remoteStamp && JSON.stringify(localView) > JSON.stringify(remoteView));
-      const source = localWins ? local : remote;
-      const view = localWins ? localView : remoteView;
-      if (view.known) {
-        merged.knownChapters.push(title);
-        order.set(title, (source.knownChapters || []).indexOf(title));
+      if (before.known !== after.known) {
+        merged.knownChapters = updateMembership(merged.knownChapters, title, after.known);
       }
-      if (view.read) merged.readChapters.push(title);
-      if (view.hasBaseline) {
-        merged.baselineBlocks[title] = view.baselineBlocks;
-        merged.baselineRevisions[title] = view.baselineRevision;
+      if (before.read !== after.read) {
+        merged.readChapters = updateMembership(merged.readChapters, title, after.read);
       }
-      if (view.paragraphs.length) merged.readParagraphs[title] = view.paragraphs;
-      if (view.blocks.length) merged.readBlocks[title] = view.blocks;
-      const stamp = source.chapterUpdatedAt?.[title] || '';
-      if (stamp) merged.chapterUpdatedAt[title] = stamp;
+      if (before.hasBaseline !== after.hasBaseline
+        || JSON.stringify(before.baselineBlocks) !== JSON.stringify(after.baselineBlocks)
+        || before.baselineRevision !== after.baselineRevision) {
+        if (after.hasBaseline) {
+          merged.baselineBlocks[title] = after.baselineBlocks;
+          merged.baselineRevisions[title] = after.baselineRevision;
+        } else {
+          delete merged.baselineBlocks[title];
+          delete merged.baselineRevisions[title];
+        }
+      }
+      const paragraphKeys = new Set([...before.paragraphs, ...after.paragraphs]);
+      const changedParagraphKeys = new Set([...paragraphKeys].filter(key =>
+        before.paragraphs.includes(key) !== after.paragraphs.includes(key)));
+      if (changedParagraphKeys.size) {
+        const enabled = new Set(after.paragraphs);
+        updateKeys(merged.readParagraphs, title, changedParagraphKeys, enabled);
+      }
+      const blockKeys = new Set([...before.blocks, ...after.blocks]);
+      const changedBlockKeys = new Set([...blockKeys].filter(key =>
+        before.blocks.includes(key) !== after.blocks.includes(key)));
+      if (changedBlockKeys.size) {
+        const enabled = new Set(after.blocks);
+        updateKeys(merged.readBlocks, title, changedBlockKeys, enabled);
+      }
+      const baseStamp = base.chapterUpdatedAt?.[title] || '';
+      const localStamp = local.chapterUpdatedAt?.[title] || '';
+      if (localStamp !== baseStamp && localStamp) merged.chapterUpdatedAt[title] = localStamp;
+      else if (!merged.chapterUpdatedAt[title] && remoteView) {
+        const remoteStamp = remote.chapterUpdatedAt?.[title] || '';
+        if (remoteStamp) merged.chapterUpdatedAt[title] = remoteStamp;
+      }
     }
-    merged.knownChapters.sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0) || a.localeCompare(b));
+    const knownOrder = new Map((remote.knownChapters || []).map((title, index) => [title, index]));
+    for (const [index, title] of (local.knownChapters || []).entries()) {
+      if (!knownOrder.has(title)) knownOrder.set(title, (remote.knownChapters || []).length + index);
+    }
+    merged.knownChapters.sort((a, b) =>
+      (knownOrder.get(a) ?? Number.MAX_SAFE_INTEGER) - (knownOrder.get(b) ?? Number.MAX_SAFE_INTEGER)
+      || a.localeCompare(b));
     merged.readChapters = merged.readChapters.filter(title => merged.knownChapters.includes(title));
     return merged;
   }
@@ -562,6 +605,7 @@
     state.readChapters = [...readSet];
     const payload = prepareReadingPayload();
     if (!payload.events.length) return saveQueue;
+    const sentState = structuredClone(state);
     try {
       localStorage.setItem(emergencyKey, JSON.stringify({
         state, savedAt: Date.now(),
@@ -578,7 +622,7 @@
       if (!response.ok) throw new Error(result.error || 'HTTP ' + response.status);
       if (result.state) {
         persistedState = result.state;
-        state = mergeReadingStates(state, result.state);
+        state = mergeReadingStates(sentState, state, result.state);
         lastObservedState = structuredClone(state);
         readSet.clear();
         (state.readChapters || []).forEach(title => readSet.add(title));
@@ -647,7 +691,7 @@
     const emergency = JSON.parse(localStorage.getItem(emergencyKey) || 'null');
     if (emergency?.state?.format === 'designdocs-reading-progress' && emergency.state?.schemaVersion === 4
       && emergency.state?.projectId === state.projectId && emergency.state?.documentId === documentId) {
-      state = mergeReadingStates(state, emergency.state);
+      state = mergeReadingStates(state, emergency.state, state);
       lastObservedState = structuredClone(state);
       readSet.clear();
       (state.readChapters || []).forEach(title => readSet.add(title));
