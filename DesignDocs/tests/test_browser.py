@@ -187,6 +187,8 @@ def run() -> None:
         for width in (1280, 1180, 1061, 1060, 980, 900, 768, 681, 680, 480, 390):
             page.set_viewport_size({"width": width, "height": 1100})
             toolbar_metrics = page.evaluate("""() => {
+                const toolbar = document.querySelector(".app-toolbar");
+                const bounds = toolbar.getBoundingClientRect();
                 const selectors = [".brand-block", ".language-switch-wrap", ".toolbar-actions"];
                 const rects = selectors.map(selector => {
                     const rect = document.querySelector(selector).getBoundingClientRect();
@@ -202,12 +204,26 @@ def run() -> None:
                         }
                     }
                 }
-                return {overlaps, documentWidth: document.documentElement.scrollWidth};
+                const buttons = [...toolbar.querySelectorAll(".toolbar-actions .tool-button")]
+                    .map(node => node.getBoundingClientRect());
+                for (let i = 0; i < buttons.length; i++) {
+                    for (let j = i + 1; j < buttons.length; j++) {
+                        const a = buttons[i], b = buttons[j];
+                        if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1
+                            && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) {
+                            overlaps.push(["button", i, j]);
+                        }
+                    }
+                }
+                return {
+                    overlaps,
+                    overflow: toolbar.scrollWidth > toolbar.clientWidth + 1,
+                    outOfBounds: rects.some(rect => rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
+                };
             }""")
-            require(not toolbar_metrics["overlaps"],
-                    f"Toolbar regions overlap at {width}px: {toolbar_metrics}")
-            require(toolbar_metrics["documentWidth"] <= width,
-                    f"Toolbar creates page-wide overflow at {width}px: {toolbar_metrics}")
+            require(not toolbar_metrics["overlaps"] and not toolbar_metrics["overflow"]
+                    and not toolbar_metrics["outOfBounds"],
+                    f"Toolbar overlaps or overflows at {width}px: {toolbar_metrics}")
         page.set_viewport_size({"width": 1440, "height": 1100})
         require(page.locator("#review-mode-toggle").count() == 0, "Obsolete edit-mode control is still present")
         require(page.locator("#translation-status").is_visible(), "Translation status must remain visible while controls are collapsed")
