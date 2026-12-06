@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-c835b799-4691-4acb-b70b-2fcf8f11f791",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Кручёный снаряд",
+    "chapterNumber": 12,
+    "paragraphNumber": 8,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Кручёный снаряд"
+      }
+    ],
+    "blockText": "Рисунок КС-02. Снаряд движется по своей траектории, а капли разлетаются вокруг неё.",
+    "selectedText": "",
+    "blockHash": "88f91282",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-06T15:25:24.265Z",
+  "updatedAt": "2026-12-06T15:25:24.265Z"
+}

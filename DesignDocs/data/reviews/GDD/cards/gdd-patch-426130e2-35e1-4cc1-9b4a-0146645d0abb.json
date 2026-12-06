@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-426130e2-35e1-4cc1-9b4a-0146645d0abb",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Полёт, след и взрыв",
+    "chapterNumber": 11,
+    "paragraphNumber": 9,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Полёт, след и взрыв"
+      }
+    ],
+    "blockText": "Сила снаряда и распределение краски в след",
+    "selectedText": "",
+    "blockHash": "b942201e",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-06T15:17:57.827Z",
+  "updatedAt": "2026-12-06T15:17:57.827Z"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-6369232b-6843-45e9-a288-10fe41f7a772",
+  "id": "message-fec9ccbf-7d4d-4221-b13e-c878fc308c6f",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Центры кругов выбираются в некотором расбросе относительно радиуса и центра предыдущего круга. Расброс задаётся в процентах от радиуса предыдущего круга.",
+  "createdAt": "2026-12-06T15:52:07.760Z"
+}

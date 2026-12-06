@@ -1,0 +1,16 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-4c81ee6bbbdf8061",
+  "type": "baseline",
+  "chapterTitle": "Четыре слоя кляксы",
+  "createdAt": "2026-12-06T15:58:02.588Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "8b5d4c32"
+    }
+  ],
+  "revision": "0.140",
+  "clear": false
+}

@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-b8452bfc-0462-4fd5-afb0-7129fe247be8",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Прицел и выбор краски",
+    "chapterNumber": 9,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Прицел и выбор краски"
+      },
+      {
+        "level": 2,
+        "title": "Параметры команды выстрела"
+      }
+    ],
+    "blockText": "Количество краски Колёсико мыши или кнопки + / −. FuelShotUnits Не превышает доступный остаток; для ва-банка дополнительно ограничено долей полной ёмкости, заданной AllInShotMaxFraction (0,50 в базовом профиле).",
+    "selectedText": "Колёсико мыши",
+    "blockHash": "aa302d75",
+    "blockType": "table-row"
+  },
+  "createdAt": "2026-12-06T14:34:44.665Z",
+  "updatedAt": "2026-12-06T14:34:44.665Z"
+}

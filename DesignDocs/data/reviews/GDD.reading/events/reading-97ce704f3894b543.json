@@ -1,0 +1,16 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-97ce704f3894b543",
+  "type": "baseline",
+  "chapterTitle": "Очистительные выстрелы",
+  "createdAt": "2026-12-06T16:01:26.585Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "9d04e28d"
+    }
+  ],
+  "revision": "0.140",
+  "clear": false
+}

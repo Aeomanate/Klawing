@@ -1,0 +1,16 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-253bceb6c91ec06c",
+  "type": "baseline",
+  "chapterTitle": "Кручёный снаряд",
+  "createdAt": "2026-12-06T15:20:39.877Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "e8150078"
+    }
+  ],
+  "revision": "0.140",
+  "clear": false
+}

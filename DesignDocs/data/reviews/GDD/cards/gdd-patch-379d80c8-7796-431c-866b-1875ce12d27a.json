@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-379d80c8-7796-431c-866b-1875ce12d27a",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Очистительные выстрелы",
+    "chapterNumber": 14,
+    "paragraphNumber": 10,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Очистительные выстрелы"
+      },
+      {
+        "level": 2,
+        "title": "Параметры игры для тестирования"
+      }
+    ],
+    "blockText": "Совместимость самовыстрела с накопленным зарядом кручения не определена; см. вопрос #107.",
+    "selectedText": "Совместимость самовыстрела с накопленным зарядом кручения не определена; см. вопрос #107.",
+    "blockHash": "44fcc2a2",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-06T16:05:03.975Z",
+  "updatedAt": "2026-12-06T16:05:03.975Z"
+}

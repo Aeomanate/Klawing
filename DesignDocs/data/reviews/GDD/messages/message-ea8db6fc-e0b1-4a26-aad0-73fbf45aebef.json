@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-34532a69-a7e8-4c20-933b-fbf0a496ac7f",
+  "id": "message-ea8db6fc-e0b1-4a26-aad0-73fbf45aebef",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Ширина столбцов должна быть везде автоматически адаптивной",
+  "createdAt": "2026-12-06T14:27:25.350Z"
+}

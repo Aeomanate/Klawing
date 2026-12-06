@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-87883364-a422-4d4c-8309-1a0cccaa3c63",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Четыре слоя кляксы",
+    "chapterNumber": 13,
+    "paragraphNumber": 5,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Четыре слоя кляксы"
+      }
+    ],
+    "blockText": "Непрозрачность краски в четырёх слоях",
+    "selectedText": "",
+    "blockHash": "ff75749c",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-06T15:57:03.508Z",
+  "updatedAt": "2026-12-06T15:57:03.508Z"
+}
