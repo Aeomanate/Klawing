@@ -433,13 +433,15 @@ def test_new_chapter_can_be_read_progressively_from_its_first_paragraph():
 
 
 
-def test_migrated_reading_events_preserve_all_committed_progress():
+def test_migrated_reading_events_preserve_marks_but_reopen_the_edited_chapter():
     state = load_reading_state(
         ROOT, PROJECT["projectId"], "gdd", PROJECT["documentVersion"]
     )
     assert state["schemaVersion"] == 4
     assert len(state["knownChapters"]) == 22
-    assert len(state["readChapters"]) == 1
+    # The sole previously completed chapter contains edited source paragraphs in this revision.
+    # Preserve its individual marks, but do not claim the changed chapter is fully read.
+    assert len(state["readChapters"]) == 0
     assert sum(len(keys) for keys in state["readParagraphs"].values()) == 78
     assert sum(len(keys) for keys in state["readBlocks"].values()) == 10
     assert len(state["baselineBlocks"]) == 8
