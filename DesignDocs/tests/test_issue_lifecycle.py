@@ -153,9 +153,13 @@ def run() -> None:
             assert key not in gdd_keys, \
                 f"TDD duplicates tester-facing GDD parameter {key}; reference GDD instead."
 
-    assert "RadialFalloffExponent" in gdd and "SurfaceAbsorption" in gdd
-    assert "RadialFalloffExponent" in tdd and "SurfaceAbsorption" in tdd
-    assert "стартовые значения параметров совпадают, но настраиваются они раздельно" in gdd
+    assert "RadialFalloffExponent" not in gdd and "SurfaceAbsorption" in gdd
+    assert "RadialFalloffExponent" not in tdd and "SurfaceAbsorption" in tdd
+    assert "RadialOpacityFactor" not in tdd
+    assert "CharacterContactPaintFraction" in gdd and "поверхность непосредственно под ним" in gdd
+    assert "CharacterContactPaintFraction" in tdd and "поверхность непосредственно под ним" in tdd
+    assert "если своей краски больше, сначала применяется своя, затем чужая" in gdd
+    assert "при равенстве первой считается чужая" in tdd
 
     # No TDD table may repeat a tester-facing GDD default, range, or unit.
     numeric_value = re.compile(
@@ -177,7 +181,7 @@ def run() -> None:
     required_replacements = {
         21: ("CanvasContactPaintFraction", "TerritoryContactPaintFraction", "flight.ContactPaintShareExpression"),
         27: ("ShotOpacityIntensityMultiplier", "FuelShotUnits"),
-        28: ("PaintBlendMode", "BaseLandingRadiusDiameters", "RadialFalloffExponent"),
+        28: ("PaintBlendMode", "BaseLandingRadiusDiameters", "SurfaceAbsorption"),
         34: ("PoisonContactRepeatPolicy",),
         36: ("PoisonContactProcessingOrder",),
         42: ("PartialPaintTraversalPolicy",),
