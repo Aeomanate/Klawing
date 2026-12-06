@@ -158,6 +158,7 @@ def run() -> None:
     assert "RadialOpacityFactor" not in tdd
     assert "CharacterContactPaintFraction" in gdd and "поверхность непосредственно под ним" in gdd
     assert "CharacterContactPaintFraction" in tdd and "поверхность непосредственно под ним" in tdd
+    assert "underlyingSurfacePaint = paintBeforeContact - characterPaint" in tdd
     assert "если своей краски больше, сначала применяется своя, затем чужая" in gdd
     assert "при равенстве первой считается чужая" in tdd
 
