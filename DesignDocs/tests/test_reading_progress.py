@@ -59,12 +59,16 @@ def _run_reading_fixture(
     baseline_exists: bool = True,
     read_current_prefix: int = 0,
     server_state: dict | None = None,
+    table_before_paragraphs: bool = False,
 ) -> dict:
     current_table_rows = current_table_rows or []
     baseline_table_rows = baseline_table_rows or []
     baseline = [{"kind": "heading", "hash": _hash(baseline_chapter)}]
+    if table_before_paragraphs:
+        baseline.extend({"kind": "table-row", "hash": _hash(text)} for text in baseline_table_rows)
     baseline.extend({"kind": "paragraph", "hash": _hash(text)} for text in baseline_paragraphs)
-    baseline.extend({"kind": "table-row", "hash": _hash(text)} for text in baseline_table_rows)
+    if not table_before_paragraphs:
+        baseline.extend({"kind": "table-row", "hash": _hash(text)} for text in baseline_table_rows)
     state = {
         "format": "designdocs-reading-progress",
         "schemaVersion": schema_version,
@@ -94,17 +98,22 @@ def _run_reading_fixture(
     blocks = [
         f'<div class="reviewable-wrap" id="chapter-heading"><h1 data-anchor-id="chapter-a">{current_chapter}</h1></div>'
     ]
-    for index, paragraph in enumerate(current_paragraphs):
-        blocks.append(
-            f'<div class="reviewable-wrap"><p data-anchor-id="paragraph-{index}">{paragraph}</p></div>'
-        )
+    paragraph_blocks = [
+        f'<div class="reviewable-wrap"><p data-anchor-id="paragraph-{index}">{paragraph}</p></div>'
+        for index, paragraph in enumerate(current_paragraphs)
+    ]
+    table_block = ""
     if current_table_rows:
-        rows = []
-        for index, row in enumerate(current_table_rows):
-            rows.append(
-                f'<tr data-anchor-id="table-row-{index}"><td>{row}</td></tr>'
-            )
-        blocks.append('<table><tbody>' + "".join(rows) + '</tbody></table>')
+        rows = [
+            f'<tr data-anchor-id="table-row-{index}"><td>{row}</td></tr>'
+            for index, row in enumerate(current_table_rows)
+        ]
+        table_block = '<table><tbody>' + "".join(rows) + '</tbody></table>'
+    if table_before_paragraphs and table_block:
+        blocks.append(table_block)
+    blocks.extend(paragraph_blocks)
+    if not table_before_paragraphs and table_block:
+        blocks.append(table_block)
     html = (
         '<!doctype html><html><head><base href="http://designdocs.test/"></head>'
         '<body data-document-id="gdd" data-document-version="0.90" data-project-id="reading-progress-test">'
@@ -158,6 +167,9 @@ def _run_reading_fixture(
         result = {
             "checked": page.locator(".chapter-read-control input").is_checked(),
             "paragraph_checked": page.locator(".paragraph-read-control input").evaluate_all(
+                "(nodes) => nodes.map(node => node.checked)"
+            ),
+            "table_row_checked": page.locator(".table-row-read-control input").evaluate_all(
                 "(nodes) => nodes.map(node => node.checked)"
             ),
             "heading_edited": page.locator("#chapter-heading .revision-marker--e").count() == 1,
@@ -350,6 +362,20 @@ def test_checking_paragraph_n_checks_every_paragraph_from_one_through_n():
     assert read_keys == {
         _hash("First.") + ":1", _hash("Second.") + ":1", _hash("Third.") + ":1"
     }
+
+
+def test_checking_paragraph_marks_table_rows_above_it_read():
+    result = _run_reading_fixture(
+        current_paragraphs=["Paragraph above.", "Paragraph below."],
+        baseline_paragraphs=["Paragraph above.", "Paragraph below."],
+        current_table_rows=["Table row above the paragraphs."],
+        baseline_table_rows=["Table row above the paragraphs."],
+        initially_read=False,
+        interaction=("check", 2),
+        table_before_paragraphs=True,
+    )
+    assert result["paragraph_checked"] == [True, True]
+    assert result["table_row_checked"] == [True]
 
 
 def test_unchecking_paragraph_n_clears_n_and_every_later_paragraph():

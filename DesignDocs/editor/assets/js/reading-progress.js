@@ -244,12 +244,41 @@
     return currentRemaining.length > 0;
   }
 
-  function prefixReadCount(chapter) {
-    const keys = paragraphKeys(chapter);
-    const confirmed = new Set(state.readParagraphs[chapter.title] || []);
-    let count = 0;
-    while (count < keys.length && confirmed.has(keys[count])) count += 1;
-    return count;
+  function progressBlocks(chapter) {
+    return chapter.blocks.filter(item => item.kind === 'paragraph' || item.kind === 'table-row');
+  }
+
+  function isReadThrough(chapter, targetBlock) {
+    const blocks = progressBlocks(chapter);
+    const targetIndex = blocks.indexOf(targetBlock);
+    if (targetIndex < 0) return false;
+    const paragraphs = new Set(state.readParagraphs[chapter.title] || []);
+    const rows = new Set(state.readBlocks[chapter.title] || []);
+    return blocks.slice(0, targetIndex + 1).every(item =>
+      item.kind === 'paragraph' ? paragraphs.has(item.paragraphKey) : rows.has(item.blockKey)
+    );
+  }
+
+  function setReadThrough(chapter, targetBlock, checked) {
+    const blocks = progressBlocks(chapter);
+    const targetIndex = blocks.indexOf(targetBlock);
+    if (targetIndex < 0) return;
+    if (checked && !Array.isArray(state.baselineBlocks[chapter.title])) {
+      state.baselineBlocks[chapter.title] = chapter.blocks.map(({ kind, hash }) => ({ kind, hash }));
+      state.baselineRevisions[chapter.title] = documentVersion;
+    }
+    const paragraphs = new Set(state.readParagraphs[chapter.title] || []);
+    const rows = new Set(state.readBlocks[chapter.title] || []);
+    const affected = checked ? blocks.slice(0, targetIndex + 1) : blocks.slice(targetIndex);
+    for (const item of affected) {
+      const values = item.kind === 'paragraph' ? paragraphs : rows;
+      const key = item.kind === 'paragraph' ? item.paragraphKey : item.blockKey;
+      if (checked) values.add(key);
+      else values.delete(key);
+    }
+    state.readParagraphs[chapter.title] = [...paragraphs];
+    state.readBlocks[chapter.title] = [...rows];
+    if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
   }
 
   function installChapterToggle(chapter) {
@@ -289,13 +318,11 @@
     input.setAttribute('aria-label', 'Read chapter: ' + chapter.title);
     label.title = readSet.has(chapter.title)
       ? 'Mark “' + chapter.title + '” as unread'
-      : 'Mark “' + chapter.title + '” and all its paragraphs as read';
+      : 'Mark “' + chapter.title + '” and all its paragraphs and table rows as read';
   }
 
   function installParagraphToggles(chapter) {
     const paragraphs = chapter.blocks.filter(item => item.kind === 'paragraph');
-    const confirmed = new Set(state.readParagraphs[chapter.title] || []);
-    const prefix = prefixReadCount(chapter);
     paragraphs.forEach((block, index) => {
       const wrapper = block.node.closest('.reviewable-wrap');
       if (!wrapper) return;
@@ -312,33 +339,25 @@
         input.addEventListener('change', () => {
           const current = currentSnapshot().find(item => item.title === chapter.title);
           if (!current) return;
+          const currentBlock = current.blocks.find(item => item.node === block.node);
+          if (!currentBlock) return;
+          setReadThrough(current, currentBlock, input.checked);
           const keys = paragraphKeys(current);
           const read = new Set(state.readParagraphs[chapter.title] || []);
-          if (input.checked) {
-            if (!Array.isArray(state.baselineBlocks[chapter.title])) {
-              state.baselineBlocks[chapter.title] = [{ kind: 'heading', hash: hash(current.title) }];
-              state.baselineRevisions[chapter.title] = documentVersion;
-            }
-            keys.slice(0, block.paragraphIndex + 1).forEach(key => read.add(key));
-          } else {
-            keys.slice(block.paragraphIndex).forEach(key => read.delete(key));
-          }
-          state.readParagraphs[chapter.title] = [...read];
           const rowKeys = current.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
           const readRows = new Set(state.readBlocks[chapter.title] || []);
           if (keys.every(key => read.has(key)) && rowKeys.every(key => readRows.has(key))) readSet.add(chapter.title);
           else readSet.delete(chapter.title);
-          if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
           state.readChapters = [...readSet];
           if (!applyMarkers()) saveState();
         });
       }
       const input = label.querySelector('input');
-      input.checked = index < prefix && confirmed.has(block.paragraphKey);
+      input.checked = isReadThrough(chapter, block);
       input.setAttribute('aria-label', 'Read paragraph ' + (index + 1) + ' of ' + chapter.title);
       label.title = input.checked
-        ? 'Mark paragraph ' + (index + 1) + ' and all following paragraphs as unread'
-        : 'Mark paragraphs 1–' + (index + 1) + ' of “' + chapter.title + '” as read';
+        ? 'Mark this paragraph and all later reading blocks as unread'
+        : 'Mark all paragraphs and table rows through this paragraph as read';
       label.dataset.paragraphIndex = String(index + 1);
     });
   }
@@ -367,16 +386,12 @@
             const current = currentSnapshot().find(item => item.title === chapter.title);
             if (!current) return;
             const currentRows = current.blocks.filter(item => item.kind === 'table-row' && item.node.closest('table') === table);
-            const read = new Set(state.readBlocks[chapter.title] || []);
-            for (const row of currentRows) {
-              if (input.checked) read.add(row.blockKey);
-              else read.delete(row.blockKey);
-            }
-            state.readBlocks[chapter.title] = [...read];
-            if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
+            if (!currentRows.length) return;
+            setReadThrough(current, input.checked ? currentRows[currentRows.length - 1] : currentRows[0], input.checked);
             const paragraphs = paragraphKeys(current);
             const paragraphsRead = new Set(state.readParagraphs[chapter.title] || []);
             const allRows = current.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
+            const read = new Set(state.readBlocks[chapter.title] || []);
             if (paragraphs.every(key => paragraphsRead.has(key)) && allRows.every(key => read.has(key))) readSet.add(chapter.title);
             else readSet.delete(chapter.title);
             state.readChapters = [...readSet];
@@ -405,14 +420,11 @@
             if (!current) return;
             const currentBlock = current.blocks.find(item => item.node === block.node);
             if (!currentBlock) return;
-            const read = new Set(state.readBlocks[chapter.title] || []);
-            if (input.checked) read.add(currentBlock.blockKey);
-            else read.delete(currentBlock.blockKey);
-            state.readBlocks[chapter.title] = [...read];
-            if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
+            setReadThrough(current, currentBlock, input.checked);
             const paragraphs = paragraphKeys(current);
             const paragraphsRead = new Set(state.readParagraphs[chapter.title] || []);
             const allRows = current.blocks.filter(item => item.kind === 'table-row').map(item => item.blockKey);
+            const read = new Set(state.readBlocks[chapter.title] || []);
             if (paragraphs.every(key => paragraphsRead.has(key)) && allRows.every(key => read.has(key))) readSet.add(chapter.title);
             else readSet.delete(chapter.title);
             state.readChapters = [...readSet];
@@ -421,7 +433,7 @@
           });
         }
         const input = label.querySelector('input');
-        input.checked = confirmed.has(block.blockKey);
+        input.checked = isReadThrough(chapter, block);
         input.title = input.checked ? 'Отметить строку непрочитанной' : 'Отметить строку прочитанной';
       });
     }
