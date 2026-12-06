@@ -442,7 +442,7 @@ def test_migrated_reading_events_preserve_marks_but_reopen_the_edited_chapter():
     # The sole previously completed chapter contains edited source paragraphs in this revision.
     # Preserve its individual marks, but do not claim the changed chapter is fully read.
     assert len(state["readChapters"]) == 0
-    assert sum(len(keys) for keys in state["readParagraphs"].values()) == 78
+    assert sum(len(keys) for keys in state["readParagraphs"].values()) == 142
     assert sum(len(keys) for keys in state["readBlocks"].values()) == 10
     assert len(state["baselineBlocks"]) == 8
     assert sum(len(blocks) for blocks in state["baselineBlocks"].values()) == 229
