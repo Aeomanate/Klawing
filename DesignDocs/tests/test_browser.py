@@ -103,7 +103,7 @@ def run() -> None:
     gdd_review = load_reviews(ROOT, PROJECT["projectId"], "gdd", docs["gdd"]["version"])
     gdd_open_count = sum(patch.get("status") == "open" for patch in gdd_review)
     gdd_closed_count = len(gdd_review) - gdd_open_count
-    require(len(gdd_review) == 75, "All 75 GDD review cards must survive migration")
+    require(len(gdd_review) == 98, "All 98 current GDD review cards must be materialized")
     require(sum(len(patch.get("discussion", [])) for patch in gdd_review) == 122,
             "All GDD discussion messages must survive migration")
     require(sum(patch.get("status") == "accepted" for patch in gdd_review) == 5,
@@ -184,6 +184,31 @@ def run() -> None:
             return Math.max(...tops) - Math.min(...tops);
         }""")
         require(toolbar_rows < 12, "Main desktop toolbar controls should share one compact row")
+        for width in (1280, 1180, 1061, 1060, 980, 900, 768, 681, 680, 480, 390):
+            page.set_viewport_size({"width": width, "height": 1100})
+            toolbar_metrics = page.evaluate("""() => {
+                const selectors = [".brand-block", ".language-switch-wrap", ".toolbar-actions"];
+                const rects = selectors.map(selector => {
+                    const rect = document.querySelector(selector).getBoundingClientRect();
+                    return {left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom};
+                });
+                const overlaps = [];
+                for (let i = 0; i < rects.length; i++) {
+                    for (let j = i + 1; j < rects.length; j++) {
+                        const a = rects[i], b = rects[j];
+                        if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1
+                            && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1) {
+                            overlaps.push([i, j]);
+                        }
+                    }
+                }
+                return {overlaps, documentWidth: document.documentElement.scrollWidth};
+            }""")
+            require(not toolbar_metrics["overlaps"],
+                    f"Toolbar regions overlap at {width}px: {toolbar_metrics}")
+            require(toolbar_metrics["documentWidth"] <= width,
+                    f"Toolbar creates page-wide overflow at {width}px: {toolbar_metrics}")
+        page.set_viewport_size({"width": 1440, "height": 1100})
         require(page.locator("#review-mode-toggle").count() == 0, "Obsolete edit-mode control is still present")
         require(page.locator("#translation-status").is_visible(), "Translation status must remain visible while controls are collapsed")
         require(page.locator("#translation-all").count() == 1, "One document-wide translation action is missing")
