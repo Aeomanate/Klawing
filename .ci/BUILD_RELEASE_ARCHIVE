@@ -1,1 +1,1 @@
-Run the full DesignDocs validation suite after updating review-message counts and button-overlap coverage.
+Run the full DesignDocs validation suite after replacing the brittle toolbar row assertion with overlap checks.

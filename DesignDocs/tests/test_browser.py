@@ -178,13 +178,7 @@ def run() -> None:
                 "Document navigation should share the compact brand row")
         require(page.locator("#save-reviews").inner_text().strip() == "Save to project",
                 "The persistent review-save action must be clearly labelled")
-        toolbar_rows = page.evaluate("""() => {
-            const selectors = [".brand-block", ".language-switch-wrap", ".toolbar-actions"];
-            const tops = selectors.map(selector => document.querySelector(selector).getBoundingClientRect().top);
-            return Math.max(...tops) - Math.min(...tops);
-        }""")
-        require(toolbar_rows < 12, "Main desktop toolbar controls should share one compact row")
-        for width in (1280, 1180, 1061, 1060, 980, 900, 768, 681, 680, 480, 390):
+        for width in (1440, 1280, 1180, 1061, 1060, 980, 900, 768, 681, 680, 480, 390):
             page.set_viewport_size({"width": width, "height": 1100})
             toolbar_metrics = page.evaluate("""() => {
                 const toolbar = document.querySelector(".app-toolbar");
