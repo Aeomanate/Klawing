@@ -1,1 +1,1 @@
-Run the full DesignDocs validation suite and package the current audit snapshot (retry after MathML correction).
+Run the full DesignDocs validation suite after reading-progress and formula-test fixes.

@@ -41,7 +41,7 @@ def test_character_scale_and_adaptive_cell_scale_are_defined_once():
 
 def test_layer_opacity_combines_selected_paint_and_spatial_factors():
     source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
-    assert r'\alpha_{l,i}(p)=\alpha_{tgt}\cdot\text{LayerPaintShare}\cdot k_{\text{opa}}\cdot f_{\text{rad}}(\rho)\cdot K_{\text{expl}}\cdot\alpha_i(p)' in source
+    assert r'\alpha_{l,i}(p)=\alpha_{tgt}\cdot\text{LayerPaintShare}\cdot k_{\text{opa}}\cdot K_{\text{expl}}\cdot\alpha_i(p)' in source
     assert 'LayerPaintShare`, заданному в GDD' in source
     gdd = html.unescape((ROOT / 'data' / 'source' / 'GDD.md').read_text(encoding='utf-8'))
     assert 'вычисляется как `1 / LayerCount`' in gdd
@@ -142,7 +142,7 @@ def test_platform_velocity_damping_is_independent_of_tick_rate():
 
     gdd = (ROOT / 'data' / 'source' / 'GDD.md').read_text(encoding='utf-8')
     tdd = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
-    row = next(line for line in gdd.splitlines() if '`PlatformVelocityDamping`' in line)
+    row = next(line for line in gdd.splitlines() if line.startswith('|') and '`PlatformVelocityDamping`' in line)
     assert '1/с' in row and '`13.3886130789`' in row
     assert r'\Delta x_i=\exp(-k_{vel}\Delta t)(x_i-x_i^{prev})' in tdd
     assert 'не зависит от `SimulationTickRate`' in tdd

@@ -259,6 +259,21 @@
     );
   }
 
+  function prefixReadCount(chapter) {
+    const blocks = progressBlocks(chapter);
+    const paragraphs = new Set(state.readParagraphs[chapter.title] || []);
+    const rows = new Set(state.readBlocks[chapter.title] || []);
+    let count = 0;
+    for (const item of blocks) {
+      const confirmed = item.kind === 'paragraph'
+        ? paragraphs.has(item.paragraphKey)
+        : rows.has(item.blockKey);
+      if (!confirmed) break;
+      if (item.kind === 'paragraph') count += 1;
+    }
+    return count;
+  }
+
   function setReadThrough(chapter, targetBlock, checked) {
     const blocks = progressBlocks(chapter);
     const targetIndex = blocks.indexOf(targetBlock);
