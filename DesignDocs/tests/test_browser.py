@@ -104,7 +104,7 @@ def run() -> None:
     gdd_open_count = sum(patch.get("status") == "open" for patch in gdd_review)
     gdd_closed_count = len(gdd_review) - gdd_open_count
     require(len(gdd_review) == 98, "All 98 current GDD review cards must be materialized")
-    require(sum(len(patch.get("discussion", [])) for patch in gdd_review) == 122,
+    require(sum(len(patch.get("discussion", [])) for patch in gdd_review) == 203,
             "All GDD discussion messages must survive migration")
     require(sum(patch.get("status") == "accepted" for patch in gdd_review) == 5,
             "Accepted GDD review decisions must survive migration")
@@ -204,7 +204,7 @@ def run() -> None:
                         }
                     }
                 }
-                const buttons = [...toolbar.querySelectorAll(".toolbar-actions .tool-button")]
+                const buttons = [...toolbar.querySelectorAll(".toolbar-actions button")]
                     .map(node => node.getBoundingClientRect());
                 for (let i = 0; i < buttons.length; i++) {
                     for (let j = i + 1; j < buttons.length; j++) {
@@ -217,12 +217,13 @@ def run() -> None:
                 }
                 return {
                     overlaps,
+                    buttonCount: buttons.length,
                     overflow: toolbar.scrollWidth > toolbar.clientWidth + 1,
                     outOfBounds: rects.some(rect => rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
                 };
             }""")
-            require(not toolbar_metrics["overlaps"] and not toolbar_metrics["overflow"]
-                    and not toolbar_metrics["outOfBounds"],
+            require(toolbar_metrics["buttonCount"] > 0 and not toolbar_metrics["overlaps"]
+                    and not toolbar_metrics["overflow"] and not toolbar_metrics["outOfBounds"],
                     f"Toolbar overlaps or overflows at {width}px: {toolbar_metrics}")
         page.set_viewport_size({"width": 1440, "height": 1100})
         require(page.locator("#review-mode-toggle").count() == 0, "Obsolete edit-mode control is still present")
