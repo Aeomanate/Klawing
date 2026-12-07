@@ -291,7 +291,7 @@ def run() -> None:
                     "Restoring the last unread row must restore the table-level checkbox")
             require(row_inputs.evaluate_all("nodes => nodes.filter(node => node.checked).length") == row_inputs.count(),
                     "Canvas-result table checkbox must restore all row confirmations")
-        page.wait_for_timeout(100)
+        page.wait_for_load_state("networkidle")
         saved_canvas_rows = [
             event for event in reading_saves[-1].get("events", [])
             if event.get("type") == "block" and event.get("chapterTitle") == "Покраска холста и результат"
