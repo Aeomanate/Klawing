@@ -291,14 +291,23 @@ def run() -> None:
                     "Restoring the last unread row must restore the table-level checkbox")
             require(row_inputs.evaluate_all("nodes => nodes.filter(node => node.checked).length") == row_inputs.count(),
                     "Canvas-result table checkbox must restore all row confirmations")
-        page.wait_for_load_state("networkidle")
-        saved_canvas_rows = [
-            event for event in reading_saves[-1].get("events", [])
-            if event.get("type") == "block" and event.get("chapterTitle") == "Покраска холста и результат"
-            and event.get("read") is True
-        ]
-        require(len(saved_canvas_rows) == target_table_rows_total,
-                "Canvas-result row confirmations must persist to the canonical reading-state payload")
+        saved_canvas_row_state = {}
+        for payload in reading_saves:
+            for event in payload.get("events", []):
+                if event.get("type") == "block" and event.get("chapterTitle") == "Покраска холста и результат":
+                    saved_canvas_row_state[event.get("key")] = event.get("read") is True
+        for _ in range(100):
+            if (len(saved_canvas_row_state) == target_table_rows_total
+                    and all(saved_canvas_row_state.values())):
+                break
+            page.wait_for_timeout(50)
+            for payload in reading_saves:
+                for event in payload.get("events", []):
+                    if event.get("type") == "block" and event.get("chapterTitle") == "Покраска холста и результат":
+                        saved_canvas_row_state[event.get("key")] = event.get("read") is True
+        require(len(saved_canvas_row_state) == target_table_rows_total
+                and all(saved_canvas_row_state.values()),
+                "Canvas-result row confirmations must persist to the canonical reading-state event stream")
         print("PASS: both canvas-result tables expose visible, synchronized, persistent table and row read controls")
         column_widths = parameter_table.locator("colgroup col").evaluate_all(
             "columns => columns.map(column => column.getBoundingClientRect().width)"

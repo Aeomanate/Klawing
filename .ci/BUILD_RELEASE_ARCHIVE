@@ -1,1 +1,1 @@
-Run full validation after waiting for the serialized reading-progress save queue to become idle.
+Run full validation after reconstructing final table-read state from the append-only reading-event stream.
