@@ -140,6 +140,21 @@ def main() -> int:
             errors.append("ContactId must retain match scope, server allocation, event-level deduplication, and snapshot lifecycle.")
         if "Несколько событий одного физического контакта могут иметь общий `ContactId`, но разные `EventId`" not in contact_contract:
             errors.append("Distinct events derived from one contact must not be discarded by ContactId deduplication.")
+    territory_heading = "Механика: TerritoryEntry"
+    if territory_heading not in source:
+        errors.append("TDD must define the TerritoryEntry crossing contract.")
+    else:
+        territory_contract = source.split(territory_heading, 1)[1].split("\n\n", 1)[0]
+        required_territory_terms = (
+            "внутрь прямоугольника территории", "обе территории равноправны", "не останавливает снаряд",
+            "Начальное положение внутри территории не создаёт вход", "повторный вход", "новый `ContactId`",
+            "после исчерпания лимита", "перегруженный снаряд",
+            "не выполняет обычное распределение `TerritoryContactPaintFraction`",
+        )
+        if any(term not in territory_contract for term in required_territory_terms):
+            errors.append("TerritoryEntry must cover both permeable territories, initial position, re-entry identity, allocation cap, and overload precedence.")
+    if "Границы обеих территорий проницаемы" not in gdd or "на любую из двух территорий" not in gdd:
+        errors.append("GDD must define permeable entry into both player territories and the shared paint-allocation scope.")
     if not all(term in source for term in ("`MatchId`", "`NextContactId`", "`ProcessedContactIds`")):
         errors.append("The match snapshot must persist the ContactId namespace, next counter, and processed-ID set.")
     if any(f"<mn>{number}</mn>" not in source for number in range(100, 106)):
