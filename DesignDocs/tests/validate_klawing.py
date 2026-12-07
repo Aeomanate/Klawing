@@ -126,6 +126,22 @@ def main() -> int:
             errors.append(f"Required technical section was removed: {section}")
     if "### Проблема #81" not in source:
         errors.append("Open match-recovery question #81 must remain in TDD.")
+    contact_heading = "## Идентификаторы и идемпотентность физических контактов"
+    if contact_heading not in source:
+        errors.append("TDD must define the approved physical-contact identity contract.")
+    else:
+        contact_contract = source.split(contact_heading, 1)[1].split("\n## ", 1)[0]
+        required_contact_terms = (
+            "`UInt64`", "`MatchId`", "`NextContactId`", "`ProcessedContactIds`",
+            "`EventId`", "`CommandId`", "авторитетный сервер", "не оборачивается",
+            "атомарно фиксирует", "окна повторной доставки", "после завершения матча",
+        )
+        if any(term not in contact_contract for term in required_contact_terms):
+            errors.append("ContactId must retain match scope, server allocation, event-level deduplication, and snapshot lifecycle.")
+        if "несколько событий одного физического контакта могут иметь общий `ContactId`, но разные `EventId`" not in contact_contract:
+            errors.append("Distinct events derived from one contact must not be discarded by ContactId deduplication.")
+    if not all(term in source for term in ("`MatchId`", "`NextContactId`", "`ProcessedContactIds`")):
+        errors.append("The match snapshot must persist the ContactId namespace, next counter, and processed-ID set.")
     if any(f"<mn>{number}</mn>" not in source for number in range(100, 106)):
         errors.append("TDD equations (100)-(105) must remain present for their documented references.")
     if not all(term in source for term in ("ConfigChangeRequest", "ExpectedConfigRevision", "ConfigChanged", "PresentationConfigHash")):
