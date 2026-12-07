@@ -134,11 +134,11 @@ def main() -> int:
         required_contact_terms = (
             "`UInt64`", "`MatchId`", "`NextContactId`", "`ProcessedContactIds`",
             "`EventId`", "`CommandId`", "авторитетный сервер", "не оборачивается",
-            "атомарно фиксирует", "окна повторной доставки", "после завершения матча",
+            "атомарно фиксирует", "окна повторной доставки", "матч завершён",
         )
         if any(term not in contact_contract for term in required_contact_terms):
             errors.append("ContactId must retain match scope, server allocation, event-level deduplication, and snapshot lifecycle.")
-        if "несколько событий одного физического контакта могут иметь общий `ContactId`, но разные `EventId`" not in contact_contract:
+        if "Несколько событий одного физического контакта могут иметь общий `ContactId`, но разные `EventId`" not in contact_contract:
             errors.append("Distinct events derived from one contact must not be discarded by ContactId deduplication.")
     if not all(term in source for term in ("`MatchId`", "`NextContactId`", "`ProcessedContactIds`")):
         errors.append("The match snapshot must persist the ContactId namespace, next counter, and processed-ID set.")
