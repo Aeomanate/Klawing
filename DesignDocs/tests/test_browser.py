@@ -104,8 +104,8 @@ def run() -> None:
     gdd_open_count = sum(patch.get("status") == "open" for patch in gdd_review)
     gdd_closed_count = len(gdd_review) - gdd_open_count
     require(len(gdd_review) == 98, "All 98 current GDD review cards must be materialized")
-    require(sum(len(patch.get("discussion", [])) for patch in gdd_review) == 203,
-            "All GDD discussion messages must survive migration")
+    require(sum(len(patch.get("discussion", [])) for patch in gdd_review) == 205,
+            "All 205 GDD discussion messages must survive migration")
     require(sum(patch.get("status") == "accepted" for patch in gdd_review) == 5,
             "Accepted GDD review decisions must survive migration")
     require(not (DATA / "reviews" / "GDD.json").exists()
