@@ -1,1 +1,1 @@
-Run full validation after reconstructing final table-read state from the append-only reading-event stream.
+Run full validation with the browser test using the production reading-event store and response shape.

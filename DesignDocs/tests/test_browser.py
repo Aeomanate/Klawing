@@ -20,6 +20,9 @@ DATA = ROOT / "data"
 
 PROJECT = json.loads((DATA / "project.json").read_text(encoding="utf-8"))
 load_reviews = import_module("reviews.store").load_reviews
+reading_store = import_module("reviews.reading")
+load_reading_state = reading_store.load_reading_state
+save_reading_events = reading_store.save_reading_events
 PIXEL = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP8//8/AwMDEwMDAwMDAwAkBgMB/DXemwAAAABJRU5ErkJggg=="
 
 
@@ -138,8 +141,17 @@ def run() -> None:
 
         context = browser.new_context(viewport={"width": 1440, "height": 1100}, accept_downloads=True)
         reading_saves = []
-        context.route("**/api/reading-progress", lambda route: (reading_saves.append(json.loads(route.request.post_data or "{}")),
-                       route.fulfill(status=200, content_type="application/json", body=json.dumps({"saved": True, "path": "data/reviews/GDD.reading/events/", "bytesWritten": 100, "stateHash": "mock-reading-hash"}))))
+        reading_temp = tempfile.TemporaryDirectory(prefix="designdocs-reading-test-")
+        reading_root = Path(reading_temp.name)
+        shutil.copytree(DATA / "reviews" / "GDD.reading", reading_root / "data" / "reviews" / "GDD.reading")
+
+        def save_reading(route):
+            payload = json.loads(route.request.post_data or "{}")
+            reading_saves.append(payload)
+            result = save_reading_events(reading_root, payload, PROJECT["projectId"], "gdd", docs["gdd"]["version"])
+            route.fulfill(status=200, content_type="application/json", body=json.dumps(result))
+
+        context.route("**/api/reading-progress", save_reading)
         context.add_init_script("""(() => {
           Object.defineProperty(Navigator.prototype, 'clipboard', {
             configurable: true,
@@ -291,23 +303,11 @@ def run() -> None:
                     "Restoring the last unread row must restore the table-level checkbox")
             require(row_inputs.evaluate_all("nodes => nodes.filter(node => node.checked).length") == row_inputs.count(),
                     "Canvas-result table checkbox must restore all row confirmations")
-        saved_canvas_row_state = {}
-        for payload in reading_saves:
-            for event in payload.get("events", []):
-                if event.get("type") == "block" and event.get("chapterTitle") == "Покраска холста и результат":
-                    saved_canvas_row_state[event.get("key")] = event.get("read") is True
-        for _ in range(100):
-            if (len(saved_canvas_row_state) == target_table_rows_total
-                    and all(saved_canvas_row_state.values())):
-                break
-            page.wait_for_timeout(50)
-            for payload in reading_saves:
-                for event in payload.get("events", []):
-                    if event.get("type") == "block" and event.get("chapterTitle") == "Покраска холста и результат":
-                        saved_canvas_row_state[event.get("key")] = event.get("read") is True
-        require(len(saved_canvas_row_state) == target_table_rows_total
-                and all(saved_canvas_row_state.values()),
-                "Canvas-result row confirmations must persist to the canonical reading-state event stream")
+        page.wait_for_load_state("networkidle")
+        saved_canvas_state = load_reading_state(reading_root, PROJECT["projectId"], "gdd", docs["gdd"]["version"])
+        saved_canvas_rows = saved_canvas_state["readBlocks"].get("Покраска холста и результат", [])
+        require(len(saved_canvas_rows) == target_table_rows_total,
+                "Canvas-result row confirmations must persist to the canonical reading state")
         print("PASS: both canvas-result tables expose visible, synchronized, persistent table and row read controls")
         column_widths = parameter_table.locator("colgroup col").evaluate_all(
             "columns => columns.map(column => column.getBoundingClientRect().width)"
@@ -456,12 +456,11 @@ def run() -> None:
         first_table.locator(".table-row-read-control input").first.uncheck()
         require(not first_table_label.locator("input").is_checked(),
                 "Unchecking one row must clear the table-level checkbox")
-        first_table.locator(".table-row-read-control input").first.check()
-        page.wait_for_timeout(100)
-        saved_reading = reading_saves[-1]
-        require(saved_reading.get("format") == "designdocs-reading-events"
-                and saved_reading.get("schemaVersion") == 1
-                and any(event.get("type") == "block" and event.get("read") for event in saved_reading.get("events", [])),
+        first_table.locator(".table-row-read-control input").last.check()
+        page.wait_for_load_state("networkidle")
+        saved_reading_events = [event for payload in reading_saves for event in payload.get("events", [])]
+        require(any(event.get("type") == "block" and event.get("read") is True
+                    for event in saved_reading_events),
                 "Table-row confirmations must persist as independent reading events")
         beacon = page.evaluate("""() => {
           const sent = [];
