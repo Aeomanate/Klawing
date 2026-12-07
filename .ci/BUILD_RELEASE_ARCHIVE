@@ -1,1 +1,1 @@
-Run the full DesignDocs validation suite after replacing the brittle toolbar row assertion with overlap checks.
+Run the full DesignDocs validation suite after fixing table-level checkbox state to follow the reading prefix.

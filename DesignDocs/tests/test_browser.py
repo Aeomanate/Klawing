@@ -277,6 +277,9 @@ def run() -> None:
             target_table_rows_total += row_inputs.count()
             require(row_inputs.evaluate_all("nodes => nodes.every(node => { const rect = node.getBoundingClientRect(); const style = getComputedStyle(node); return rect.width > 0 && rect.height > 0 && style.visibility !== \"hidden\" && style.display !== \"none\"; })"),
                     "Every canvas-result row checkbox must be visibly rendered")
+            last_row_checked = row_inputs.nth(row_inputs.count() - 1).is_checked()
+            require(table_label.locator("input").is_checked() == last_row_checked,
+                    "Table-level checkbox must match the read-through state of its last row")
             table_label.locator("input").check()
             require(row_inputs.evaluate_all("nodes => nodes.filter(node => node.checked).length") == row_inputs.count(),
                     "Canvas-result table checkbox must mark every row as read")

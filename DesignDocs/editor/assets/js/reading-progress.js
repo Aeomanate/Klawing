@@ -382,8 +382,6 @@
       .map(item => item.node.closest('table')).filter(Boolean))];
     for (const table of tables) {
       const rows = chapter.blocks.filter(item => item.kind === 'table-row' && item.node.closest('table') === table);
-      const keys = rows.map(item => item.blockKey);
-      const confirmed = new Set(state.readBlocks[chapter.title] || []);
       const wrapper = table.closest('.table-reviewable-wrap');
       if (wrapper) {
         let tableLabel = wrapper.querySelector(':scope > .table-read-control');
@@ -415,7 +413,7 @@
           });
         }
         const input = tableLabel.querySelector('input');
-        input.checked = keys.length > 0 && keys.every(key => confirmed.has(key));
+        input.checked = rows.length > 0 && isReadThrough(chapter, rows[rows.length - 1]);
         input.setAttribute('aria-label', 'Прочитать таблицу в ' + chapter.title);
       }
       rows.forEach((block, index) => {
