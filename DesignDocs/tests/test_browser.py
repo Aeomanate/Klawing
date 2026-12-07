@@ -286,7 +286,7 @@ def run() -> None:
             row_inputs.first.uncheck()
             require(not table_label.locator("input").is_checked(),
                     "Unchecking a canvas-result row must clear its table checkbox")
-            row_inputs.first.check()
+            row_inputs.last.check()
             require(table_label.locator("input").is_checked(),
                     "Restoring the last unread row must restore the table-level checkbox")
             require(row_inputs.evaluate_all("nodes => nodes.filter(node => node.checked).length") == row_inputs.count(),

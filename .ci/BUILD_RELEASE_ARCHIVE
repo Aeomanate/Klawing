@@ -1,1 +1,1 @@
-Run the full DesignDocs validation suite after updating the expected append-only GDD message count to 205.
+Run full validation after correcting the table-read regression to restore progress through the last row.
