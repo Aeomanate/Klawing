@@ -1482,6 +1482,8 @@ ShrinkStepFraction — временная доля текущего шага а�
 
 Здесь λ_new — множитель после проекции; λ — множитель до обновления; Δλ — рассчитанное приращение. Для коррекции узлов применяется фактическая разность λ_new − λ. Градиенты площади вычисляются по трём вершинам; знак исходной ориентации фиксируется при создании сетки. Это не даёт треугольнику схлопнуться или перевернуться. Structural и Shear ограничения являются равенствами и не проецируются на неотрицательный множитель.
 
+| **Параметр** | **JSON key** | **Значение** | **Диапазон** | **Назначение** |
+| --- | --- | --- | --- | --- |
 | **PlatformConstraintIterations** | `PlatformConstraintIterations` | `4` | целое число от 1 и выше | Определяет, сколько раз за один шаг игра уточняет форму эластичной платформы. Увеличение улучшает сходимость ограничений за шаг, но повышает нагрузку; уменьшение ускоряет расчёт, но оставляет большую остаточную ошибку. Число проходов не компенсирует чрезмерно большой шаг симуляции или неверную податливость. |
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∇</mo><mi>a</mi></msub><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>R</mi><mo>(</mo><msub><mi mathvariant="normal">x</mi><mi>b</mi></msub><mo>−</mo><msub><mi mathvariant="normal">x</mi><mi>d</mi></msub><mo>)</mo><mo>;</mo><mspace width="0.5em"/><msub><mo>∇</mo><mi>b</mi></msub><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>R</mi><mo>(</mo><msub><mi mathvariant="normal">x</mi><mi>c</mi></msub><mo>−</mo><msub><mi mathvariant="normal">x</mi><mi>a</mi></msub><mo>)</mo><mo>;</mo><mspace width="0.5em"/><msub><mo>∇</mo><mi>c</mi></msub><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>R</mi><mo>(</mo><msub><mi mathvariant="normal">x</mi><mi>d</mi></msub><mo>−</mo><msub><mi mathvariant="normal">x</mi><mi>b</mi></msub><mo>)</mo><mo>;</mo><mspace width="0.5em"/><msub><mo>∇</mo><mi>d</mi></msub><mi>A</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>R</mi><mo>(</mo><msub><mi mathvariant="normal">x</mi><mi>a</mi></msub><mo>−</mo><msub><mi mathvariant="normal">x</mi><mi>c</mi></msub><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>106</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\nabla_a A=\frac{1}{2}R(x_b-x_d);\quad \nabla_b A=\frac{1}{2}R(x_c-x_a);\quad \nabla_c A=\frac{1}{2}R(x_d-x_b);\quad \nabla_d A=\frac{1}{2}R(x_a-x_c)</annotation></semantics></math>
@@ -2115,6 +2117,8 @@ UDP и BLE требуют собственных гарантий порядка
 | --- | --- |
 |  **Базовая форма** | При 17×17 узлах создаются 16×16 четырёхугольных ячеек, 512 треугольников и 64 уникальные граничные точки; четыре стороны и их угловые узлы согласованы. |
 |  **Самопересечение** | На фиксированной сетке кандидатный шаг, создающий пересечение несоседних сегментов границы, отклоняется без изменения состояния и топологии. |
+| **Сценарий** | **Ожидаемое поведение** |
+| --- | --- |
 |  **Прямоугольное закрепление** | ПКМ по стороне без активного прицела переключает только соответствующий бит PlatformRectAnchorMask; при активном прицеле ПКМ отменяет бросок и не меняет маску. |
 |  **Полное закрепление прямоугольника** | четыре закреплённые стороны сохраняют размер; персонаж перемещается внутри с PlatformSafetyMargin, а попытка выйти за край ограничивается. |
 |  **Сброс состояния** | PlatformRectSnapshot восстанавливает четыре бита маски; повтор PlatformRectAnchorChanged с тем же EventId не переключает сторону повторно. Сеточный снимок восстанавливает BoundaryAnchorMask, постоянный TopologyVersion и FullEnemyAreaTarget. |
