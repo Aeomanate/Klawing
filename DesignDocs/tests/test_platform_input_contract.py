@@ -14,3 +14,5 @@ def test_platform_input_merge_policy_matches_command_payloads() -> None:
     assert "на шаге симуляции применяется последнее принятое состояние или значение" in TDD
     assert "Промежуточные обновления непрерывных команд `MoveCharacter` и `DragPlatform` до следующего фиксированного шага объединяются" in TDD
     assert "LatestAcceptedPositionPerTick" not in TDD
+    assert "модуль этой скорости пока не определён" in TDD
+    assert "`MaximumWindowSpeed` не применяется к `MoveCharacter`" in TDD
