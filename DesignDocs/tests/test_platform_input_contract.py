@@ -12,5 +12,5 @@ def test_platform_input_merge_policy_matches_command_payloads() -> None:
     assert "последнее принятое состояние направленного ввода для `MoveCharacter`" in TDD
     assert "последнее принятое перемещение окна для `DragPlatform`" in TDD
     assert "Применяется последнее принятое состояние или значение" in TDD
-    assert "промежуточные обновления до следующего шага объединяются" in TDD
+    assert "Промежуточные обновления непрерывных команд `MoveCharacter` и `DragPlatform` до следующего фиксированного шага объединяются" in TDD
     assert "LatestAcceptedPositionPerTick" not in TDD
