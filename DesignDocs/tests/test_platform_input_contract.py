@@ -16,3 +16,6 @@ def test_platform_input_merge_policy_matches_command_payloads() -> None:
     assert "LatestAcceptedPositionPerTick" not in TDD
     assert "модуль этой скорости пока не определён" in TDD
     assert "`MaximumWindowSpeed` не применяется к `MoveCharacter`" in TDD
+    assert "правила для противоположных направлений и диагонального ввода пока отсутствуют" in TDD
+    assert "не определено, отменяется ли `MoveCharacter`, откладывается или продолжает перемещать уже оторванного персонажа" in TDD
+    assert "как из одновременно удерживаемых клавиш формируется направление" in (ROOT / "docs" / "QUALITY_BACKLOG.md").read_text(encoding="utf-8")
