@@ -226,6 +226,22 @@
       "retiredIn": "2.59.142",
       "reason": "Для первого выпуска зафиксированы LAN и прямое подключение по адресу; новая сессия возможна только после явного выхода. NAT, ретрансляция, подбор соперника, учётные записи и перенос хоста вынесены за пределы первого профиля.",
       "replacement": "TDD: FirstReleaseNetworkScope=LANAndDirectAddress и «Настольный сетевой профиль»."
+    },
+    {
+      "documentId": "tdd",
+      "id": 81,
+      "title": "Восстановление состояния матча",
+      "retiredIn": "2.59.142",
+      "reason": "Зафиксированы полный серверный AuthoritativeRecoverySnapshot, отдельный ClientRecoveryProjection по VisibilityPolicy, полный состав авторитетного состояния, SHA-256 канонического состояния и запрет выдачи полного снимка/хеша клиенту. Решение перенесено в основной раздел TDD.",
+      "replacement": "TDD: «Идентификаторы и идемпотентность физических контактов», «Восстановление состояния» и «Синхронизация клеточных дельт»."
+    },
+    {
+      "documentId": "tdd",
+      "id": 82,
+      "title": "Формат изменений игровых клеток",
+      "retiredIn": "2.59.142",
+      "reason": "Зафиксирован OrderedDelta: атомарный CellDeltaBatch, ViewDeltaSequence отдельно для каждого получателя, стабильные SurfaceId/CellId, UNorm16 для обеих непрозрачностей, дедупликация и восстановление по ClientRecoveryProjection; SHA-256 проверяет каноническое полное серверное состояние.",
+      "replacement": "TDD: CellDeltaBatch, CellDeltaEncoding и RecoveryHashAlgorithm."
     }
   ]
 }
