@@ -7,6 +7,7 @@ These checks depend on Klawing's current GDD/TDD content and therefore stay outs
 - [`validate_klawing.py`](validate_klawing.py) — Klawing-only formula, staged-soiling-index, and MathML presentation invariants.
 - [`test_formula_inventory.py`](test_formula_inventory.py) — source-level regression checks for numbered formulas and dimensional conversions between GDD parameters and TDD coordinate units.
 - [`test_issue_lifecycle.py`](test_issue_lifecycle.py) — retired question IDs, dangling cross-references, concrete parameter defaults, and blend-mode configuration.
+- [`test_platform_input_contract.py`](test_platform_input_contract.py) — server-side input coalescing at fixed simulation ticks and the distinction between TDD contracts and GDD parameters.
 
 Run from the project root after building both documents:
 
