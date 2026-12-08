@@ -22,6 +22,7 @@ For a new work session, obtain the repository snapshot only from the GitHub Acti
 6. Remove `.ci/BUILD_RELEASE_ARCHIVE` in a separate follow-up commit. The workflow's job guard skips the marker-removal push.
 
 Do not use Git Data API trees/blobs, `git clone`, `curl`, `wget`, or an unpinned archive as a snapshot source. Keep downloaded artifacts and materialized snapshots outside the repository; do not commit them. The installer validates the artifact and installs a source mirror without Git history.
+
 ## Branch and review workflow
 
 - Work on one dedicated branch per session; do not commit directly to `main`.
