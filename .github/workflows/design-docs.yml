@@ -23,6 +23,12 @@ jobs:
       - name: Check out the exact triggering commit
         uses: actions/checkout@v4
 
+      - name: Build exact-head repository snapshot
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        working-directory: .
+        shell: bash
+        run: bash .ai/harness/build_snapshot.sh
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -85,3 +91,15 @@ jobs:
           path: ${{ runner.temp }}/DesignDocs_${{ steps.release.outputs.version }}.zip
           if-no-files-found: error
           retention-days: 14
+
+      - name: Upload exact-head repository snapshot
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: repo-snapshot-${{ github.sha }}
+          path: |
+            snapshot/source.tar.gz
+            snapshot/snapshot.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
