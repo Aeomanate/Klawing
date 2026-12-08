@@ -12,13 +12,14 @@ These rules cover repository-wide work. Design-document content and editor-speci
 
 ## Repository snapshot
 
-For a new work session, obtain the repository snapshot only from the GitHub Actions artifact produced by `.github/workflows/repo-snapshot.yml`. The portable installer is `.ai/harness/fetch_repo_snapshot.sh`.
+For a new work session, obtain the repository snapshot only from the GitHub Actions artifact produced by `.github/workflows/design-docs.yml`. The builder is `.ai/harness/build_snapshot.sh`; the installer is `.ai/harness/fetch_repo_snapshot.sh`.
 
-1. Set `.github/ci-config.json` to request `{"mode":"snapshot"}`, commit with `[request-repo-snapshot]` in the message, and push the target branch.
-2. CI verifies the triggering commit is still the branch HEAD, consumes the one-shot request by committing `request: null`, then checks out that exact reset commit.
-3. Download the matching `repo-snapshot-<commit-sha>` artifact from that workflow run. It contains exactly `snapshot.json` and `source.tar.gz`.
+1. On the target branch, add `.ci/BUILD_RELEASE_ARCHIVE` and commit with `[run-design-docs-ci]` in the message.
+2. Push the commit. CI checks out that exact commit, builds the source archive before generated build steps, and uploads `repo-snapshot-<commit-sha>`.
+3. Download the matching artifact ZIP from the workflow run. It contains exactly `snapshot.json` and `source.tar.gz`.
 4. Run `bash .ai/harness/fetch_repo_snapshot.sh --artifact PATH_TO_ARTIFACT.zip --output EMPTY_DIRECTORY`.
-5. Treat `snapshot.json`'s repository, commit, tree, file paths, modes, sizes and Git blob SHA-1 values as the snapshot identity.
+5. Treat the manifest's repository, ref, commit, tree, file paths, modes, sizes and Git blob SHA-1 values as the snapshot identity.
+6. Remove `.ci/BUILD_RELEASE_ARCHIVE` in a separate follow-up commit. The workflow's job guard skips the marker-removal push.
 
 Do not use Git Data API trees/blobs, `git clone`, `curl`, `wget`, or an unpinned archive as a snapshot source. Keep downloaded artifacts and materialized snapshots outside the repository; do not commit them. The installer validates the artifact and installs a source mirror without Git history.
 ## Branch and review workflow
