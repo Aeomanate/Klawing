@@ -12,16 +12,15 @@ These rules cover repository-wide work. Design-document content and editor-speci
 
 ## Repository snapshot
 
-For a new work session, obtain an exact Git Data API snapshot through the GitHub Connector and materialize it with `.ai/harness/fetch_repo_snapshot.sh`.
+For a new work session, obtain the repository snapshot only from the GitHub Actions artifact produced by `.github/workflows/repo-snapshot.yml`. The portable installer is `.ai/harness/fetch_repo_snapshot.sh`.
 
-1. Ask the Connector for the requested branch ref, its commit, and the recursive root tree.
-2. Run the script's `prepare` action with the Connector's commit and tree JSON responses.
-3. Call Connector `fetch_blob` for each unique SHA in `blob_requests.tsv`; pass the UTF-8 responses to the script's `ingest` action.
-4. Run `status`, then `materialize` into an empty directory.
-5. Treat the manifest's commit and tree SHAs as the snapshot identity. Never use `git clone`, `curl`, or an unpinned archive as a substitute for this workflow.
+1. Set `.github/ci-config.json` to request `{"mode":"snapshot"}`, commit with `[request-repo-snapshot]` in the message, and push the target branch.
+2. CI verifies the triggering commit is still the branch HEAD, consumes the one-shot request by committing `request: null`, then checks out that exact reset commit.
+3. Download the matching `repo-snapshot-<commit-sha>` artifact from that workflow run. It contains exactly `snapshot.json` and `source.tar.gz`.
+4. Run `bash .ai/harness/fetch_repo_snapshot.sh --artifact PATH_TO_ARTIFACT.zip --output EMPTY_DIRECTORY`.
+5. Treat `snapshot.json`'s repository, commit, tree, file paths, modes, sizes and Git blob SHA-1 values as the snapshot identity.
 
-The script has no network client and never receives Connector credentials. Keep snapshot bundles outside the repository and do not commit them.
-
+Do not use Git Data API trees/blobs, `git clone`, `curl`, `wget`, or an unpinned archive as a snapshot source. Keep downloaded artifacts and materialized snapshots outside the repository; do not commit them. The installer validates the artifact and installs a source mirror without Git history.
 ## Branch and review workflow
 
 - Work on one dedicated branch per session; do not commit directly to `main`.
