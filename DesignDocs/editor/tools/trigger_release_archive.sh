@@ -14,27 +14,18 @@ BRANCH="$(git branch --show-current)"
   printf 'ERROR: working tree must be clean; commit or stash changes first.\n' >&2
   exit 2
 }
-command -v jq >/dev/null 2>&1 || {
-  printf 'ERROR: jq is required.\n' >&2
-  exit 2
-}
 
-CONFIG=".github/ci-config.json"
-[[ -f "$CONFIG" && ! -L "$CONFIG" ]] || {
-  printf 'ERROR: CI config is missing or is a symlink: %s\n' "$CONFIG" >&2
-  exit 2
-}
-jq -e '.schema_version == 1 and .request == null' "$CONFIG" >/dev/null || {
-  printf 'ERROR: CI config is invalid or a snapshot request is already pending.\n' >&2
-  exit 2
-}
+TRIGGER=".ci/BUILD_RELEASE_ARCHIVE"
+[[ ! -e "$TRIGGER" ]] || { printf 'ERROR: archive trigger already exists.\n' >&2; exit 2; }
 
-TMP="$(mktemp)"
-trap 'rm -f "$TMP"' EXIT
-jq '.request = {"mode":"snapshot"}' "$CONFIG" > "$TMP"
-mv "$TMP" "$CONFIG"
-git add -- "$CONFIG"
-git commit -m "ci: request exact-head repository snapshot"
+mkdir -p .ci
+printf 'One-shot DesignDocs CI and archive request for %s at %s\n' "$BRANCH" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$TRIGGER"
+git add -- "$TRIGGER"
+git commit -m "ci: [run-design-docs-ci] request one-shot DesignDocs validation and release archive"
 git push -u origin "$BRANCH"
+printf 'Full validation and archive request pushed; GitHub Actions is checking this exact snapshot.\n'
 
-printf 'Snapshot request pushed for %s. GitHub Actions will consume the request, reset it to null, and upload repo-snapshot-<commit-sha>.\n' "$BRANCH"
+git rm -- "$TRIGGER"
+git commit -m "ci: clear one-shot archive trigger"
+git push origin "$BRANCH"
+printf 'Trigger removed in a follow-up commit. The deletion push skips the CI job; download the ZIP from the first run in Actions → Artifacts.\n'

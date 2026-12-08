@@ -1,18 +1,19 @@
 name: DesignDocs validation and release archive
 
-# A one-shot request is armed by changing .github/ci-config.json.
+# Temporary for this PR: use the established marker-file trigger.
+# Switch back to the config-change one-shot trigger after this PR is finished.
 on:
   workflow_dispatch:
   push:
     paths:
-      - ".github/ci-config.json"
+      - ".ci/BUILD_RELEASE_ARCHIVE"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   quality:
-    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, '[CI request consumed]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-design-docs-ci]')
     name: Build, validate, test, and optionally package
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -20,20 +21,8 @@ jobs:
       run:
         working-directory: DesignDocs
     steps:
-      - name: Check out the triggering commit
+      - name: Check out the exact triggering commit
         uses: actions/checkout@v4
-
-      - name: Resolve and consume CI request
-        id: config
-        uses: actions/github-script@v7
-        with:
-          script: return await require(process.env.GITHUB_WORKSPACE + '/.github/scripts/resolve-ci-config.js')({ github, context, core });
-
-      - name: Check out the consumed request commit
-        if: steps.config.outputs.checkout_sha != github.sha
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ steps.config.outputs.checkout_sha }}
 
       - name: Validate repository snapshot harness
         working-directory: .
@@ -42,12 +31,12 @@ jobs:
           for script in .ai/harness/build_snapshot.sh .ai/harness/fetch_repo_snapshot.sh DesignDocs/editor/tools/trigger_release_archive.sh; do
             bash -n "$script"
           done
-          node --check .github/scripts/resolve-ci-config.js
-          jq -e '.schema_version == 1 and .request == null' .github/ci-config.json >/dev/null
           bash .ai/harness/fetch_repo_snapshot.sh --self-test
+          jq -e '.schema_version == 1 and (.request == null or .request == {"mode":"snapshot"})' .github/ci-config.json >/dev/null
+          node --check .github/scripts/resolve-ci-config.js
 
       - name: Build exact-head repository snapshot
-        if: steps.config.outputs.snapshot_requested == 'true'
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
         working-directory: .
         shell: bash
         run: bash .ai/harness/build_snapshot.sh
@@ -99,15 +88,15 @@ jobs:
 
       - name: Read release version
         id: release
-        if: steps.config.outputs.snapshot_requested == 'true'
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
         run: echo "version=$(jq -r '.releaseVersion' data/project.json)" >> "$GITHUB_OUTPUT"
 
       - name: Package the exact snapshot
-        if: steps.config.outputs.snapshot_requested == 'true'
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
         run: python editor/tools/package_release.py --project . --output "$RUNNER_TEMP/DesignDocs_${{ steps.release.outputs.version }}.zip"
 
       - name: Upload release archive
-        if: steps.config.outputs.snapshot_requested == 'true'
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
         uses: actions/upload-artifact@v4
         with:
           name: DesignDocs-${{ steps.release.outputs.version }}
@@ -116,10 +105,10 @@ jobs:
           retention-days: 14
 
       - name: Upload exact-head repository snapshot
-        if: steps.config.outputs.snapshot_requested == 'true'
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
         uses: actions/upload-artifact@v4
         with:
-          name: repo-snapshot-${{ steps.config.outputs.checkout_sha }}
+          name: repo-snapshot-${{ github.sha }}
           path: |
             snapshot/source.tar.gz
             snapshot/snapshot.json
