@@ -1,18 +1,18 @@
 name: DesignDocs validation and release archive
 
-# One-shot full CI and archive request: add .ci/BUILD_RELEASE_ARCHIVE, then remove it.
+# A one-shot request is armed by changing .github/ci-config.json.
 on:
   workflow_dispatch:
   push:
     paths:
-      - ".ci/BUILD_RELEASE_ARCHIVE"
+      - ".github/ci-config.json"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   quality:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-design-docs-ci]')
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, '[CI request consumed]')
     name: Build, validate, test, and optionally package
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -20,11 +20,23 @@ jobs:
       run:
         working-directory: DesignDocs
     steps:
-      - name: Check out the exact triggering commit
+      - name: Check out the triggering commit
         uses: actions/checkout@v4
 
+      - name: Resolve and consume CI request
+        id: config
+        uses: actions/github-script@v7
+        with:
+          script: return await require(process.env.GITHUB_WORKSPACE + '/.github/scripts/resolve-ci-config.js')({ github, context, core });
+
+      - name: Check out the consumed request commit
+        if: steps.config.outputs.checkout_sha != github.sha
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.config.outputs.checkout_sha }}
+
       - name: Build exact-head repository snapshot
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        if: steps.config.outputs.snapshot_requested == 'true'
         working-directory: .
         shell: bash
         run: bash .ai/harness/build_snapshot.sh
@@ -76,15 +88,15 @@ jobs:
 
       - name: Read release version
         id: release
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        if: steps.config.outputs.snapshot_requested == 'true'
         run: echo "version=$(jq -r '.releaseVersion' data/project.json)" >> "$GITHUB_OUTPUT"
 
       - name: Package the exact snapshot
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        if: steps.config.outputs.snapshot_requested == 'true'
         run: python editor/tools/package_release.py --project . --output "$RUNNER_TEMP/DesignDocs_${{ steps.release.outputs.version }}.zip"
 
       - name: Upload release archive
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        if: steps.config.outputs.snapshot_requested == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: DesignDocs-${{ steps.release.outputs.version }}
@@ -93,10 +105,10 @@ jobs:
           retention-days: 14
 
       - name: Upload exact-head repository snapshot
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        if: steps.config.outputs.snapshot_requested == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: repo-snapshot-${{ github.sha }}
+          name: repo-snapshot-${{ steps.config.outputs.checkout_sha }}
           path: |
             snapshot/source.tar.gz
             snapshot/snapshot.json
