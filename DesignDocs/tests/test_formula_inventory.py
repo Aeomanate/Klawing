@@ -158,3 +158,12 @@ def test_platform_future_stage_names_its_time_integration_method():
     assert 'позиционную схему прогноза типа Verlet' in source
     assert 'итерационные проекции ограничений XPBD' in source
     assert 'числа проходов XPBD' in source and 'порядка ограничений' in source
+
+def test_projectile_numeric_contract_uses_float_storage_and_double_geometry():
+    source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
+    assert 'хранятся в `float` (`IEEE 754 binary32`)' in source
+    assert 'вычисляются в `double` (`IEEE 754 binary64`)' in source
+    assert 'квадратов длин, скалярных произведений, делений, квадратных корней и нормализации' in source
+    assert 'граница тика с индексом `k` вычисляется непосредственно из индекса в `double`' in source
+    assert 'не используют фиксированную точку или 128-битные целые' in source
+    assert 'Q16.16' not in source and 'Q32.32' not in source
