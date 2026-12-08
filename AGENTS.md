@@ -14,14 +14,14 @@ These rules cover repository-wide work. Design-document content and editor-speci
 
 For a new work session, obtain the repository snapshot only from the GitHub Actions artifact produced by `.github/workflows/design-docs.yml`. The builder is `.ai/harness/build_snapshot.sh`; the installer is `.ai/harness/fetch_repo_snapshot.sh`.
 
-1. On the target branch, add `.ci/BUILD_RELEASE_ARCHIVE` and commit with `[run-design-docs-ci]` in the message.
-2. Push the commit. CI checks out that exact commit, builds the source archive before generated build steps, and uploads `repo-snapshot-<commit-sha>`.
-3. Download the matching artifact ZIP from the workflow run. It contains exactly `snapshot.json` and `source.tar.gz`.
-4. Run `bash .ai/harness/fetch_repo_snapshot.sh --artifact PATH_TO_ARTIFACT.zip --output EMPTY_DIRECTORY`.
-5. Treat the manifest's repository, ref, commit, tree, file paths, modes, sizes and Git blob SHA-1 values as the snapshot identity.
-6. Remove `.ci/BUILD_RELEASE_ARCHIVE` in a separate follow-up commit. The workflow's job guard skips the marker-removal push.
+1. On the target branch, change `.github/ci-config.json` from `"request": null` to `"request": { "mode": "snapshot" }` and commit the config change.
+2. Push the commit. The config-path-triggered workflow verifies that the event SHA is still the branch head, consumes the one-shot request by committing `request: null`, and checks out that reset commit.
+3. CI builds the source archive from that exact checked-out commit before generated build steps, then uploads `repo-snapshot-<commit-sha>`.
+4. Download the matching artifact ZIP from the workflow run. It contains exactly `snapshot.json` and `source.tar.gz`.
+5. Run `bash .ai/harness/fetch_repo_snapshot.sh --artifact PATH_TO_ARTIFACT.zip --output EMPTY_DIRECTORY`.
+6. Treat the manifest's repository, ref, commit, tree, file paths, modes, sizes and Git blob SHA-1 values as the snapshot identity. The reset commit is the artifact's commit identity.
 
-Do not use Git Data API trees/blobs, `git clone`, `curl`, `wget`, or an unpinned archive as a snapshot source. Keep downloaded artifacts and materialized snapshots outside the repository; do not commit them. The installer validates the artifact and installs a source mirror without Git history.
+The config reset commit starts a path-filtered workflow run, but its `[CI request consumed]` message makes the job skip before allocating a runner. Do not use a marker file, Git Data API trees/blobs, `git clone`, `curl`, `wget`, or an unpinned archive as a snapshot source. Keep downloaded artifacts and materialized snapshots outside the repository; do not commit them. The installer validates the artifact and installs a source mirror without Git history.
 
 ## Branch and review workflow
 
@@ -43,17 +43,11 @@ Each chapter has a chapter-level checkbox, an independent checkbox beside every 
 
 Implementation details and regression cases belong with the reading-progress editor code and the host tests.
 
-## One-shot CI release archive
+## One-shot CI snapshot request
 
-GitHub Actions does not run for ordinary pull request updates. The workflow is path-filtered to `.ci/BUILD_RELEASE_ARCHIVE`; the full validation job additionally requires the helper script's `[run-design-docs-ci]` commit tag (or a manual `workflow_dispatch`). It creates and uploads a release ZIP only when the marker exists in the exact triggering commit.
+The workflow listens for changes to `.github/ci-config.json`. To request a snapshot, set `request` to `{"mode":"snapshot"}` and push that config change. CI validates the request, resets it to `null` in a follow-up commit, and snapshots the resulting exact commit. The reset push is ignored by the job-level `[CI request consumed]` guard. Manual `workflow_dispatch` runs validation without requesting a snapshot.
 
-From a clean worktree on a non-main branch, run:
-
-```bash
-bash DesignDocs/editor/tools/trigger_release_archive.sh
-```
-
-The script commits and pushes `.ci/BUILD_RELEASE_ARCHIVE`, then removes it in a separate follow-up commit and pushes again. The marker-addition push runs the full validation suite and packages that exact snapshot. Ordinary commits do not start CI; the marker-deletion push may dispatch the path-filtered workflow, but its job-level guard skips the job before a runner is allocated. `workflow_dispatch` remains available for a deliberate manual run. Download the artifact from the marker-addition run under GitHub Actions → Artifacts. Do not leave the trigger file in the repository.
+Do not add or retain a trigger marker. Keep the persistent config at `request: null` between requests.
 
 ## Conflict resolution procedure
 
