@@ -148,11 +148,12 @@ def main() -> int:
         required_territory_terms = (
             "внутрь прямоугольника территории", "обе территории равноправны", "не останавливает снаряд",
             "Начальное положение внутри территории не создаёт вход", "повторный вход", "новый `ContactId`",
-            "после исчерпания лимита", "перегруженный снаряд",
-            "не выполняет обычное распределение `TerritoryContactPaintFraction`",
+            "после исчерпания лимита", "Перегруз не меняет правила `TerritoryEntry`",
         )
         if any(term not in territory_contract for term in required_territory_terms):
-            errors.append("TerritoryEntry must cover both permeable territories, initial position, re-entry identity, allocation cap, and overload precedence.")
+            errors.append("TerritoryEntry must cover both permeable territories, initial position, re-entry identity, allocation cap, and the shared overload rule.")
+    if "При перегрузе эффективный лимит отражений равен одному" not in source or "первый `CanvasContact` отражает снаряд" not in source or "второй `CanvasContact` является терминальным" not in source:
+        errors.append("Overload must use the shared ricochet algorithm with exactly one allowed CanvasContact reflection.")
     if "Границы обеих территорий проницаемы" not in gdd or "на любую из двух территорий" not in gdd:
         errors.append("GDD must define permeable entry into both player territories and the shared paint-allocation scope.")
     if not all(term in source for term in ("`MatchId`", "`NextContactId`", "`ProcessedContactIds`")):
