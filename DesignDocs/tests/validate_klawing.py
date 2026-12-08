@@ -162,8 +162,8 @@ def main() -> int:
         errors.append("TDD equations (100)-(105) must remain present for their documented references.")
     if not all(term in source for term in ("ConfigChangeRequest", "ExpectedConfigRevision", "ConfigChanged", "PresentationConfigHash")):
         errors.append("Server and presentation configuration-change contracts must remain documented.")
-    if any(f"<mn>{number}</mn>" not in source for number in range(1, 112)):
-        errors.append("The numbered TDD formula sequence (1)-(111) must remain complete.")
+    if any(f"<mn>{number}</mn>" not in source for number in range(1, 114)):
+        errors.append("The numbered TDD formula sequence (1)-(113) must remain complete.")
     inline_code = re.sub(r"```[\s\S]*?```", "", source)
     math_code_spans = re.findall(r"`([^`\n]+)`", inline_code)
     if any(re.search(r"[αβγΔΣπρλ≤≥≈∑√∫−×÷]|\\\\(?:alpha|beta|Delta|le|ge|cdot|frac|sqrt|sum)|<math", span) for span in math_code_spans):
