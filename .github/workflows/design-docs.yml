@@ -35,6 +35,17 @@ jobs:
         with:
           ref: ${{ steps.config.outputs.checkout_sha }}
 
+      - name: Validate repository snapshot harness
+        working-directory: .
+        shell: bash
+        run: |
+          for script in .ai/harness/build_snapshot.sh .ai/harness/fetch_repo_snapshot.sh DesignDocs/editor/tools/trigger_release_archive.sh; do
+            bash -n "$script"
+          done
+          node --check .github/scripts/resolve-ci-config.js
+          jq -e '.schema_version == 1 and .request == null' .github/ci-config.json >/dev/null
+          bash .ai/harness/fetch_repo_snapshot.sh --self-test
+
       - name: Build exact-head repository snapshot
         if: steps.config.outputs.snapshot_requested == 'true'
         working-directory: .
