@@ -3,7 +3,6 @@ set -Eeuo pipefail
 ARCHIVE="" MANIFEST="" ARTIFACT="" OUTPUT="" REPLACE=0 SELF_TEST=0 ART_TMP="" TMP=""
 usage(){ cat <<'USAGE'
 Usage: fetch_repo_snapshot.sh --artifact downloaded-artifact.zip --output DIR [--replace]
-       fetch_repo_snapshot.sh --archive snapshot.tar.gz --manifest snapshot.json --output DIR [--replace]
        fetch_repo_snapshot.sh --self-test
 Installs a latest-commit source mirror. It contains no Git history.
 USAGE
@@ -18,8 +17,6 @@ valid_path(){
 }
 while (($#)); do case "$1" in
  --artifact) (($#>=2))||fail '--artifact requires a path'; ARTIFACT="$2"; shift 2;;
- --archive) (($#>=2))||fail '--archive requires a path'; ARCHIVE="$2"; shift 2;;
- --manifest) (($#>=2))||fail '--manifest requires a path'; MANIFEST="$2"; shift 2;;
  --output) (($#>=2))||fail '--output requires a path'; OUTPUT="$2"; shift 2;;
  --replace) REPLACE=1; shift;;
  --self-test) SELF_TEST=1; shift;;
@@ -27,7 +24,7 @@ while (($#)); do case "$1" in
  *) fail "Unknown option: $1";;
 esac; done
 if ((SELF_TEST)); then
- need git; need jq; need tar
+ need git; need jq; need tar; need zip; need unzip
  T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
  S="$T/source"; mkdir -p "$S/docs/sub dir"
  git -C "$S" init -q; git -C "$S" config user.name Fixture; git -C "$S" config user.email fixture@example.invalid
@@ -41,14 +38,15 @@ if ((SELF_TEST)); then
   jq -cn --arg path "$path" --arg mode "$mode" --arg blob_sha "$sha" --argjson size "$size" '{path:$path,mode:$mode,blob_sha:$blob_sha,size:$size}' >> "$T/files.jsonl"
  done < <(git -C "$S" ls-tree -r -z HEAD)
  jq -s --arg repository fixture/repo --arg ref fixture --arg commit "$(git -C "$S" rev-parse HEAD)" --arg tree "$(git -C "$S" rev-parse HEAD^{tree})" '{schema_version:1,repository:$repository,ref:$ref,commit:$commit,tree:$tree,files:.}' "$T/files.jsonl" > "$T/snapshot.json"
- bash "$0" --archive "$T/source.tar.gz" --manifest "$T/snapshot.json" --output "$T/mirror"
+ (cd "$T" && zip -q fixture.zip source.tar.gz snapshot.json)
+ bash "$0" --artifact "$T/fixture.zip" --output "$T/mirror"
  cmp "$S/README.md" "$T/mirror/README.md"; cmp "$S/docs/sub dir/check.sh" "$T/mirror/docs/sub dir/check.sh"
  [[ -x "$T/mirror/docs/sub dir/check.sh" ]] || fail 'Executable mode lost'
- bash "$0" --archive "$T/source.tar.gz" --manifest "$T/snapshot.json" --output "$T/mirror" --replace
+ bash "$0" --artifact "$T/fixture.zip" --output "$T/mirror" --replace
  printf 'Snapshot installer self-test passed (content, spaces, executable mode, replacement).\n'
  exit 0
 fi
-[[ -n "$OUTPUT" ]] || { usage >&2; exit 2; }
+[[ -n "$OUTPUT" && -n "$ARTIFACT" ]] || { usage >&2; exit 2; }
 if [[ -n "$ARTIFACT" ]]; then
  need unzip
  [[ -f "$ARTIFACT" && ! -L "$ARTIFACT" ]] || fail "Artifact missing or symlink: $ARTIFACT"
@@ -61,7 +59,7 @@ if [[ -n "$ARTIFACT" ]]; then
  ARCHIVE="$ART_TMP/source.tar.gz"
  MANIFEST="$ART_TMP/snapshot.json"
 fi
-[[ -n "$ARCHIVE" && -n "$MANIFEST" ]] || { usage >&2; exit 2; }
+[[ -n "$ARCHIVE" && -n "$MANIFEST" ]] || fail 'Artifact did not provide the required snapshot files'
 need jq; need tar; need git; need sort
 [[ -f "$ARCHIVE" && ! -L "$ARCHIVE" ]] || fail "Archive missing or symlink: $ARCHIVE"
 [[ -f "$MANIFEST" && ! -L "$MANIFEST" ]] || fail "Manifest missing or symlink: $MANIFEST"
