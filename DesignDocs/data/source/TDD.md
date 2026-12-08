@@ -680,9 +680,9 @@ CanvasPixelOwner имеет состояния:
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mtext mathvariant="normal"> Force </mtext> <annotation encoding="application/x-tex"> \text{Force} </annotation> </semantics> </math> **ForceValue** | полученная сила броска |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mtext mathvariant="normal"> Force </mtext> <mtext mathvariant="normal"> ovld </mtext> </msub> <annotation encoding="application/x-tex"> \text{Force}_{\text{ovld}} </annotation> </semantics> </math> **ForceAtOverload** | вычисленная сила на границе перегруза при `OverloadDragRatio` |
 
-Отведение ограничивается до вычисления экспоненты, чтобы не допустить переполнения. Граница отведения задаётся `OverloadDragRatio`; `ForceExponent` задаёт форму экспоненциальной кривой в GDD.
+Отведение ограничивается до вычисления экспоненты. Граница отведения задаётся `OverloadDragRatio`; `ForceExponent` задаёт форму экспоненциальной кривой в GDD. Абсолютная скорость запуска определяется `MinimumLaunchSpeed` и `MaximumLaunchSpeed` в формуле (51). Отдельный множитель `ForceScale` не используется: он одинаково умножал `Force` и `ForceAtOverload` и полностью сокращался в нормированном отношении формулы (35).
 
-При активации `RuleVersion` сервер проверяет, что формула (27) для `ForceAtOverload` даёт конечное представимое значение для текущих `ForceExponent` и `OverloadDragRatio`; конфигурация, приводящая к переполнению, отклоняется. Ограничение пользовательского отведения само по себе не защищает от переполнения из-за чрезмерных значений конфигурации.
+GDD ограничивает `ForceExponent` значением 5 и `OverloadDragRatio` значением 2, поэтому аргумент экспоненты в формуле (27) не превышает 10. `RuleVersion` дополнительно проверяет конечность и представимость `ForceAtOverload`; конфигурация с переполнением отклоняется.
 
 Для очистительного выстрела вне тела состояние прицеливания хранит:
 
