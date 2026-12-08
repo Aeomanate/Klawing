@@ -210,6 +210,22 @@
       "retiredIn": "2.59.142",
       "reason": "Выбран аддитивный вариант частичного пополнения: FuelCapacityUnits·FuelRefillFraction добавляется к сохранённому остатку с ограничением полной ёмкостью. Решение перенесено в основные разделы GDD и TDD.",
       "replacement": "GDD: параметр FuelRefillFraction; TDD: RefillPolicy=Partial и формула FuelNext=min(FuelCapacityUnits,FuelCurrent+FuelCapacityUnits·FuelRefillFraction)."
+    },
+    {
+      "documentId": "tdd",
+      "id": 80,
+      "title": "Действия после срока восстановления",
+      "retiredIn": "2.59.142",
+      "reason": "Для первого профиля зафиксировано: одна пауза восстановления на игрока длительностью до DisconnectGraceSeconds; возвращение восстанавливает снимок без повторных ресурсов/событий; после срока — ForfeitDisconnectedPlayer. Остановка арбитра даёт Interrupted; перенос хоста и продолжение после потери арбитра не поддерживаются.",
+      "replacement": "TDD: «Восстановление после разрыва соединения» и параметры DisconnectGraceSeconds, DisconnectGraceCountPerPlayer, DisconnectTimeoutPolicy."
+    },
+    {
+      "documentId": "tdd",
+      "id": 83,
+      "title": "Объём интернет-функций",
+      "retiredIn": "2.59.142",
+      "reason": "Для первого выпуска зафиксированы LAN и прямое подключение по адресу; новая сессия возможна только после явного выхода. NAT, ретрансляция, подбор соперника, учётные записи и перенос хоста вынесены за пределы первого профиля.",
+      "replacement": "TDD: FirstReleaseNetworkScope=LANAndDirectAddress и «Настольный сетевой профиль»."
     }
   ]
 }
