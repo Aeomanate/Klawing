@@ -1,6 +1,7 @@
 name: DesignDocs validation and release archive
 
-# One-shot full CI and archive request: add .ci/BUILD_RELEASE_ARCHIVE, then remove it.
+# Temporary for this PR: use the established marker-file trigger.
+# Switch back to the config-change one-shot trigger after this PR is finished.
 on:
   workflow_dispatch:
   push:
@@ -22,6 +23,23 @@ jobs:
     steps:
       - name: Check out the exact triggering commit
         uses: actions/checkout@v4
+
+      - name: Validate repository snapshot harness
+        working-directory: .
+        shell: bash
+        run: |
+          for script in .ai/harness/build_snapshot.sh .ai/harness/fetch_repo_snapshot.sh DesignDocs/editor/tools/trigger_release_archive.sh; do
+            bash -n "$script"
+          done
+          bash .ai/harness/fetch_repo_snapshot.sh --self-test
+          jq -e '.schema_version == 1 and (.request == null or .request == {"mode":"snapshot"})' .github/ci-config.json >/dev/null
+          node --check .github/scripts/resolve-ci-config.js
+
+      - name: Build exact-head repository snapshot
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        working-directory: .
+        shell: bash
+        run: bash .ai/harness/build_snapshot.sh
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -85,3 +103,15 @@ jobs:
           path: ${{ runner.temp }}/DesignDocs_${{ steps.release.outputs.version }}.zip
           if-no-files-found: error
           retention-days: 14
+
+      - name: Upload exact-head repository snapshot
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: repo-snapshot-${{ github.sha }}
+          path: |
+            snapshot/source.tar.gz
+            snapshot/snapshot.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
