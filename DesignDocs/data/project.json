@@ -1,7 +1,7 @@
 {
   "projectId": "klawing",
   "projectName": "Klawing",
-  "releaseVersion": "2.59.149",
+  "releaseVersion": "2.59.150",
   "solutionVersion": "2",
   "editorVersion": 59,
   "documentVersion": "0.149",
@@ -13,7 +13,7 @@
       "source": "source/GDD.md",
       "output": "GDD.html",
       "requiresMathML": false,
-      "version": "0.149",
+      "version": "0.150",
       "navGroup": "GDD",
       "navOrder": 10,
       "parentId": null
