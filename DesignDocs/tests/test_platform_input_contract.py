@@ -20,9 +20,9 @@ def test_character_direction_cancels_opposites_and_normalizes_diagonal() -> None
     assert 'CharacterStopSpeed' in GDD
     assert 'противоположные клавиши одной оси взаимно отменяются' in GDD
     assert 'диагональное движение не быстрее движения по одной оси' in GDD
-    assert 'Character input direction (106)' in TDD
-    assert 'Character stop time (107)' in TDD
-    assert 'Analytic character movement integration (108)' in TDD
+    assert 'Character input vector and normalized direction (114)' in TDD
+    assert 'Character stop time (115)' in TDD
+    assert 'Analytic character movement integration (116)' in TDD
     assert 'модуль этой скорости пока не определён' not in TDD
     assert 'правила для противоположных направлений и диагонального ввода пока отсутствуют' not in TDD
     assert 'функция затухания пока не зафиксирована' not in TDD
