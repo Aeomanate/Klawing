@@ -1,21 +1,45 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GDD = (ROOT / "data" / "source" / "GDD.md").read_text(encoding="utf-8")
-TDD = (ROOT / "data" / "source" / "TDD.md").read_text(encoding="utf-8")
+GDD = (ROOT / 'data' / 'source' / 'GDD.md').read_text(encoding='utf-8')
+TDD = (ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8')
+BACKLOG = (ROOT / 'docs' / 'QUALITY_BACKLOG.md').read_text(encoding='utf-8')
 
 
 def test_platform_input_merge_policy_matches_command_payloads() -> None:
-    assert "PlatformInputMergePolicy" not in GDD
-    assert "PlatformInputMergePolicy" in TDD
-    assert "LatestAcceptedInputPerTypePerTick" in TDD
-    assert "последнее принятое состояние направленного ввода для `MoveCharacter`" in TDD
-    assert "последнее принятое перемещение окна для `DragPlatform`" in TDD
-    assert "на шаге симуляции применяется последнее принятое состояние или значение" in TDD
-    assert "Промежуточные обновления непрерывных команд `MoveCharacter` и `DragPlatform` до следующего фиксированного шага объединяются" in TDD
-    assert "LatestAcceptedPositionPerTick" not in TDD
-    assert "модуль этой скорости пока не определён" in TDD
-    assert "`MaximumWindowSpeed` не применяется к `MoveCharacter`" in TDD
-    assert "правила для противоположных направлений и диагонального ввода пока отсутствуют" in TDD
-    assert "Не определено, отменяется ли `MoveCharacter`, откладывается или продолжает перемещать уже оторванного персонажа" in TDD
-    assert "как из одновременно удерживаемых клавиш формируется направление" in (ROOT / "docs" / "QUALITY_BACKLOG.md").read_text(encoding="utf-8")
+    assert 'PlatformInputMergePolicy' not in GDD
+    assert 'PlatformInputMergePolicy' in TDD
+    assert 'LatestAcceptedInputPerTypePerTick' in TDD
+    assert 'LatestAcceptedPositionPerTick' not in TDD
+    assert 'Промежуточные обновления' not in TDD.split('## Синхронизация и нагрузка', 1)[1].split('\n\n', 1)[0]
+
+
+def test_character_direction_cancels_opposites_and_normalizes_diagonal() -> None:
+    assert 'CharacterMovementSpeed' in GDD
+    assert 'CharacterVelocityDamping' in GDD
+    assert 'CharacterStopSpeed' in GDD
+    assert 'противоположные клавиши одной оси взаимно отменяются' in GDD
+    assert 'диагональное движение не быстрее движения по одной оси' in GDD
+    assert 'Character input direction (106)' in TDD
+    assert 'Character stop time (107)' in TDD
+    assert 'Analytic character movement integration (108)' in TDD
+    assert 'модуль этой скорости пока не определён' not in TDD
+    assert 'правила для противоположных направлений и диагонального ввода пока отсутствуют' not in TDD
+
+
+def test_character_motion_uses_analytic_decay_and_exact_stop() -> None:
+    assert 'CharacterVelocityDamping' in TDD
+    assert 'CharacterStopSpeed' in TDD
+    assert 'интегрирование скорости и перемещения выполняется аналитически' in TDD
+    assert 'непрерывный путь центра' in TDD
+    assert 'PlatformVelocityDamping` относится только к узлам платформы' in TDD
+    assert 'MaximumWindowSpeed` ограничивает только `DragPlatform' in TDD
+
+
+def test_tick_cutoff_and_drag_detachment_composition_are_defined() -> None:
+    assert 'атомарно закрывает очередь приёма для этого шага' in TDD
+    assert 'команды, принятые на cutoff или позже, переходят на следующий' in TDD
+    assert 'направленное перемещение подавляется на текущем SimulationTick' in TDD
+    assert 'принятое состояние клавиш сохраняется для следующего шага' in TDD
+    assert 'закон затухания движения персонажа' not in BACKLOG.split('## Проверено в текущем аудите', 1)[0]
+    assert 'Движущаяся цель `CharacterContact`' not in BACKLOG
