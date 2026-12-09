@@ -25,6 +25,7 @@ def test_character_direction_cancels_opposites_and_normalizes_diagonal() -> None
     assert 'Analytic character movement integration (108)' in TDD
     assert 'модуль этой скорости пока не определён' not in TDD
     assert 'правила для противоположных направлений и диагонального ввода пока отсутствуют' not in TDD
+    assert 'функция затухания пока не зафиксирована' not in TDD
 
 
 def test_character_motion_uses_analytic_decay_and_exact_stop() -> None:
