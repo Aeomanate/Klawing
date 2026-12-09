@@ -30,6 +30,11 @@ def main() -> int:
     project = json.loads(PROJECT.read_text(encoding="utf-8"))
     tdd_version = next(item["version"] for item in project["documents"] if item["id"] == "tdd")
     tdd_reviews = load_reviews(ROOT, project["projectId"], "tdd", tdd_version)
+    retired_data = json.loads((ROOT / "data" / "reviews" / "retired_questions.json").read_text(encoding="utf-8"))
+    retired_questions = {
+        (item["documentId"], item["id"]): item
+        for item in retired_data.get("questions", [])
+    }
     errors: list[str] = []
 
     if "SoilingAfterOwnClean" in source or "SoilingAfterSelfShot" in source:
@@ -76,10 +81,13 @@ def main() -> int:
         errors.append("The All-In fuel-gauge prose must not imply that desaturated fuel is unavailable or reserved.")
     if "Перед вычислением смещение указателя переводится из экранных координат" not in tdd:
         errors.append("Pointer coordinates must be converted to the game coordinate frame before aiming projections.")
-    if "конечное представимое значение" not in tdd:
+    if ("конечность и представимость `ForceAtOverload`" not in tdd
+            or "конфигурация с переполнением отклоняется" not in tdd
+            or "`RuleVersion`" not in tdd):
         errors.append("ForceAtOverload must be checked for finite representability before RuleVersion activation.")
     overload_row = next((line for line in gdd.splitlines() if "**Граница перегруза**" in line and "`OverloadDragRatio`" in line), "")
-    if not overload_row or "| (1; +∞) |" not in overload_row:
+    if (not overload_row or "| (1; 2] |" not in overload_row
+            or "значение больше 1 сохраняет границу снаружи" not in overload_row):
         errors.append("OverloadDragRatio must keep the dashed overload boundary outside the main aiming circle.")
     if "Неотрицательная осевая проекция отведения назад" not in gdd:
         errors.append("GDD shot strength must use the nonnegative backward axial projection.")
@@ -96,7 +104,9 @@ def main() -> int:
         errors.append("The GDD shot-command table must state the positive-backward-drag requirement for spin.")
     if "Без положительного отведения назад угол кручения нулевой" not in gdd:
         errors.append("The GDD spin mechanic must explain that lateral-only and forward drag do not create spin.")
-    if "`std::expm1`" not in tdd or "`expm1(TrailLossExponent)` должны быть конечными и положительными" not in tdd:
+    trail_loss_row = next((line for line in gdd.splitlines() if "`TrailLossExponent`" in line), "")
+    if ("`DeterministicExpm1`" not in tdd or "показатель должен быть положительным" not in tdd
+            or not trail_loss_row or "(0; 10]" not in trail_loss_row):
         errors.append("Exponential spread/loss configuration must be finite, and TrailLossExponent must use stable expm1 evaluation.")
     min_speed_row = next((line for line in gdd.splitlines() if "`MinimumLaunchSpeed`" in line), "")
     max_speed_row = next((line for line in gdd.splitlines() if "`MaximumLaunchSpeed`" in line), "")
@@ -124,8 +134,16 @@ def main() -> int:
     for section in ("# Окна, представление и непрерывная раскладка", "# Протокол, видимость и восстановление", "# Конфиг, наблюдение и применение параметров"):
         if section not in source:
             errors.append(f"Required technical section was removed: {section}")
-    if "### Проблема #81" not in source:
-        errors.append("Open match-recovery question #81 must remain in TDD.")
+    recovery_question = retired_questions.get(("tdd", 81))
+    recovery_replacement = recovery_question.get("replacement", "") if recovery_question else ""
+    if (not recovery_question or recovery_question.get("retiredIn") != project.get("releaseVersion")
+            or "AuthoritativeRecoverySnapshot" not in recovery_replacement
+            or "ClientRecoveryProjection" not in recovery_replacement
+            or any(term not in source for term in (
+                "AuthoritativeRecoverySnapshot", "ClientRecoveryProjection", "VisibilityPolicy",
+                "StateHash", "NextContactId", "ProcessedContactIds",
+            )) or "Проблема #81" in source):
+        errors.append("Retired match-recovery question #81 must remain represented by its approved server/client recovery contracts.")
     contact_heading = "## Идентификаторы и идемпотентность физических контактов"
     if contact_heading not in source:
         errors.append("TDD must define the approved physical-contact identity contract.")
@@ -229,8 +247,15 @@ def main() -> int:
     expected_revision = f"Ревизия {project['documentVersion']}"
     if expected_revision not in gdd or expected_revision not in source:
         errors.append("GDD and TDD source revision lines must match the manifest documentVersion.")
-    if "Проблема #113" not in gdd or "GDD #113" not in source or "`FuelRefillFraction`" not in source:
-        errors.append("Partial fuel refill semantics must remain cross-linked as open GDD #113.")
+    fuel_question = retired_questions.get(("gdd", 113))
+    fuel_replacement = fuel_question.get("replacement", "") if fuel_question else ""
+    if (not fuel_question or fuel_question.get("retiredIn") != project.get("releaseVersion")
+            or "FuelRefillFraction" not in fuel_replacement
+            or "`FuelRefillFraction`" not in gdd
+            or "RefillPolicy=Partial" not in source
+            or "FuelNext=min(FuelCapacityUnits, FuelCurrent+FuelCapacityUnits·FuelRefillFraction)" not in source
+            or "Проблема #113" in gdd or "GDD #113" in source):
+        errors.append("Retired partial fuel refill question #113 must remain represented by its approved GDD/TDD parameter and additive rule.")
     if "Базовая политика `Draw` завершает матч ничьей" not in source or "альтернативный `ExtraRounds` остаётся" not in source:
         errors.append("TDD must distinguish the selected Draw baseline from the optional ExtraRounds policy.")
     if "Multipeer Connectivity помечен Apple как deprecated в 2026 году" not in source or "Network.framework" not in source:
