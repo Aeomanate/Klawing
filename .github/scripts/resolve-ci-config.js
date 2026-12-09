@@ -57,7 +57,7 @@ module.exports = async ({ github, context, core }) => {
       path: configPath,
       branch,
       sha: file.data.sha,
-      message: "[CI request consumed] Reset one-shot repository snapshot request",
+      message: "[skip ci] ci: consume one-shot repository snapshot request",
       content
     });
 
