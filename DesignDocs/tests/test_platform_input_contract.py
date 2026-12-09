@@ -11,7 +11,7 @@ def test_platform_input_merge_policy_matches_command_payloads() -> None:
     assert 'PlatformInputMergePolicy' in TDD
     assert 'LatestAcceptedInputPerTypePerTick' in TDD
     assert 'LatestAcceptedPositionPerTick' not in TDD
-    assert 'Промежуточные обновления' not in TDD.split('## Синхронизация и нагрузка', 1)[1].split('\n\n', 1)[0]
+    assert 'Промежуточные обновления непрерывных команд' in TDD
 
 
 def test_character_direction_cancels_opposites_and_normalizes_diagonal() -> None:
