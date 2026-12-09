@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,12 +21,14 @@ def test_character_direction_cancels_opposites_and_normalizes_diagonal() -> None
     assert 'CharacterStopSpeed' in GDD
     assert 'противоположные клавиши одной оси взаимно отменяются' in GDD
     assert 'диагональное движение не быстрее движения по одной оси' in GDD
-    assert 'Character input vector and normalized direction (114)' in TDD
-    assert 'Character stop time (115)' in TDD
-    assert 'Analytic character movement integration (116)' in TDD
+    assert re.search(r'<math aria-label="Character input vector and normalized direction \(\d+\)" display="block"', TDD)
+    assert 'любой ненулевой вектор нормализуется' in TDD
     assert 'модуль этой скорости пока не определён' not in TDD
     assert 'правила для противоположных направлений и диагонального ввода пока отсутствуют' not in TDD
     assert 'функция затухания пока не зафиксирована' not in TDD
+    for key, value in (('CharacterMovementSpeed', '8.0'), ('CharacterVelocityDamping', '8.0'), ('CharacterStopSpeed', '0.05')):
+        row = next(line for line in GDD.splitlines() if f'`{key}`' in line)
+        assert f'`{value}`' in row
 
 
 def test_character_motion_uses_analytic_decay_and_exact_stop() -> None:
@@ -35,6 +38,9 @@ def test_character_motion_uses_analytic_decay_and_exact_stop() -> None:
     assert 'непрерывный путь центра' in TDD
     assert 'PlatformVelocityDamping` относится только к узлам платформы' in TDD
     assert 'MaximumWindowSpeed` ограничивает только `DragPlatform' in TDD
+    assert re.search(r'<math aria-label="Character stop time \(\d+\)" display="block"', TDD)
+    assert re.search(r'<math aria-label="Analytic character movement integration \(\d+\)" display="block"', TDD)
+    assert '</math>()' not in TDD
 
 
 def test_tick_cutoff_and_drag_detachment_composition_are_defined() -> None:
