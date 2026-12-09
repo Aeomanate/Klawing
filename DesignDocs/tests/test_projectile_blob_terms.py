@@ -45,5 +45,5 @@ def test_projectile_collision_uses_finite_circle_and_inner_character_hitbox() ->
     assert "сумму их радиусов" in GDD
     assert "`CharacterMask` остаётся областью растеризации краски" in GDD
     assert "снаряд нельзя считать точкой" in TDD
-    assert "сумму радиусов обоих кругов" in TDD
+    assert "сумма радиусов обоих кругов" in TDD
     assert "внешний контур тела или вся `CharacterMask` не являются целью" in TDD
