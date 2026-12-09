@@ -50,3 +50,10 @@ def test_tick_cutoff_and_drag_detachment_composition_are_defined() -> None:
     assert 'принятое состояние клавиш сохраняется для следующего шага' in TDD
     assert 'закон затухания движения персонажа' not in BACKLOG.split('## Проверено в текущем аудите', 1)[0]
     assert 'Движущаяся цель `CharacterContact`' not in BACKLOG
+
+
+def test_aim_preview_excludes_hidden_target_interception() -> None:
+    assert 'прогноз траектории с учётом отражений' in GDD
+    assert 'текущая скрытая позиция цели в прогноз не входит' in GDD
+    assert 'не показывает перехват' in BACKLOG
+    assert 'точное время контакта и стабильное разрешение событий движущейся геометрии' in BACKLOG
