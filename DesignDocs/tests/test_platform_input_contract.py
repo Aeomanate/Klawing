@@ -36,6 +36,8 @@ def test_character_motion_uses_analytic_decay_and_exact_stop() -> None:
     assert 'CharacterStopSpeed' in TDD
     assert r'\Delta\mathbf x=\frac{D_{\text{cpx}}\mathbf v}{k}' in TDD
     assert 'число игровых пикселей на один эквивалентный диаметр `CharacterMask`' in TDD
+    assert 'перемещение центра персонажа за шаг в мировых игровых пикселях' in TDD
+    assert 'скорость персонажа в конце шага, в диаметрах тела в секунду' in TDD
     assert 'Интегрирование скорости и перемещения выполняется аналитически' in TDD
     assert 'непрерывный путь центра' in TDD
     assert 'PlatformVelocityDamping` относится только к узлам платформы' in TDD
