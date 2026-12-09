@@ -10,7 +10,7 @@ From a clean worktree on a non-main branch, run:
 bash DesignDocs/editor/tools/trigger_release_archive.sh
 ```
 
-The helper adds `.ci/BUILD_RELEASE_ARCHIVE`, commits it with `[run-design-docs-ci]`, and pushes once. The quality job checks out that exact triggering commit, validates the project, builds the source snapshot, and uploads `repo-snapshot-<commit-sha>`. A separate cleanup job runs even when quality fails, removes the marker from the latest branch head, and pushes the deletion with `[skip ci]`. It retries up to three times if the branch advances during cleanup.
+The helper adds `.ci/BUILD_RELEASE_ARCHIVE`, commits it with `[run-design-docs-ci]`, and pushes once. The quality job checks out that exact triggering commit, validates the project, builds the source snapshot, and uploads `repo-snapshot-<commit-sha>`. A separate cleanup job runs even when quality fails. It removes the marker only when its blob still matches the triggering commit, so a newer request is left for its own run; the deletion is pushed with `[skip ci]`. It retries up to three times if the branch advances during cleanup.
 
 The marker trigger is intentionally temporary while this PR is open. After this PR is finished, switch the workflow and helper to the config-change one-shot request in `.github/ci-config.json` and `.github/scripts/resolve-ci-config.js`, then remove the marker trigger. Do not use the config request before that transition.
 
