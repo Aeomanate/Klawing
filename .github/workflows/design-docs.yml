@@ -1,7 +1,6 @@
 name: DesignDocs validation and release archive
 
-# Temporary for this PR: use the established marker-file trigger.
-# Switch back to the config-change one-shot trigger after this PR is finished.
+# Temporary for this PR: a tagged marker push validates and archives its exact commit.
 on:
   workflow_dispatch:
   push:
@@ -17,23 +16,30 @@ jobs:
     name: Build, validate, test, and optionally package
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: DesignDocs
     steps:
       - name: Check out the exact triggering commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
 
       - name: Validate repository snapshot harness
         working-directory: .
         shell: bash
         run: |
+          set -Eeuo pipefail
           for script in .ai/harness/build_snapshot.sh .ai/harness/fetch_repo_snapshot.sh DesignDocs/editor/tools/trigger_release_archive.sh; do
             bash -n "$script"
           done
           bash .ai/harness/fetch_repo_snapshot.sh --self-test
           jq -e '.schema_version == 1 and (.request == null or .request == {"mode":"snapshot"})' .github/ci-config.json >/dev/null
           node --check .github/scripts/resolve-ci-config.js
+          node --check .github/scripts/test-resolve-ci-config.js
+          node .github/scripts/test-resolve-ci-config.js
 
       - name: Build exact-head repository snapshot
         if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
@@ -115,3 +121,50 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
+
+  cleanup-trigger:
+    name: Consume one-shot trigger
+    needs: quality
+    if: always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[run-design-docs-ci]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out latest branch state
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Remove trigger and push cleanup commit
+        env:
+          BRANCH_REF: ${{ github.ref }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          trigger=".ci/BUILD_RELEASE_ARCHIVE"
+
+          for attempt in 1 2 3; do
+            git fetch origin "$BRANCH_REF"
+            git checkout --detach FETCH_HEAD
+
+            if [[ ! -f "$trigger" ]]; then
+              printf 'Trigger already consumed; nothing to clean.\n'
+              exit 0
+            fi
+
+            git rm -- "$trigger"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "[skip ci] ci: consume one-shot release archive trigger"
+
+            if git push origin "HEAD:$BRANCH_REF"; then
+              printf 'Trigger removed from %s.\n' "$BRANCH_REF"
+              exit 0
+            fi
+
+            printf 'Branch advanced during cleanup; retrying against its latest head (%s/3).\n' "$attempt"
+          done
+
+          printf 'ERROR: could not remove the trigger after three branch-update attempts.\n' >&2
+          exit 1
