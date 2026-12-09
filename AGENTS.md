@@ -17,7 +17,7 @@ For a new work session, obtain the repository snapshot only from the GitHub Acti
 1. From a clean worktree on a non-main branch, run `bash DesignDocs/editor/tools/trigger_release_archive.sh`.
 2. The helper adds `.ci/BUILD_RELEASE_ARCHIVE`, commits it with `[run-design-docs-ci]`, and pushes once.
 3. The quality job checks out that exact triggering commit, builds the snapshot before generated build steps, and uploads `repo-snapshot-<commit-sha>` with `snapshot.json` and `source.tar.gz`.
-4. A separate cleanup job runs after quality even on failure, removes the marker from the latest branch head, and pushes the deletion with `[skip ci]`. It retries up to three times if the branch advances.
+4. A separate cleanup job runs after quality even on failure. It removes the marker only when its blob still matches the triggering commit, leaving a newer request for its own run; the deletion is pushed with `[skip ci]`. It retries up to three times if the branch advances.
 5. Install the downloaded artifact with `bash .ai/harness/fetch_repo_snapshot.sh --artifact PATH_TO_ARTIFACT.zip --output EMPTY_DIRECTORY`.
 6. Treat the manifest's repository, ref, commit, tree, file paths, modes, sizes and Git blob SHA-1 values as the snapshot identity.
 
