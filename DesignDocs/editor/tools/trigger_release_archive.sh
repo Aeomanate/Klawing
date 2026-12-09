@@ -23,9 +23,5 @@ printf 'One-shot DesignDocs CI and archive request for %s at %s\n' "$BRANCH" "$(
 git add -- "$TRIGGER"
 git commit -m "ci: [run-design-docs-ci] request one-shot DesignDocs validation and release archive"
 git push -u origin "$BRANCH"
-printf 'Full validation and archive request pushed; GitHub Actions is checking this exact snapshot.\n'
-
-git rm -- "$TRIGGER"
-git commit -m "ci: clear one-shot archive trigger"
-git push origin "$BRANCH"
-printf 'Trigger removed in a follow-up commit. The deletion push skips the CI job; download the ZIP from the first run in Actions → Artifacts.\n'
+printf 'Full validation and exact-head archive request pushed. CI removes the marker after the quality job, including on failure.\n'
+printf 'Download the repo-snapshot artifact from this run in Actions → Artifacts.\n'
