@@ -137,8 +137,8 @@ def main() -> int:
     recovery_question = retired_questions.get(("tdd", 81))
     recovery_replacement = recovery_question.get("replacement", "") if recovery_question else ""
     if (not recovery_question or recovery_question.get("retiredIn") != project.get("releaseVersion")
-            or "AuthoritativeRecoverySnapshot" not in recovery_replacement
-            or "ClientRecoveryProjection" not in recovery_replacement
+            or "Восстановление состояния" not in recovery_replacement
+            or "Синхронизация клеточных дельт" not in recovery_replacement
             or any(term not in source for term in (
                 "AuthoritativeRecoverySnapshot", "ClientRecoveryProjection", "VisibilityPolicy",
                 "StateHash", "NextContactId", "ProcessedContactIds",
