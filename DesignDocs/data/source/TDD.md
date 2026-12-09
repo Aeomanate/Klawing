@@ -1417,11 +1417,11 @@ SelfShot начинается, когда первая точка лежит в 
 
 | **Обозначение / поле программы** | **Смысл** |
 | --- | --- |
-| <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> **CharacterVelocityDamping** | коэффициент экспоненциального затухания из GDD. |
+| <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> `CharacterVelocityDamping` | коэффициент экспоненциального затухания из GDD. |
 | <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">dt</mi></math> | длительность фиксированного шага. |
 | <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>τ</mi></math> | меньшая из длительности шага и времени до достижения порога остановки. |
 | <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">v</mi></math> | скорость персонажа в начале шага. |
-| <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mi>stop</mi></msub></math> **CharacterStopSpeed** | порог скорости остановки из GDD. |
+| <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mi>stop</mi></msub></math> `CharacterStopSpeed` | порог скорости остановки из GDD. |
 | <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>t</mi><mi>stop</mi></msub></math> | время от начала шага до достижения порога остановки. |
 
 Если время до достижения порога не превышает длительность шага, персонаж проходит остаток шага неподвижно; иначе применяется экспоненциально затухающая скорость.
