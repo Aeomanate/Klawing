@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-4d7a3eb5-4c31-4d80-8df2-6de9d5ae8ceb",
+  "id": "ai-response-f291b531-0d9e-4976-b112-d4adeb581d3a",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Сгруппировал вопросы, которые относились к одной механике холста, и удалил дублирующие карточки после переноса решений.",
+  "createdAt": "2026-11-10T21:17:19Z"
+}

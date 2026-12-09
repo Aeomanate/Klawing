@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-cf5a2ae5-65ef-4d3b-bb3a-7aba8d0e1d35",
+  "id": "ai-response-49948843-6d68-4f8e-a51a-39253bf67959",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Добавил правило строгой MathML-нотации в глобальные инструкции проекта.",
+  "createdAt": "2026-11-10T21:17:04Z"
+}

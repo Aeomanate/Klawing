@@ -1,0 +1,32 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "migrate-000026",
+  "type": "baseline",
+  "chapterTitle": "Холст, территория и окна",
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "97f07411"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "88575571"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "31a0ebda"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "625158aa"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "7f7d747f"
+    }
+  ],
+  "revision": "2.43.87",
+  "clear": false
+}

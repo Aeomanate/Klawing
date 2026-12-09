@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-3bf5abc2-e470-495a-97b7-bde80ab9effa",
+  "id": "ai-response-7e9a0f42-5c31-4b6d-a8f2-202612070002",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Проверил текущие источники и способ публикации. Mermaid в браузере больше не требуется: четыре текущих state-diagram источника (`.mmd`) заранее преобразуются в SVG скриптом `editor/tools/render_state_diagrams.py` через Graphviz; готовые SVG закоммичены и используются в GDD/TDD как обычные изображения. При открытии документов нет runtime-зависимости ни от Mermaid, ни от Graphviz. `tests/test_state_diagrams.py` проверяет все четыре пары source/SVG, ожидаемые подписи, отсутствие Mermaid code fences в GDD/TDD и актуальность сгенерированных SVG через `--check`. Отдельный `generate_diagrams.py` проверяет JSON-схемы. Ограничение: state-renderer поддерживает используемый сейчас простой набор переходов Mermaid, а не весь язык; для более сложного синтаксиса его нужно расширять или переводить схему в JSON-сцену. Статус карточки не менял.",
+  "createdAt": "2026-12-07T09:09:01.000Z"
+}

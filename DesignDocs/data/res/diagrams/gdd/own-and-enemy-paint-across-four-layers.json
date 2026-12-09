@@ -2,7 +2,7 @@
   "width": 1200,
   "height": 520,
   "title": "Paint opacity across four layers",
-  "description": "Each layer retains its own opacity contribution.",
+  "description": "Each circle represents one layer contributing 25% of the total opacity-weighted paint. In the top example, 40% of the first layer's opacity-weighted contribution is enemy paint (10% of the full blob), while 60% remains own paint (15% of the full blob). At SurfaceAbsorption = ln(100), the enemy mask occupies about 8.12% of that layer's geometric area; its radius is calculated from the integrated opacity profile rather than a uniform-area split. The other three layers contribute 25% own paint each. In the bottom example, two layers are fully enemy-painted (25% each) and two are fully own-painted: 50% total contamination.",
   "output": "data/res/media/gdd/own-and-enemy-paint-across-four-layers.svg",
   "shapes": [
     {
@@ -38,7 +38,7 @@
       "type": "circle",
       "x": 450,
       "y": 205,
-      "r": 15.7,
+      "r": 15.6746487611,
       "fill": "pink",
       "stroke": "pink",
       "sw": 1
@@ -163,7 +163,7 @@
       "type": "circle",
       "x": 450,
       "y": 390,
-      "r": 55.0,
+      "r": 55,
       "fill": "pink",
       "stroke": "pink",
       "sw": 1
@@ -201,7 +201,7 @@
       "type": "circle",
       "x": 650,
       "y": 390,
-      "r": 55.0,
+      "r": 55,
       "fill": "pink",
       "stroke": "pink",
       "sw": 1

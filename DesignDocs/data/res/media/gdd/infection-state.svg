@@ -14,70 +14,70 @@
 <title>__start_0</title>
 <ellipse fill="#1e8a62" stroke="#1e8a62" stroke-width="1.6" cx="47.24" cy="-307" rx="6" ry="6"/>
 </g>
-<!-- Чистый -->
+<!-- Clean -->
 <g id="node4" class="node">
-<title>Чистый</title>
+<title>Clean</title>
 <path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M69.74,-258C69.74,-258 24.74,-258 24.74,-258 18.74,-258 12.74,-252 12.74,-246 12.74,-246 12.74,-234 12.74,-234 12.74,-228 18.74,-222 24.74,-222 24.74,-222 69.74,-222 69.74,-222 75.74,-222 81.74,-228 81.74,-234 81.74,-234 81.74,-246 81.74,-246 81.74,-252 75.74,-258 69.74,-258"/>
-<text text-anchor="middle" x="47.24" y="-236.9" font-family="Arial" font-size="12.00">Чистый</text>
+<text text-anchor="middle" x="47.24" y="-236.9" font-family="Arial" font-size="12.00">Clean</text>
 </g>
-<!-- __start_0&#45;&gt;Чистый -->
+<!-- __start_0&#45;&gt;Clean -->
 <g id="edge1" class="edge">
-<title>__start_0&#45;&gt;Чистый</title>
+<title>__start_0&#45;&gt;Clean</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M47.24,-300.9C47.24,-293.37 47.24,-278.76 47.24,-265.86"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="49.86,-265.62 47.24,-258.12 44.61,-265.62 49.86,-265.62"/>
 </g>
-<!-- Перекраска_запрещена -->
+<!-- Repaint_blocked -->
 <g id="node2" class="node">
-<title>Перекраска_запрещена</title>
+<title>Repaint_blocked</title>
 <path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M245.24,-147C245.24,-147 111.24,-147 111.24,-147 105.24,-147 99.24,-141 99.24,-135 99.24,-135 99.24,-123 99.24,-123 99.24,-117 105.24,-111 111.24,-111 111.24,-111 245.24,-111 245.24,-111 251.24,-111 257.24,-117 257.24,-123 257.24,-123 257.24,-135 257.24,-135 257.24,-141 251.24,-147 245.24,-147"/>
-<text text-anchor="middle" x="178.24" y="-125.9" font-family="Arial" font-size="12.00">Перекраска запрещена</text>
+<text text-anchor="middle" x="178.24" y="-125.9" font-family="Arial" font-size="12.00">Repaint blocked</text>
 </g>
-<!-- Перекраска_запрещена&#45;&gt;Перекраска_запрещена -->
+<!-- Repaint_blocked&#45;&gt;Repaint_blocked -->
 <g id="edge5" class="edge">
-<title>Перекраска_запрещена&#45;&gt;Перекраска_запрещена</title>
+<title>Repaint_blocked&#45;&gt;Repaint_blocked</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M257.35,-139C277.3,-138.32 292.24,-134.99 292.24,-129 292.24,-123.81 281,-120.61 265.01,-119.42"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="264.98,-116.79 257.35,-119 264.7,-122.03 264.98,-116.79"/>
-<text text-anchor="middle" x="350.74" y="-137.5" font-family="Arial" font-size="10.00">повторное отравленное</text>
-<text text-anchor="middle" x="350.74" y="-126.5" font-family="Arial" font-size="10.00">попадание / перезапуск 2</text>
-<text text-anchor="middle" x="350.74" y="-115.5" font-family="Arial" font-size="10.00">раундов</text>
+<text text-anchor="middle" x="350.74" y="-137.5" font-family="Arial" font-size="10.00">repeat poisoned</text>
+<text text-anchor="middle" x="350.74" y="-126.5" font-family="Arial" font-size="10.00">main-blob hit resets</text>
+<text text-anchor="middle" x="350.74" y="-115.5" font-family="Arial" font-size="10.00">2 rounds</text>
 </g>
-<!-- Только_очистка -->
+<!-- Cleanse_only -->
 <g id="node3" class="node">
-<title>Только_очистка</title>
+<title>Cleanse_only</title>
 <path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M102.74,-36C102.74,-36 15.74,-36 15.74,-36 9.74,-36 3.74,-30 3.74,-24 3.74,-24 3.74,-12 3.74,-12 3.74,-6 9.74,0 15.74,0 15.74,0 102.74,0 102.74,0 108.74,0 114.74,-6 114.74,-12 114.74,-12 114.74,-24 114.74,-24 114.74,-30 108.74,-36 102.74,-36"/>
-<text text-anchor="middle" x="59.24" y="-14.9" font-family="Arial" font-size="12.00">Только очистка</text>
+<text text-anchor="middle" x="59.24" y="-14.9" font-family="Arial" font-size="12.00">Cleanse only</text>
 </g>
-<!-- Перекраска_запрещена&#45;&gt;Только_очистка -->
+<!-- Repaint_blocked&#45;&gt;Cleanse_only -->
 <g id="edge3" class="edge">
-<title>Перекраска_запрещена&#45;&gt;Только_очистка</title>
+<title>Repaint_blocked&#45;&gt;Cleanse_only</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M99.13,-118.97C82.42,-113.25 66.69,-104.2 56.24,-90 46.58,-76.88 47.68,-58.42 51.01,-43.61"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="53.58,-44.16 52.91,-36.24 48.5,-42.85 53.58,-44.16"/>
-<text text-anchor="middle" x="95.74" y="-71" font-family="Arial" font-size="10.00">прошло 2 раунда</text>
+<text text-anchor="middle" x="95.74" y="-71" font-family="Arial" font-size="10.00">2 rounds elapsed</text>
 </g>
-<!-- Только_очистка&#45;&gt;Перекраска_запрещена -->
+<!-- Cleanse_only&#45;&gt;Repaint_blocked -->
 <g id="edge6" class="edge">
-<title>Только_очистка&#45;&gt;Перекраска_запрещена</title>
+<title>Cleanse_only&#45;&gt;Repaint_blocked</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M107.57,-36.02C118.84,-41.51 130.17,-48.46 139.24,-57 152.95,-69.93 163,-88.79 169.46,-103.82"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="167.07,-104.91 172.34,-110.85 171.92,-102.92 167.07,-104.91"/>
-<text text-anchor="middle" x="220.74" y="-82" font-family="Arial" font-size="10.00">повторное отравленное</text>
-<text text-anchor="middle" x="220.74" y="-71" font-family="Arial" font-size="10.00">попадание / перезапуск 2</text>
-<text text-anchor="middle" x="220.74" y="-60" font-family="Arial" font-size="10.00">раундов</text>
+<text text-anchor="middle" x="220.74" y="-82" font-family="Arial" font-size="10.00">repeat poisoned</text>
+<text text-anchor="middle" x="220.74" y="-71" font-family="Arial" font-size="10.00">main-blob hit resets</text>
+<text text-anchor="middle" x="220.74" y="-60" font-family="Arial" font-size="10.00">2 rounds</text>
 </g>
-<!-- Только_очистка&#45;&gt;Чистый -->
+<!-- Cleanse_only&#45;&gt;Clean -->
 <g id="edge4" class="edge">
-<title>Только_очистка&#45;&gt;Чистый</title>
+<title>Cleanse_only&#45;&gt;Clean</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M44.67,-36.29C30.92,-53.82 11.26,-82.37 3.24,-111 -7.13,-147.97 13.66,-189.89 30.06,-215.38"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="27.99,-217.01 34.33,-221.81 32.36,-214.11 27.99,-217.01"/>
-<text text-anchor="middle" x="42.74" y="-126.5" font-family="Arial" font-size="10.00">прошло 3 раунда</text>
+<text text-anchor="middle" x="42.74" y="-126.5" font-family="Arial" font-size="10.00">3 rounds elapsed</text>
 </g>
-<!-- Чистый&#45;&gt;Перекраска_запрещена -->
+<!-- Clean&#45;&gt;Repaint_blocked -->
 <g id="edge2" class="edge">
-<title>Чистый&#45;&gt;Перекраска_запрещена</title>
+<title>Clean&#45;&gt;Repaint_blocked</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M67.7,-221.97C90.26,-203.2 126.62,-172.95 151.43,-152.3"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="153.39,-154.09 157.48,-147.27 150.03,-150.05 153.39,-154.09"/>
-<text text-anchor="middle" x="208.24" y="-193" font-family="Arial" font-size="10.00">попадание отравленной основной</text>
-<text text-anchor="middle" x="208.24" y="-182" font-family="Arial" font-size="10.00">кляксой / контакт с ядом</text>
-<text text-anchor="middle" x="208.24" y="-171" font-family="Arial" font-size="10.00">платформы</text>
+<text text-anchor="middle" x="208.24" y="-193" font-family="Arial" font-size="10.00">poisoned blob hit /</text>
+<text text-anchor="middle" x="208.24" y="-182" font-family="Arial" font-size="10.00">platform poison</text>
+<text text-anchor="middle" x="208.24" y="-171" font-family="Arial" font-size="10.00">contact</text>
 </g>
 </g>
 </svg>

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-549688cc-cf08-4dd6-9654-7dce9d556495",
+  "id": "ai-response-07d873ed-0162-44e4-9ea2-129cad19d744",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Таблицу возможностей Visual Studio заменил на полноширинный список, чтобы освободить место для описаний.",
+  "createdAt": "2026-11-10T21:17:12Z"
+}

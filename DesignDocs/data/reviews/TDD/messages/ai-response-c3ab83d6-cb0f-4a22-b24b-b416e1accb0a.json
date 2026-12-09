@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-0c6e2483-f7d9-4500-afa1-7a0338765333",
+  "id": "ai-response-c3ab83d6-cb0f-4a22-b24b-b416e1accb0a",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Добавил равную ширину колонок, расчёт минимальной общей ширины по длинным токенам и горизонтальную прокрутку вместо обрезания.",
+  "createdAt": "2026-11-10T21:17:10Z"
+}

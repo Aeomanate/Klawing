@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Guard the global issue-ID lifecycle and prevent numeric-only questions."""
 from __future__ import annotations
 
@@ -15,7 +14,7 @@ PLACEHOLDERS = ("не задано", "не выбрано", "подбирает�
 
 
 def issue_ids(source: str) -> set[int]:
-    return {int(value) for value in re.findall(r"^### Проблема #(\d+)\s+·", source, re.M)}
+    return {int(value) for value in re.findall(r"^### Проблема #(\d+)\s+·", source, re.MULTILINE)}
 
 
 def markdown_table_rows(source: str):
@@ -37,6 +36,16 @@ def run() -> None:
     assert len(retired_ids) == len(set(retired_ids)), "Retired issue IDs must be unique."
     assert all(item.get("reason") and item.get("replacement") and item.get("retiredIn") for item in retired), \
         "Every retired question needs a release, reason, and replacement location."
+
+    user_resolved = {6, 8, 10, 12, 13, 14}
+    assert user_resolved <= set(retired_ids), "User-resolved canvas/round questions must remain in retired history."
+    for phrase in (
+        "число перемещений холста в течение матча не ограничено",
+        "Холст перемещается только по вертикали и не растягивается",
+        "техническое пересечение холста с территорией или окнами персонажей исключено",
+        "это не блокирует перемещение холста",
+    ):
+        assert phrase.casefold() in gdd.casefold(), f"Resolved user decision is missing from GDD: {phrase}"
 
     active_gdd = issue_ids(gdd)
     active_tdd = issue_ids(tdd)
@@ -60,20 +69,22 @@ def run() -> None:
 
     # Resolved issues are represented in mechanics and retired history, never as visible cards.
     for name, source in (("GDD", gdd), ("TDD", tdd)):
-        resolved_cards = re.findall(r"^### Проблема #(\d+)\s+·[^\n]*Решено", source, re.M)
+        resolved_cards = re.findall(r"^### Проблема #(\d+)\s+·[^\n]*Решено", source, re.MULTILINE)
         assert not resolved_cards, f"{name} still displays resolved issue cards: {resolved_cards}"
 
     # Every live cross-reference must resolve to a live card in either document.
-    refs = set(int(value) for value in re.findall(r"#(\d+)\b", gdd + "\n" + tdd))
-    refs |= set(int(value) for value in re.findall(r"(?i)вопрос[а-яё]*\s*(?:№\s*)?(\d+)\b", gdd + "\n" + tdd))
+    refs = {int(value) for value in re.findall(r"#(\d+)\b", gdd + "\n" + tdd)}
+    refs |= {int(value) for value in re.findall(r"(?i)вопрос[а-яё]*\s*(?:№\s*)?(\d+)\b", gdd + "\n" + tdd)}
     dangling = refs - active
     assert not dangling, f"Current GDD/TDD contains dangling issue references: {sorted(dangling)}"
-    gdd_numeric_refs = set(int(value) for value in re.findall(r"(?i)GDD\s+#?(\d+)\b", gdd + "\n" + tdd))
+    gdd_numeric_refs = {int(value) for value in re.findall(r"(?i)GDD\s+#?(\d+)\b", gdd + "\n" + tdd)}
     assert not (gdd_numeric_refs - active_gdd), f"References to missing GDD issue cards: {sorted(gdd_numeric_refs - active_gdd)}"
 
-    # Tester-facing nine-column GDD rows must always carry an actual default value.
+    # Every tester-facing parameter table must share the same nine-column schema.
     in_config = False
-    for line in gdd.splitlines():
+    parameter_header = None
+    parameter_table_count = 0
+    for line_number, line in enumerate(gdd.splitlines(), start=1):
         if line.startswith("## Параметры игры"):
             in_config = True
         elif line.startswith("#") and not line.startswith("## Параметры игры"):
@@ -81,7 +92,17 @@ def run() -> None:
         if not in_config or not line.strip().startswith("|"):
             continue
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) != 9 or cells[1] in {"JSON key", "`JSON key`"}:
+        assert len(cells) == 9, (
+            f"GDD tester-parameter row {line_number} has {len(cells)} columns; expected 9."
+        )
+        if cells[0].strip("* ") == "Параметр" and cells[1].strip("* ") == "JSON key":
+            if parameter_header is None:
+                parameter_header = cells
+            else:
+                assert cells == parameter_header, (
+                    f"GDD tester-parameter table at line {line_number} uses a different schema."
+                )
+            parameter_table_count += 1
             continue
         if not re.search(r"`[^`]+`", cells[1]):
             continue
@@ -91,6 +112,7 @@ def run() -> None:
         assert cells[6] in {"Старт", "Матч"}, f"Missing parameter lifecycle for {cells[1]}"
         assert not any(token in value for token in PLACEHOLDERS), \
             f"Unassigned GDD parameter default for {cells[1]}: {cells[3]}"
+    assert parameter_table_count > 0, "GDD must contain tester-facing nine-column parameter tables."
 
     # TDD's implementation-only parameter table may not defer numeric defaults.
     in_dictionary = False
@@ -131,18 +153,23 @@ def run() -> None:
             assert key not in gdd_keys, \
                 f"TDD duplicates tester-facing GDD parameter {key}; reference GDD instead."
 
-    assert "RadialFalloffExponent" in gdd and "SurfaceAbsorption" in gdd
-    assert "RadialFalloffExponent" in tdd and "SurfaceAbsorption" in tdd
-    assert "стартовые значения параметров совпадают, но настраиваются они раздельно" in gdd
+    assert "RadialFalloffExponent" not in gdd and "SurfaceAbsorption" in gdd
+    assert "RadialFalloffExponent" not in tdd and "SurfaceAbsorption" in tdd
+    assert "RadialOpacityFactor" not in tdd
+    assert "CharacterContactPaintFraction" in gdd and "поверхность непосредственно под ним" in gdd
+    assert "CharacterContactPaintFraction" in tdd and "поверхность непосредственно под ним" in tdd
+    assert "underlyingSurfacePaint = paintBeforeContact - characterPaint" in tdd
+    assert "если своей краски больше, сначала применяется своя, затем чужая" in gdd
+    assert "при равенстве первой считается чужая" in tdd
 
     # No TDD table may repeat a tester-facing GDD default, range, or unit.
     numeric_value = re.compile(
         r"^`?(?:true|false|[-+]?\d+(?:[.,]\d+)?(?:\s*(?:%|[A-Za-zА-Яа-яёЁ×/·–−]+.*)?)?)`?$",
-        re.I,
+        re.IGNORECASE,
     )
     default_phrase = re.compile(
         r"(?:по умолчанию|базово|предлагается|тестовое значение|первое тестовое значение|равен|равна|равно)\s*[:=]?\s*`?[-+]?\d",
-        re.I,
+        re.IGNORECASE,
     )
     for cells in markdown_table_rows(tdd):
         if not any(any(key in cell for key in gdd_keys) for cell in cells):
@@ -155,7 +182,7 @@ def run() -> None:
     required_replacements = {
         21: ("CanvasContactPaintFraction", "TerritoryContactPaintFraction", "flight.ContactPaintShareExpression"),
         27: ("ShotOpacityIntensityMultiplier", "FuelShotUnits"),
-        28: ("PaintBlendMode", "BaseLandingRadiusDiameters", "RadialFalloffExponent"),
+        28: ("PaintBlendMode", "BaseLandingRadiusDiameters", "SurfaceAbsorption"),
         34: ("PoisonContactRepeatPolicy",),
         36: ("PoisonContactProcessingOrder",),
         42: ("PartialPaintTraversalPolicy",),
@@ -181,6 +208,20 @@ def run() -> None:
         assert mode in gdd and mode in tdd, f"Blend mode {mode} is missing from one document."
     assert "`PaintBlendMode` | перечисление | `Normal`" in gdd
     assert "PaintBlendMode" in tdd and "PresentationConfigHash" in tdd
+
+    # Active simulation versions must not change when Start values are only staged.
+    config_section = tdd.split("# Конфиг, наблюдение и применение параметров", 1)[1].split("\n## ", 1)[0]
+    assert "`ExpectedConfigRevision`" in config_section
+    assert "`ConfigRevision`" in config_section
+    assert "`PendingStartConfigHash`" in config_section
+    assert "`RuleVersion` и `ConfigHash` описывают только активную конфигурацию симуляции" in config_section
+    assert "не меняет текущие `RuleVersion` и `ConfigHash`" in config_section
+    assert "После согласованного мягкого перезапуска" in config_section
+    handshake = (
+        tdd.split("При подключении Hello и Welcome согласуют:", 1)[1]
+        .split("Несовместимый клиент не начинает матч.", 1)[0]
+    )
+    assert "**ConfigRevision**" in handshake and "**PendingStartConfigHash**" in handshake
     assert "PaintBlendMode" not in tdd.split("## Локальный профиль игрока", 1)[-1].split("\n# ", 1)[0], \
         "PaintBlendMode must not be a personal player preference."
 

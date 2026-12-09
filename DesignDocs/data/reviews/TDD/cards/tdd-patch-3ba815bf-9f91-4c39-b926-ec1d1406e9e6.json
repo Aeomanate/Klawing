@@ -1,0 +1,23 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-3ba815bf-9f91-4c39-b926-ec1d1406e9e6",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Распределение краски в полёте и кручение",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Распределение краски в полёте и кручение"
+      }
+    ],
+    "blockText": "𝑣 launch = 𝑣 min + ( 𝑣 max − 𝑣 min ) 𝑠 force ()",
+    "selectedText": "",
+    "blockHash": "5fe8aa30"
+  },
+  "createdAt": "2026-10-31T22:36:47.123Z",
+  "updatedAt": "2026-11-10T21:16:58Z"
+}

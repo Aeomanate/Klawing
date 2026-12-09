@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-f62707da-50b0-4839-b182-2eebdd2a6587",
+  "id": "ai-response-d1d35e91-85e3-4e83-9cfd-c1ce05556e3d",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Удалил завершённые карточки вопросов после переноса решений в главы. Оставил только вопросы, по которым ещё требуется решение.",
+  "createdAt": "2026-11-10T21:17:25Z"
+}

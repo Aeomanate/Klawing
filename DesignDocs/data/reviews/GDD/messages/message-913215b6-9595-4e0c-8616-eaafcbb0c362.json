@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-8e9dbb24-1c1c-4261-b469-23b7ca73dd1b",
+  "id": "message-913215b6-9595-4e0c-8616-eaafcbb0c362",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Текст выехал за границу ячейки. Исправь - сделай перенос по слогам. Можешь использовать одну из сторонних библиотек для такой обработки текста",
+  "createdAt": "2026-11-29T11:37:34.525Z"
+}

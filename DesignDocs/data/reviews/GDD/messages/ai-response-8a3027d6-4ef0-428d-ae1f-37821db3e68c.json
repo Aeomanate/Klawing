@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-d0ed9c9f-e706-4715-9203-eac86dae26fa",
+  "id": "ai-response-8a3027d6-4ef0-428d-ae1f-37821db3e68c",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Ввёл отдельные абзацы `Механика: ...` для самостоятельных правил.",
+  "createdAt": "2026-11-10T21:17:27Z"
+}

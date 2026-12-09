@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-0a9f12ea-450e-4dfe-adbb-f6b638698c55",
+  "id": "ai-response-75e4a973-8e98-419d-a3d2-75533dc2327e",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Уточнил: при 30% чужой краски точка удовлетворяет условию закрепления; фиксация участка зависит от настройки 1–4 соседних точек.",
+  "createdAt": "2026-11-10T21:17:32Z"
+}

@@ -14,7 +14,7 @@ The workspace can still be used for editing and review when llama.cpp is stopped
 - Use native Markdown for headings, paragraphs, emphasis, links, images, tables, and lists. Semantic MathML is the only raw markup retained in canonical document content.
 - Keep generated HTML, paragraph numbers, table indexes, review anchors, CSS widths, and wrappers out of Markdown. The build generates them.
 - Check dependent documents and reciprocal chapter relations after changing a section. Documents listed in `releaseDocumentIds` share one release revision.
-- Follow the host project's root `AGENTS.md` for terminology, formulas, indexes, table layout, cross-document consistency, and the required editing/release workflow.
+- Follow `../../../AGENTS.md` for repository-wide snapshot, branch, and CI workflow; follow `../../AGENTS.md` for Klawing terminology, formulas, indexes, table layout, cross-document consistency, and document editing/release rules.
 
 The host manifest may declare a GDD/TDD pair or another document set. The editor follows `documents` and `releaseDocumentIds` rather than assuming fixed document names.
 
@@ -24,9 +24,25 @@ A new discussion is created from the `+` control or from a text selection. The f
 
 Only **open** discussions are mapped to the current document. The resolver builds one document index per page, looks up chapter titles in a map, and checks the saved paragraph number inside that chapter. If the paragraph changed, the discussion attaches to the chapter heading. If the chapter cannot be found, the discussion stays in the unlinked list. Accepted and rejected discussions are kept in history when **Only open** is unchecked; they are never included in location matching or inline annotations.
 
-The persistent review file is `data/reviews/<DOCUMENT_ID>.json`. Temporary browser recovery drafts are stored asynchronously in IndexedDB. Use **Save to project** after editing discussion text or statuses; the button displays the save operation and server write duration. The Python workspace validates and writes the current state atomically. Commit the changed review file with the source/document changes. Git stores the history; do not create timestamped copies or a second archive of the same snapshot.
+Review state lives under data/reviews/<DOCUMENT_ID>/: each card, message, and status/target/delete change is an independent immutable JSON record. The browser sends only new records, so unrelated comments and replies do not rewrite the same file. Repeated requests with the same ID and content are safe; reusing an ID with different content is rejected. **Save to project** flushes pending records; normal edits also auto-save. The browser keeps an asynchronous IndexedDB draft and a synchronous localStorage emergency copy; page exit attempts a final beacon. These copies are recovery aids, not canonical project data. Commit the changed record files with the source/document changes.
 
 For AI review, use **Copy open reviews for AI** and paste the compact JSON into the chat as context. Apply approved corrections directly to canonical Markdown. There is no response-file import step; use **Save to project** only when the discussion history or status itself changes. See [the AI review protocol](../AI_REVIEW_PROTOCOL.md).
+
+## Parameter previews
+
+Numeric parameters with finite allowed ranges show sliders below their table. These are local tuning previews only; they update the displayed value and persist in browser storage, but do not edit the canonical configuration or send changes to the server. Use **Reset previews** to restore the table defaults.
+
+## Track reading progress
+
+In the GDD, each chapter heading has a chapter checkbox and every paragraph has its own checkbox in the left margin.
+
+- Check paragraph N to mark paragraphs 1 through N in that chapter as read.
+- Uncheck paragraph N to clear N and all following paragraphs; earlier paragraphs stay checked.
+- Use the chapter checkbox to mark the whole chapter read at once, including paragraphs and table rows, or clear the whole chapter. Each table also has a table-level checkbox and every row has an independent checkbox.
+- A changed or newly added paragraph remains unread until checked. Its earlier confirmed paragraphs remain checked; later paragraphs are not shown as read across the gap.
+- Existing chapter confirmations migrate automatically to paragraph and table-row checkboxes. Their saved reading baselines are preserved; an explicitly unchecked row also clears the chapter-level confirmation.
+
+Reading progress is stored as independent events under data/reviews/GDD.reading/events/. Each event records one chapter, paragraph, table-row, or baseline change. Independent marks append separate files, so reading one paragraph does not rewrite the rest of the progress state. The browser keeps an emergency recovery copy and attempts a final beacon on page exit.
 
 ## Translate a document
 
@@ -34,7 +50,7 @@ Choose a language in the document toolbar, then click **Translate into selected 
 
 The action processes all missing or stale translatable blocks and tables in the current page. A translated paragraph or table receives a subtle progress animation; tables retain their row/column structure and inline formatting. Failed blocks remain visible in the source language and can be retried without stopping the rest of the queue.
 
-The translation cache is separate from review history and is stored locally in `.local/translation/cache.sqlite3`, which is ignored by Git. The browser loads cached records into a bounded in-memory working set and synchronizes successful records with SQLite. Language changes show a loading/rendering status and apply cached blocks in short batches so the interface can repaint between batches. Cache identity uses source and context hashes rather than document version, so unchanged paragraphs are reused across Git revisions. Each document revision and target language receives a local `tv2-...` snapshot with a completion state. JSON export/import is available only for explicitly moving a cache between machines; do not commit cache exports. Review every completed translation before treating it as publishable.
+The translation cache is separate from review history and is stored locally in `.local/translation/cache.sqlite3`, which is ignored by Git. The browser loads cached records into a bounded in-memory working set and synchronizes successful records with SQLite. Language changes show a loading/rendering status and apply cached blocks in short batches so the interface can repaint between batches. Cache identity uses source and context hashes rather than document version, so unchanged paragraphs are reused across Git revisions. Each document revision and target language receives a local `tv2-...` snapshot with a completion state. JSON export/import is available only for explicitly moving a cache between machines; do not commit cache exports. Review every completed translation before treating it as publishable. Completed blocks are persisted individually to the local SQLite cache, so closing the page or console does not require a final document-wide save.
 
 ## Build and validate manually
 
@@ -53,7 +69,7 @@ Host projects may add their own browser integration tests under `tests/`. Genera
 
 ## Git policy
 
-Commit canonical Markdown, illustrations, source code, tests, schemas, project metadata, the configuration example, current review-state files, and concise release notes. Do not commit translation cache databases, snapshots, or exported cache files. Do not commit the machine-local `designdocs.config.json`, generated HTML, Python bytecode/cache, virtual environments, temporary logs, model benchmark experiments, model weights, or the separate llama.cpp/OpenSSL source checkouts.
+Commit canonical Markdown, illustrations, source code, tests, schemas, project metadata, the configuration example, independent review/reading event records, and concise release notes. Do not commit translation cache databases, snapshots, or exported cache files. Do not commit the machine-local `designdocs.config.json`, generated HTML, Python bytecode/cache, virtual environments, temporary logs, model benchmark experiments, model weights, or the separate llama.cpp/OpenSSL source checkouts.
 
 `.gitignore` does not untrack files already committed in an older revision. If the local config or generated HTML was previously tracked, remove it from the index once while keeping the local file:
 

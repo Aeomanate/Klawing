@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-3b30f45d-69b8-47d1-b319-e607a71045e3",
+  "id": "message-e63837a0-7d74-45a8-945e-6d8621680b18",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Похоже, на таблице нет галочки по прочтению таблицы или её строк - исправь",
+  "createdAt": "2026-11-29T12:45:30.196Z"
+}

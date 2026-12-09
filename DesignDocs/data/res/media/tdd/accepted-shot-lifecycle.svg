@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Accepted shot lifecycle</title><desc id="desc">Acceptance starts simulation and presentation as separate flows.</desc>
+<title id="title">Accepted shot lifecycle</title><desc id="desc">Acceptance starts simulation and presentation as separate flows; each flow completes independently.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
 <rect x="40" y="180" width="210" height="120" rx="16" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
 <text x="145" y="230" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#183247">SHOT ACCEPTED</text>
@@ -11,7 +11,7 @@
 <rect x="690" y="80" width="220" height="120" rx="16" fill="#fff0d6" stroke="#e59b38" stroke-width="3"/>
 <text x="800" y="130" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#183247">RESULT</text>
 <rect x="690" y="300" width="220" height="120" rx="16" fill="#e8eef2" stroke="#617789" stroke-width="3"/>
-<text x="800" y="350" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" fill="#183247">CANCELLED</text>
+<text x="800" y="350" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#183247">PRESENTATION END</text>
 <line x1="250" y1="220" x2="340" y2="140" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
 <line x1="250" y1="260" x2="340" y2="360" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
 <line x1="570" y1="140" x2="690" y2="140" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>

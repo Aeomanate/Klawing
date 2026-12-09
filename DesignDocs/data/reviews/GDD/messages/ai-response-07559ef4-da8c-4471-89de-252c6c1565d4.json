@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-848d3b07-529f-4a0d-bec9-e0cf8fc85af1",
+  "id": "ai-response-07559ef4-da8c-4471-89de-252c6c1565d4",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Исправил глоссарий: описание количества краски убрано из терминов; термины объясняют сущности и механику без обрезанных фраз.",
+  "createdAt": "2026-11-10T21:16:58Z"
+}

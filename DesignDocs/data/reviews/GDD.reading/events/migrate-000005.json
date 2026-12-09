@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "migrate-000005",
+  "type": "known",
+  "chapterTitle": "Раунд и действия игрока",
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "known": true,
+  "order": 4
+}

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-bd61ae9a-6e39-4e86-af07-7e0e659a3270",
+  "id": "ai-response-c0a679a5-04a3-418b-af56-b534696be971",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Единицы измерения вынесены в отдельную колонку; в значении оставлено редактируемое значение.",
+  "createdAt": "2026-11-10T21:17:05Z"
+}

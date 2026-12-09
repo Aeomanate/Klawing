@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-cca3c581-c4a7-49b4-88bb-28d596b59c3c",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Покраска холста и результат",
+    "chapterNumber": 8,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Покраска холста и результат"
+      },
+      {
+        "level": 2,
+        "title": "Параметры игры для тестирования"
+      }
+    ],
+    "blockText": "Рисунок ХР-02. Цветные участки показывают закреплённую площадь, серый — ещё не принадлежащую никому часть холста.",
+    "selectedText": "",
+    "blockHash": "1badcdad",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-11-29T12:44:51.888Z",
+  "updatedAt": "2026-11-29T12:44:51.888Z"
+}

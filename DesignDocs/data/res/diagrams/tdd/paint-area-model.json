@@ -1,89 +1,25 @@
 {
-  "title": "Paint area model",
-  "description": "Area union and overlap are calculated independently from logical state and visual material.",
+  "title": "Paint union and overlap masks",
+  "description": "The union of two paint masks defines covered area; their intersection is handled by PaintBlendMode without adding extra coverage.",
   "width": 1200,
   "height": 520,
   "output": "data/res/media/tdd/paint-area-model.svg",
   "shapes": [
-    {
-      "type": "circle",
-      "x": 180,
-      "y": 180,
-      "r": 58,
-      "fill": "teal"
-    },
-    {
-      "type": "circle",
-      "x": 320,
-      "y": 180,
-      "r": 58,
-      "fill": "pink"
-    },
-    {
-      "type": "text",
-      "x": 250,
-      "y": 290,
-      "text": "A + B",
-      "size": 22
-    },
-    {
-      "type": "arrow",
-      "x1": 400,
-      "y1": 180,
-      "x2": 510,
-      "y2": 180
-    },
-    {
-      "type": "circle",
-      "x": 640,
-      "y": 180,
-      "r": 83,
-      "fill": "blue_light",
-      "stroke": "blue"
-    },
-    {
-      "type": "text",
-      "x": 640,
-      "y": 290,
-      "text": "UNION",
-      "size": 22
-    },
-    {
-      "type": "arrow",
-      "x1": 750,
-      "y1": 180,
-      "x2": 860,
-      "y2": 180
-    },
-    {
-      "type": "circle",
-      "x": 990,
-      "y": 180,
-      "r": 83,
-      "fill": "orange_light",
-      "stroke": "orange"
-    },
-    {
-      "type": "circle",
-      "x": 990,
-      "y": 180,
-      "r": 48,
-      "fill": "pink"
-    },
-    {
-      "type": "text",
-      "x": 990,
-      "y": 300,
-      "text": "OVERLAP",
-      "size": 22
-    },
-    {
-      "type": "text",
-      "x": 600,
-      "y": 430,
-      "text": "AREA MASK | STATE | MATERIAL ARE SEPARATE",
-      "size": 20,
-      "fill": "muted"
-    }
+    {"type":"rect","x":35,"y":65,"w":350,"h":340,"r":18,"fill":"panel","stroke":"line","sw":3},
+    {"type":"rect","x":425,"y":65,"w":350,"h":340,"r":18,"fill":"panel","stroke":"line","sw":3},
+    {"type":"rect","x":815,"y":65,"w":350,"h":340,"r":18,"fill":"panel","stroke":"line","sw":3},
+    {"type":"text","x":210,"y":110,"text":"INPUT MASKS","size":20,"fill":"ink"},
+    {"type":"circle","x":160,"y":235,"r":70,"fill":"teal","stroke":"white","sw":2},
+    {"type":"circle","x":250,"y":235,"r":70,"fill":"pink","stroke":"white","sw":2},
+    {"type":"path","d":"M 205 171.4 A 70 70 0 0 1 205 298.6 A 70 70 0 0 1 205 171.4 Z","fill":"orange","stroke":"white","sw":2},
+    {"type":"text","x":130,"y":240,"text":"A","size":20,"fill":"white"},
+    {"type":"text","x":280,"y":240,"text":"B","size":20,"fill":"white"},
+    {"type":"arrow","x1":385,"y1":235,"x2":425,"y2":235,"stroke":"line","sw":4},
+    {"type":"text","x":600,"y":110,"text":"UNION MASK","size":20,"fill":"ink"},
+    {"type":"path","d":"M 595 171.4 A 70 70 0 1 0 595 298.6 A 70 70 0 1 0 595 171.4 Z","fill":"blue_light","stroke":"blue","sw":4},
+    {"type":"arrow","x1":775,"y1":235,"x2":815,"y2":235,"stroke":"line","sw":4},
+    {"type":"text","x":990,"y":110,"text":"INTERSECTION MASK","size":20,"fill":"ink"},
+    {"type":"path","d":"M 985 171.4 A 70 70 0 0 1 985 298.6 A 70 70 0 0 1 985 171.4 Z","fill":"pink","stroke":"red","sw":4},
+    {"type":"text","x":600,"y":465,"text":"COVERAGE USES UNION; COLOUR MIX USES PAINTBLENDMODE","size":19,"fill":"muted"}
   ]
 }

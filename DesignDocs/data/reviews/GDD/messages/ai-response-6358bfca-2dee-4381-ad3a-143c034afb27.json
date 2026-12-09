@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-42fa8259-565f-468f-adc6-f82231ac6d68",
+  "id": "ai-response-6358bfca-2dee-4381-ad3a-143c034afb27",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Зафиксировал: холст продолжает двигаться; персонажи могут блокироваться на собственных платформах.",
+  "createdAt": "2026-11-10T21:17:18Z"
+}

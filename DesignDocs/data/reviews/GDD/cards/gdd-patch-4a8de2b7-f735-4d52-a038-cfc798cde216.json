@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-4a8de2b7-f735-4d52-a038-cfc798cde216",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Klawing",
+    "chapterNumber": 1,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Klawing"
+      }
+    ],
+    "blockText": "Klawing",
+    "selectedText": "",
+    "blockHash": "c1b1cc86",
+    "blockType": "heading"
+  },
+  "createdAt": "2026-11-15T15:19:05.946Z",
+  "updatedAt": "2026-11-15T15:19:05.946Z"
+}

@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Window drag and character inertia</title><desc id="desc">A normal window drag follows the character below the shake threshold. A sudden drag may detach the character through inertia; after detachment, ordinary character movement cannot stretch the platform.</desc>
+<title id="title">Window drag and character inertia</title><desc id="desc">A normal window drag follows the character below the shake threshold. A sudden drag transfers part of the excess speed through inertia; if the character reaches the platform edge, one impact event occurs. Physical collision keeps the character inside the platform.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
 <rect x="35" y="90" width="180" height="80" rx="18" fill="#d9eefb" stroke="#2b83c6" stroke-width="3"/>
-<text x="125.0" y="137.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">REST</text>
+<text x="125" y="137" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">REST</text>
 <rect x="285" y="90" width="210" height="80" rx="18" fill="#fff0d6" stroke="#e59b38" stroke-width="3"/>
-<text x="390.0" y="137.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">WINDOW DRAG</text>
+<text x="390" y="137" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">WINDOW DRAG</text>
 <rect x="565" y="90" width="220" height="80" rx="18" fill="#fff0d6" stroke="#e59b38" stroke-width="3"/>
-<text x="675.0" y="137.0" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">SPEED &gt; THRESHOLD?</text>
+<text x="675" y="137" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">SPEED &gt; THRESHOLD?</text>
 <rect x="905" y="20" width="240" height="85" rx="18" fill="#d8f4f0" stroke="#13a89e" stroke-width="3"/>
-<text x="1025.0" y="69.5" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">FOLLOW WINDOW</text>
+<text x="1025" y="69.5" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">FOLLOW WINDOW</text>
 <rect x="905" y="155" width="240" height="85" rx="18" fill="#fde1ed" stroke="#e84d91" stroke-width="3"/>
-<text x="1025.0" y="204.5" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">INERTIAL LAG</text>
+<text x="1025" y="204.5" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#183247">INERTIAL LAG</text>
 <rect x="565" y="330" width="220" height="85" rx="18" fill="#fff0d6" stroke="#e59b38" stroke-width="3"/>
-<text x="675.0" y="379.5" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">EDGE CONTACT?</text>
+<text x="675" y="379.5" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">EDGE CONTACT?</text>
 <rect x="905" y="300" width="240" height="85" rx="18" fill="#fde1ed" stroke="#e84d91" stroke-width="3"/>
-<text x="1025.0" y="349.5" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">IMPACT / SUFFERING</text>
+<text x="1025" y="349.5" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#183247">IMPACT / SUFFERING</text>
 <line x1="215" y1="130" x2="285" y2="130" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
 <line x1="495" y1="130" x2="565" y2="130" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
 <line x1="785" y1="115" x2="905" y2="62" stroke="#269b72" stroke-width="4" marker-end="url(#arrow)"/>
@@ -23,5 +23,5 @@
 <line x1="1025" y1="240" x2="785" y2="370" stroke="#9bb1c0" stroke-width="4" marker-end="url(#arrow)"/>
 <line x1="785" y1="372" x2="905" y2="342" stroke="#e84d91" stroke-width="4" marker-end="url(#arrow)"/>
 <line x1="905" y1="342" x2="1025" y2="240" stroke="#13a89e" stroke-width="4" marker-end="url(#arrow)"/>
-<text x="600" y="485" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#183247">Detached character: no platform stretch from normal movement</text>
+<text x="600" y="485" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#183247">Physical collision keeps the character inside the platform</text>
 </svg>

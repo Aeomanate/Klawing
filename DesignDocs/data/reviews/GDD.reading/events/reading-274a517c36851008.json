@@ -1,0 +1,16 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-274a517c36851008",
+  "type": "baseline",
+  "chapterTitle": "Прицел и выбор краски",
+  "createdAt": "2026-12-06T14:30:21.586Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "d127063f"
+    }
+  ],
+  "revision": "0.140",
+  "clear": false
+}

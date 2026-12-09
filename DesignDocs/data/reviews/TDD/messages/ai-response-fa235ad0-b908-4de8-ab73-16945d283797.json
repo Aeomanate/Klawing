@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-eb7a207d-1a65-4ac7-8516-0c35426aabb6",
+  "id": "ai-response-fa235ad0-b908-4de8-ab73-16945d283797",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Валидатор проверяет standalone-выражения с `=` и требует MathML либо форматирования идентификатора как кода.",
+  "createdAt": "2026-11-10T21:17:05Z"
+}

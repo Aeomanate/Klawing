@@ -1,0 +1,136 @@
+name: DesignDocs validation and release archive
+
+# A marker push validates and packages its exact commit; a dependent job consumes the marker.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".ci/BUILD_RELEASE_ARCHIVE"
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-design-docs-ci]')
+    name: Build, validate, test, and optionally package
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: DesignDocs
+    steps:
+      - name: Check out the exact triggering commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: DesignDocs/editor/requirements-dev.txt
+
+      - name: Install development dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r editor/requirements-dev.txt
+
+      - name: Install Chromium for browser tests
+        run: python -m playwright install --with-deps chromium
+
+      - name: Lint editor and host tests
+        run: ruff check editor/tools editor/tests tests
+
+      - name: Remove lint cache from the validated workspace
+        run: rm -rf .ruff_cache
+
+      - name: Build GDD and TDD
+        run: python editor/tools/build_docs.py
+
+      - name: Validate both design documents
+        run: python editor/tools/validate_design_docs.py
+
+      - name: Verify generated diagrams
+        run: python editor/tools/generate_diagrams.py --check
+
+      - name: Test reusable editor
+        run: pytest -q editor/tests
+
+      - name: Test host project
+        run: pytest -q tests/
+
+      - name: Check Klawing-specific invariants
+        run: python tests/validate_klawing.py
+
+      - name: Check issue lifecycle and configuration
+        run: python tests/test_issue_lifecycle.py
+
+      - name: Run browser integration tests
+        run: python tests/test_browser.py
+
+      - name: Read release version
+        id: release
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        run: echo "version=$(jq -r '.releaseVersion' data/project.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Package the exact snapshot
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        run: python editor/tools/package_release.py --project . --output "$RUNNER_TEMP/DesignDocs_${{ steps.release.outputs.version }}.zip"
+
+      - name: Upload release archive
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: DesignDocs-${{ steps.release.outputs.version }}
+          path: ${{ runner.temp }}/DesignDocs_${{ steps.release.outputs.version }}.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  cleanup-trigger:
+    name: Consume one-shot trigger
+    needs: quality
+    if: always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[run-design-docs-ci]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out latest branch state
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Remove trigger and push cleanup commit
+        env:
+          BRANCH_REF: ${{ github.ref }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          trigger=".ci/BUILD_RELEASE_ARCHIVE"
+
+          for attempt in 1 2 3; do
+            git fetch origin "$BRANCH_REF"
+            git checkout --detach FETCH_HEAD
+
+            if [[ ! -f "$trigger" ]]; then
+              printf 'Trigger already consumed; nothing to clean.\n'
+              exit 0
+            fi
+
+            git rm -- "$trigger"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "ci: consume one-shot release archive trigger [skip ci]"
+
+            if git push origin "HEAD:$BRANCH_REF"; then
+              printf 'Trigger removed from %s.\n' "$BRANCH_REF"
+              exit 0
+            fi
+
+            printf 'Branch advanced during cleanup; retrying against its latest head (%s/3).\n' "$attempt"
+          done
+
+          printf 'ERROR: could not remove the trigger after three branch-update attempts.\n' >&2
+          exit 1

@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-fbd2b38d-d963-4d57-84d5-6d72baf39054",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Раунд и действия игрока",
+    "chapterNumber": 5,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Раунд и действия игрока"
+      },
+      {
+        "level": 2,
+        "title": "Настраиваемые параметры"
+      }
+    ],
+    "blockText": "Пополнение топлива Предложение: до полной ёмкости запас к началу собственного раунда.",
+    "selectedText": "Предложение: до полной ёмкости",
+    "blockHash": "1f4274fe"
+  },
+  "createdAt": "2026-11-08T14:43:30.732Z",
+  "updatedAt": "2026-11-10T21:17:21Z"
+}

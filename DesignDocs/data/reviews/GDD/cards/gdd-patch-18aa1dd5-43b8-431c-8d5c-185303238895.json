@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-18aa1dd5-43b8-431c-8d5c-185303238895",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Холст, территория и окна",
+    "chapterNumber": 4,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Холст, территория и окна"
+      },
+      {
+        "level": 2,
+        "title": "Настраиваемые параметры"
+      }
+    ],
+    "blockText": "Размер игрового пространства Согласуется до матча общие границы и масштаб карты.",
+    "selectedText": "Размер игрового пространства Согласуется до матча",
+    "blockHash": "166a135d"
+  },
+  "createdAt": "2026-11-08T14:23:04.158Z",
+  "updatedAt": "2026-11-10T21:17:04Z"
+}

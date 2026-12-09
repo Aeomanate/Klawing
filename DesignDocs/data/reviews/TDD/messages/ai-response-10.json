@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-dfacc443-ad42-4c34-9344-cf7af8e60a3c",
+  "id": "ai-response-10",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Таблицы «Команда меню / Действие» в GDD и TDD классифицируются отдельно и используют одинаковую равную ширину колонок.",
+  "createdAt": "2026-11-01T02:00:00.000Z"
+}

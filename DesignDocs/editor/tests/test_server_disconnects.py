@@ -7,7 +7,7 @@ from pathlib import Path
 
 EDITOR_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(EDITOR_ROOT / "tools"))
-from serve_docs import is_client_disconnect
+from serve_docs import is_client_disconnect  # noqa: E402
 
 
 class ClientDisconnectTests(unittest.TestCase):

@@ -1,8 +1,8 @@
 {
   "width": 1200,
   "height": 520,
-  "title": "Capture band example",
-  "description": "A capture band is measured across a row of cells.",
+  "title": "Share of one row of cells",
+  "description": "The full bar represents 100% of a row of cells. The left captured area is 10%, the neutral unclaimed area is 82%, and the right captured area is 8%. The centre marker shows the row midpoint, not an equal ownership split.",
   "output": "data/res/media/gdd/capture-band-numeric-example.svg",
   "shapes": [
     {
@@ -29,9 +29,9 @@
     },
     {
       "type": "rect",
-      "x": 1016,
+      "x": 1036.8,
       "y": 160,
-      "w": 104,
+      "w": 83.2,
       "h": 100,
       "fill": "pink",
       "stroke": "pink",
@@ -60,7 +60,7 @@
     },
     {
       "type": "text",
-      "x": 600,
+      "x": 610.4,
       "y": 325,
       "text": "NEUTRAL 82%",
       "size": 24,
@@ -70,7 +70,7 @@
     },
     {
       "type": "text",
-      "x": 1068,
+      "x": 1078.4,
       "y": 325,
       "text": "RIGHT 8%",
       "size": 24,
@@ -82,8 +82,18 @@
       "type": "text",
       "x": 600,
       "y": 410,
-      "text": "OWNERSHIP BAND",
+      "text": "ROW SHARE",
       "size": 18,
+      "fill": "muted",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 100,
+      "text": "FULL ROW = 100%",
+      "size": 20,
       "fill": "muted",
       "anchor": "middle",
       "weight": 650

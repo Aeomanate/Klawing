@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-a7bee9a1-add7-4d02-8345-a1a73fd6f69a",
+  "id": "ai-response-a7bee9a1-add7-4d02-8345-a1a73fd6f69a",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Согласен. Решённый вопрос не должен оставаться видимой карточкой в главе: его решение переносится в каноническое описание механики, карточка уходит в retired history. Добавлю проверку, запрещающую публикацию видимых resolved-карточек. Твой статус accepted сохраняю.",
+  "createdAt": "2026-12-06T16:15:00Z"
+}

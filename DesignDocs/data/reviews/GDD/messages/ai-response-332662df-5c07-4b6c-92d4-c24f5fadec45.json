@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-332662df-5c07-4b6c-92d4-c24f5fadec45",
+  "id": "ai-response-332662df-5c07-4b6c-92d4-c24f5fadec45",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Принято. Проверю восстановление всех рисунков, перенесу диаграммы в `data/res/diagrams/`, а имена файлов приведу к английским без транслитерации. Проверка должна охватывать Markdown-ссылки, наличие файлов и собранный документ.",
+  "createdAt": "2026-12-06T16:15:00Z"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-a317e1a8-8393-4648-ba44-b9302905431a",
+  "id": "ai-response-018e07b0-5bb0-44c4-b219-b281360e203d",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Переписал прототип платформы: прямоугольник растёт вслед за персонажем; одна или две выбранные стороны остаются закреплёнными.",
+  "createdAt": "2026-11-10T21:17:12Z"
+}

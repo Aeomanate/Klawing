@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-54839b24-0b93-4f52-97df-54cacd0710c1",
+  "id": "message-f7ca982d-a9a5-4f1c-a252-ec8cc96da2b4",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Отдельный параметр, задающий направление кручения, будет кстати.",
+  "createdAt": "2026-12-06T15:21:12.310Z"
+}

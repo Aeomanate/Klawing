@@ -1,0 +1,23 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-cf5a2ae5-65ef-4d3b-bb3a-7aba8d0e1d35",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Выстрел под себя и усиленная очистка",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Выстрел под себя и усиленная очистка"
+      }
+    ],
+    "blockText": "𝑐 dirty selfshot = clamp ( 𝑐 dirty cleaned + 𝑐 return ; 0 ; 1 )",
+    "selectedText": "",
+    "blockHash": "4e65fa1c"
+  },
+  "createdAt": "2026-10-31T23:50:49.458Z",
+  "updatedAt": "2026-11-10T21:17:04Z"
+}

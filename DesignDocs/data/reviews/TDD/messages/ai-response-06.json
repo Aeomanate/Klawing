@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-fa625fce-b4f6-4fe7-a86e-ff225e9e1190",
+  "id": "ai-response-06",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Выделение сохраняется в отдельном браузерном highlight-слое после открытия формы; диапазон виден до сохранения замечания. Inline MathML приведён к единому стилю.",
+  "createdAt": "2026-11-01T02:00:00.000Z"
+}

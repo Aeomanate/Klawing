@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-3ba815bf-9f91-4c39-b926-ec1d1406e9e6",
+  "id": "ai-response-7c4d296b-a394-409b-8da6-f7819bd64d20",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Переработал форму правки: одно поле ввода, inline-форма, подсветка блока/выделенного текста и Ctrl+Enter для сохранения и ответа. Формулы увеличены; браузерная проверка ожидает Chromium.",
+  "createdAt": "2026-11-10T21:16:58Z"
+}

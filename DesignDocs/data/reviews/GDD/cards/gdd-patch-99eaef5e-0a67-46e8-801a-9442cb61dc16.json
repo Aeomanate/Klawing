@@ -1,0 +1,32 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-99eaef5e-0a67-46e8-801a-9442cb61dc16",
+  "kind": "note",
+  "status": "accepted",
+  "target": {
+    "chapterTitle": "Движение персонажа и платформы",
+    "chapterNumber": 6,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Движение персонажа и платформы"
+      },
+      {
+        "level": 2,
+        "title": "Вопросы по разделу"
+      },
+      {
+        "level": 3,
+        "title": "Проблема #95 Почти полное ручное закрепление ЧАСТИЧНО"
+      }
+    ],
+    "blockText": "Вопрос Может ли игрок закрепить почти всю границу и тем самым лишить платформу возможности стягиваться и менять форму?",
+    "selectedText": "Может ли игрок закрепить почти всю границу и тем самым лишить платформу возможности стягиваться и менять форму?",
+    "blockHash": "44742cea",
+    "blockType": "table-row"
+  },
+  "createdAt": "2026-11-15T14:45:27.241Z",
+  "updatedAt": "2026-11-15T14:45:27.241Z"
+}

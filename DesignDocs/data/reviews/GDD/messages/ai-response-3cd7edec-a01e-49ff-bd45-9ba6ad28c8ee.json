@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-0eb61db9-5a0a-4e2e-a504-4350d4a5795e",
+  "id": "ai-response-3cd7edec-a01e-49ff-bd45-9ba6ad28c8ee",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Удалил вопрос о пересечении холста и окон персонажей; правило перенесено в геометрию.",
+  "createdAt": "2026-11-10T21:17:17Z"
+}

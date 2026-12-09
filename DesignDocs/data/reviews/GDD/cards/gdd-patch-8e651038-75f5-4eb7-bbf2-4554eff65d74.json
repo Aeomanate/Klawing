@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-8e651038-75f5-4eb7-bbf2-4554eff65d74",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Движение персонажа и платформы",
+    "chapterNumber": 6,
+    "paragraphNumber": 11,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Движение персонажа и платформы"
+      },
+      {
+        "level": 2,
+        "title": "Следующий этап: эластичная сетка и локальные закрепления"
+      }
+    ],
+    "blockText": "Две последовательные точки не создают закрепление. Три соседние точки, включая непрерывную последовательность через стык циклической границы, фиксируются в мировых координатах.",
+    "selectedText": "",
+    "blockHash": "ff5be33f",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-11-08T15:10:08.142Z",
+  "updatedAt": "2026-11-10T21:17:34Z"
+}

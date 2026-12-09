@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-c7a830fb-75c5-4b10-aaa1-d96e756a864d",
+  "id": "ai-response-49c630c5-e0c1-432f-8a3a-25ed91f2a191",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Добавил `PlatformBoundaryAnchorMinPointCount` со значениями 1, 2, 3 или 4.",
+  "createdAt": "2026-11-10T21:17:33Z"
+}

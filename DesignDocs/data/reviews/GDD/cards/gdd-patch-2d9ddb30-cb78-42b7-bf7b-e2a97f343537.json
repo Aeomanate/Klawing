@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-2d9ddb30-cb78-42b7-bf7b-e2a97f343537",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Покраска холста и результат",
+    "chapterNumber": 8,
+    "paragraphNumber": 4,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Покраска холста и результат"
+      }
+    ],
+    "blockText": "Очистка чужого цвета, увеличение своего и закрепление пикселя при достижении 100%",
+    "selectedText": "",
+    "blockHash": "eb4fd08c",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-06T14:23:41.802Z",
+  "updatedAt": "2026-12-06T14:23:41.802Z"
+}

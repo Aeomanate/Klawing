@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-d0ed9c9f-e706-4715-9203-eac86dae26fa",
+  "id": "message-dda4a235-5ac4-4fef-a058-3a59ec201765",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Как минимум, это новый абзац. Это механика в игре. Обозначай это отдельно, \"Механика <короткое название>: ...\"",
+  "createdAt": "2026-11-08T14:55:37.775Z"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-54bb9e9d-5669-4530-b024-5311fcb0f70a",
+  "id": "ai-response-760691b1-0391-4d30-9de5-223327050e2c",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Добавил глобальное правило: механика описывается отдельно, её смешивание — отдельно; для жизненного цикла используются Mermaid-графы.",
+  "createdAt": "2026-11-10T21:17:30Z"
+}

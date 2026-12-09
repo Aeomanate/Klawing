@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-c9d38ca9-8e36-4366-bfdd-c44a8da240ba",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Движение персонажа и платформы",
+    "chapterNumber": 6,
+    "paragraphNumber": 19,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Движение персонажа и платформы"
+      },
+      {
+        "level": 2,
+        "title": "Следующий этап: эластичная сетка и локальные закрепления"
+      }
+    ],
+    "blockText": "Каждая точка проверяет собственную область выборки. Остальные точки закреплённой дуги остаются неподвижными, пока их области не будут полностью очищены.",
+    "selectedText": "область выборки.",
+    "blockHash": "071d469e",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-11-08T15:23:00.017Z",
+  "updatedAt": "2026-11-10T21:17:37Z"
+}

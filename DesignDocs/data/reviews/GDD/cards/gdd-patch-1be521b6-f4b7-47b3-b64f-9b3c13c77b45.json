@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-1be521b6-f4b7-47b3-b64f-9b3c13c77b45",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Движение персонажа и платформы",
+    "chapterNumber": 6,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Движение персонажа и платформы"
+      },
+      {
+        "level": 2,
+        "title": "Параметры игры прототипа для тестирования"
+      }
+    ],
+    "blockText": "Цвет подложки платформы PlatformVisualColor цвет Blue цвет из доступной палитры платформы Меняет только цвет фона платформы. На цвет нанесённой краски, попадания и захват территории настройка не влияет. Подбирать контраст, при котором хорошо видны и платформа, и краска на ней.",
+    "selectedText": "Цвет подложки платформы",
+    "blockHash": "e30a3736",
+    "blockType": "table-row"
+  },
+  "createdAt": "2026-11-15T14:18:25.545Z",
+  "updatedAt": "2026-11-15T14:18:25.545Z"
+}

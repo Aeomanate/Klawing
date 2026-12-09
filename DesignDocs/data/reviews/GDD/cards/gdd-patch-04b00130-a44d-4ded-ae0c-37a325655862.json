@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-04b00130-a44d-4ded-ae0c-37a325655862",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Обучение управлению",
+    "chapterNumber": 10,
+    "paragraphNumber": 5,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Обучение управлению"
+      },
+      {
+        "level": 2,
+        "title": "Последовательность обучения"
+      }
+    ],
+    "blockText": "Схема ниже объединяет перечисленные шаги в единый поток обучения: выбор цели, настройку силы и порции, подтверждение или отмену броска.",
+    "selectedText": "",
+    "blockHash": "e77be819",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-06T15:01:05.152Z",
+  "updatedAt": "2026-12-06T15:01:05.152Z"
+}

@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-34532a69-a7e8-4c20-933b-fbf0a496ac7f",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Покраска холста и результат",
+    "chapterNumber": 8,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Покраска холста и результат"
+      },
+      {
+        "level": 2,
+        "title": "Состояния пикселя и учёт площади"
+      }
+    ],
+    "blockText": "Состояние пикселя Непрозрачность A Непрозрачность B Владелец Доля A Нейтрально Доля B Незакреплённый 35% 40% Нет 0% 100% 0% A первым достиг 100% 100% 60% A 100% 0% 0% B первым достиг 100% 45% 100% B 0% 0% 100%",
+    "selectedText": "",
+    "blockHash": "3352e449",
+    "blockType": "table"
+  },
+  "createdAt": "2026-12-06T14:27:25.350Z",
+  "updatedAt": "2026-12-06T14:27:25.350Z"
+}
