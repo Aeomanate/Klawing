@@ -139,6 +139,7 @@ jobs:
       - name: Remove trigger and push cleanup commit
         env:
           BRANCH_REF: ${{ github.ref }}
+          TRIGGER_SHA: ${{ github.sha }}
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -150,6 +151,17 @@ jobs:
 
             if [[ ! -f "$trigger" ]]; then
               printf 'Trigger already consumed; nothing to clean.\n'
+              exit 0
+            fi
+
+            if ! git cat-file -e "${TRIGGER_SHA}:$trigger" 2>/dev/null; then
+              printf 'ERROR: triggering commit does not contain the marker.\n' >&2
+              exit 1
+            fi
+            trigger_blob="$(git rev-parse "${TRIGGER_SHA}:$trigger")"
+            latest_blob="$(git rev-parse "HEAD:$trigger")"
+            if [[ "$latest_blob" != "$trigger_blob" ]]; then
+              printf 'A newer trigger replaced this request; leaving it for its own run.\n'
               exit 0
             fi
 
