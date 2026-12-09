@@ -133,7 +133,8 @@ def test_layer_opacity_integral_has_stable_circle_and_pixel_quadrature_paths():
 
 def test_platform_target_response_uses_stable_exponential_step():
     source = html.unescape((ROOT / 'data' / 'source' / 'TDD.md').read_text(encoding='utf-8'))
-    assert '`std::expm1`' in source
+    assert '`DeterministicExpm1`' in source
+    assert '`std::expm1`' not in source
     assert 'при малом положительном отношении длительности шага' in source
 
 
