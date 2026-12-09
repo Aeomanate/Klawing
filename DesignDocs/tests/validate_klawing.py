@@ -37,6 +37,22 @@ def main() -> int:
     }
     errors: list[str] = []
 
+    required_cleanup_contract = (
+        "cleanup-trigger:",
+        "if: always() && github.event_name == 'push'",
+        "contents: write",
+        "TRIGGER_SHA: ${{ github.sha }}",
+        'git rev-parse "${TRIGGER_SHA}:$trigger"',
+        'git rev-parse "HEAD:$trigger"',
+        'if [[ "$latest_blob" != "$trigger_blob" ]]',
+        "[skip ci] ci: consume one-shot release archive trigger",
+    )
+    if any(term not in workflow for term in required_cleanup_contract):
+        errors.append("The marker cleanup job must be failure-safe, request-specific, write-scoped, and CI-skipping.")
+    trigger_script = (ROOT / "editor" / "tools" / "trigger_release_archive.sh").read_text(encoding="utf-8")
+    if trigger_script.count("git push") != 1 or "git rm" in trigger_script:
+        errors.append("The local trigger helper must push only the marker addition; CI owns marker cleanup.")
+
     if "SoilingAfterOwnClean" in source or "SoilingAfterSelfShot" in source:
         if not re.search(r"Индекс этапа\s+<math[^>]*>.*?</math>.*?значения `0`, `1` и `2`.*?скалярных состоян", source, re.DOTALL):
             errors.append("Staged soiling states must define the complete scalar-state index domain i = 0, 1, 2.")
