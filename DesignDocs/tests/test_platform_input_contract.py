@@ -27,7 +27,7 @@ def test_character_direction_cancels_opposites_and_normalizes_diagonal() -> None
     assert 'правила для противоположных направлений и диагонального ввода пока отсутствуют' not in TDD
     assert 'функция затухания пока не зафиксирована' not in TDD
     for key, value in (('CharacterMovementSpeed', '8.0'), ('CharacterVelocityDamping', '8.0'), ('CharacterStopSpeed', '0.05')):
-        row = next(line for line in GDD.splitlines() if f'`{key}`' in line)
+        row = next(line for line in GDD.splitlines() if line.startswith('|') and f'`{key}`' in line)
         assert f'`{value}`' in row
 
 
