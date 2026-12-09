@@ -1422,6 +1422,8 @@ SelfShot начинается, когда первая точка лежит в 
 | <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub></math> | число игровых пикселей на один эквивалентный диаметр `CharacterMask`, вычисляемое по формуле (110); переводит скорость и перемещение в мировые координаты. |
 | <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>τ</mi></math> | меньшая из длительности шага и времени до достижения порога остановки. |
 | <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">v</mi></math> | скорость персонажа в начале шага в диаметрах тела в секунду; модуль при ненулевом вводе равен `CharacterMovementSpeed`. |
+| <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">Δx</mi></math> | перемещение центра персонажа за шаг в мировых игровых пикселях. |
+| <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="bold">v</mi><mi>next</mi></msub></math> | скорость персонажа в конце шага, в диаметрах тела в секунду. |
 | <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mi>stop</mi></msub></math> `CharacterStopSpeed` | порог скорости остановки из GDD в диаметрах тела в секунду. |
 | <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>t</mi><mi>stop</mi></msub></math> | время от начала шага до достижения порога остановки. |
 
