@@ -47,3 +47,10 @@ def test_projectile_collision_uses_finite_circle_and_inner_character_hitbox() ->
     assert "снаряд нельзя считать точкой" in TDD
     assert "сумма радиусов обоих кругов" in TDD
     assert "внешний контур тела или вся `CharacterMask` не являются целью" in TDD
+
+
+def test_toi_overlap_is_not_automatically_a_tie_and_canvas_priority_remains_open() -> None:
+    assert "пересечение интервалов само по себе ещё не доказывает одновременность" in TDD
+    assert "`Character` → `PlatformSurface` → `Territory`" in TDD
+    assert "не задаёт приоритет между событием отражения `CanvasContact`" in TDD
+    assert "критерий уточнения перекрывающихся интервалов TOI" in TDD
