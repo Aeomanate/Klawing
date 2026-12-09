@@ -19,7 +19,7 @@ def test_character_direction_cancels_opposites_and_normalizes_diagonal() -> None
     assert 'CharacterMovementSpeed' in GDD
     assert 'CharacterVelocityDamping' in GDD
     assert 'CharacterStopSpeed' in GDD
-    assert 'противоположные клавиши одной оси взаимно отменяются' in GDD
+    assert 'Противоположные клавиши одной оси взаимно отменяются' in GDD
     assert 'диагональное движение не быстрее движения по одной оси' in GDD
     assert re.search(r'<math aria-label="Character input vector and normalized direction \(\d+\)" display="block"', TDD)
     assert 'любой ненулевой вектор нормализуется' in TDD
@@ -34,7 +34,7 @@ def test_character_direction_cancels_opposites_and_normalizes_diagonal() -> None
 def test_character_motion_uses_analytic_decay_and_exact_stop() -> None:
     assert 'CharacterVelocityDamping' in TDD
     assert 'CharacterStopSpeed' in TDD
-    assert 'интегрирование скорости и перемещения выполняется аналитически' in TDD
+    assert 'Интегрирование скорости и перемещения выполняется аналитически' in TDD
     assert 'непрерывный путь центра' in TDD
     assert 'PlatformVelocityDamping` относится только к узлам платформы' in TDD
     assert 'MaximumWindowSpeed` ограничивает только `DragPlatform' in TDD
