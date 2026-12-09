@@ -17,8 +17,8 @@ def test_tdd_block_formulas_are_unique_and_complete():
         values = [node.get_text(strip=True) for node in formula.find_all('mn')]
         assert values and values[-1].isdigit(), f'Block formula has no final number: {formula}'
         numbers.append(int(values[-1]))
-    assert len(numbers) == 113
-    assert set(numbers) == set(range(1, 114))
+    assert len(numbers) == 116
+    assert set(numbers) == set(range(1, 117))
     assert len(numbers) == len(set(numbers))
 
 
