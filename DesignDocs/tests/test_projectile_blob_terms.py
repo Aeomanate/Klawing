@@ -36,3 +36,14 @@ def test_tdd_uses_projectile_for_flight_and_blob_for_impact() -> None:
         "Визуальное вращение рисунка кляксы на снаряде",
     )
     assert all(term in TDD for term in required)
+
+
+def test_projectile_collision_uses_finite_circle_and_inner_character_hitbox() -> None:
+    assert "`ProjectileCollisionDiameterFraction`" in GDD
+    assert "`CharacterHitboxDiameterFraction`" in GDD
+    assert "меньший концентрический круг `CharacterHitbox`" in GDD
+    assert "сумму их радиусов" in GDD
+    assert "`CharacterMask` остаётся областью растеризации краски" in GDD
+    assert "снаряд нельзя считать точкой" in TDD
+    assert "сумму радиусов обоих кругов" in TDD
+    assert "внешний контур тела или вся `CharacterMask` не являются целью" in TDD
