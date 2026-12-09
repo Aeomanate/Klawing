@@ -15,10 +15,10 @@ These rules cover repository-wide work. Design-document content and editor-speci
 For a new work session, obtain the repository snapshot only from the GitHub Actions artifact produced by `.github/workflows/design-docs.yml`. The builder is `.ai/harness/build_snapshot.sh`; the installer is `.ai/harness/fetch_repo_snapshot.sh`.
 
 1. From a clean worktree on a non-main branch, run `bash DesignDocs/editor/tools/trigger_release_archive.sh`.
-2. The helper adds `.ci/BUILD_RELEASE_ARCHIVE` and commits it with `[run-design-docs-ci]` in the message. Push that commit to start the full validation and snapshot build.
-3. The helper removes the marker in a separate follow-up commit and pushes again. The removal push may dispatch the path-filtered workflow, but the job guard skips it before a runner is allocated.
-4. Download the snapshot artifact `repo-snapshot-<commit-sha>` from the marker-addition run. It contains exactly `snapshot.json` and `source.tar.gz`.
-5. Run `bash .ai/harness/fetch_repo_snapshot.sh --artifact PATH_TO_ARTIFACT.zip --output EMPTY_DIRECTORY`.
+2. The helper adds `.ci/BUILD_RELEASE_ARCHIVE`, commits it with `[run-design-docs-ci]`, and pushes once.
+3. The quality job checks out that exact triggering commit, builds the snapshot before generated build steps, and uploads `repo-snapshot-<commit-sha>` with `snapshot.json` and `source.tar.gz`.
+4. A separate cleanup job runs after quality even on failure, removes the marker from the latest branch head, and pushes the deletion with `[skip ci]`. It retries up to three times if the branch advances.
+5. Install the downloaded artifact with `bash .ai/harness/fetch_repo_snapshot.sh --artifact PATH_TO_ARTIFACT.zip --output EMPTY_DIRECTORY`.
 6. Treat the manifest's repository, ref, commit, tree, file paths, modes, sizes and Git blob SHA-1 values as the snapshot identity.
 
 Do not use Git Data API trees/blobs, `git clone`, `curl`, `wget`, or an unpinned archive as a snapshot source. Keep downloaded artifacts and materialized snapshots outside the repository; do not commit them. The installer validates the artifact and installs a source mirror without Git history.
@@ -45,7 +45,7 @@ Implementation details and regression cases belong with the reading-progress edi
 
 ## CI trigger transition
 
-The marker-file trigger is intentionally retained while this PR is open. The config-change one-shot trigger is implemented as a follow-up path, but it is not active in the workflow yet. After this PR is finished, switch the workflow and helper to `.github/ci-config.json`, enable the config-path trigger, and remove the marker-file trigger.
+The marker-file trigger is intentionally retained while this PR is open. The config-change one-shot trigger is implemented in `.github/ci-config.json` and `.github/scripts/resolve-ci-config.js`, but remains dormant. After this PR is finished, switch the workflow and helper to the config-change trigger and remove the marker-file trigger.
 
 For the current workflow, the marker-addition commit must include `[run-design-docs-ci]`. Manual `workflow_dispatch` runs validation without requesting a snapshot. Ordinary pushes do not start CI.
 
