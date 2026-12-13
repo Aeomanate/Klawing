@@ -1,6 +1,6 @@
 name: DesignDocs validation and release archive
 
-# A marker push validates and packages its exact commit; a dependent job consumes the marker.
+# Temporary for this PR: a tagged marker push validates and archives its exact commit.
 on:
   workflow_dispatch:
   push:
@@ -16,6 +16,8 @@ jobs:
     name: Build, validate, test, and optionally package
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: DesignDocs
@@ -24,6 +26,26 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+
+      - name: Validate repository snapshot harness
+        working-directory: .
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          for script in .ai/harness/build_snapshot.sh .ai/harness/fetch_repo_snapshot.sh DesignDocs/editor/tools/trigger_release_archive.sh; do
+            bash -n "$script"
+          done
+          bash .ai/harness/fetch_repo_snapshot.sh --self-test
+          jq -e '.schema_version == 1 and (.request == null or .request == {"mode":"snapshot"})' .github/ci-config.json >/dev/null
+          node --check .github/scripts/resolve-ci-config.js
+          node --check .github/scripts/test-resolve-ci-config.js
+          node .github/scripts/test-resolve-ci-config.js
+
+      - name: Build exact-head repository snapshot
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        working-directory: .
+        shell: bash
+        run: bash .ai/harness/build_snapshot.sh
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -88,6 +110,18 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Upload exact-head repository snapshot
+        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: repo-snapshot-${{ github.sha }}
+          path: |
+            snapshot/source.tar.gz
+            snapshot/snapshot.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
   cleanup-trigger:
     name: Consume one-shot trigger
     needs: quality
@@ -105,6 +139,7 @@ jobs:
       - name: Remove trigger and push cleanup commit
         env:
           BRANCH_REF: ${{ github.ref }}
+          TRIGGER_SHA: ${{ github.sha }}
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -119,10 +154,21 @@ jobs:
               exit 0
             fi
 
+            if ! git cat-file -e "${TRIGGER_SHA}:$trigger" 2>/dev/null; then
+              printf 'ERROR: triggering commit does not contain the marker.\n' >&2
+              exit 1
+            fi
+            trigger_blob="$(git rev-parse "${TRIGGER_SHA}:$trigger")"
+            latest_blob="$(git rev-parse "HEAD:$trigger")"
+            if [[ "$latest_blob" != "$trigger_blob" ]]; then
+              printf 'A newer trigger replaced this request; leaving it for its own run.\n'
+              exit 0
+            fi
+
             git rm -- "$trigger"
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "ci: consume one-shot release archive trigger [skip ci]"
+            git commit -m "[skip ci] ci: consume one-shot release archive trigger"
 
             if git push origin "HEAD:$BRANCH_REF"; then
               printf 'Trigger removed from %s.\n' "$BRANCH_REF"
