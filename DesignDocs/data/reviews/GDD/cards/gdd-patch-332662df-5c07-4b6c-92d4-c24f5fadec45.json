@@ -1,0 +1,32 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-332662df-5c07-4b6c-92d4-c24f5fadec45",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Движение персонажа и платформы",
+    "chapterNumber": 6,
+    "paragraphNumber": 15,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Движение персонажа и платформы"
+      },
+      {
+        "level": 2,
+        "title": "Следующий этап: эластичная платформа"
+      },
+      {
+        "level": 3,
+        "title": "Механика: Ограничение растяжения полностью чужой внутренней ячейки"
+      }
+    ],
+    "blockText": "Рисунок ДП-02. Пример выбранного игроком непрерывного участка ручного закрепления.",
+    "selectedText": "",
+    "blockHash": "386a739e",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-11-15T14:37:50.873Z",
+  "updatedAt": "2026-11-15T15:11:22.445Z"
+}

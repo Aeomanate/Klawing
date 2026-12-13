@@ -1,0 +1,115 @@
+{
+  "width": 1200,
+  "height": 520,
+  "title": "Confirmed shot presentation stages",
+  "description": "The shooter window is shown across four stages of a confirmed shot.",
+  "output": "data/res/media/gdd/confirmed-shot-presentation-stages.svg",
+  "shapes": [
+    {
+      "type": "circle",
+      "x": 150,
+      "y": 245,
+      "r": 34,
+      "fill": "blue",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 150,
+      "y": 330,
+      "text": "START",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "arrow",
+      "x1": 195,
+      "y1": 245,
+      "x2": 405,
+      "y2": 245,
+      "stroke": "line",
+      "sw": 5,
+      "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 450,
+      "y": 245,
+      "r": 34,
+      "fill": "orange",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 450,
+      "y": 330,
+      "text": "MOVE",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "arrow",
+      "x1": 495,
+      "y1": 245,
+      "x2": 705,
+      "y2": 245,
+      "stroke": "line",
+      "sw": 5,
+      "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 750,
+      "y": 245,
+      "r": 34,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 750,
+      "y": 330,
+      "text": "HIT",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "arrow",
+      "x1": 795,
+      "y1": 245,
+      "x2": 1005,
+      "y2": 245,
+      "stroke": "line",
+      "sw": 5,
+      "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 1050,
+      "y": 245,
+      "r": 34,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1050,
+      "y": 330,
+      "text": "RESULT",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 650
+    }
+  ]
+}

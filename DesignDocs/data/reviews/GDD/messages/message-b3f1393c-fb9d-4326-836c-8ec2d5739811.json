@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-c835b799-4691-4acb-b70b-2fcf8f11f791",
+  "id": "message-b3f1393c-fb9d-4326-836c-8ec2d5739811",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Нужно определить, как вращение затухает от ударов о стенки, и как снаряд меняет направление. Предложи базовую гипотезу, а дальше разберёмся с деталями.",
+  "createdAt": "2026-12-06T15:25:24.265Z"
+}

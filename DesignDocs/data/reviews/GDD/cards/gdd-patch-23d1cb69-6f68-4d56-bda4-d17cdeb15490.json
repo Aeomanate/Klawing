@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-23d1cb69-6f68-4d56-bda4-d17cdeb15490",
+  "kind": "decision",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Раунд и действия игрока",
+    "chapterNumber": 5,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Раунд и действия игрока"
+      },
+      {
+        "level": 2,
+        "title": "Вопросы по разделу"
+      }
+    ],
+    "blockText": "Итог Раунд длится 30 секунд и может завершиться кнопкой. После этого новые выстрелы в нём недоступны.",
+    "selectedText": "Раунд длится 30 секунд и может завершиться кнопкой.",
+    "blockHash": "30e65197"
+  },
+  "createdAt": "2026-11-08T14:53:12.707Z",
+  "updatedAt": "2026-11-10T21:17:26Z"
+}

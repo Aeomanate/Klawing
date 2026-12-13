@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-50d7ab24-3d9f-4f24-ac28-5b90e065ab23",
+  "id": "ai-response-09",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Категория замечания назначается при обработке ИИ. Пользовательская форма оставлена с одним текстовым полем и не требует выбирать тип записи.",
+  "createdAt": "2026-11-01T02:00:00.000Z"
+}

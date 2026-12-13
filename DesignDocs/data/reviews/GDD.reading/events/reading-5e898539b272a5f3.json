@@ -1,0 +1,16 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-5e898539b272a5f3",
+  "type": "baseline",
+  "chapterTitle": "Полёт, след и взрыв",
+  "createdAt": "2026-12-06T15:15:12.423Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "f102b6d3"
+    }
+  ],
+  "revision": "0.140",
+  "clear": false
+}

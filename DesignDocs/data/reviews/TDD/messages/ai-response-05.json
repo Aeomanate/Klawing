@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-89e930a4-2383-4002-bfa7-54f69066b9ba",
+  "id": "ai-response-05",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Размер MathML-обозначений увеличен; Unicode-индексы в математических обозначениях преобразованы в структурные MathML-индексы.",
+  "createdAt": "2026-11-01T02:00:00.000Z"
+}

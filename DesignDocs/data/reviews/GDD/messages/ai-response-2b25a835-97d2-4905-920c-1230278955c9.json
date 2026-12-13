@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-b1eb3413-b77b-4394-b25d-1228f2ff6a1f",
+  "id": "ai-response-2b25a835-97d2-4905-920c-1230278955c9",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Убрал игровые действия и фиксированные правила из таблицы конфигурации.",
+  "createdAt": "2026-11-10T21:17:13Z"
+}

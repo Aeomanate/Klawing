@@ -2,7 +2,7 @@
   "width": 1200,
   "height": 520,
   "title": "Window drag and character inertia",
-  "description": "A normal window drag follows the character below the shake threshold. A sudden drag may detach the character through inertia; after detachment, ordinary character movement cannot stretch the platform.",
+  "description": "A normal window drag follows the character below the shake threshold. A sudden drag transfers part of the excess speed through inertia; if the character reaches the platform edge, one impact event occurs. Physical collision keeps the character inside the platform.",
   "output": "data/res/media/gdd/inertia-during-sudden-window-drag.svg",
   "shapes": [
     {
@@ -18,8 +18,8 @@
     },
     {
       "type": "text",
-      "x": 125.0,
-      "y": 137.0,
+      "x": 125,
+      "y": 137,
       "text": "REST",
       "size": 20,
       "fill": "ink",
@@ -39,8 +39,8 @@
     },
     {
       "type": "text",
-      "x": 390.0,
-      "y": 137.0,
+      "x": 390,
+      "y": 137,
       "text": "WINDOW DRAG",
       "size": 20,
       "fill": "ink",
@@ -60,8 +60,8 @@
     },
     {
       "type": "text",
-      "x": 675.0,
-      "y": 137.0,
+      "x": 675,
+      "y": 137,
       "text": "SPEED > THRESHOLD?",
       "size": 18,
       "fill": "ink",
@@ -81,7 +81,7 @@
     },
     {
       "type": "text",
-      "x": 1025.0,
+      "x": 1025,
       "y": 69.5,
       "text": "FOLLOW WINDOW",
       "size": 18,
@@ -102,7 +102,7 @@
     },
     {
       "type": "text",
-      "x": 1025.0,
+      "x": 1025,
       "y": 204.5,
       "text": "INERTIAL LAG",
       "size": 20,
@@ -123,7 +123,7 @@
     },
     {
       "type": "text",
-      "x": 675.0,
+      "x": 675,
       "y": 379.5,
       "text": "EDGE CONTACT?",
       "size": 18,
@@ -144,7 +144,7 @@
     },
     {
       "type": "text",
-      "x": 1025.0,
+      "x": 1025,
       "y": 349.5,
       "text": "IMPACT / SUFFERING",
       "size": 18,
@@ -219,7 +219,7 @@
       "type": "text",
       "x": 600,
       "y": 485,
-      "text": "Detached character: no platform stretch from normal movement",
+      "text": "Physical collision keeps the character inside the platform",
       "size": 17,
       "fill": "ink",
       "anchor": "middle",

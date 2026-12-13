@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "migrate-000021",
+  "type": "known",
+  "chapterTitle": "Развитие и проверка игры",
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "known": true,
+  "order": 20
+}

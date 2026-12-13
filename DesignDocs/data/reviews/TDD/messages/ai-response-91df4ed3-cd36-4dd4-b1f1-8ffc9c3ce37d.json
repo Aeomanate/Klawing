@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-e49a802a-7233-421a-af64-11dbb6b4b754",
+  "id": "ai-response-91df4ed3-cd36-4dd4-b1f1-8ffc9c3ce37d",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Добавил отступ и внутреннее поле цитаты в inline-аннотации.",
+  "createdAt": "2026-11-10T21:17:00Z"
+}

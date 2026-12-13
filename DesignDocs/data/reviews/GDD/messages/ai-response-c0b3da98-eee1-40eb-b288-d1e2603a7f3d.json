@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-384d89ac-e0b7-4731-adbd-e1b594b3c105",
+  "id": "ai-response-c0b3da98-eee1-40eb-b288-d1e2603a7f3d",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Разделил обзор стадий разработки на три самостоятельные таблицы.",
+  "createdAt": "2026-11-10T21:17:03Z"
+}

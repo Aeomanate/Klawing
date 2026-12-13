@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "migrate-000023",
+  "type": "baseline",
+  "chapterTitle": "Klawing",
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "c1b1cc86"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "9a81142f"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "ce05d7fb"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "e807843c"
+    }
+  ],
+  "revision": "2.43.87",
+  "clear": false
+}

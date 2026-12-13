@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-0c74c1d7-f4ca-4527-bba2-e9164b66b59e",
+  "id": "ai-response-cc61500c-21d4-4b70-b0ee-b82a48901f23",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Уточнил: снаряд оставляет капли во время движения и вращения.",
+  "createdAt": "2026-11-10T21:17:01Z"
+}

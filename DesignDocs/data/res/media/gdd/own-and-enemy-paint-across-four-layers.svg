@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Paint opacity across four layers</title><desc id="desc">Each layer retains its own opacity contribution.</desc>
+<title id="title">Paint opacity across four layers</title><desc id="desc">Each circle represents one layer contributing 25% of the total opacity-weighted paint. In the top example, 40% of the first layer&#x27;s opacity-weighted contribution is enemy paint (10% of the full blob), while 60% remains own paint (15% of the full blob). At SurfaceAbsorption = ln(100), the enemy mask occupies about 8.12% of that layer&#x27;s geometric area; its radius is calculated from the integrated opacity profile rather than a uniform-area split. The other three layers contribute 25% own paint each. In the bottom example, two layers are fully enemy-painted (25% each) and two are fully own-painted: 50% total contamination.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
 <text x="170" y="120" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#e84d91">10% CONTAMINATION</text>
 <text x="170" y="310" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#e84d91">50% CONTAMINATION</text>
 <circle cx="450" cy="205" r="55" fill="#13a89e" stroke="#13a89e" stroke-width="2"/>
-<circle cx="450" cy="205" r="15.7" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
+<circle cx="450" cy="205" r="15.6746487611" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
 <text x="450" y="293" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="650" fill="#13a89e">15% OWN</text>
 <text x="450" y="315" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="650" fill="#e84d91">10% ENEMY</text>
 <circle cx="650" cy="205" r="55" fill="#13a89e" stroke="#13a89e" stroke-width="2"/>
@@ -18,11 +18,11 @@
 <text x="1050" y="293" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="650" fill="#13a89e">25% OWN</text>
 <text x="1050" y="315" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="650" fill="#e84d91">0% ENEMY</text>
 <circle cx="450" cy="390" r="55" fill="#13a89e" stroke="#13a89e" stroke-width="2"/>
-<circle cx="450" cy="390" r="55.0" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
+<circle cx="450" cy="390" r="55" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
 <text x="450" y="478" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="650" fill="#13a89e">0% OWN</text>
 <text x="450" y="500" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="650" fill="#e84d91">25% ENEMY</text>
 <circle cx="650" cy="390" r="55" fill="#13a89e" stroke="#13a89e" stroke-width="2"/>
-<circle cx="650" cy="390" r="55.0" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
+<circle cx="650" cy="390" r="55" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
 <text x="650" y="478" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="650" fill="#13a89e">0% OWN</text>
 <text x="650" y="500" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="650" fill="#e84d91">25% ENEMY</text>
 <circle cx="850" cy="390" r="55" fill="#13a89e" stroke="#13a89e" stroke-width="2"/>

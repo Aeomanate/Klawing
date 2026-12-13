@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-ef26e298-410b-4838-af95-fb97c1a4c49f",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Раунд и действия игрока",
+    "chapterNumber": 5,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Раунд и действия игрока"
+      },
+      {
+        "level": 2,
+        "title": "Параметры игры для тестирования"
+      }
+    ],
+    "blockText": "Параметры игры для тестирования",
+    "selectedText": "",
+    "blockHash": "6638a51a",
+    "blockType": "heading"
+  },
+  "createdAt": "2026-11-15T13:47:50.337Z",
+  "updatedAt": "2026-11-15T13:47:50.337Z"
+}

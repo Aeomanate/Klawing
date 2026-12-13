@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-287d0419-90b1-4966-86b3-eeb47b6c0cf1",
+  "id": "message-0b1351c7-a48b-4705-8bf4-3ff81e13e5fb",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Таблицы выше не отмечаются прочитанными, хотя они принадлежат главе, когда отмечаю абзац ниже. Пофиксить.",
+  "createdAt": "2026-12-06T16:09:46.193Z"
+}

@@ -1,0 +1,23 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-3e2aacb9-4280-46ad-8f65-8bb3e07ca9fc",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Термины",
+    "chapterNumber": 2,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Термины"
+      }
+    ],
+    "blockText": "Загрязнения делит краску между игроками.",
+    "selectedText": "Загрязнения делит краску между игроками.",
+    "blockHash": "3371a292"
+  },
+  "createdAt": "2026-11-08T14:15:35.172Z",
+  "updatedAt": "2026-11-10T21:16:59Z"
+}

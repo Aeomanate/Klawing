@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-3bf5abc2-e470-495a-97b7-bde80ab9effa",
+  "id": "ai-response-b53364e8-edbe-4d0f-b415-d199a4513c88",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Заменил линейные схемы раунда и заражения на Mermaid-графы состояний с действиями на переходах.",
+  "createdAt": "2026-11-10T21:17:22Z"
+}

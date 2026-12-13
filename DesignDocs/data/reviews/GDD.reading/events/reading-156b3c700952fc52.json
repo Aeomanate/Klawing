@@ -1,0 +1,16 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-156b3c700952fc52",
+  "type": "baseline",
+  "chapterTitle": "Обучение управлению",
+  "createdAt": "2026-12-06T14:54:12.178Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "1e32f1e8"
+    }
+  ],
+  "revision": "0.140",
+  "clear": false
+}

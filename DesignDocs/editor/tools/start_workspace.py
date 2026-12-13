@@ -16,7 +16,15 @@ def main() -> int:
     args = parser.parse_args()
     root = resolve_project_root(args.project_root)
     config = load_config(root)
-    llama_process = start_llama(config)
+    try:
+        llama_process = start_llama(config)
+    except OSError as error:
+        print(
+            f"llama.cpp startup failed: {error}. "
+            "The documentation workspace will start without a model.",
+            flush=True,
+        )
+        llama_process = None
     command = [
         sys.executable,
         str(EDITOR_ROOT / "tools" / "serve_docs.py"),

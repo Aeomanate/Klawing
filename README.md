@@ -2,7 +2,7 @@
 
 **A two-player paint duel where desktop windows become part of the arena.**
 
-Klawing combines alternating 30-second rounds with real-time window movement. Throw paint across a shared canvas, use ricochets to threaten a hidden opponent, and drag your own window to dodge incoming blots. Every shot also changes the arena: paint builds up on the canvas, stains platforms, and makes routes through enemy-colored territory more expensive.
+Klawing combines alternating 60-second rounds (two 30-second player turns) with real-time window movement. Throw paint across a shared canvas, use ricochets to threaten a hidden opponent, and drag your own window to dodge incoming blots. Every shot also changes the arena: paint builds up on the canvas, stains platforms, and makes routes through enemy-colored territory more expensive.
 
 The project explores network programming and deterministic game simulation in modern C++. Its multi-window presentation is inspired by [Windowkill](https://torcado.itch.io/windowkill) by torcado. The name combines *клякса* (an ink blot), *Windows*, and *ping-pong*.
 
@@ -27,9 +27,9 @@ Changing the canvas height changes the direction of shots and their subsequent r
 1. **Position.** Move your character and platform, and adjust the canvas vertically to choose a useful firing angle.
 2. **Aim.** Select a target and pull back to set throw strength. Choose the amount of paint independently; the trajectory preview follows the selected shot.
 3. **Fire and react.** A confirmed shot is sent immediately. The opponent sees the permitted shot presentation and can dodge by dragging their own window. Movement remains available during either player's round.
-4. **Finish.** End the round with the button below the canvas or let the 30-second timer expire. The proposed resolution order completes an accepted shot before handing shooting control to the opponent.
+4. **Finish the turn.** A turn ends after its allowed shot count or when its 30-second timer expires. There is no early-end button. An accepted projectile and its presentation finish before control passes to the opponent; the next round waits for all accepted projectiles to resolve.
 
-A normal round allows one shot. The **all-in** mode allows two within the same time limit.
+A normal turn allows one shot. The **all-in** mode allows two within the same turn time limit.
 
 ### Paint, fuel, and consequences
 
@@ -38,10 +38,10 @@ A normal round allows one shot. The **all-in** mode allows two within the same t
 - **Spend fuel strategically.** The character's paint reserve powers shots and work on enemy-colored areas. Moving across clean or friendly-colored space is free. The character repaints its platform, while the platform repaints the territory beneath it; cleaning can continue while stationary. Insufficient fuel limits further movement into paint that requires cleaning.
 - **Separate strength from paint quantity.** Pulling back changes throw strength; the selected fuel portion controls the intended painting intensity. Stronger throws spread paint farther and lose more into scattered droplets. Excessive pull causes an explosion at the opponent's territory boundary.
 - **Contaminate the opponent.** Enemy paint on the character mixes into its later shots. External hits can add up to 25% contamination in one opposing round, scaled by newly covered body area. Contamination fades over time.
-- **Earn a spinning shot.** A hit by the main blot unlocks spin; droplets do not. An upward deviation from the character-to-target line produces counterclockwise rotation, and a downward deviation produces clockwise rotation. Spin changes the ricochet angle and widens droplet scatter.
+- **Earn a spinning shot.** A hit by the main blot unlocks spin; droplets do not. While pulling back along the shot axis, an upward deviation from the character-to-target line produces counterclockwise rotation, and a downward deviation produces clockwise rotation. Lateral-only or forward movement without backward pull does not create spin. Spin changes the ricochet angle and widens droplet scatter.
 - **Clean your side.** Shoot your platform or territory and ricochet toward the canvas. Starting a shot inside the character's bounding rectangle instead produces a self-shot with no ricochet. It spreads paint around the character and amplifies both its cleaning component and any contaminating enemy component.
 - **Use poison.** Poison causes two stages of infection: enemy paint cannot initially be recolored, followed by a stage that permits removing it without adding friendly paint. Poison on a platform infects the character through contact and can be cleaned by shooting the platform first. On territory it remains visibly marked enemy paint; on the canvas it has no poison effect.
-- **Go all-in.** After the platform has fully contracted to its allowed minimum around the character, expand it across your territory and perform a repainting pass. Choose each of two shots independently, with a per-shot limit of half the full fuel capacity. The fuel display desaturates half of the actual remaining liquid volume.
+- **Go all-in.** After the platform has fully contracted to its allowed minimum around the character, expand it across your territory and perform a repainting pass. Choose each of two shots independently, with a per-shot limit set by `AllInShotMaxFraction` (0.50 in the base profile). The fuel display desaturates the fraction set by `AllInDesaturatedLiquidFraction` (0.50 in the base profile) of the actual remaining liquid volume.
 - **Dodge with a cost.** Abrupt window movement can shake the character into a platform edge. The resulting splatter paints the platform and exposed territory, while accumulated strain weakens a later shot. Infection reduces the character's stickiness and makes it easier to shake loose.
 
 The result bar shows both players' shares and the gray uncaptured remainder. A crown is planned for a player whose weighted canvas share exceeds 50%; it is omitted from the schematic prototype.
@@ -56,7 +56,6 @@ The result bar shows both players' shares and the gray uncaptured remainder. A c
 | Change paint quantity | Mouse wheel or `+` / `-`, in steps of 10% of full fuel capacity. |
 | Confirm a shot | Release the primary pointer. |
 | Cancel aiming | Right mouse button. |
-| End the round early | Use the button below the canvas. |
 
 Touch input is planned alongside virtual windows. Its aim circle is split horizontally into an upper `+` button and a lower `-` button. A second touch changes the paint portion; a second touch outside the dashed circle cancels aiming.
 

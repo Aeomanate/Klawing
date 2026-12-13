@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-8b4498e1-7b42-455c-8e45-a0acb51e284e",
+  "id": "message-b78f6391-4cc1-4016-a299-5ad63afacd39",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Смысл? Радиальное затухание каждого слоя определяет автоматически общее затухание непрозрачности при применении слоёв к поверхности. Убери второй параметр.",
+  "createdAt": "2026-12-06T15:07:58.997Z"
+}

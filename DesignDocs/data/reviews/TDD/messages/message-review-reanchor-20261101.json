@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-c9499ceb-89e3-4351-a895-8cccad6a2385",
+  "id": "message-review-reanchor-20261101",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Исходный раздел удалён после переноса workflow в data/PROJECT_RULES.md. Чтобы замечание оставалось доступным и не стало осиротевшим, его привязка перенесена на ссылку на этот файл в начале TDD.",
+  "createdAt": "2026-11-01T00:04:00.000Z"
+}

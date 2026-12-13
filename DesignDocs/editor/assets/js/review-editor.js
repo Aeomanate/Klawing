@@ -13,6 +13,8 @@
   let draftDatabasePromise = null;
   let draftSaveQueue = Promise.resolve();
   let projectSavePending = false;
+  let projectSaveTimer = null;
+  let projectSaveQueued = false;
 
   const ui = {
     addSelection: document.getElementById('add-selection-review'),
@@ -36,6 +38,9 @@
   };
 
   let patches = [];
+  let persistedPatches = [];
+  let pendingDeletedReviews = [];
+  let inFlightCreateIds = new Set();
   let documentIndexCache = null;
   let currentSeedHash = '';
   let activeTarget = null;
@@ -70,6 +75,38 @@
   }
 
   function safeText(value) { return typeof value === 'string' ? value : String(value ?? ''); }
+
+  function cleanTarget(target) {
+    const source = target && typeof target === 'object' ? target : {};
+    const sectionPath = (Array.isArray(source.sectionPath) ? source.sectionPath : [])
+      .filter(item => item && typeof item.title === 'string' && item.title.trim())
+      .map(item => ({ level: Math.max(1, Math.min(6, Number.parseInt(item.level, 10) || 1)), title: item.title.trim() }));
+    let chapterTitle = safeText(source.manualChapterTitle || source.chapterTitle).trim();
+    if (!chapterTitle) chapterTitle = sectionPath.find(item => item.level === 1)?.title || sectionPath[0]?.title || '';
+    if (!chapterTitle && source.section) chapterTitle = safeText(source.section).split(' › ')[0].trim();
+    const cleanText = (value, limit) => {
+      const text = safeText(value).trim();
+      return text.length <= limit ? text : text.slice(0, limit).trimEnd() + '…';
+    };
+    const positiveInt = value => {
+      const number = Number(value);
+      return Number.isInteger(number) && number > 0 ? number : null;
+    };
+    const result = {
+      chapterTitle,
+      chapterNumber: positiveInt(source.chapterNumber),
+      paragraphNumber: positiveInt(source.paragraphNumber),
+      sectionPath,
+      blockText: cleanText(source.blockText, 1600),
+      selectedText: cleanText(source.selectedText, 600),
+    };
+    const blockHash = safeText(source.blockHash).toLowerCase();
+    if (/^[0-9a-f]{8}$/.test(blockHash)) result.blockHash = blockHash;
+    const blockType = cleanText(source.blockType, 32);
+    if (blockType) result.blockType = blockType;
+    if (source.manualChapterTitle) result.manualChapterTitle = safeText(source.manualChapterTitle).trim();
+    return result;
+  }
 
   function normaliseText(value, limit = 900) {
     const text = safeText(value).replace(/\s+/g, ' ').trim();
@@ -278,21 +315,30 @@
     });
   }
 
+  function scheduleProjectSave() {
+    clearTimeout(projectSaveTimer);
+    projectSaveTimer = setTimeout(() => { void saveToProject({ quiet: true }); }, 650);
+  }
+
   function saveDraft(options = {}) {
-    if (!storageAvailable) return Promise.resolve();
     const quiet = Boolean(options.quiet);
     const snapshot = {
       format: 'designdocs-review-draft', schemaVersion: 1,
       projectId, documentId, documentVersion: DOCUMENT_VERSION,
       baseSeedHash: currentSeedHash, patches: structuredClone(patches),
+      deletedReviews: structuredClone(pendingDeletedReviews),
     };
+    try { localStorage.setItem(storageKey + ':emergency', JSON.stringify(snapshot)); }
+    catch (error) { if (!quiet) console.error('Could not write emergency review recovery copy:', error); }
+    if (!options.skipProjectSave) scheduleProjectSave();
+    if (!storageAvailable) return Promise.resolve();
     draftSaveQueue = draftSaveQueue.then(async () => {
       try {
         await writeDraftRecord(snapshot);
-        if (!quiet && ui.draftStatus) ui.draftStatus.textContent = `Recovery copy saved · ${snapshot.patches.length} discussions.`;
+        if (!quiet && ui.draftStatus) ui.draftStatus.textContent = 'Browser recovery copy saved · ' + snapshot.patches.length + ' discussions.';
       } catch (error) {
         storageAvailable = false;
-        if (!quiet && ui.draftStatus) ui.draftStatus.textContent = `Recovery copy unavailable: ${error.message}. Project save remains available.`;
+        if (!quiet && ui.draftStatus) ui.draftStatus.textContent = 'Recovery copy unavailable: ' + error.message + '. Project save remains available.';
       }
     });
     return draftSaveQueue;
@@ -302,34 +348,31 @@
     try {
       let parsed = await readDraftRecord();
       if (!parsed) {
-        // Migrate either known legacy key without retaining localStorage as the primary store.
-        let raw = localStorage.getItem(storageKey);
-        if (!raw) {
-          const legacyKey = Object.keys(localStorage).find(key =>
-            key.startsWith(`design-docs:${projectId}:`) && key.endsWith(`:${documentId}`));
-          if (legacyKey) raw = localStorage.getItem(legacyKey);
-        }
+        const raw = localStorage.getItem(storageKey + ':emergency');
         if (raw) {
           parsed = JSON.parse(raw);
           await writeDraftRecord(parsed);
-          localStorage.removeItem(storageKey);
         }
       }
-      if (!parsed || parsed.projectId !== projectId || parsed.documentId !== documentId
+      if (!parsed || parsed.format !== 'designdocs-review-draft' || parsed.schemaVersion !== 1
+        || parsed.projectId !== projectId || parsed.documentId !== documentId
         || !Array.isArray(parsed.patches)) return null;
-      if (parsed.baseSeedHash !== currentSeedHash) {
-        const database = await openDraftDatabase();
-        const transaction = database.transaction('drafts', 'readwrite');
-        transaction.objectStore('drafts').delete(storageKey);
-        localStorage.removeItem(storageKey);
-        if (ui.draftStatus) ui.draftStatus.textContent = 'Outdated browser draft discarded because project review history changed.';
-        return null;
-      }
-      if (parsed.format === 'designdocs-review-draft' && parsed.schemaVersion === 1) return parsed;
-      return null;
+      return parsed;
     } catch (error) {
+      try {
+        const raw = localStorage.getItem(storageKey + ':emergency');
+        const recovered = raw ? JSON.parse(raw) : null;
+        if (recovered?.format === 'designdocs-review-draft' && recovered.schemaVersion === 1
+          && recovered.projectId === projectId && recovered.documentId === documentId
+          && Array.isArray(recovered.patches)) {
+          if (ui.draftStatus) ui.draftStatus.textContent = 'Recovered unsaved review changes from the browser emergency copy.';
+          return recovered;
+        }
+      } catch (recoveryError) {
+        console.error('Could not restore emergency review recovery copy:', recoveryError);
+      }
       storageAvailable = false;
-      if (ui.draftStatus) ui.draftStatus.textContent = `Could not load browser recovery copy: ${error.message}`;
+      if (ui.draftStatus) ui.draftStatus.textContent = 'Could not load browser recovery copy: ' + error.message;
       return null;
     }
   }
@@ -463,7 +506,7 @@
       id: makeId(`${documentId}-patch`),
       kind: activeKind,
       status: 'open',
-      target: activeTarget,
+      target: cleanTarget(activeTarget),
       discussion: [{
         id: makeId('message'),
         authorRole: 'user',
@@ -574,6 +617,14 @@
     remove.type = 'button';
     remove.addEventListener('click', () => {
       if (!window.confirm('Delete this review and its entire discussion?')) return;
+      const alreadyPersisted = persistedPatches.some(item => item.id === patch.id);
+      const createIsInFlight = inFlightCreateIds.has(patch.id);
+      if (alreadyPersisted || createIsInFlight) {
+        pendingDeletedReviews.push({
+          id: makeId('delete'), patchId: patch.id, createdAt: nowIso(),
+          ...(!alreadyPersisted && createIsInFlight ? { patchSnapshot: structuredClone(patch) } : {}),
+        });
+      }
       patches = patches.filter((item) => item.id !== patch.id);
       saveDraft();
       renderPatches();
@@ -704,16 +755,112 @@
     };
   }
 
-  function projectPayload() {
+  function eventStamp(value) {
+    return safeText(value || nowIso()).replace(/[^0-9]/g, '').slice(0, 17) || String(Date.now());
+  }
+
+  function shortHash(value) {
+    let result = 2166136261;
+    const text = safeText(value);
+    for (let i = 0; i < text.length; i += 1) {
+      result ^= text.charCodeAt(i);
+      result = Math.imul(result, 16777619) >>> 0;
+    }
+    return result.toString(16).padStart(8, '0');
+  }
+
+  function buildEventPayload(sourcePatches = patches, deletedReviews = pendingDeletedReviews) {
+    const events = [];
+    const saved = new Map(persistedPatches.map(patch => [patch.id, patch]));
+    const sourceIds = new Set(sourcePatches.map(patch => patch.id));
+    const pendingCreates = deletedReviews
+      .filter(item => item.patchSnapshot && !saved.has(item.patchId) && !sourceIds.has(item.patchId))
+      .map(item => item.patchSnapshot);
+    for (const patch of [...sourcePatches, ...pendingCreates]) {
+      const existing = saved.get(patch.id);
+      if (!existing) {
+        events.push({
+          type: 'create', patchId: patch.id, kind: patch.kind,
+          target: cleanTarget(patch.target), createdAt: patch.createdAt,
+        });
+        for (const message of patch.discussion || []) {
+          events.push({ type: 'message', patchId: patch.id, message });
+        }
+        if (patch.status !== 'open') {
+          events.push({
+            type: 'status',
+            id: 'status-' + patch.id + '-' + eventStamp(patch.updatedAt) + '-' + patch.status,
+            patchId: patch.id, status: patch.status, createdAt: patch.updatedAt || patch.createdAt,
+          });
+        }
+        continue;
+      }
+      const savedMessages = new Set((existing.discussion || []).map(message => message.id));
+      for (const message of patch.discussion || []) {
+        if (!savedMessages.has(message.id)) {
+          events.push({ type: 'message', patchId: patch.id, message });
+        }
+      }
+      const target = cleanTarget(patch.target);
+      if (JSON.stringify(existing.target) !== JSON.stringify(target)) {
+        events.push({
+          type: 'target',
+          id: 'target-' + patch.id + '-' + eventStamp(patch.updatedAt) + '-' + shortHash(JSON.stringify(target)),
+          patchId: patch.id, target, createdAt: patch.updatedAt || nowIso(),
+        });
+      }
+      if (existing.status !== patch.status) {
+        events.push({
+          type: 'status',
+          id: 'status-' + patch.id + '-' + eventStamp(patch.updatedAt) + '-' + patch.status,
+          patchId: patch.id, status: patch.status, createdAt: patch.updatedAt || nowIso(),
+        });
+      }
+    }
+    for (const item of deletedReviews) {
+      if (saved.has(item.patchId) || sourceIds.has(item.patchId) || item.patchSnapshot) {
+        const { patchSnapshot, ...deleteEvent } = item;
+        events.push({ type: 'delete', ...deleteEvent });
+      }
+    }
     return {
-      format: 'designdocs-reviews',
-      schemaVersion: 1,
-      projectId,
-      documentId,
-      documentVersion: DOCUMENT_VERSION,
-      patches,
+      format: 'designdocs-review-events', schemaVersion: 1,
+      projectId, documentId, documentVersion: DOCUMENT_VERSION, events,
     };
   }
+
+  function mergePatchSets(current, incoming) {
+    const merged = new Map((current || []).map(patch => [patch.id, patch]));
+    for (const fresh of incoming || []) {
+      const existing = merged.get(fresh.id);
+      if (!existing) {
+        merged.set(fresh.id, fresh);
+        continue;
+      }
+      if (existing.kind !== fresh.kind) throw new Error('Review ID collision: ' + fresh.id);
+      const messages = new Map((existing.discussion || []).map(message => [message.id, message]));
+      for (const message of fresh.discussion || []) {
+        const old = messages.get(message.id);
+        if (old && JSON.stringify(old) !== JSON.stringify(message)) {
+          throw new Error('Immutable message ID collision: ' + message.id);
+        }
+        messages.set(message.id, message);
+      }
+      const oldStamp = existing.updatedAt || existing.createdAt || '';
+      const newStamp = fresh.updatedAt || fresh.createdAt || '';
+      const freshWins = newStamp > oldStamp
+        || (newStamp === oldStamp && safeText(fresh.status).localeCompare(safeText(existing.status)) > 0);
+      const latest = freshWins ? fresh : existing;
+      merged.set(fresh.id, {
+        ...latest,
+        discussion: [...messages.values()].sort((a, b) =>
+          (a.createdAt || '').localeCompare(b.createdAt || '') || a.id.localeCompare(b.id)),
+      });
+    }
+    return [...merged.values()].sort((a, b) =>
+      (a.createdAt || '').localeCompare(b.createdAt || '') || a.id.localeCompare(b.id));
+  }
+
 
   function serialiseExport() { return `${JSON.stringify(exportPayload(), null, 2)}\n`; }
 
@@ -753,37 +900,65 @@
     else showToast('The browser denied clipboard access. Open the editor through the local server.');
   }
 
-  async function saveToProject() {
-    if (projectSavePending) return;
+  async function saveToProject(options = {}) {
+    const quiet = Boolean(options.quiet);
+    if (projectSavePending) { projectSaveQueued = true; return; }
+    const snapshotPatches = structuredClone(patches);
+    const snapshotDeleted = structuredClone(pendingDeletedReviews);
+    const payload = buildEventPayload(snapshotPatches, snapshotDeleted);
+    if (!payload.events.length) return;
+    const payloadText = JSON.stringify(payload);
     projectSavePending = true;
+    inFlightCreateIds = new Set(payload.events.filter(event => event.type === 'create').map(event => event.patchId));
     const originalLabel = ui.saveProject.textContent;
-    ui.saveProject.disabled = true;
-    ui.saveProject.textContent = 'Saving…';
-    setStatus(`Saving ${patches.length} discussions to data/reviews/${documentId.toUpperCase()}.json…`);
-    await new Promise(resolve => requestAnimationFrame(resolve));
+    if (!quiet) {
+      ui.saveProject.disabled = true;
+      ui.saveProject.textContent = 'Saving…';
+      setStatus('Saving ' + payload.events.length + ' independent review records…');
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
     const startedAt = performance.now();
     try {
       const response = await fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(projectPayload()),
+        body: payloadText,
+        keepalive: Boolean(options.keepalive),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+      if (!response.ok) throw new Error(result.error || 'HTTP ' + response.status);
+      persistedPatches = structuredClone(result.patches || snapshotPatches);
+      patches = mergePatchSets(patches, persistedPatches);
+      const savedDeleteIds = new Set(snapshotDeleted.map(item => item.id));
+      pendingDeletedReviews = pendingDeletedReviews.filter(item => !savedDeleteIds.has(item.id));
+      const deletedIds = new Set(pendingDeletedReviews.map(item => item.patchId));
+      patches = patches.filter(patch => !deletedIds.has(patch.id));
       currentSeedHash = result.stateHash;
-      // The Git-managed file is already durable. Do not hold the Save button
-      // while the separate browser recovery copy finishes in IndexedDB.
-      void saveDraft({ quiet: true });
-      const elapsed = Number(result.elapsedMs ?? (performance.now() - startedAt));
-      showToast(`Saved ${result.patchCount} discussions to ${result.path}.`);
-      setStatus(`Project file saved · ${result.patchCount} discussions · server ${elapsed.toFixed(1)} ms · ready for Git.`);
+      void saveDraft({ quiet: true, skipProjectSave: true });
+      if (!quiet) {
+        const elapsed = Number(result.elapsedMs ?? (performance.now() - startedAt));
+        showToast('Saved ' + (result.recordsAdded ?? payload.events.length) + ' independent records.');
+        setStatus('Saved ' + result.patchCount + ' discussions · ' + Number(elapsed).toFixed(1) + ' ms · ready for Git.');
+      } else if (ui.draftStatus) {
+        ui.draftStatus.textContent = 'Auto-saved ' + (result.recordsAdded ?? payload.events.length) + ' independent review records.';
+      }
+      renderPatches();
     } catch (error) {
-      showToast(`Could not save discussions to the project: ${error.message}`);
-      setStatus(`Save failed: ${error.message}`);
+      if (!quiet) showToast('Could not save discussions to the project: ' + error.message);
+      if (ui.draftStatus) ui.draftStatus.textContent = 'Project autosave pending: ' + error.message + '. Recovery copy retained; queued deletions will be retried.';
     } finally {
+      inFlightCreateIds.clear();
       projectSavePending = false;
-      ui.saveProject.disabled = false;
-      ui.saveProject.textContent = originalLabel;
+      if (!quiet) {
+        ui.saveProject.disabled = false;
+        ui.saveProject.textContent = originalLabel;
+      }
+      if (projectSaveQueued) {
+        projectSaveQueued = false;
+        scheduleProjectSave();
+      } else if (buildEventPayload().events.length) {
+        scheduleProjectSave();
+      }
     }
   }
 
@@ -808,7 +983,23 @@
   ui.closePanel.addEventListener('click', () => setSidebarOpen(false));
   ui.openOnly.addEventListener('change', renderPatches);
   ui.copyJson.addEventListener('click', copyJson);
-  ui.saveProject.addEventListener('click', saveToProject);
+  ui.saveProject.addEventListener('click', () => saveToProject());
+
+  window.addEventListener('pagehide', () => {
+    const payload = JSON.stringify(buildEventPayload());
+    try {
+      localStorage.setItem(storageKey + ':emergency', JSON.stringify({
+        format: 'designdocs-review-draft', schemaVersion: 1, projectId, documentId,
+        documentVersion: DOCUMENT_VERSION, baseSeedHash: currentSeedHash,
+        patches: structuredClone(patches), deletedReviews: structuredClone(pendingDeletedReviews),
+      }));
+    } catch (error) { console.error('Could not store local review recovery copy:', error); }
+    try {
+      if (JSON.parse(payload).events.length && navigator.sendBeacon) {
+        navigator.sendBeacon('/api/reviews', new Blob([payload], { type: 'application/json' }));
+      }
+    } catch (error) { console.error('Could not send review changes on exit:', error); }
+  });
 
   const activeDocLink = document.querySelector(`[data-doc-link="${documentId}"]`);
   if (activeDocLink) activeDocLink.setAttribute('aria-current', 'page');
@@ -826,24 +1017,19 @@
   }
   currentSeedHash = body.dataset.reviewStateHash || '';
   patches = seed;
+  persistedPatches = structuredClone(seed);
   async function initializeReviewState() {
     const draft = await loadDraft();
-    if (draft?.patches?.length) {
-      const incoming = new Map(draft.patches.map(patch => [patch.id, patch]));
-      const merged = new Map(patches.map(patch => [patch.id, patch]));
-      for (const [id, fresh] of incoming) {
-        const existing = merged.get(id);
-        if (!existing) { merged.set(id, fresh); continue; }
-        const messages = new Map(existing.discussion.map(message => [message.id, message]));
-        for (const message of fresh.discussion || []) messages.set(message.id, message);
-        merged.set(id, { ...existing, ...fresh, status: existing.status,
-          discussion: [...messages.values()].sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || '')) });
-      }
-      patches = [...merged.values()];
+    if (draft && (draft.patches?.length || draft.deletedReviews?.length)) {
+      patches = mergePatchSets(patches, draft.patches || []);
+      pendingDeletedReviews = Array.isArray(draft.deletedReviews) ? draft.deletedReviews : [];
+      const deletedIds = new Set(pendingDeletedReviews.map(item => item.patchId));
+      patches = patches.filter(patch => !deletedIds.has(patch.id));
+      saveDraft({ quiet: true });
     }
     renderPatches();
     setupRelatedSectionLinks();
-    if (storageAvailable) setStatus('Discussions loaded. Use Save to write the Git-managed review file.');
+    if (storageAvailable) setStatus('Discussions loaded. Each change is saved as an independent Git record.');
   }
   initializeReviewState();
 })();

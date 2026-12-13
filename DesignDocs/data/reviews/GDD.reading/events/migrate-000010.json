@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "migrate-000010",
+  "type": "known",
+  "chapterTitle": "Обучение управлению",
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "known": true,
+  "order": 9
+}

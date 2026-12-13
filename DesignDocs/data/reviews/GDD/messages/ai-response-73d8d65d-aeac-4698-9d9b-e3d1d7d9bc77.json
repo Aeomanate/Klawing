@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-c9d38ca9-8e36-4366-bfdd-c44a8da240ba",
+  "id": "ai-response-73d8d65d-aeac-4698-9d9b-e3d1d7d9bc77",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Заменил сложное понятие области выборки на понятную полосу проверки краски вдоль соседних участков границы.",
+  "createdAt": "2026-11-10T21:17:37Z"
+}

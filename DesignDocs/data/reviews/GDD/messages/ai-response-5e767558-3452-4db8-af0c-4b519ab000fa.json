@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-415bfdb3-4aa4-46ce-9658-d892de6fe300",
+  "id": "ai-response-5e767558-3452-4db8-af0c-4b519ab000fa",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Добавил настраиваемый модуль смещения центра слоя в диапазоне 0–100% радиуса предыдущего слоя.",
+  "createdAt": "2026-11-10T21:17:08Z"
+}

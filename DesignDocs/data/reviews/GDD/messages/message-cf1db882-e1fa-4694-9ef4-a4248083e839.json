@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-b1eb3413-b77b-4394-b25d-1228f2ff6a1f",
+  "id": "message-cf1db882-e1fa-4694-9ef4-a4248083e839",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Это опять не параметр, это игровая механика. Тут нечего настраивать",
+  "createdAt": "2026-11-08T14:32:04.650Z"
+}

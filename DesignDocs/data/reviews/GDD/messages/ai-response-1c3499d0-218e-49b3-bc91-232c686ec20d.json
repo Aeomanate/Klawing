@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-1c3499d0-218e-49b3-bc91-232c686ec20d",
+  "id": "ai-response-1c3499d0-218e-49b3-bc91-232c686ec20d",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Согласен, вопрос сформулирован неверно и не нужен. Удалю карточку штатно: проверю, что правило уже записано в канонической главе, и добавлю ID/причину/место замены в `retired_questions.json`, чтобы вопрос не всплыл снова.",
+  "createdAt": "2026-12-06T16:16:00Z"
+}

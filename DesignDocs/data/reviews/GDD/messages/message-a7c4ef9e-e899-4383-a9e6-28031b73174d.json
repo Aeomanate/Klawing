@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-af7f8462-5d8e-4096-a9f3-b425e75f422e",
+  "id": "message-a7c4ef9e-e899-4383-a9e6-28031b73174d",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Вопрос решён. Перемещение холста не ограничено. Удаляй вопрос и добавляй его решение в соответствующие разделы",
+  "createdAt": "2026-11-08T14:33:41.555Z"
+}

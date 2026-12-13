@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-3ad6cb1b-cbeb-47e0-989d-c746a22b5681",
+  "id": "message-1bc2bbec-3390-4881-9fff-0ea141eb594f",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Мои правки не прикрепляются к комментариям. То же самое с таблицами. Они все летят в начало раздела, это неправильно",
+  "createdAt": "2026-11-08T14:40:21.329Z"
+}

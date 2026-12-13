@@ -1,5 +1,6 @@
 """Static SVG rendering checks for Mermaid state-diagram sources."""
 from __future__ import annotations
+
 import subprocess
 import sys
 from pathlib import Path
@@ -20,7 +21,14 @@ def test_each_mermaid_state_source_has_a_readable_static_svg():
         assert output.is_file(), f'Missing pre-rendered SVG for {source.name}'
         svg = output.read_text(encoding='utf-8')
         assert '<svg' in svg and '<text' in svg
-        assert 'Свободна' in svg or 'Чистый' in svg or 'Первый' in svg or 'Подключ' in svg
+        expected_label = {
+            'gdd-boundary-anchor-state': 'Free',
+            'gdd-infection-state': 'Clean',
+            'gdd-round-and-turn-state': 'First turn',
+            'tdd-connection-state': 'Connected',
+        }[name]
+        assert expected_label in svg
+        assert not any('\u0400' <= char <= '\u04FF' for char in source.read_text(encoding='utf-8'))
     for name in ('GDD.md', 'TDD.md'):
         text = (ROOT / 'data' / 'source' / name).read_text(encoding='utf-8')
         assert '```mermaid' not in text, f'{name} still contains unrendered Mermaid source'

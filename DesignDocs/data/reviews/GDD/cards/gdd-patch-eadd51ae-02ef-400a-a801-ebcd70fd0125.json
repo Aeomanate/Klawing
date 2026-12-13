@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-eadd51ae-02ef-400a-a801-ebcd70fd0125",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Раунд и действия игрока",
+    "chapterNumber": 5,
+    "paragraphNumber": 5,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Раунд и действия игрока"
+      },
+      {
+        "level": 2,
+        "title": "Настраиваемые параметры"
+      }
+    ],
+    "blockText": "",
+    "selectedText": "",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-11-08T14:45:28.398Z",
+  "updatedAt": "2026-11-10T21:17:23Z"
+}

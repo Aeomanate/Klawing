@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-6d197b34-b530-46f6-b9dc-58031d4566d2",
+  "id": "ai-response-0b7768e7-ce30-412e-88ff-abacb84661b7",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Вкладки GDD/TDD теперь ведут напрямую в выбранный документ. Список связанных глав открывается под указателем и использует точные заголовки.",
+  "createdAt": "2026-11-10T21:16:59Z"
+}

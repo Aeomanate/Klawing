@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-415bfdb3-4aa4-46ce-9658-d892de6fe300",
+  "id": "message-87010dce-4536-47f2-bc54-d5bf324dd494",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Здесь я бы дал возможность указывать максимальный процент смещения от центра",
+  "createdAt": "2026-11-08T14:28:11.150Z"
+}

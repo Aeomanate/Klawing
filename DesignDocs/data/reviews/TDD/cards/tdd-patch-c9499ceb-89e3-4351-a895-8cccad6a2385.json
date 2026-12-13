@@ -1,0 +1,23 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-c9499ceb-89e3-4351-a895-8cccad6a2385",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Klawing",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Klawing"
+      }
+    ],
+    "blockText": "Перед редактированием GDD или TDD сначала прочитай PROJECT_RULES.md: здесь собраны правила проекта и порядок работы с документами.",
+    "selectedText": "PROJECT_RULES.md",
+    "blockHash": "326c2388"
+  },
+  "createdAt": "2026-11-01T00:03:17.011Z",
+  "updatedAt": "2026-11-10T21:17:14Z"
+}

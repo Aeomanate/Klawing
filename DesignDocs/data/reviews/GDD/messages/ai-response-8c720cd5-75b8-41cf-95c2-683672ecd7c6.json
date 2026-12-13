@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-80384e82-984b-4bf1-8cb2-40bf22ccf314",
+  "id": "ai-response-8c720cd5-75b8-41cf-95c2-683672ecd7c6",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Добавил случайный выбор первого игрока, стартовые позиции в центрах территорий и платформ, а также визуальное растворение окна соперника в начале хода.",
+  "createdAt": "2026-11-10T21:17:24Z"
+}

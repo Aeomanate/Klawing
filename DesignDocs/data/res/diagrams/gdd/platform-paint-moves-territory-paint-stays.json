@@ -2,7 +2,7 @@
   "width": 1200,
   "height": 520,
   "title": "Local and territorial paint",
-  "description": "The platform-local part moves with the platform; territorial paint remains fixed.",
+  "description": "One impact mark is split at the platform boundary. After the platform moves, the platform-local part follows it while the territorial part stays in world space; both parts retain the same owner color.",
   "output": "data/res/media/gdd/platform-paint-moves-territory-paint-stays.svg",
   "shapes": [
     {
@@ -71,7 +71,7 @@
     },
     {
       "type": "circle",
-      "x": 230,
+      "x": 365,
       "y": 275,
       "r": 42,
       "fill": "pink",
@@ -92,7 +92,7 @@
       "x": 920,
       "y": 275,
       "r": 42,
-      "fill": "teal",
+      "fill": "pink",
       "stroke": "white",
       "sw": 3
     },
@@ -101,7 +101,7 @@
       "x": 990,
       "y": 240,
       "r": 17,
-      "fill": "teal",
+      "fill": "pink",
       "stroke": "white",
       "sw": 3
     },
@@ -114,6 +114,44 @@
       "stroke": "orange",
       "sw": 6,
       "dash": false
+    },
+    {
+      "type": "circle",
+      "x": 790,
+      "y": 275,
+      "r": 42,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 810,
+      "y": 240,
+      "r": 17,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 820,
+      "y": 400,
+      "text": "TERRITORY STAYS",
+      "size": 14,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
+    },
+    {
+      "type": "text",
+      "x": 990,
+      "y": 400,
+      "text": "PLATFORM MOVES",
+      "size": 14,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 650
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-b1eb3413-b77b-4394-b25d-1228f2ff6a1f",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Холст, территория и окна",
+    "chapterNumber": 4,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Холст, территория и окна"
+      },
+      {
+        "level": 2,
+        "title": "Настраиваемые параметры"
+      }
+    ],
+    "blockText": "Попадание вне платформы Territory Попадание внутри окна персонажа, но вне прямоугольной поверхности, считается попаданием по территории.",
+    "selectedText": "Попадание вне платформы Territory Попадание внутри окна персонажа, но вне прямоугольной поверхности, считается попаданием по территории.",
+    "blockHash": "842e0895"
+  },
+  "createdAt": "2026-11-08T14:32:04.650Z",
+  "updatedAt": "2026-11-10T21:17:13Z"
+}

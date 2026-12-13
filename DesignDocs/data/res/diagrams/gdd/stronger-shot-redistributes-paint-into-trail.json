@@ -1,67 +1,34 @@
 {
   "width": 1200,
   "height": 520,
-  "title": "Projectile strength and paint trail",
-  "description": "A stronger projectile redistributes paint along a wider trail.",
+  "title": "Force changes trail width and impact density",
+  "description": "Both shots emit the same configured number of droplets. Higher force spreads those droplets across a wider trail, increases trail loss, and produces a larger but less opaque landing spot.",
   "output": "data/res/media/gdd/stronger-shot-redistributes-paint-into-trail.svg",
   "shapes": [
-    {
-      "type": "rect",
-      "x": 120,
-      "y": 150,
-      "w": 960,
-      "h": 230,
-      "fill": "paper",
-      "stroke": "line",
-      "r": 20,
-      "sw": 3
-    },
-    {
-      "type": "circle",
-      "x": 220,
-      "y": 265,
-      "r": 28,
-      "fill": "pink",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "arrow",
-      "x1": 255,
-      "y1": 265,
-      "x2": 870,
-      "y2": 265,
-      "stroke": "orange",
-      "sw": 7,
-      "dash": false
-    },
-    {
-      "type": "circle",
-      "x": 900,
-      "y": 265,
-      "r": 55,
-      "fill": "teal_light",
-      "stroke": "teal",
-      "sw": 5
-    },
-    {
-      "type": "circle",
-      "x": 900,
-      "y": 265,
-      "r": 15,
-      "fill": "pink",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "text",
-      "x": 600,
-      "y": 485,
-      "text": "PROJECTILE STRENGTH AND PAINT TRAIL",
-      "size": 16,
-      "fill": "muted",
-      "anchor": "middle",
-      "weight": 600
-    }
+    {"type":"rect","x":35,"y":45,"w":1130,"h":190,"r":18,"fill":"panel","stroke":"line","sw":3},
+    {"type":"text","x":105,"y":90,"text":"LOW FORCE","size":22,"fill":"green","anchor":"start","weight":700},
+    {"type":"line","x1":165,"y1":150,"x2":900,"y2":150,"stroke":"line","sw":3,"dash":true},
+    {"type":"circle","x":145,"y":150,"r":18,"fill":"pink","stroke":"white","sw":3},
+    {"type":"arrow","x1":165,"y1":150,"x2":895,"y2":150,"stroke":"orange","sw":6},
+    {"type":"circle","x":310,"y":142,"r":7,"fill":"pink","stroke":"white","sw":2},
+    {"type":"circle","x":455,"y":157,"r":7,"fill":"pink","stroke":"white","sw":2},
+    {"type":"circle","x":600,"y":145,"r":7,"fill":"pink","stroke":"white","sw":2},
+    {"type":"circle","x":745,"y":154,"r":7,"fill":"pink","stroke":"white","sw":2},
+    {"type":"circle","x":900,"y":150,"r":31,"fill":"teal","stroke":"teal","sw":4},
+    {"type":"circle","x":900,"y":150,"r":12,"fill":"pink","stroke":"white","sw":2},
+    {"type":"text","x":1030,"y":145,"text":"COMPACT / DENSE","size":16,"fill":"green","anchor":"middle"},
+    {"type":"rect","x":35,"y":270,"w":1130,"h":190,"r":18,"fill":"panel","stroke":"line","sw":3},
+    {"type":"text","x":105,"y":315,"text":"HIGH FORCE","size":22,"fill":"red","anchor":"start","weight":700},
+    {"type":"line","x1":165,"y1":365,"x2":900,"y2":365,"stroke":"line","sw":3,"dash":true},
+    {"type":"circle","x":145,"y":365,"r":18,"fill":"pink","stroke":"white","sw":3},
+    {"type":"arrow","x1":165,"y1":365,"x2":895,"y2":365,"stroke":"orange","sw":6},
+    {"type":"circle","x":310,"y":315,"r":7,"fill":"pink_light","stroke":"pink","sw":2},
+    {"type":"circle","x":455,"y":415,"r":7,"fill":"pink_light","stroke":"pink","sw":2},
+    {"type":"circle","x":600,"y":330,"r":7,"fill":"pink_light","stroke":"pink","sw":2},
+    {"type":"circle","x":745,"y":405,"r":7,"fill":"pink_light","stroke":"pink","sw":2},
+    {"type":"circle","x":900,"y":365,"r":49,"fill":"teal_light","stroke":"teal","sw":4},
+    {"type":"circle","x":900,"y":365,"r":12,"fill":"pink_light","stroke":"white","sw":2},
+    {"type":"text","x":1050,"y":360,"text":"WIDE / LESS OPAQUE","size":16,"fill":"red","anchor":"middle"},
+    {"type":"text","x":600,"y":495,"text":"SAME DROP COUNT; HIGHER FORCE WIDENS THE TRAIL AND REDUCES THE MAIN-SPOT INTENSITY","size":15,"fill":"muted","anchor":"middle"}
   ]
 }

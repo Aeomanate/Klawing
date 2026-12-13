@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-cf93e8f8-a96c-4132-83d6-e44a183e703d",
+  "id": "ai-response-e86b6e85-f30a-4bec-b8bd-2807afde7776",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Убрал слово «штрафы» из глоссария и перенёс эффект в описание соответствующей механики.",
+  "createdAt": "2026-11-10T21:17:00Z"
+}

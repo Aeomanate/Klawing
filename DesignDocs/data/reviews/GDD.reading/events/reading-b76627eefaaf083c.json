@@ -1,0 +1,64 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-b76627eefaaf083c",
+  "type": "baseline",
+  "chapterTitle": "Загрязнение персонажа",
+  "createdAt": "2026-12-06T16:08:58.849Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "ec86b34f"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "38a0c3cd"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "041de9d2"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "b0b27332"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "72c7baff"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "0febe9fc"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "214f70c3"
+    },
+    {
+      "kind": "heading",
+      "hash": "5a5c123a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "212d2bf4"
+    },
+    {
+      "kind": "table-row",
+      "hash": "851ced78"
+    },
+    {
+      "kind": "table-row",
+      "hash": "ba68b323"
+    },
+    {
+      "kind": "table-row",
+      "hash": "7a1155b9"
+    },
+    {
+      "kind": "table-row",
+      "hash": "8482b85c"
+    }
+  ],
+  "revision": "0.140",
+  "clear": false
+}

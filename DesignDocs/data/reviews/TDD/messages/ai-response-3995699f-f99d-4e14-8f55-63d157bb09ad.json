@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-d99102fe-c717-4b5f-a9a4-b040e04f1748",
+  "id": "ai-response-3995699f-f99d-4e14-8f55-63d157bb09ad",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Свернул повторяющиеся версии в диапазоны и объединил повторяющиеся префиксы в одну запись обсуждения.",
+  "createdAt": "2026-11-10T21:17:08Z"
+}

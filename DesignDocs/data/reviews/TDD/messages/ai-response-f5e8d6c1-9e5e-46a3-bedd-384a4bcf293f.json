@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-92626dd7-4dfe-4bf1-bdee-c19563936b21",
+  "id": "ai-response-f5e8d6c1-9e5e-46a3-bedd-384a4bcf293f",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Плюс-кнопка доступна при наведении на левую полосу блока; отдельный режим редактирования не требуется.",
+  "createdAt": "2026-11-10T21:17:01Z"
+}

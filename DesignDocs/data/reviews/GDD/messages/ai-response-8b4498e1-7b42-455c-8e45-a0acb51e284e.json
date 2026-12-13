@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-8b4498e1-7b42-455c-8e45-a0acb51e284e",
+  "id": "ai-response-8b4498e1-7b42-455c-8e45-a0acb51e284e",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Согласен. Если радиальное затухание каждого слоя уже определяет итоговую непрозрачность при наложении, отдельный `RadialFalloffExponent` дублирует тот же эффект. Оставляем `SurfaceAbsorption` как единственный параметр радиального затухания слоя; второй параметр удалю из GDD/TDD и конфигурации.",
+  "createdAt": "2026-12-06T16:17:00Z"
+}

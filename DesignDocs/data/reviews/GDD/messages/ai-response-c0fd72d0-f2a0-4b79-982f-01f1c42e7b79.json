@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-9d2b4895-fe1e-4e0a-9c73-8e7fc735c6ef",
+  "id": "ai-response-c0fd72d0-f2a0-4b79-982f-01f1c42e7b79",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Добавил термин «защитная дистанция платформы» и правило прохода между закреплёнными точками с сохранением половины этой дистанции.",
+  "createdAt": "2026-11-10T21:17:38Z"
+}

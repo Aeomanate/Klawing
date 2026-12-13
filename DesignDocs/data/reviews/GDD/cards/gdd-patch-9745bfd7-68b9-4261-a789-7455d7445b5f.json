@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-9745bfd7-68b9-4261-a789-7455d7445b5f",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Прицел и выбор краски",
+    "chapterNumber": 9,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Прицел и выбор краски"
+      },
+      {
+        "level": 2,
+        "title": "Параметры команды выстрела"
+      }
+    ],
+    "blockText": "Вторая точка рикошета Выбрать точку на холсте после первой точки очистительного броска. SecondaryCanvasTarget Предлагаемый двухточечный способ управления; требует подтверждения в вопросе #17.",
+    "selectedText": "Предлагаемый двухточечный способ управления; требует подтверждения в вопросе #17.",
+    "blockHash": "865c23b1",
+    "blockType": "table-row"
+  },
+  "createdAt": "2026-12-06T14:36:39.467Z",
+  "updatedAt": "2026-12-06T14:36:39.467Z"
+}

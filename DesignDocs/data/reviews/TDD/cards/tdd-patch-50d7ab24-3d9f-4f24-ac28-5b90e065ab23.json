@@ -1,0 +1,23 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-50d7ab24-3d9f-4f24-ac28-5b90e065ab23",
+  "kind": "suggestion",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Окна, представление и непрерывная раскладка",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Окна, представление и непрерывная раскладка"
+      }
+    ],
+    "blockText": "Область окна Назначение",
+    "selectedText": "",
+    "blockHash": "edfba1e2"
+  },
+  "createdAt": "2026-10-31T23:53:23.797Z",
+  "updatedAt": "2026-11-10T21:17:06Z"
+}

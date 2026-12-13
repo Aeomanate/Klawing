@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-3ba815bf-9f91-4c39-b926-ec1d1406e9e6",
+  "id": "message-7fbb1058-6121-4970-99b6-2b0555fe4c38",
+  "authorRole": "user",
+  "author": "Пользователь",
+  "text": "Формулы всё ещё очень мелкие. Они должны быть как минимум в три раза крупнее",
+  "createdAt": "2026-10-31T23:42:43.498Z"
+}

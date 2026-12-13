@@ -1,0 +1,16 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "migrate-000030",
+  "type": "baseline",
+  "chapterTitle": "Покраска холста и результат",
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "d4e4661e"
+    }
+  ],
+  "revision": "0.90",
+  "clear": false
+}

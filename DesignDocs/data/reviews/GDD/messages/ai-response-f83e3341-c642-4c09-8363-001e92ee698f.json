@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-f83e3341-c642-4c09-8363-001e92ee698f",
+  "id": "ai-response-f83e3341-c642-4c09-8363-001e92ee698f",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Принято. Исправлю перенос строки и добавлю регрессионный тест именно на этот случай, чтобы следующая правка таблицы или CSS не вернула переполнение. Статус accepted сохраняю.",
+  "createdAt": "2026-12-06T16:15:00Z"
+}

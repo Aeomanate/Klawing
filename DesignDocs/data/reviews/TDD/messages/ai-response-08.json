@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-eb7a207d-1a65-4ac7-8516-0c35426aabb6",
+  "id": "ai-response-08",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Формульные абзацы, начинающиеся выражением с равенством, конвертированы в MathML-блоки. Валидатор проверяет такие формулы и отклоняет неоформленные выражения.",
+  "createdAt": "2026-11-01T02:00:00.000Z"
+}
