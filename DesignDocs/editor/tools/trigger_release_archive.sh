@@ -22,7 +22,7 @@ jq -e '.schema_version == 1 and .request == null' "$CONFIG" >/dev/null || {
   exit 2
 }
 
-TMP="$(mktemp "\${CONFIG}.XXXXXX")"
+TMP="$(mktemp "$CONFIG.XXXXXX")"
 trap 'rm -f -- "$TMP"' EXIT
 jq '.request = {"mode":"snapshot"}' "$CONFIG" > "$TMP"
 mv -- "$TMP" "$CONFIG"

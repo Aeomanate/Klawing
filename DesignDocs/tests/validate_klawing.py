@@ -189,8 +189,10 @@ def main() -> int:
             errors.append(f"Open TDD review target has no chapter anchor: {title}")
     if "steps.release.outputs.version" not in workflow or "GITHUB_SHA}.zip" in workflow:
         errors.append("Release archive name must use project.json releaseVersion, not the triggering commit SHA.")
-    if '      - ".github/ci-config.json"' not in workflow or "cleanup-trigger:" in workflow:
-        errors.append("CI must use the config-change trigger and must not retain the marker cleanup job.")
+    if '      - ".github/ci-config.json"' not in workflow or '      - ".github/workflows/design-docs.yml"' not in workflow or '      - ".github/scripts/resolve-ci-config.js"' not in workflow or "cleanup-trigger:" in workflow:
+        errors.append("CI must use config, workflow, and resolver changes as triggers; the marker cleanup job must be absent.")
+    if "\\${{" in workflow:
+        errors.append("GitHub Actions expressions must not contain a literal escape before the expression marker.")
     if "actions/github-script@v7" not in workflow or "needs.resolve-request.outputs.snapshot_requested" not in workflow:
         errors.append("The workflow must resolve the one-shot request before the quality job.")
     if "ref: ${{ needs.resolve-request.outputs.checkout_sha }}" not in workflow:
