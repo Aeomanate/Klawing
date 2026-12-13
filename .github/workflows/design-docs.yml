@@ -1,18 +1,40 @@
 name: DesignDocs validation and release archive
 
-# Temporary for this PR: a tagged marker push validates and archives its exact commit.
 on:
   workflow_dispatch:
   push:
     paths:
-      - ".ci/BUILD_RELEASE_ARCHIVE"
+      - ".github/ci-config.json"
 
 permissions:
   contents: read
 
 jobs:
+  resolve-request:
+    name: Resolve one-shot snapshot request
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      snapshot_requested: \${{ steps.resolve.outputs.snapshot_requested }}
+      checkout_sha: \${{ steps.resolve.outputs.checkout_sha }}
+    steps:
+      - name: Check out the triggering commit
+        uses: actions/checkout@v4
+        with:
+          ref: \${{ github.sha }}
+
+      - name: Resolve and consume the CI request
+        id: resolve
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const resolve = require('./.github/scripts/resolve-ci-config.js');
+            await resolve({ github, context, core });
+
   quality:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-design-docs-ci]')
+    needs: resolve-request
+    if: github.event_name == 'workflow_dispatch' || needs.resolve-request.outputs.snapshot_requested == 'true'
     name: Build, validate, test, and optionally package
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -22,10 +44,10 @@ jobs:
       run:
         working-directory: DesignDocs
     steps:
-      - name: Check out the exact triggering commit
+      - name: Check out the resolved exact commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: \${{ needs.resolve-request.outputs.checkout_sha }}
 
       - name: Validate repository snapshot harness
         working-directory: .
@@ -42,7 +64,7 @@ jobs:
           node .github/scripts/test-resolve-ci-config.js
 
       - name: Build exact-head repository snapshot
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        if: needs.resolve-request.outputs.snapshot_requested == 'true'
         working-directory: .
         shell: bash
         run: bash .ai/harness/build_snapshot.sh
@@ -94,89 +116,30 @@ jobs:
 
       - name: Read release version
         id: release
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        if: needs.resolve-request.outputs.snapshot_requested == 'true'
         run: echo "version=$(jq -r '.releaseVersion' data/project.json)" >> "$GITHUB_OUTPUT"
 
       - name: Package the exact snapshot
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
-        run: python editor/tools/package_release.py --project . --output "$RUNNER_TEMP/DesignDocs_${{ steps.release.outputs.version }}.zip"
+        if: needs.resolve-request.outputs.snapshot_requested == 'true'
+        run: python editor/tools/package_release.py --project . --output "$RUNNER_TEMP/DesignDocs_\${{ steps.release.outputs.version }}.zip"
 
       - name: Upload release archive
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        if: needs.resolve-request.outputs.snapshot_requested == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: DesignDocs-${{ steps.release.outputs.version }}
-          path: ${{ runner.temp }}/DesignDocs_${{ steps.release.outputs.version }}.zip
+          name: DesignDocs-\${{ steps.release.outputs.version }}
+          path: \${{ runner.temp }}/DesignDocs_\${{ steps.release.outputs.version }}.zip
           if-no-files-found: error
           retention-days: 14
 
       - name: Upload exact-head repository snapshot
-        if: hashFiles('.ci/BUILD_RELEASE_ARCHIVE') != ''
+        if: needs.resolve-request.outputs.snapshot_requested == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: repo-snapshot-${{ github.sha }}
+          name: repo-snapshot-\${{ needs.resolve-request.outputs.checkout_sha }}
           path: |
             snapshot/source.tar.gz
             snapshot/snapshot.json
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
-
-  cleanup-trigger:
-    name: Consume one-shot trigger
-    needs: quality
-    if: always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[run-design-docs-ci]')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Check out latest branch state
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-          fetch-depth: 0
-
-      - name: Remove trigger and push cleanup commit
-        env:
-          BRANCH_REF: ${{ github.ref }}
-          TRIGGER_SHA: ${{ github.sha }}
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          trigger=".ci/BUILD_RELEASE_ARCHIVE"
-
-          for attempt in 1 2 3; do
-            git fetch origin "$BRANCH_REF"
-            git checkout --detach FETCH_HEAD
-
-            if [[ ! -f "$trigger" ]]; then
-              printf 'Trigger already consumed; nothing to clean.\n'
-              exit 0
-            fi
-
-            if ! git cat-file -e "${TRIGGER_SHA}:$trigger" 2>/dev/null; then
-              printf 'ERROR: triggering commit does not contain the marker.\n' >&2
-              exit 1
-            fi
-            trigger_blob="$(git rev-parse "${TRIGGER_SHA}:$trigger")"
-            latest_blob="$(git rev-parse "HEAD:$trigger")"
-            if [[ "$latest_blob" != "$trigger_blob" ]]; then
-              printf 'A newer trigger replaced this request; leaving it for its own run.\n'
-              exit 0
-            fi
-
-            git rm -- "$trigger"
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "[skip ci] ci: consume one-shot release archive trigger"
-
-            if git push origin "HEAD:$BRANCH_REF"; then
-              printf 'Trigger removed from %s.\n' "$BRANCH_REF"
-              exit 0
-            fi
-
-            printf 'Branch advanced during cleanup; retrying against its latest head (%s/3).\n' "$attempt"
-          done
-
-          printf 'ERROR: could not remove the trigger after three branch-update attempts.\n' >&2
-          exit 1

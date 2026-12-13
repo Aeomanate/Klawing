@@ -15,13 +15,20 @@ BRANCH="$(git branch --show-current)"
   exit 2
 }
 
-TRIGGER=".ci/BUILD_RELEASE_ARCHIVE"
-[[ ! -e "$TRIGGER" ]] || { printf 'ERROR: archive trigger already exists.\n' >&2; exit 2; }
+CONFIG=".github/ci-config.json"
+[[ -f "$CONFIG" && ! -L "$CONFIG" ]] || { printf 'ERROR: CI config missing or symlinked.\n' >&2; exit 2; }
+jq -e '.schema_version == 1 and .request == null' "$CONFIG" >/dev/null || {
+  printf 'ERROR: CI config is invalid or a snapshot request is already pending.\n' >&2
+  exit 2
+}
 
-mkdir -p .ci
-printf 'One-shot DesignDocs CI and archive request for %s at %s\n' "$BRANCH" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$TRIGGER"
-git add -- "$TRIGGER"
-git commit -m "ci: [run-design-docs-ci] request one-shot DesignDocs validation and release archive"
+TMP="$(mktemp "\${CONFIG}.XXXXXX")"
+trap 'rm -f -- "$TMP"' EXIT
+jq '.request = {"mode":"snapshot"}' "$CONFIG" > "$TMP"
+mv -- "$TMP" "$CONFIG"
+trap - EXIT
+
+git add -- "$CONFIG"
+git commit -m "ci: request one-shot DesignDocs snapshot"
 git push -u origin "$BRANCH"
-printf 'Full validation and exact-head archive request pushed. CI removes the marker after the quality job, including on failure.\n'
-printf 'Download the repo-snapshot artifact from this run in Actions → Artifacts.\n'
+printf 'One-shot snapshot request pushed on %s. CI consumes the request and validates the resulting exact branch head.\n' "$BRANCH"

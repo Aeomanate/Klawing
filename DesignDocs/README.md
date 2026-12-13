@@ -35,7 +35,7 @@ GitHub Actions does not run on ordinary pull request updates. To run the full li
 bash DesignDocs/editor/tools/trigger_release_archive.sh
 ```
 
-The script pushes a one-shot `.ci/BUILD_RELEASE_ARCHIVE` marker commit, then removes the marker in a follow-up commit. The first run validates and packages the marker commit; the cleanup push skips the job before a runner is allocated. Download the ZIP from the artifact attached to the first GitHub Actions run.
+The script changes `.github/ci-config.json` from `request: null` to `{"mode":"snapshot"}`, commits the config change, and pushes once. The workflow runs on that config change; its resolver clears the request in a `[skip ci]` commit and the quality job validates and packages that exact resulting commit. Download the ZIP from the corresponding GitHub Actions run. Ordinary pushes do not run CI; `workflow_dispatch` is validation-only.
 
 ## Aeo DesignFlow
 

@@ -189,15 +189,18 @@ def main() -> int:
             errors.append(f"Open TDD review target has no chapter anchor: {title}")
     if "steps.release.outputs.version" not in workflow or "GITHUB_SHA}.zip" in workflow:
         errors.append("Release archive name must use project.json releaseVersion, not the triggering commit SHA.")
-    if "ref: ${{ github.sha }}" not in workflow:
-        errors.append("The quality job must check out the exact triggering commit SHA.")
-    if "cleanup-trigger:" not in workflow or "needs: quality" not in workflow or "if: always()" not in workflow:
-        errors.append("The one-shot trigger must be consumed by a cleanup job that runs after quality even on failure.")
-    if "contents: write" not in workflow or 'git rm -- "$trigger"' not in workflow or 'git push origin "HEAD:$BRANCH_REF"' not in workflow:
-        errors.append("The cleanup job must remove the marker and push its deletion using scoped write permission.")
+    if '      - ".github/ci-config.json"' not in workflow or "cleanup-trigger:" in workflow:
+        errors.append("CI must use the config-change trigger and must not retain the marker cleanup job.")
+    if "actions/github-script@v7" not in workflow or "needs.resolve-request.outputs.snapshot_requested" not in workflow:
+        errors.append("The workflow must resolve the one-shot request before the quality job.")
+    if "ref: ${{ needs.resolve-request.outputs.checkout_sha }}" not in workflow:
+        errors.append("The quality job must check out the exact commit selected by the request resolver.")
     trigger_script = (ROOT / "editor" / "tools" / "trigger_release_archive.sh").read_text(encoding="utf-8")
-    if "[run-design-docs-ci]" not in trigger_script or "git rm" in trigger_script:
-        errors.append("The request script must push the tagged marker commit and leave marker deletion to CI.")
+    if ".github/ci-config.json" not in trigger_script or '"mode":"snapshot"' not in trigger_script or "[run-design-docs-ci]" in trigger_script or ".ci/BUILD_RELEASE_ARCHIVE" in trigger_script:
+        errors.append("The request script must arm the config-change snapshot request without a marker file.")
+    resolver_script = (ROOT.parent / ".github" / "scripts" / "resolve-ci-config.js").read_text(encoding="utf-8")
+    if "createOrUpdateFileContents" not in resolver_script or "checkout_sha" not in resolver_script or "[skip ci]" not in resolver_script:
+        errors.append("The request resolver must clear the one-shot config and select the exact checkout commit.")
     if "В первом прототипе значение 0.50" in gdd or "В прототипе значение 0.50" not in gdd:
         errors.append("The OppositePaintSplitFraction example must use the document-wide prototype wording.")
     if "Канал ограничен пользовательской сессией" in tdd or "logon SID" not in tdd or "DACL" not in tdd or "NT AUTHORITY\\NETWORK" not in tdd:

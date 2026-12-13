@@ -1,4 +1,6 @@
 {
   "schema_version": 1,
-  "request": null
+  "request": {
+    "mode": "snapshot"
+  }
 }

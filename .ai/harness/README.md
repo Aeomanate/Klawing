@@ -2,17 +2,17 @@
 
 GitHub Actions is the sole source of repository snapshots. Do not use Git Data API trees/blobs, a clone, or an unpinned archive as a substitute.
 
-## Current trigger (temporary for this PR)
+## Current trigger
 
-From a clean worktree on a non-main branch, run:
+The one-shot request is stored in `.github/ci-config.json`. Keep `request` set to `null` during ordinary work. From a clean worktree on a non-main branch, run:
 
 ```bash
 bash DesignDocs/editor/tools/trigger_release_archive.sh
 ```
 
-The helper adds `.ci/BUILD_RELEASE_ARCHIVE`, commits it with `[run-design-docs-ci]`, and pushes once. The quality job checks out that exact triggering commit, validates the project, builds the source snapshot, and uploads `repo-snapshot-<commit-sha>`. A separate cleanup job runs even when quality fails. It removes the marker only when its blob still matches the triggering commit, so a newer request is left for its own run; the deletion is pushed with `[skip ci]`. It retries up to three times if the branch advances during cleanup.
+The helper changes `request` to `{"mode":"snapshot"}`, commits the config change, and pushes once. The workflow runs only when `.github/ci-config.json` changes. Its resolver verifies the request and branch head, clears the request in a `[skip ci]` commit, and passes that commit SHA to the quality job. The quality job checks out that exact commit, builds the source snapshot, and uploads `repo-snapshot-<commit-sha>` with `snapshot.json` and `source.tar.gz`.
 
-The marker trigger is intentionally temporary while this PR is open. After this PR is finished, switch the workflow and helper to the config-change one-shot request in `.github/ci-config.json` and `.github/scripts/resolve-ci-config.js`, then remove the marker trigger. Do not use the config request before that transition.
+A stale request or a branch race fails closed; inspect the branch head and re-arm the request with the helper. Do not manually clear or recreate a pending request. `workflow_dispatch` runs validation without requesting a snapshot.
 
 ## Install
 
