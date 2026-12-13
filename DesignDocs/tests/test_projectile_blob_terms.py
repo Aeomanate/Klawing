@@ -49,8 +49,15 @@ def test_projectile_collision_uses_finite_circle_and_inner_character_hitbox() ->
     assert "внешний контур тела или вся `CharacterMask` не являются целью" in TDD
 
 
-def test_toi_overlap_is_not_automatically_a_tie_and_canvas_priority_remains_open() -> None:
-    assert "пересечение интервалов само по себе ещё не доказывает одновременность" in TDD
-    assert "`Character` → `PlatformSurface` → `Territory`" in TDD
-    assert "не задаёт приоритет между событием отражения `CanvasContact`" in TDD
-    assert "критерий уточнения перекрывающихся интервалов TOI" in TDD
+def test_toi_uses_float_double_and_deterministic_event_order() -> None:
+    assert "координаты и скорости хранятся в `float`" in TDD
+    assert "время, TOI и промежуточная геометрия вычисляются в `double`" in TDD
+    assert "устойчивой q-формулой" in TDD
+    assert "консервативное продвижение" in TDD
+    assert "MaximumSpeedBound" in TDD and "MaximumAccelerationBound" in TDD
+    assert "между оставшимися границами больше нельзя разместить представимое значение `double`" in TDD
+    assert "`CharacterContact` → `CanvasContact` → `PlatformSurface` → `TerritoryEntry`" in TDD
+    assert "match-stable ID цели/объекта" in TDD
+    assert "`ContactId` не используются" in TDD
+    assert "При совпавшем времени нескольких физических контактов" in GDD
+    assert "`CharacterContact` → `CanvasContact` → `PlatformSurface` → `TerritoryEntry`" in GDD

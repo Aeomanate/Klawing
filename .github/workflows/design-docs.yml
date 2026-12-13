@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - ".github/workflows/design-docs.yml"
-      - ".github/scripts/resolve-ci-config.js"
       - ".github/ci-config.json"
 
 permissions:
