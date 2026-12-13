@@ -1,0 +1,88 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-8d7c7cbb9bdba141",
+  "type": "baseline",
+  "chapterTitle": "Яд и две стадии заражения",
+  "createdAt": "2026-12-13T14:30:56.202Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "6a147e02"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "ccaa3b26"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "9b5252d5"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "eb67f5b9"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "13848474"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "493303d1"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "d28ce165"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "f3c223d8"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "53cc2bec"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "e2ab9c83"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "dab7e980"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "7abf2a9d"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "0515261b"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "70317764"
+    },
+    {
+      "kind": "heading",
+      "hash": "5a5c123a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "212d2bf4"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e8b83a96"
+    },
+    {
+      "kind": "table-row",
+      "hash": "0e0254fa"
+    },
+    {
+      "kind": "table-row",
+      "hash": "8c503d0d"
+    }
+  ],
+  "revision": "0.153",
+  "clear": false
+}
