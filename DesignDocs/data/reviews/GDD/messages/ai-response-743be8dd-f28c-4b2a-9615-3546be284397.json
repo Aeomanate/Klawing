@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-743be8dd-f28c-4b2a-9615-3546be284397",
+  "id": "ai-response-743be8dd-f28c-4b2a-9615-3546be284397",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Принято: вопрос снят предыдущим обсуждением. Новое решение или изменение GDD/TDD по этой карточке не требуется; сохраняю исходную историю и не закрываю карточку автоматически.",
+  "createdAt": "2026-12-20T15:35:00+02:00"
+}
