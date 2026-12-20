@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-172a8b83-d567-4169-906a-b833549dd3ca",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Раунд и действия игрока",
+    "chapterNumber": 5,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Раунд и действия игрока"
+      },
+      {
+        "level": 2,
+        "title": "Параметры игры для тестирования"
+      }
+    ],
+    "blockText": "Правило при равном результате MatchTiePolicy вариант Draw Draw или ExtraRounds Draw завершает матч ничьей. ExtraRounds запускает дополнительные раунды, пока не появится преимущество или не будет достигнут их лимит. Сравнивать немедленную ничью с дополнительной возможностью определить победителя.",
+    "selectedText": "Правило при равном результате",
+    "blockHash": "3ce6ce63",
+    "blockType": "table-row"
+  },
+  "createdAt": "2026-11-15T13:58:52.580Z",
+  "updatedAt": "2026-11-15T13:58:52.580Z"
+}

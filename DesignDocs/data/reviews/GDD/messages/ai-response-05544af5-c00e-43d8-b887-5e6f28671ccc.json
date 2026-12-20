@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-8e651038-75f5-4eb7-bbf2-4554eff65d74",
+  "id": "ai-response-05544af5-c00e-43d8-b887-5e6f28671ccc",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Удалил повторные описания механики и оставил каноническое описание в соответствующей главе.",
+  "createdAt": "2026-11-10T21:17:34Z"
+}

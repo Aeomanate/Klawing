@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-3ad6cb1b-cbeb-47e0-989d-c746a22b5681",
+  "id": "ai-response-5eaddd1c-fe24-4792-afb7-9bbb46036f37",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Добавил привязку обсуждений по хешу исходного блока. Табличные строки и изображения с alt-текстом индексируются отдельно; при изменении блока обсуждение переходит к заголовку главы.",
+  "createdAt": "2026-11-10T21:17:20Z"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-3e2aacb9-4280-46ad-8f65-8bb3e07ca9fc",
+  "id": "ai-response-50281bf3-62e6-40c8-a49e-7907f06d8c09",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Переписал загрязнение как механику: чужое попадание влияет на цвет следующего выстрела. Подробное правило находится в главе о загрязнении.",
+  "createdAt": "2026-11-10T21:16:59Z"
+}

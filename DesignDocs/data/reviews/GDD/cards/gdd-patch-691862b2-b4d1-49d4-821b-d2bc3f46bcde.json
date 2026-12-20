@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-691862b2-b4d1-49d4-821b-d2bc3f46bcde",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Холст, территория и окна",
+    "chapterNumber": 4,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Холст, территория и окна"
+      },
+      {
+        "level": 2,
+        "title": "Настраиваемые параметры"
+      }
+    ],
+    "blockText": "SurfaceAbsorption Безразмерный коэффициент; калибруется Экспоненциальное затухание непрозрачности каждого слоя от собственного центра к краю.",
+    "selectedText": "SurfaceAbsorption",
+    "blockHash": "c3ab0b3a"
+  },
+  "createdAt": "2026-11-08T14:29:04.726Z",
+  "updatedAt": "2026-11-10T21:17:09Z"
+}

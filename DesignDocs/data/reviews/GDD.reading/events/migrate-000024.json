@@ -1,0 +1,152 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "migrate-000024",
+  "type": "baseline",
+  "chapterTitle": "Термины",
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "9132a040"
+    },
+    {
+      "kind": "table-row",
+      "hash": "5c1c2266"
+    },
+    {
+      "kind": "table-row",
+      "hash": "20d96209"
+    },
+    {
+      "kind": "table-row",
+      "hash": "6f9a5489"
+    },
+    {
+      "kind": "table-row",
+      "hash": "19a003fd"
+    },
+    {
+      "kind": "table-row",
+      "hash": "522a9b60"
+    },
+    {
+      "kind": "table-row",
+      "hash": "0516e849"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e1771c62"
+    },
+    {
+      "kind": "table-row",
+      "hash": "9463993f"
+    },
+    {
+      "kind": "table-row",
+      "hash": "fb291ec3"
+    },
+    {
+      "kind": "table-row",
+      "hash": "b9a8db85"
+    },
+    {
+      "kind": "table-row",
+      "hash": "d558d921"
+    },
+    {
+      "kind": "table-row",
+      "hash": "86056b62"
+    },
+    {
+      "kind": "table-row",
+      "hash": "9b18e41d"
+    },
+    {
+      "kind": "table-row",
+      "hash": "59ffd023"
+    },
+    {
+      "kind": "table-row",
+      "hash": "abd37b47"
+    },
+    {
+      "kind": "table-row",
+      "hash": "bbbb73a7"
+    },
+    {
+      "kind": "table-row",
+      "hash": "efa6c008"
+    },
+    {
+      "kind": "table-row",
+      "hash": "bd1abb3c"
+    },
+    {
+      "kind": "table-row",
+      "hash": "d27e60a4"
+    },
+    {
+      "kind": "table-row",
+      "hash": "9f20e375"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e61055d4"
+    },
+    {
+      "kind": "table-row",
+      "hash": "809b4141"
+    },
+    {
+      "kind": "table-row",
+      "hash": "6f81fa48"
+    },
+    {
+      "kind": "table-row",
+      "hash": "0ff96bd4"
+    },
+    {
+      "kind": "table-row",
+      "hash": "5c91aa25"
+    },
+    {
+      "kind": "table-row",
+      "hash": "6de1de9b"
+    },
+    {
+      "kind": "table-row",
+      "hash": "9e74010d"
+    },
+    {
+      "kind": "table-row",
+      "hash": "48ade5ab"
+    },
+    {
+      "kind": "heading",
+      "hash": "d6d7612c"
+    },
+    {
+      "kind": "table-row",
+      "hash": "c95b8091"
+    },
+    {
+      "kind": "table-row",
+      "hash": "7fa3ffa5"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e943056e"
+    },
+    {
+      "kind": "table-row",
+      "hash": "d0b0f289"
+    },
+    {
+      "kind": "table-row",
+      "hash": "621eec57"
+    }
+  ],
+  "revision": "2.43.87",
+  "clear": false
+}

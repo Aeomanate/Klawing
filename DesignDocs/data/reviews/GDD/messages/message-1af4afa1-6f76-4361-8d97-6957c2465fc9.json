@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-008ee136-17d7-43bb-b71c-47802d285d10",
+  "id": "message-1af4afa1-6f76-4361-8d97-6957c2465fc9",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Рисунок слишком схематический. Сделай его более реальным, будто скриншот окна холста",
+  "createdAt": "2026-12-20T15:00:15.583Z"
+}

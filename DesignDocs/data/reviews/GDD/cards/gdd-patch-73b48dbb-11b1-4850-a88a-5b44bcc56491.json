@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-73b48dbb-11b1-4850-a88a-5b44bcc56491",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Внешность персонажа",
+    "chapterNumber": 19,
+    "paragraphNumber": 10,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Внешность персонажа"
+      },
+      {
+        "level": 2,
+        "title": "Настройки игрока"
+      }
+    ],
+    "blockText": "Рисунок ВП-02. Персонаж с глазами: образ для кастомизации и макета иконки.",
+    "selectedText": "",
+    "blockHash": "21eb0801",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-20T14:57:35.412Z",
+  "updatedAt": "2026-12-20T14:57:35.412Z"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-438b475b-41c0-46c9-a203-e9b05e31b475",
+  "id": "ai-response-65f62245-9fbc-4638-bd70-a62aaeb57582",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Заменил выражение «карты игровой краски» на понятное описание результата покраски.",
+  "createdAt": "2026-11-10T21:17:11Z"
+}

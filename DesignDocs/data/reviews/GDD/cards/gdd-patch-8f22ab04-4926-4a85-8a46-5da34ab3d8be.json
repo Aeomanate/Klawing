@@ -1,0 +1,23 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-8f22ab04-4926-4a85-8a46-5da34ab3d8be",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Термины",
+    "chapterNumber": 2,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Термины"
+      }
+    ],
+    "blockText": "Кручёный снаряд более плотный вариант снаряда, который открывается попаданием основной кляксой по персонажу соперника. Он позволяет выбрать угол вращения и имеет отдельный предел: до пяти отражений от холста против двух у обычного снаряда. Попадание каплями не открывает кручёный снаряд.",
+    "selectedText": "Кручёный снаряд",
+    "blockHash": "5a57dc71"
+  },
+  "createdAt": "2026-11-08T14:18:39.103Z",
+  "updatedAt": "2026-11-10T21:17:02Z"
+}

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from runtime.configuration import load_config
 from runtime.llama_server import start as start_llama
+from start_workspace import main as start_workspace_main
 from unittest.mock import patch
 
 
@@ -65,6 +66,18 @@ class ConfigurationTests(unittest.TestCase):
         with patch("runtime.llama_server.subprocess.Popen") as spawn:
             self.assertIsNone(start_llama(config))
             spawn.assert_not_called()
+
+    def test_workspace_starts_when_model_startup_fails(self):
+        with (
+            patch("start_workspace.resolve_project_root", return_value=Path("D:/Klawing")),
+            patch("start_workspace.load_config", return_value=valid_config()),
+            patch("start_workspace.start_llama", side_effect=FileNotFoundError("configured GGUF model is missing")),
+            patch("start_workspace.subprocess.run") as run,
+            patch("sys.argv", ["start_workspace.py", "--project-root", "D:/Klawing"]),
+        ):
+            run.return_value.returncode = 0
+            self.assertEqual(start_workspace_main(), 0)
+            run.assert_called_once()
 
     def test_environment_values_must_be_strings(self):
         with tempfile.TemporaryDirectory() as temporary:

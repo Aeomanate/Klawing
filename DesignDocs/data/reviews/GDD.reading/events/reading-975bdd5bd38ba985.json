@@ -1,0 +1,100 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-975bdd5bd38ba985",
+  "type": "baseline",
+  "chapterTitle": "Центральное окно, статистика и меню",
+  "createdAt": "2026-12-20T15:16:59.631Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "befc8379"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "5277822b"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "4d08a2f0"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "64a6f62b"
+    },
+    {
+      "kind": "table-row",
+      "hash": "7a3a0dce"
+    },
+    {
+      "kind": "table-row",
+      "hash": "b4b184e7"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e2d3f456"
+    },
+    {
+      "kind": "table-row",
+      "hash": "da680817"
+    },
+    {
+      "kind": "table-row",
+      "hash": "d1f551b8"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "b1d23b47"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "657962f1"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "db793298"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "997d7dfb"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "6ba7207e"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "48632468"
+    },
+    {
+      "kind": "heading",
+      "hash": "5a5c123a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "212d2bf4"
+    },
+    {
+      "kind": "table-row",
+      "hash": "baa6af8a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "7238b8ad"
+    },
+    {
+      "kind": "table-row",
+      "hash": "ee7e13c7"
+    },
+    {
+      "kind": "table-row",
+      "hash": "98ee120d"
+    },
+    {
+      "kind": "table-row",
+      "hash": "9b13262f"
+    }
+  ],
+  "revision": "0.154",
+  "clear": false
+}

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-997b4b81-4860-40f4-85b8-cc0fd06c1b92",
+  "id": "ai-response-0463f20f-aba8-42bb-a935-72119947d3b7",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Упростил описание эластичной платформы и вынес взаимодействие движения, закрепления и краски в отдельные абзацы.",
+  "createdAt": "2026-11-10T21:17:28Z"
+}

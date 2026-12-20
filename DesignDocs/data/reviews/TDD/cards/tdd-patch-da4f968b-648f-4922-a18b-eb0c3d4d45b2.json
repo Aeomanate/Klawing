@@ -1,0 +1,23 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-da4f968b-648f-4922-a18b-eb0c3d4d45b2",
+  "kind": "suggestion",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Инструменты анализа и профилирования",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Инструменты анализа и профилирования"
+      }
+    ],
+    "blockText": "Инструменты анализа и профилирования",
+    "selectedText": "",
+    "blockHash": "26ce5f46"
+  },
+  "createdAt": "2026-10-31T23:59:27.819Z",
+  "updatedAt": "2026-11-10T21:17:11Z"
+}

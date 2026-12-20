@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-bba0513f-f234-487b-a52e-1b0ee1a973f4",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Покраска холста и результат",
+    "chapterNumber": 8,
+    "paragraphNumber": 5,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Покраска холста и результат"
+      },
+      {
+        "level": 2,
+        "title": "Параметры игры для тестирования"
+      }
+    ],
+    "blockText": "Очистка чужого цвета, увеличение своего и закрепление пикселя при достижении 100%",
+    "selectedText": "",
+    "blockHash": "8a7ee3a5",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-11-29T12:43:54.431Z",
+  "updatedAt": "2026-11-29T12:43:54.431Z"
+}

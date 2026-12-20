@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-78d56a4e-3c66-4246-9133-f961c039ac68",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Кручёный снаряд",
+    "chapterNumber": 12,
+    "paragraphNumber": 5,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Кручёный снаряд"
+      }
+    ],
+    "blockText": "Противоположные направления кручения",
+    "selectedText": "",
+    "blockHash": "2a452e50",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-06T15:23:51.602Z",
+  "updatedAt": "2026-12-06T15:23:51.602Z"
+}

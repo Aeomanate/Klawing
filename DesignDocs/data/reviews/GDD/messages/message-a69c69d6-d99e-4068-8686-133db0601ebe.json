@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-52ab7bc0-4ac9-47b0-ab97-344421c543f7",
+  "id": "message-a69c69d6-d99e-4068-8686-133db0601ebe",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Регулирование количества краски на тачскрине будет вторым пальцем в любой области экрана",
+  "createdAt": "2026-12-06T14:52:30.273Z"
+}

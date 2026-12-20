@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-1c3499d0-218e-49b3-bc91-232c686ec20d",
+  "id": "message-205d3fc4-2e05-4177-99cb-c78b47371630",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Вопрос не корректен, удаляй",
+  "createdAt": "2026-11-29T11:54:05.559Z"
+}

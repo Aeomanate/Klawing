@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-15034364-edf4-4b23-b417-9b818020a310",
+  "id": "message-e996f43c-97ef-4084-ae1b-bdfdf38e7d6c",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Во время прицеливания нужно рисовать не просто символ, а и клавишу внутри круга прицеливания - чтобы было понятно, что это не просто графика",
+  "createdAt": "2026-12-06T14:29:56.173Z"
+}

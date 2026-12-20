@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-f83e3341-c642-4c09-8363-001e92ee698f",
+  "id": "message-1320b95f-e679-4170-842d-2b6323c0ff41",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Нет переноса строки. Поправь и добавь отдельный тест на проверку этого - ранее мы пытались это фиксить. Похоже, неудачно.",
+  "createdAt": "2026-11-15T14:51:02.262Z"
+}

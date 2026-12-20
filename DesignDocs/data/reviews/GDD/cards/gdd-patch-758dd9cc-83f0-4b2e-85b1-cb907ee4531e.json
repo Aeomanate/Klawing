@@ -1,0 +1,32 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-758dd9cc-83f0-4b2e-85b1-cb907ee4531e",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Движение персонажа и платформы",
+    "chapterNumber": 6,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Движение персонажа и платформы"
+      },
+      {
+        "level": 2,
+        "title": "Вопросы по разделу"
+      },
+      {
+        "level": 3,
+        "title": "Проблема #93 Пассивное загрязнение при деформации ЧАСТИЧНО"
+      }
+    ],
+    "blockText": "Итог В текущем профиле пассивное загрязнение отключено. Вопрос остаётся принципиальным: следует ли сохранить это правило или считать перенос краски отдельным контактом.",
+    "selectedText": "В текущем профиле пассивное загрязнение отключено.",
+    "blockHash": "aebc82c0",
+    "blockType": "table-row"
+  },
+  "createdAt": "2026-11-15T14:42:50.368Z",
+  "updatedAt": "2026-11-15T14:42:50.368Z"
+}

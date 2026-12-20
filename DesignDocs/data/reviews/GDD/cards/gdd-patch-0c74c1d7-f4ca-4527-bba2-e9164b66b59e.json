@@ -1,0 +1,23 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-0c74c1d7-f4ca-4527-bba2-e9164b66b59e",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Термины",
+    "chapterNumber": 2,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Термины"
+      }
+    ],
+    "blockText": "Снаряд игровой объект, который летит по траектории от персонажа к холсту и после контакта с поверхностями оставляет кляксу и, при наличии, капли.",
+    "selectedText": "и, при наличии, капли.",
+    "blockHash": "3fba366a"
+  },
+  "createdAt": "2026-11-08T14:17:37.103Z",
+  "updatedAt": "2026-11-10T21:17:01Z"
+}

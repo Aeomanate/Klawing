@@ -1,0 +1,120 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-07349f3b314ab6d7",
+  "type": "baseline",
+  "chapterTitle": "Режим ва-банк",
+  "createdAt": "2026-12-20T15:18:23.663Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "c02388ff"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "01ad4a73"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "703d7fc3"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "642297b1"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "8db0b6b1"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "ce808b24"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "813b5d69"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "aef127c7"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "f55f3e31"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "0009a70b"
+    },
+    {
+      "kind": "heading",
+      "hash": "5a5c123a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "212d2bf4"
+    },
+    {
+      "kind": "table-row",
+      "hash": "1d668901"
+    },
+    {
+      "kind": "table-row",
+      "hash": "fde0ca45"
+    },
+    {
+      "kind": "table-row",
+      "hash": "0ef7c194"
+    },
+    {
+      "kind": "table-row",
+      "hash": "2c91ef54"
+    },
+    {
+      "kind": "heading",
+      "hash": "35e4d1bd"
+    },
+    {
+      "kind": "heading",
+      "hash": "153a6fad"
+    },
+    {
+      "kind": "table-row",
+      "hash": "dfa83321"
+    },
+    {
+      "kind": "table-row",
+      "hash": "60f1801a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "8c931915"
+    },
+    {
+      "kind": "table-row",
+      "hash": "72af8107"
+    },
+    {
+      "kind": "heading",
+      "hash": "186bac68"
+    },
+    {
+      "kind": "table-row",
+      "hash": "a17d8921"
+    },
+    {
+      "kind": "table-row",
+      "hash": "85d18522"
+    },
+    {
+      "kind": "table-row",
+      "hash": "38685ecd"
+    },
+    {
+      "kind": "table-row",
+      "hash": "353a930a"
+    }
+  ],
+  "revision": "0.154",
+  "clear": false
+}

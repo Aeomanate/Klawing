@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-d3526e8c-de1d-49b0-9a3e-d5680fec43f8",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Внешность персонажа",
+    "chapterNumber": 19,
+    "paragraphNumber": 12,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Внешность персонажа"
+      },
+      {
+        "level": 2,
+        "title": "Настройки игрока"
+      }
+    ],
+    "blockText": "Рисунок ВП-03. Художественный образ окон и красивых клякс. Схемы механик используют упрощённую форму.",
+    "selectedText": "",
+    "blockHash": "ad5914b4",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-20T14:58:27.459Z",
+  "updatedAt": "2026-12-20T14:58:27.459Z"
+}

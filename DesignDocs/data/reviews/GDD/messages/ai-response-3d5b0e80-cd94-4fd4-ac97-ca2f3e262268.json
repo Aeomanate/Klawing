@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-f9c0d2f3-218f-41fb-be85-e973319e861d",
+  "id": "ai-response-3d5b0e80-cd94-4fd4-ac97-ca2f3e262268",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Переписал описание платформы проще и разделил растяжение, закрепление, освобождение, перенос краски и защитную дистанцию на самостоятельные механики.",
+  "createdAt": "2026-11-10T21:17:31Z"
+}

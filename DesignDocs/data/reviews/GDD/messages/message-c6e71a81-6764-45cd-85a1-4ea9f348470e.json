@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-6ea842fd-3997-4573-8ca8-fc21637a649e",
+  "id": "message-c6e71a81-6764-45cd-85a1-4ea9f348470e",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Приведи все таблицы параметров к одному логичному виду",
+  "createdAt": "2026-11-08T14:57:34.008Z"
+}

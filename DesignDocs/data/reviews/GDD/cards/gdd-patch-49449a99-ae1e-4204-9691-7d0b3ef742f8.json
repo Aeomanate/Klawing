@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-49449a99-ae1e-4204-9691-7d0b3ef742f8",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Режим ва-банк",
+    "chapterNumber": 17,
+    "paragraphNumber": 9,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Режим ва-банк"
+      }
+    ],
+    "blockText": "Рисунок ВБ-02. Обесцвечивается половина оставшейся жидкости; при запасе 60% это 30% полной ёмкости.",
+    "selectedText": "",
+    "blockHash": "126bc18b",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-20T13:58:47.627Z",
+  "updatedAt": "2026-12-20T13:58:47.627Z"
+}

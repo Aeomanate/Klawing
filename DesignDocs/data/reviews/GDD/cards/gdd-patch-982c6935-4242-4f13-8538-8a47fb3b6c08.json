@@ -1,0 +1,32 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-982c6935-4242-4f13-8538-8a47fb3b6c08",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Движение персонажа и платформы",
+    "chapterNumber": 6,
+    "paragraphNumber": 40,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Движение персонажа и платформы"
+      },
+      {
+        "level": 2,
+        "title": "Следующий этап: эластичная платформа"
+      },
+      {
+        "level": 3,
+        "title": "Визуальное отображение закреплений"
+      }
+    ],
+    "blockText": "Рисунок ДП-07. Закрепление имеет отдельный визуальный знак.",
+    "selectedText": "",
+    "blockHash": "fec2f912",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-11-15T14:03:26.646Z",
+  "updatedAt": "2026-11-15T14:03:26.646Z"
+}

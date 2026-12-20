@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-65f7fad3-2838-4655-83bb-cdfcb52aa303",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Центральное окно, статистика и меню",
+    "chapterNumber": 20,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Центральное окно, статистика и меню"
+      }
+    ],
+    "blockText": "Центральное окно, статистика и меню",
+    "selectedText": "",
+    "blockHash": "d7688147",
+    "blockType": "heading"
+  },
+  "createdAt": "2026-12-20T15:17:20.466Z",
+  "updatedAt": "2026-12-20T15:17:20.466Z"
+}

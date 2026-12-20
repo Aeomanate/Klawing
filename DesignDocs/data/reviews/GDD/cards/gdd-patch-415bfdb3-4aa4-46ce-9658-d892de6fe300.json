@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-415bfdb3-4aa4-46ce-9658-d892de6fe300",
+  "kind": "suggestion",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Холст, территория и окна",
+    "chapterNumber": 4,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Холст, территория и окна"
+      },
+      {
+        "level": 2,
+        "title": "Настраиваемые параметры"
+      }
+    ],
+    "blockText": "Центры четырёх слоёв Фиксированные, без рандомизации Центр каждого следующего круга находится внутри площади предыдущего; смещение от его центра не превышает радиус предыдущего круга. Рандомизация центров отключена.",
+    "selectedText": "Фиксированные, без рандомизации",
+    "blockHash": "f209e2a2"
+  },
+  "createdAt": "2026-11-08T14:28:11.150Z",
+  "updatedAt": "2026-11-10T21:17:08Z"
+}

@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-c92b4f19-7bc3-4132-8e97-bdb5c47129b9",
+  "kind": "suggestion",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Протокол, видимость и восстановление",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Протокол, видимость и восстановление"
+      },
+      {
+        "level": 2,
+        "title": "Вопросы по разделу"
+      }
+    ],
+    "blockText": "Проблема #81",
+    "selectedText": "",
+    "blockHash": "c4e88222"
+  },
+  "createdAt": "2026-10-31T23:56:00.058Z",
+  "updatedAt": "2026-11-10T21:17:09Z"
+}

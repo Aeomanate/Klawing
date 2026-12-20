@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-332662df-5c07-4b6c-92d4-c24f5fadec45",
+  "id": "message-38e34b32-e7d5-49e3-80db-3bdbd299ef47",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Имена рисунков все должны быть на английском без транслита. Дополнительно проверь это",
+  "createdAt": "2026-11-15T15:09:50.349Z"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-384d89ac-e0b7-4731-adbd-e1b594b3c105",
+  "id": "message-07d7a03d-6702-442e-a6ac-d0f427d98a6f",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Первая колонка бесполезна. Раздели на три таблицы",
+  "createdAt": "2026-11-08T14:19:51.536Z"
+}

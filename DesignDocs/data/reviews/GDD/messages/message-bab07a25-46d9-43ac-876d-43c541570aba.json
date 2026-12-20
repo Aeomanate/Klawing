@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-3bf5abc2-e470-495a-97b7-bde80ab9effa",
+  "id": "message-bab07a25-46d9-43ac-876d-43c541570aba",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Изображение не линейное. Тут должно изображаться граф состояний и выборов. Стрелки переходов - действия. Проверь все изображения подобного формата и переделай графы",
+  "createdAt": "2026-11-08T14:44:46.287Z"
+}

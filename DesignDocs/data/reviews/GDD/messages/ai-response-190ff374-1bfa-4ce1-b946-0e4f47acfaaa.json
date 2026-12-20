@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-8f22ab04-4926-4a85-8a46-5da34ab3d8be",
+  "id": "ai-response-190ff374-1bfa-4ce1-b946-0e4f47acfaaa",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Добавил правило о соседстве связанных терминов в корневой инструкции; перегруппировал глоссарий.",
+  "createdAt": "2026-11-10T21:17:02Z"
+}

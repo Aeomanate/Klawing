@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-9d2b4895-fe1e-4e0a-9c73-8e7fc735c6ef",
+  "kind": "decision",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Движение персонажа и платформы",
+    "chapterNumber": 6,
+    "paragraphNumber": 21,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Движение персонажа и платформы"
+      },
+      {
+        "level": 2,
+        "title": "Следующий этап: эластичная сетка и локальные закрепления"
+      }
+    ],
+    "blockText": "",
+    "selectedText": "",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-11-08T15:27:17.646Z",
+  "updatedAt": "2026-11-10T21:17:38Z"
+}

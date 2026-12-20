@@ -1,7 +1,7 @@
 stateDiagram-v2
-    [*] --> Подключён
-    Подключён --> Окно_переподключения: клиент отключился
-    Окно_переподключения --> Подключён: клиент вернулся до DisconnectGraceSeconds / восстановить снимок
-    Окно_переподключения --> Решение_по_таймауту: истёк DisconnectGraceSeconds / правило открыто
-    Подключён --> Прерван: арбитр остановлен
-    Окно_переподключения --> Прерван: арбитр остановлен
+    [*] --> Connected
+    Connected --> Reconnect_window: client disconnected
+    Reconnect_window --> Connected: client returned before DisconnectGraceSeconds / restore snapshot
+    Reconnect_window --> Timeout_decision: DisconnectGraceSeconds expired / policy unresolved
+    Connected --> Interrupted: authority stopped
+    Reconnect_window --> Interrupted: authority stopped

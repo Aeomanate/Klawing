@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-78d56a4e-3c66-4246-9133-f961c039ac68",
+  "id": "message-86ada2a8-98d0-4470-8960-41394d77b85b",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Здесь нужна не картинка, а реальная анимация с настраиваемыми параметрами под ней.",
+  "createdAt": "2026-12-06T15:23:51.602Z"
+}

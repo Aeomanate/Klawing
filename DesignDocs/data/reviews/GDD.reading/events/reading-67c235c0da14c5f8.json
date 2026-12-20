@@ -1,0 +1,40 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-67c235c0da14c5f8",
+  "type": "baseline",
+  "chapterTitle": "Вопросы, решения и обсуждение",
+  "createdAt": "2026-12-20T15:16:40.871Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "4006eaa0"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "6d7a6143"
+    },
+    {
+      "kind": "heading",
+      "hash": "052814eb"
+    },
+    {
+      "kind": "table-row",
+      "hash": "f97e1831"
+    },
+    {
+      "kind": "table-row",
+      "hash": "4ef6408e"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e3a50cab"
+    },
+    {
+      "kind": "table-row",
+      "hash": "60b148fe"
+    }
+  ],
+  "revision": "0.154",
+  "clear": false
+}

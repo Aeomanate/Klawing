@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-c9499ceb-89e3-4351-a895-8cccad6a2385",
+  "id": "ai-response-fca35058-5c3c-4a32-90e1-7cc5432202c5",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Глобальные правила оставлены в корневом `AGENTS.md`; инструкции редактора перенесены в `editor/README.md`, инструкции кэша и тестов остаются локальными.",
+  "createdAt": "2026-11-10T21:17:14Z"
+}

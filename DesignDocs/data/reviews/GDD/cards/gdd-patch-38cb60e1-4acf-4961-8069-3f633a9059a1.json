@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-38cb60e1-4acf-4961-8069-3f633a9059a1",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Рывки, удары и страдание",
+    "chapterNumber": 18,
+    "paragraphNumber": 8,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Рывки, удары и страдание"
+      }
+    ],
+    "blockText": "Рисунок РУ-03. Прототип: пятно при касании делится между платформой и территорией, затем части расходятся.",
+    "selectedText": "",
+    "blockHash": "4aad954d",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-20T14:45:20.761Z",
+  "updatedAt": "2026-12-20T14:45:20.761Z"
+}

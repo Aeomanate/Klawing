@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-df09ff35-8bdc-4a99-849a-5909f8514746",
+  "id": "ai-response-f51b813c-7019-49eb-80b6-e106894db1be",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Описал перенос краски вместе с деформируемой поверхностью. В TDD предложена стабильная привязка по треугольнику и барицентрическим координатам; при сжатии краска концентрируется.",
+  "createdAt": "2026-11-10T21:17:35Z"
+}

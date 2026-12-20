@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-8f30636d-8e40-4271-acb9-cce2853e0adf",
+  "id": "message-e16aa261-aca6-431c-bf1c-446315f7f232",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Уменьшает доступное топливо",
+  "createdAt": "2026-12-20T14:37:14.900Z"
+}

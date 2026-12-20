@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-fa161c7e-d0de-44b1-af1d-e2fe7b61eb3a",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Четыре слоя кляксы",
+    "chapterNumber": 13,
+    "paragraphNumber": 7,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Четыре слоя кляксы"
+      }
+    ],
+    "blockText": "Четыре варианта контура кляксы",
+    "selectedText": "",
+    "blockHash": "0b730192",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-06T15:57:42.288Z",
+  "updatedAt": "2026-12-06T15:57:42.288Z"
+}

@@ -1,112 +1,309 @@
 {
   "width": 1200,
-  "height": 520,
-  "title": "Central marker colour inversion",
-  "description": "The central marker changes to the opposite player colour in the shown state.",
+  "height": 560,
+  "title": "Poison mark and transfer across all surfaces",
+  "description": "Poison is a separate timed mark on a projectile and all three paint surfaces. The inverted colour gradually returns to the source colour. Projectile pickup transfers at most 25 percent of the resulting blot area and inherits the source expiry.",
   "output": "data/res/media/gdd/central-poison-marker-color-inversion.svg",
   "shapes": [
     {
-      "type": "circle",
-      "x": 180,
-      "y": 250,
-      "r": 55,
+      "type": "rect",
+      "x": 24,
+      "y": 54,
+      "w": 276,
+      "h": 440,
+      "r": 20,
+      "fill": "panel",
+      "stroke": "line",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 162,
+      "y": 100,
+      "text": "PROJECTILE",
+      "size": 23,
       "fill": "blue",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "text",
-      "x": 180,
-      "y": 340,
-      "text": "IDLE",
-      "size": 18,
-      "fill": "ink",
       "anchor": "middle",
-      "weight": 650
-    },
-    {
-      "type": "arrow",
-      "x1": 245,
-      "y1": 250,
-      "x2": 395,
-      "y2": 250,
-      "stroke": "line",
-      "sw": 5,
-      "dash": false
+      "weight": 700
     },
     {
       "type": "circle",
-      "x": 460,
-      "y": 250,
-      "r": 55,
-      "fill": "orange",
-      "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "text",
-      "x": 460,
-      "y": 340,
-      "text": "ACTIVE",
-      "size": 18,
-      "fill": "ink",
-      "anchor": "middle",
-      "weight": 650
-    },
-    {
-      "type": "arrow",
-      "x1": 525,
-      "y1": 250,
-      "x2": 675,
-      "y2": 250,
-      "stroke": "line",
-      "sw": 5,
-      "dash": false
-    },
-    {
-      "type": "circle",
-      "x": 740,
-      "y": 250,
-      "r": 55,
+      "x": 162,
+      "y": 235,
+      "r": 68,
       "fill": "pink",
       "stroke": "white",
-      "sw": 3
-    },
-    {
-      "type": "text",
-      "x": 740,
-      "y": 340,
-      "text": "HELD",
-      "size": 18,
-      "fill": "ink",
-      "anchor": "middle",
-      "weight": 650
-    },
-    {
-      "type": "arrow",
-      "x1": 805,
-      "y1": 250,
-      "x2": 955,
-      "y2": 250,
-      "stroke": "line",
-      "sw": 5,
-      "dash": false
+      "sw": 4
     },
     {
       "type": "circle",
-      "x": 1020,
-      "y": 250,
-      "r": 55,
+      "x": 162,
+      "y": 235,
+      "r": 19,
       "fill": "teal",
       "stroke": "white",
       "sw": 3
     },
     {
+      "type": "arrow",
+      "x1": 70,
+      "y1": 235,
+      "x2": 104,
+      "y2": 235,
+      "stroke": "blue",
+      "sw": 5
+    },
+    {
+      "type": "arrow",
+      "x1": 220,
+      "y1": 235,
+      "x2": 254,
+      "y2": 235,
+      "stroke": "blue",
+      "sw": 5
+    },
+    {
       "type": "text",
-      "x": 1020,
-      "y": 340,
-      "text": "RELEASED",
-      "size": 18,
+      "x": 162,
+      "y": 365,
+      "text": "IN FLIGHT",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 162,
+      "y": 405,
+      "text": "up to 25% poisoned area",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle"
+    },
+    {
+      "type": "rect",
+      "x": 324,
+      "y": 54,
+      "w": 276,
+      "h": 440,
+      "r": 20,
+      "fill": "panel",
+      "stroke": "line",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 462,
+      "y": 100,
+      "text": "TERRITORY",
+      "size": 23,
+      "fill": "blue",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 366,
+      "y": 178,
+      "w": 192,
+      "h": 118,
+      "r": 16,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 462,
+      "y": 237,
+      "r": 43,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 462,
+      "y": 237,
+      "r": 13,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 462,
+      "y": 365,
+      "text": "MARK + TRANSFER",
+      "size": 20,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 462,
+      "y": 405,
+      "text": "same timed poison layer",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle"
+    },
+    {
+      "type": "rect",
+      "x": 624,
+      "y": 54,
+      "w": 276,
+      "h": 440,
+      "r": 20,
+      "fill": "panel",
+      "stroke": "line",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 762,
+      "y": 100,
+      "text": "PLATFORM",
+      "size": 23,
+      "fill": "blue",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 666,
+      "y": 178,
+      "w": 192,
+      "h": 118,
+      "r": 16,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 762,
+      "y": 237,
+      "r": 43,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 762,
+      "y": 237,
+      "r": 13,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 762,
+      "y": 350,
+      "text": "CONTACT: INFECTS",
+      "size": 17,
+      "fill": "pink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 762,
+      "y": 390,
+      "text": "SHOT: CLEANS",
+      "size": 17,
+      "fill": "teal",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 762,
+      "y": 430,
+      "text": "surface effect is active",
+      "size": 15,
+      "fill": "muted",
+      "anchor": "middle"
+    },
+    {
+      "type": "rect",
+      "x": 924,
+      "y": 54,
+      "w": 252,
+      "h": 440,
+      "r": 20,
+      "fill": "panel",
+      "stroke": "line",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 1050,
+      "y": 100,
+      "text": "CANVAS",
+      "size": 23,
+      "fill": "blue",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 966,
+      "y": 178,
+      "w": 168,
+      "h": 118,
+      "r": 16,
+      "fill": "blue_light",
+      "stroke": "blue",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 1050,
+      "y": 237,
+      "r": 43,
+      "fill": "pink",
+      "stroke": "white",
+      "sw": 3
+    },
+    {
+      "type": "circle",
+      "x": 1050,
+      "y": 237,
+      "r": 13,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 1050,
+      "y": 365,
+      "text": "POISON MARK",
+      "size": 19,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 1050,
+      "y": 405,
+      "text": "projectile pickup enabled",
+      "size": 16,
+      "fill": "muted",
+      "anchor": "middle"
+    },
+    {
+      "type": "text",
+      "x": 600,
+      "y": 535,
+      "text": "Each cell fades on its inherited timer.",
+      "size": 17,
       "fill": "ink",
       "anchor": "middle",
       "weight": 650

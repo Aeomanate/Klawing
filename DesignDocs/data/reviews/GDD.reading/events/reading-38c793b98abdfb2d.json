@@ -1,0 +1,160 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-38c793b98abdfb2d",
+  "type": "baseline",
+  "chapterTitle": "Внешность персонажа",
+  "createdAt": "2026-12-20T15:17:27.757Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "d491047b"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "2e7464cd"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "81640af5"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "a605a628"
+    },
+    {
+      "kind": "heading",
+      "hash": "9f467a7b"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "d7878ead"
+    },
+    {
+      "kind": "table-row",
+      "hash": "80af22fc"
+    },
+    {
+      "kind": "table-row",
+      "hash": "754053aa"
+    },
+    {
+      "kind": "table-row",
+      "hash": "b9121651"
+    },
+    {
+      "kind": "table-row",
+      "hash": "efb0d07e"
+    },
+    {
+      "kind": "table-row",
+      "hash": "f49734da"
+    },
+    {
+      "kind": "table-row",
+      "hash": "466b4e7e"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e942d485"
+    },
+    {
+      "kind": "table-row",
+      "hash": "3f69c1af"
+    },
+    {
+      "kind": "table-row",
+      "hash": "7a714b36"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "7a5269f2"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "94d56251"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "f068be9c"
+    },
+    {
+      "kind": "list-item",
+      "hash": "06929223"
+    },
+    {
+      "kind": "list-item",
+      "hash": "44ea3b30"
+    },
+    {
+      "kind": "list-item",
+      "hash": "10ab1a85"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "5741583d"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "cb8c4ea7"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "4a840f88"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "c94013fb"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "3f83e3a1"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "f6182105"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "05fb6599"
+    },
+    {
+      "kind": "heading",
+      "hash": "5a5c123a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "212d2bf4"
+    },
+    {
+      "kind": "table-row",
+      "hash": "469cb647"
+    },
+    {
+      "kind": "heading",
+      "hash": "35e4d1bd"
+    },
+    {
+      "kind": "heading",
+      "hash": "a9021645"
+    },
+    {
+      "kind": "table-row",
+      "hash": "bf1910e8"
+    },
+    {
+      "kind": "table-row",
+      "hash": "9063fc90"
+    },
+    {
+      "kind": "table-row",
+      "hash": "25504455"
+    },
+    {
+      "kind": "table-row",
+      "hash": "954248c1"
+    }
+  ],
+  "revision": "0.154",
+  "clear": false
+}

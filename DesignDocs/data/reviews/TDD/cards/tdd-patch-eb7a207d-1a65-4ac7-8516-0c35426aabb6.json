@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-eb7a207d-1a65-4ac7-8516-0c35426aabb6",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Следующий этап: эластичная сетка и резиноподобное растяжение платформы",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Следующий этап: эластичная сетка и резиноподобное растяжение платформы"
+      },
+      {
+        "level": 2,
+        "title": "Деформация и движение"
+      }
+    ],
+    "blockText": "rearᵢ = max(0, −nᵢ · d) (81)",
+    "selectedText": "",
+    "blockHash": "66d26c62"
+  },
+  "createdAt": "2026-10-31T23:52:18.900Z",
+  "updatedAt": "2026-11-10T21:17:05Z"
+}

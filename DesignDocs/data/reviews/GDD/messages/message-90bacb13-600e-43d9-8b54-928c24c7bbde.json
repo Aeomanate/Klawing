@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-9ecb819b-56ae-4a22-a650-1618979aca6c",
+  "id": "message-90bacb13-600e-43d9-8b54-928c24c7bbde",
+  "authorRole": "user",
+  "author": "User",
+  "text": "При изменении этого параметра корона должна падать на игрока снова - чтобы не перезапускать игру. Классифицируй все такие возможные ситуации, где анимация окончательна, и предусмотри в TDD это",
+  "createdAt": "2026-11-29T12:38:56.309Z"
+}

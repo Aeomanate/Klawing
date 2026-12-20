@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-fa625fce-b4f6-4fe7-a86e-ff225e9e1190",
+  "id": "ai-response-4c5977f4-3ede-4035-a337-6fd812b1736c",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Последний клик по абзацу теперь подсвечивает блок даже без текстового выделения; inline-формулы получили отдельный стиль.",
+  "createdAt": "2026-11-10T21:17:03Z"
+}

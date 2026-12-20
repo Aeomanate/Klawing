@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-6d197b34-b530-46f6-b9dc-58031d4566d2",
+  "id": "message-0275abea-a00c-4d69-aedf-dcd5cb22db43",
+  "authorRole": "user",
+  "author": "Пользователь",
+  "text": "Переброс в раздел TDD не работает ни в одном из кликнутых вариантов. Бросает в начала документа.",
+  "createdAt": "2026-10-31T23:44:24.539Z"
+}

@@ -39,12 +39,65 @@ def get_rows(table: Tag) -> list[Tag]:
     return table.find_all('tr')
 
 
+def _parameter_column_min_widths(table: Tag, column_count: int) -> list[float]:
+    """Estimate readable per-column widths for the nine-column tester configuration table."""
+    rows = get_rows(table)
+    if not rows or column_count <= 0:
+        return [1.0] * max(0, column_count)
+
+    headers = [text(cell).casefold() for cell in direct_cells(rows[0])]
+    columns: list[list[str]] = [[] for _ in range(column_count)]
+    for row in rows:
+        for index, cell in enumerate(direct_cells(row)[:column_count]):
+            columns[index].append(text(cell))
+
+    def clamp(value: float, minimum: float, maximum: float) -> float:
+        return max(minimum, min(maximum, value))
+
+    widths: list[float] = []
+    for index, values in enumerate(columns):
+        header = headers[index] if index < len(headers) else ""
+        tokens = [token for value in values for token in re.findall(r"[^\s]+", value)]
+        longest_token = max((len(token) for token in tokens), default=0)
+        average_body_length = (
+            sum(len(value) for value in values[1:]) / max(1, len(values) - 1)
+        )
+
+        if index == 0:
+            # Parameter labels wrap at spaces; size this column for the longest word.
+            width = clamp(longest_token + 2, 10, 18)
+        elif "json" in header or "ключ json" in header:
+            # Account for the visual spaces inserted at CamelCase boundaries.
+            longest_key = max((len(token) + len(re.findall(
+                r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", token
+            )) for token in tokens), default=0)
+            # Keep each JSON identifier on one line; the table's own scroll container
+            # handles long keys instead of splitting an identifier across rows.
+            width = clamp(longest_key + 2, 12, 52)
+        elif "ед." in header or "unit" in header:
+            width = clamp(longest_token + 2, 5, 11)
+        elif "знач" in header or "value" in header:
+            width = clamp(longest_token + 2, 6, 13)
+        elif "диапаз" in header or "range" in header:
+            width = clamp(longest_token + 2, 9, 18)
+        elif "сторон" in header or "authority" in header:
+            width = clamp(longest_token + 2, 7, 12)
+        elif "изменен" in header or "lifecycle" in header:
+            width = clamp(longest_token + 2, 7, 12)
+        elif any(marker in header for marker in ("эффект", "зачем", "effect", "intent", "purpose")):
+            width = clamp(20 + average_body_length ** 0.5 * 1.1, 28, 36)
+        else:
+            width = clamp(max(longest_token + 2, len(header) + 2), 8, 20)
+        widths.append(width)
+    return widths
+
+
 def calculate_column_widths(table: Tag, column_count: int) -> list[float]:
-    """Use compact metadata columns for tester parameters; keep other tables equal-width."""
+    """Use content-driven widths for tester parameters and equal widths for other tables."""
     if column_count <= 0:
         return []
     if classify_table(table) == "parameters" and column_count == 9:
-        weights = [1.30, 1.55, 0.70, 0.75, 1.00, 0.60, 0.60, 1.80, 1.70]
+        weights = _parameter_column_min_widths(table, column_count)
         total = sum(weights)
         return [round(weight * 100 / total, 3) for weight in weights]
     width = 100.0 / column_count
@@ -236,7 +289,7 @@ def build_relation_index(project: dict, docs: list[dict]) -> dict[str, dict[str,
 
 
 def load_review_seed(project: dict, document_id: str) -> list[dict]:
-    """Load the single current Git-tracked review state for this document."""
+    """Materialize the append-only Git-tracked review records for this document."""
     return load_reviews(
         ROOT,
         str(project["projectId"]),
@@ -259,7 +312,10 @@ def inject_review_seed(soup: BeautifulSoup, project: dict, document_id: str) -> 
     reading_state = load_reading_state(
         ROOT, str(project['projectId']), document_id, str(project.get('documentVersion', ''))
     )
-    reading_node.string = json.dumps(reading_state, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    reading_json = json.dumps(reading_state, ensure_ascii=False, separators=(',', ':'))
+    reading_node.string = reading_json.replace('</', '<\\/')
+    reading_canonical = (json.dumps(reading_state, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+    soup.body['data-reading-state-hash'] = hashlib.sha256(reading_canonical).hexdigest()
 
 
 def _load_anchored_source(doc: dict, data_root: Path) -> tuple[str, Tag, Path, str]:
@@ -491,15 +547,27 @@ def _decorate_tables(soup: BeautifulSoup, main: Tag, doc_id: str, state: dict) -
                 value = re.sub(r'https?://\S+', '', text(cell))
                 tokens.extend(re.findall(r'[^\s]+', value))
             longest = max((len(token) for token in tokens), default=0)
-            # Equal-width columns must still fit the longest unbroken identifier or word.
-            # The browser can scroll this table horizontally when its content needs space.
+            # Nine-column tester tables use the sum of their content-derived minimums.
+            # Long descriptions wrap; compact metadata stays narrow; the wrapper scrolls if needed.
             if kind == "parameters" and ncols == 9:
-                min_width_ch = max(112, longest * 1.55 + ncols * 2)
+                min_width_ch = max(112, sum(_parameter_column_min_widths(table, ncols)))
             else:
                 min_width_ch = max(68, ncols * 28, longest * ncols + ncols * 4)
             table['style'] = f'--table-min-width: {min_width_ch}ch'
             table['data-content-widths'] = 'true'
             table['data-column-widths'] = ','.join(f'{width:.3f}' for width in widths)
+        # CamelCase identifiers are visually separated without changing their text content.
+        for code in table.find_all('code'):
+            identifier = code.get_text()
+            if re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', identifier):
+                parts = re.split(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])', identifier)
+                if len(parts) > 1:
+                    code.clear()
+                    for part_index, part in enumerate(parts):
+                        segment = soup.new_tag('span', attrs={'class': 'camel-part'})
+                        segment.string = part
+                        code.append(segment)
+
         for row_index, row in enumerate(rows, start=1):
             add_anchor(row, doc_id, 'table-row', state)
             row['data-row-index'] = str(row_index)
@@ -553,6 +621,14 @@ def _decorate_blocks(soup: BeautifulSoup, main: Tag, doc_id: str, state: dict) -
         wrapper = soup.new_tag('div', attrs={'class': 'reviewable-wrap', 'data-review-anchor': anchor_id})
         element.wrap(wrapper)
         wrapper.append(make_button(soup, anchor_id))
+        if element.name == 'p' and re.match(r'^Рисунок\s+[A-ZА-ЯЁ0-9-]+', text(element), re.IGNORECASE):
+            element['class'] = list(dict.fromkeys((element.get('class') or []) + ['figure-caption']))
+            previous = element.find_previous_sibling('p')
+            if previous and previous.find('img'):
+                previous['class'] = list(dict.fromkeys((previous.get('class') or []) + ['figure-image']))
+        elif element.name == 'p' and element.find('img') and not text(element):
+            element['class'] = list(dict.fromkeys((element.get('class') or []) + ['figure-image']))
+
         source_reference_entry = (
             element.name == 'p'
             and re.match(r'^\[S\d+\]', text(element)) is not None
@@ -634,7 +710,7 @@ def _prepare_images(main: Tag, doc: dict) -> None:
     for image in main.select('img[src]'):
         src = image.get('src', '')
         if src.startswith(('http://', 'https://', '/', 'file://')):
-            raise ValueError(f"External/absolute image path in {doc_id}: {src}")
+            raise ValueError(f"External/absolute image path in {doc.get('id', '<unknown>')}: {src}")
         image['loading'] = 'lazy'
         image['decoding'] = 'async'
         image['class'] = list(dict.fromkeys((image.get('class') or []) + ['doc-image', 'zoomable-image']))

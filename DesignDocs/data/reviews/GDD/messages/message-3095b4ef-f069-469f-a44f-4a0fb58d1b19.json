@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-0366a174-d3a0-4170-bd1e-826d4b5ce261",
+  "id": "message-3095b4ef-f069-469f-a44f-4a0fb58d1b19",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Любой комментарий должен отмечать прочитанным всё выше в этой главе, включая строки таблиц и таблицы",
+  "createdAt": "2026-12-20T15:18:11.742Z"
+}

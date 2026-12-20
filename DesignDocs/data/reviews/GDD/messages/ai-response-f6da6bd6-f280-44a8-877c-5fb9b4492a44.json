@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-e31b36f9-635c-44c6-b57a-903cc53477cb",
+  "id": "ai-response-f6da6bd6-f280-44a8-877c-5fb9b4492a44",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Разделил действия игрока и настройки тестера. Добавил отдельную колонку с точным JSON-ключом.",
+  "createdAt": "2026-11-10T21:17:06Z"
+}

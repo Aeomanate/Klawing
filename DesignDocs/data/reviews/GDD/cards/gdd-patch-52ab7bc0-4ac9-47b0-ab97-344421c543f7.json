@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-52ab7bc0-4ac9-47b0-ab97-344421c543f7",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Прицел и выбор краски",
+    "chapterNumber": 9,
+    "paragraphNumber": 10,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Прицел и выбор краски"
+      },
+      {
+        "level": 2,
+        "title": "Параметры игры для тестирования"
+      }
+    ],
+    "blockText": "Управление количеством краски и силой броска",
+    "selectedText": "",
+    "blockHash": "ca1ee773",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-06T14:51:02.898Z",
+  "updatedAt": "2026-12-06T14:51:02.898Z"
+}

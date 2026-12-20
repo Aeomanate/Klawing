@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "tdd-patch-da4f968b-648f-4922-a18b-eb0c3d4d45b2",
+  "id": "ai-response-b4cec159-d3e1-4e24-8fb2-87c5281f8a67",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Кнопка связанного раздела оформлена оранжево-чёрно-красным градиентом справа от заголовка; список появляется непосредственно под указателем.",
+  "createdAt": "2026-11-10T21:17:11Z"
+}

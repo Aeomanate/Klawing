@@ -1,0 +1,27 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "tdd-patch-549688cc-cf08-4dd6-9654-7dce9d556495",
+  "kind": "correction",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Инструменты анализа и профилирования",
+    "chapterNumber": null,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Инструменты анализа и профилирования"
+      },
+      {
+        "level": 2,
+        "title": "Практические возможности Visual Studio"
+      }
+    ],
+    "blockText": "CPU Usage — поиск функций, расходующих процессорное время. Открывается через Debug → Performance Profiler, сочетание Alt+F2. Для измерения производительности использовать оптимизированную сборку с отладочными символами. Источник [S12].",
+    "selectedText": "",
+    "blockHash": "a235945b"
+  },
+  "createdAt": "2026-10-31T23:59:46.651Z",
+  "updatedAt": "2026-11-10T21:17:12Z"
+}

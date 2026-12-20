@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-6ea842fd-3997-4573-8ca8-fc21637a649e",
+  "id": "ai-response-bc0aea75-c669-4a15-9168-b21897158121",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Привёл все конфигурационные таблицы GDD к шести колонкам с единым порядком.",
+  "createdAt": "2026-11-10T21:17:29Z"
+}

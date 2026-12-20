@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-3a83122d-5a01-413b-9f8a-799007f6f587",
+  "id": "ai-response-0868d6fd-a0ba-423d-bc26-edecc7a049f0",
+  "authorRole": "assistant",
+  "author": "ИИ",
+  "text": "Удалил вопрос о техническом пересечении холста с территорией; геометрическое ограничение описано как инвариант.",
+  "createdAt": "2026-11-10T21:17:16Z"
+}

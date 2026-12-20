@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-0366a174-d3a0-4170-bd1e-826d4b5ce261",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Рывки, удары и страдание",
+    "chapterNumber": 18,
+    "paragraphNumber": null,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Рывки, удары и страдание"
+      }
+    ],
+    "blockText": "Рывки, удары и страдание",
+    "selectedText": "",
+    "blockHash": "473e2479",
+    "blockType": "heading"
+  },
+  "createdAt": "2026-12-20T15:18:11.742Z",
+  "updatedAt": "2026-12-20T15:18:11.742Z"
+}

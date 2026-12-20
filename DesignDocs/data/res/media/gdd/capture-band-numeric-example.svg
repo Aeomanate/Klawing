@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#617789"/></marker></defs>
-<title id="title">Capture band example</title><desc id="desc">A capture band is measured across a row of cells.</desc>
+<title id="title">Share of one row of cells</title><desc id="desc">The full bar represents 100% of a row of cells. The left captured area is 10%, the neutral unclaimed area is 82%, and the right captured area is 8%. The centre marker shows the row midpoint, not an equal ownership split.</desc>
 <rect width="1200" height="520" rx="24" fill="#f8fbfd"/>
 <rect x="80" y="160" width="1040" height="100" rx="4" fill="#e8eef2" stroke="#9bb1c0" stroke-width="2"/>
 <rect x="80" y="160" width="104" height="100" rx="4" fill="#13a89e" stroke="#13a89e" stroke-width="1"/>
-<rect x="1016" y="160" width="104" height="100" rx="4" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
+<rect x="1036.8" y="160" width="83.2" height="100" rx="4" fill="#e84d91" stroke="#e84d91" stroke-width="1"/>
 <line x1="600" y1="125" x2="600" y2="295" stroke="#183247" stroke-width="4"/>
 <text x="132" y="325" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" fill="#13a89e">LEFT 10%</text>
-<text x="600" y="325" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" fill="#183247">NEUTRAL 82%</text>
-<text x="1068" y="325" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" fill="#e84d91">RIGHT 8%</text>
-<text x="600" y="410" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="650" fill="#617789">OWNERSHIP BAND</text>
+<text x="610.4" y="325" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" fill="#183247">NEUTRAL 82%</text>
+<text x="1078.4" y="325" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="650" fill="#e84d91">RIGHT 8%</text>
+<text x="600" y="410" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="650" fill="#617789">ROW SHARE</text>
+<text x="600" y="100" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="650" fill="#617789">FULL ROW = 100%</text>
 </svg>

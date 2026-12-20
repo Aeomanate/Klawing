@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-3a83122d-5a01-413b-9f8a-799007f6f587",
+  "id": "message-6281d152-bd95-4ebe-b025-3d768895d939",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Очевидно, удаляй вопрос. Холст никогда технически не пересечёт территорию.",
+  "createdAt": "2026-11-08T14:35:37.007Z"
+}
