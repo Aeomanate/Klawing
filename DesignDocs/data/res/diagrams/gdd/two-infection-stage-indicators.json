@@ -2,7 +2,7 @@
   "width": 1200,
   "height": 520,
   "title": "Distinct visual indicators for the two poison stages",
-  "description": "The first infection stage shows the enemy-colour ring while repainting is blocked. The second stage shows the player's own-colour ring while enemy paint can only be removed.",
+  "description": "The two stages are character-only visual phases. Both stages preserve enemy paint; neutral gray and own paint may still be painted or reinforced.",
   "output": "data/res/media/gdd/two-infection-stage-indicators.svg",
   "shapes": [
     {
@@ -67,7 +67,7 @@
       "type": "text",
       "x": 307,
       "y": 410,
-      "text": "repainting is blocked",
+      "text": "enemy paint is preserved",
       "size": 17,
       "fill": "muted",
       "anchor": "middle"
@@ -134,7 +134,7 @@
       "type": "text",
       "x": 892,
       "y": 410,
-      "text": "enemy paint removal only",
+      "text": "same paint restriction",
       "size": 17,
       "fill": "muted",
       "anchor": "middle"

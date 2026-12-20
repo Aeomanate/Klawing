@@ -10,7 +10,7 @@ format: designdocs-markdown
 
 Перед редактированием GDD или TDD прочитай [AGENTS.md](../../AGENTS.md): здесь собраны правила проекта и порядок работы с документами.
 
-Ревизия 0.154 · 13 декабря 2026 · Русская исходная версия
+Ревизия 0.155 · 20 декабря 2026 · Русская исходная версия
 
 Стадии разработки: Прототип / Улучшение графики / Полировка механик и графики.
 
@@ -52,8 +52,8 @@ format: designdocs-markdown
 |  **Стратегия** | сменяемый способ выполнения задачи через общий контракт. |
 |  **Снимок** | согласованное состояние с номером, версией правил и разрешённой получателю видимостью. |
 |  **InfectionStage.None** | Персонаж не заражён; применяется обычная перекраска. |
-|  **InfectionStage.RepaintBlocked** | Первая стадия: чужой цвет нельзя перекрашивать. |
-|  **InfectionStage.EnemyPaintRemovalOnly** | Вторая стадия: можно снимать чужой цвет без добавления своего. |
+|  **InfectionStage.First** | Первая визуальная стадия заражения персонажа; ободок чужого цвета. |
+|  **InfectionStage.Second** | Вторая визуальная стадия заражения персонажа; ободок собственного цвета. |
 
 ## Сокращения и английские обозначения
 
@@ -256,7 +256,7 @@ IServerBootstrap отвечает за жизненный цикл сервер�
 |  **ICanvasOwnershipPolicy** | • Первое достижение 100%.; запрет роста второго цвета после закрепления. | Фиксирует владельца пикселя при первом достижении полной непрозрачности. |
 |  **IScorePolicy** | Эффективные доли независимых карт. | Не нормализует хранимую краску; отдельно рассчитывает результат и серый остаток. |
 |  **ISoilingDecayPolicy** | • Уменьшение 1%/с.; срок без попаданий. | Отдельна от расхода топлива и от стадий яда. |
-|  **IInfectionPolicy** | • RepaintBlocked — блокировка замены чужого цвета на первой стадии заражения.; EnemyPaintRemovalOnly — только снятие чужого цвета на второй стадии заражения.; None — эффект заражения отсутствует. | Контакт тела с ядом PlatformSurface или попадание отравленной основной кляксой запускает первую стадию. Повторное отравленное попадание перезапускает её таймер; обычное чужое попадание увеличивает SoilingFraction, но не перезапускает стадию. Territory только показывает яд; Canvas не применяет его эффект. |
+|  **IInfectionPolicy** | • RepaintBlocked — пока персонаж заражён, запрещено уменьшать или удалять чужую краску; покраска серой поверхности и усиление собственной краски разрешены.; None — эффект заражения отсутствует. | Одна и та же политика применяется на Canvas, Territory и PlatformSurface в обеих стадиях. Стадии меняют только индикатор персонажа и положение в унаследованной временной шкале. Контакт персонажа с ядовитой материей или попадание заражённой частью снаряда запускает статус с оставшимся сроком источника. |
 |  **ISpinPolicy** | • Обычный нулевой угол.; кручение после попадания основной кляксы. | Выдача только за MainBlob по Character; угол из отклонения, знак задаёт вращение и отскок. |
 |  **IInkScatterPolicy** | • Фиксированное число.; круговой разлёт с кручением. | Зерно, число, радиус и суммарная работа фиксируются у ShotAccepted. |
 |  **IRadialPaintProfile** | • Базовый радиус до `SpreadStartForceFraction`.; экспоненциальное расширение. | Число игровых пикселей и интенсивность не зависят от разрешения. |
@@ -1201,23 +1201,28 @@ HitReactionPresentation на стадии полировки показывае�
 
 # Две стадии заражения и видимый яд
 
-Попадание отравленной краски запускает первую стадию заражения. Контакт персонажа с чужим ядом на платформе запускает ту же стадию. Сроки переводятся в секунды по следующим формулам:
+Попадание заражённой частью снаряда или контакт персонажа с ядовитой материей создаёт InfectionApplied, если PoisonExpiresAt источника ещё не наступил. InfectionStage определяется возрастом исходной метки, а не запуском нового независимого таймера. Первая стадия использует `InfectionFirstStageRounds`, вторая — `InfectionSecondStageRounds`; обе стадии вместе задают полный срок свежей метки. В базовом профиле это пять раундов. Если переданный источник уже прошёл первую стадию, персонаж начинает сразу со второй; статус завершается в момент исходного PoisonExpiresAt.
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> blk </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑁 </mi> <mtext mathvariant="normal"> blk </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> rnd </mtext> </msub><mspace width="1em"/><mo>(</mo><mn>69</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{T}_{\text{blk}}\text{ = }\mathit{N}_{\text{blk}}\text{ · }\mathit{T}_{\text{rnd}} </annotation> </semantics> </math>
+Сроки стадий переводятся в секунды по следующим формулам:
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> rem </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑁 </mi> <mtext mathvariant="normal"> rem </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> rnd </mtext> </msub><mspace width="1em"/><mo>(</mo><mn>70</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{T}_{\text{rem}}\text{ = }\mathit{N}_{\text{rem}}\text{ · }\mathit{T}_{\text{rnd}} </annotation> </semantics> </math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> fst </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑁 </mi> <mtext mathvariant="normal"> fst </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> rnd </mtext> </msub><mspace width="1em"/><mo>(</mo><mn>69</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{T}_{\text{fst}}\text{ = }\mathit{N}_{\text{fst}}\text{ · }\mathit{T}_{\text{rnd}} </annotation> </semantics> </math>
+
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> snd </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑁 </mi> <mtext mathvariant="normal"> snd </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> rnd </mtext> </msub><mspace width="1em"/><mo>(</mo><mn>70</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{T}_{\text{snd}}\text{ = }\mathit{N}_{\text{snd}}\text{ · }\mathit{T}_{\text{rnd}} </annotation> </semantics> </math>
 
 |  **Обозначение / поле программы** | **Смысл** |
 | --- | --- |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑁 </mi> <mtext mathvariant="normal"> blk </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{N}_{\text{blk}} </annotation> </semantics> </math> **InfectionRepaintBlockedRounds** | число раундов первой стадии; значение задаётся в GDD. |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑁 </mi> <mtext mathvariant="normal"> rem </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{N}_{\text{rem}} </annotation> </semantics> </math> **InfectionRemovalOnlyRounds** | число раундов второй стадии; значение задаётся в GDD. |
-|  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> blk </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{T}_{\text{blk}} </annotation> </semantics> </math>** | срок запрета перекраски; вычисляется по длительности раунда и числу раундов из GDD. |
-|  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> rem </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{T}_{\text{rem}} </annotation> </semantics> </math>** | срок снятия чужого цвета без добавления своего; вычисляется по длительности раунда и числу раундов из GDD. |
-|  **PoisonedShotFlag** | признак отравленного выстрела. |
+|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑁 </mi> <mtext mathvariant="normal"> fst </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{N}_{\text{fst}} </annotation> </semantics> </math> **InfectionFirstStageRounds** | число раундов первой стадии; значение задаётся в GDD. |
+|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑁 </mi> <mtext mathvariant="normal"> snd </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{N}_{\text{snd}} </annotation> </semantics> </math> **InfectionSecondStageRounds** | число раундов второй стадии; значение задаётся в GDD. |
+|  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> fst </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{T}_{\text{fst}} </annotation> </semantics> </math>** | длительность первой визуальной стадии; вычисляется по длительности раунда и числу раундов из GDD. |
+|  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑇 </mi> <mtext mathvariant="normal"> snd </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{T}_{\text{snd}} </annotation> </semantics> </math>** | длительность второй визуальной стадии; вычисляется по длительности раунда и числу раундов из GDD. |
+|  **PoisonedAreaFraction** | доля площади будущей кляксы снаряда, заражённая при подборе яда; от 0 до 0.25. Значение вычисляет сервер из силы броска и площади контакта. |
+|  **PoisonMarkedAt** | начало исходной временной шкалы яда; копируется без изменения при переносе и задаёт прогресс визуального перехода. |
+|  **PoisonExpiresAt** | абсолютный момент окончания исходной метки; при переносе копируется без перезапуска полного срока. |
+|  **PoisonVisualProgress** | вычисляемая доля перехода от инвертированного цвета к исходному по PoisonMarkedAt и PoisonExpiresAt; не является конфигурацией или состоянием пигмента. |
 
-Досрочное завершение раунда эти таймеры не ускоряет. Разрешённая пауза останавливает игровое время.
+Полный срок свежей метки равен сумме `InfectionFirstStageRounds` и `InfectionSecondStageRounds`, умноженной на `RoundDurationSeconds`. Это производная величина, а не отдельный настраиваемый параметр. Досрочное завершение раунда её не ускоряет; разрешённая пауза останавливает игровое время.
 
-Повторное попадание отравленной основной кляксой перезапускает первую стадию с полным сроком. Обычное внешнее попадание увеличивает загрязнение, но не меняет текущую стадию заражения. Статусный ободок сохраняется до перехода независимо от обычного загрязнения. Липкость на обеих стадиях болезни уменьшается:
+Временная шкала заражения наследуется от исходной метки. Повторный контакт не запускает новый полный срок автоматически; обновление поверхности касается только клеток, реально затронутых новым депозитом. Обычное внешнее попадание увеличивает загрязнение, но не создаёт и не обновляет яд. Липкость на обеих стадиях заражения уменьшается:
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mtext mathvariant="normal"> Sticky </mtext> <mtext mathvariant="normal"> eff </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mtext mathvariant="normal"> Sticky </mtext> <mtext mathvariant="normal"> base </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> · </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> inf </mtext> </msub><mspace width="1em"/><mo>(</mo><mn>71</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \text{Sticky}_{\text{eff}}\text{ = }\text{Sticky}_{\text{base}}\text{ · }\mathit{k}_{\text{inf}} </annotation> </semantics> </math>
 
@@ -1230,16 +1235,16 @@ HitReactionPresentation на стадии полировки показывае�
 
 В здоровом состоянии используется базовая липкость без множителя болезни.
 
-InfectionRepaintPolicy ограничивает перекраску территории и платформы в зависимости от стадии заражения:
+InfectionRepaintPolicy применяется к холсту, территории и платформе на протяжении обеих стадий:
 
 -  **RepaintBlocked —**
-  замена пикселя с чужим цветом запрещена.
--  **EnemyPaintRemovalOnly —**
-  чужую непрозрачность можно уменьшать, собственную увеличивать нельзя.
+  нельзя уменьшать или удалять чужую краску; разрешено занимать серые клетки и усиливать собственную краску.
+-  **None —**
+  статус заражения отсутствует; действуют обычные правила покраски.
 
-Очистка чужого цвета на второй стадии сохраняет обычную стоимость обработки пикселей; ограничение касается только добавления собственного цвета. Стрельба и свободное движение по чистому сами по себе не запрещены.
+Обе стадии используют одну и ту же политику; вторая стадия меняет только индикатор персонажа и не разрешает очистку чужой краски. Стрельба и свободное движение по чистому сами по себе не запрещены.
 
-InfectionRepaintPolicy не фильтрует CanvasPaintPolicy: на холсте нет действия яда, инвертированной метки и запрета накопления собственного цвета. Отравленная клякса применяет обычные `LayerCount` слоёв. Загрязнение SoilingFraction по-прежнему определяет долю цветов в этих слоях независимо от InfectionStage.
+InfectionRepaintPolicy фильтрует и CanvasPaintPolicy, и SurfaceRepaintPolicy: заражённый игрок может красить серую клетку и усиливать собственную, но не может уменьшать или удалять чужой пигмент. Ядовитая метка на холсте не меняет накопление пигмента и не является отдельным слоем краски. Загрязнение SoilingFraction по-прежнему определяет долю цветов в `LayerCount` слоях независимо от InfectionStage.
 
 Инвертированный цвет яда вычисляется для каждой нормированной RGB компоненты цвета самой кляксы:
 
@@ -1250,9 +1255,9 @@ InfectionRepaintPolicy не фильтрует CanvasPaintPolicy: на холс�
 -  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mtext mathvariant="normal"> Color </mtext> <mtext mathvariant="normal"> inv,j </mtext> </msub> <annotation encoding="application/x-tex"> \text{Color}_{\text{inv,j}} </annotation> </semantics> </math>
   — соответствующая компонента инвертированного цвета. Индекс <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="j"><mi>j</mi></math> принимает те же значения R, G, B. В программе: PoisonIndicatorColor.
 
-В полёте инверсия показана малым центральным кругом. На территории и платформе она используется материалом ядовитого пятна. Владелец краски сохраняется; карты непрозрачности не меняются из-за инверсии. Метка не является пятым слоем и не добавляет расход или покраску. На холсте она не сохраняется.
+PoisonAppearanceMask хранится для Canvas, Territory и PlatformSurface отдельно от карт владельцев и непрозрачности. Каждая помеченная клетка хранит `PoisonMarkedAt` — начало исходной временной шкалы — и `PoisonExpiresAt`. При переносе оба значения копируются без изменения. Повторный заражённый депозит обновляет их только у пересекающихся клеток; не затронутые клетки сохраняют свои отметки и сроки. Метка не является пятым слоем пигмента и не меняет площадь, владельца, расход топлива или счёт.
 
-Для территории и платформы предлагается маска ядовитого вида по владельцам. Она помечает часть уже учтённой краски; при перекраске её вклад уменьшается вместе с этой краской.
+Удаление соответствующей помеченной краски удаляет её метку по общим правилам перекраски. Для каждой помеченной клетки рендерер вычисляет `PoisonVisualProgress` по `PoisonMarkedAt` и `PoisonExpiresAt`, ограничивая результат диапазоном от 0 до 1, и передаёт его монотонной функции смешивания инвертированного RGB-цвета с исходным RGB-цветом. В момент `PoisonMarkedAt` цвет полностью инвертирован; к `PoisonExpiresAt` он полностью возвращается к исходному. При переносе метки прогресс не сбрасывается. Это визуальное отображение возраста метки, не изменение цвета или непрозрачности хранимого пигмента. После истечения срока PoisonAppearanceMask для клетки очищается.
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <mrow> <mtext mathvariant="normal"> 0 ≤ </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> pois </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> ≤ </mtext> <mspace width="0.333em"> </mspace> </mrow> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> o </mtext> </msub><mspace width="1em"/><mo>(</mo><mn>73</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \text{0 ≤ }\mathit{\alpha}_{\text{pois}}\text{ ≤ }\mathit{\alpha}_{\text{o}} </annotation> </semantics> </math>
 
@@ -1263,9 +1268,17 @@ InfectionRepaintPolicy не фильтрует CanvasPaintPolicy: на холс�
 -  **PoisonAppearanceMask —**
   маска инвертированного материала поверх независимых карт цвета.
 
-Новый игровой цвет не создаётся. На холсте такая маска отсутствует.
+Новый игровой цвет не создаётся; одна и та же отдельная метка действует на всех трёх поверхностях.
 
-Territory использует яд только как визуально отмеченную чужую краску: пересечение платформой не создаёт InfectionApplied. На PlatformSurface фактический контакт Character с ядовитой частью противника создаёт PoisonSurfaceContact и запускает заражение. Персонаж может наступить на пятно либо до контакта удалить его выстрелом по платформе; здоровый персонаж очищает по обычным правилам, заражённый — с фильтром своей стадии. Нанесение и снятие принадлежат SurfaceRepaintPolicy.
+Canvas, Territory и PlatformSurface одинаково хранят и отображают яд отдельной меткой; контакт персонажа с ядовитой материей любой поверхности при ненулевом остатке срока создаёт PoisonSurfaceContact. Удаление помеченной краски очищает соответствующую часть PoisonAppearanceMask. Нанесение и снятие принадлежат общим политикам поверхности, дополненным InfectionRepaintPolicy для заражённого игрока.
+
+**Механика: Подбор яда снарядом.** При контакте Projectile с PoisonAppearanceMask сервер рассчитывает долю площади контакта по силе броска. Чем сильнее бросок, тем больше доля; верхний предел PoisonedAreaFraction равен 0.25. Эта величина определяет только площадь заражённой части будущей кляксы. Она не уменьшает длительность или силу статусного эффекта. Снаряд наследует PoisonMarkedAt и PoisonExpiresAt исходной клетки. При депозите на любую поверхность заражённая часть отмечается вокруг центра столкновения и занимает ту же долю площади результирующей кляксы; каждая затронутая клетка получает исходные PoisonMarkedAt и PoisonExpiresAt снаряда, а не локальное время депозита. Если заражённая часть касается персонажа, применяется статус с оставшимся временем источника.
+
+Если в одном контакте снаряд пересекает несколько помеченных клеток с разными сроками или персонаж уже заражён при новом контакте, правило объединения нескольких сроков ещё не определено; оно перечислено в quality backlog. Точная функция зависимости PoisonedAreaFraction от силы броска также остаётся задачей калибровки, при зафиксированном верхнем пределе 0.25.
+
+**Механика: Две стадии на персонаже.** InfectionStage.First отображает ободок чужого цвета в течение первой части исходного срока. InfectionStage.Second отображает ободок собственного цвета в течение второй части. Эти стадии не существуют на поверхностях: там действует одна непрерывная временная метка с постепенным возвращением цвета. В обеих стадиях InfectionRepaintPolicy возвращает RepaintBlocked: запрещено уменьшать или удалять чужую краску, но разрешено занимать серую поверхность и усиливать собственную краску. Политика применяется одинаково к CanvasPaintPolicy и SurfaceRepaintPolicy. После исходного PoisonExpiresAt InfectionStage становится None. На обеих стадиях EffectiveStickiness умножается на InfectionStickinessMultiplier.
+
+В полёте PoisonedAreaFraction отображает заражённую часть снаряда. На Canvas, Territory и PlatformSurface PoisonAppearanceMask хранится независимо от карт цвета. Контакт персонажа с ядовитой материей создаёт PoisonSurfaceContact; один непрерывный контакт даёт одно событие, выход и повторный вход — новое. Порядок обработки PoisonContactProcessingOrder=DetectThenInfectThenRepaint: сначала фиксируется контакт, затем применяется заражение, после чего выполняется перекраска. Контакт не является MainBlob и не создаёт SpinGrantEvent.
 
 Базовая политика `PoisonContactRepeatPolicy=NewEventAfterSeparation`: `PoisonSurfaceContact` создаётся при переходе от отсутствия контакта к контакту с чужой ядовитой областью, включая появление пятна под телом; непрерывное стояние не создаёт повторных событий. После выхода и нового входа создаётся новый `ContactId`. Порядок `PoisonContactProcessingOrder=DetectThenInfectThenRepaint`: сначала фиксируется контакт, затем применяется заражение, после чего выполняется перекраска. Контакт не является `MainBlob` и не создаёт `SpinGrantEvent`.
 
@@ -1588,7 +1601,7 @@ CPU сервера решает игровую геометрию и автор�
 
 Арбитр выполняет симуляцию PlatformMesh и единолично подтверждает закрепления, столкновения, изменение краски и допустимое перемещение. Клиент отправляет `MoveCharacter` с состояниями четырёх клавиш направления, `DragPlatform` с перемещением окна и CommandId, `ToggleRectPlatformEdgeAnchor` для прототипа либо `ToggleBoundaryAnchor` с упорядоченным набором BoundaryPointId для ручного изменения BoundaryAnchorMask на следующем этапе. На начале каждого `SimulationTick` сервер атомарно закрывает очередь приёма для этого шага: все команды, уже помещённые в очередь до cutoff, участвуют в текущем шаге; команды, принятые на cutoff или позже, переходят на следующий. Для каждого непрерывного типа ввода применяется последнее принятое состояние в пределах этого cutoff. Политика объединения команд задаётся внутренним техническим параметром TDD `PlatformInputMergePolicy` со значением `LatestAcceptedInputPerTypePerTick`; промежуточные обновления до следующего фиксированного шага объединяются без дополнительных проходов решателя. Сначала сервер обрабатывает `DragPlatform`, определяет скорость окна, применяет ICharacterMotion и липкость и получает фактическую CharacterPosition. Затем, если персонаж остался прикреплённым, применяется последнее состояние `MoveCharacter`; если перенос окна вызвал отрыв, направленное перемещение подавляется на текущем SimulationTick, но принятое состояние клавиш сохраняется для следующего шага. Таким образом, резкий перенос имеет приоритет, но не теряет удерживаемое состояние ввода. Инерция окна применяется один раз, а решатель сетки получает уже принятое положение и не добавляет второй коэффициент замедления. Липкость, инерция и деформация калибруются независимо. На каждом SimulationTick сервер проверяет непрерывный путь фактической CharacterPosition, топливные ограничения и геометрию. Один шаг симуляции выполняется независимо от FPS и частоты входных сообщений. Клиент не меняет BoundaryAnchorMask и не подтверждает попадания.
 
-На первой сеточной реализации сервер отправляет владельцу видимой платформы PlatformMeshSnapshot с частотой `PlatformSnapshotFrequencyHz` из GDD во время движения и сразу после событий закрепления. Снимок содержит SimulationTick (UInt32), постоянный `TopologyVersion`, CharacterPosition (2×Q16.16), `ManualBoundaryAnchorMask`, `PaintBoundaryAnchorMask`, координаты узлов фиксированной сетки в формате Q16.16 и `FullEnemyAreaTarget` по CellId для ячеек, которые достигли 100% чужой непрозрачности. Эффективная `BoundaryAnchorMask` вычисляется как OR двух масок. `TopologyVersion` остаётся постоянной в течение матча; инкрементальные перестройки и ParentCellId не передаются. `PlatformAnchorChanged` доставляется с надёжностью `PlatformAnchorEventReliability` из GDD и содержит EventId, SimulationTick, BoundaryPointId, источник `Paint` или `Manual`, новое состояние соответствующей маски и сохранённую мировую координату при переходе из полностью свободного состояния в закреплённое. Для Paint-источника передаётся ContactId, для Manual — CommandId. `PlatformRectAnchorChanged` содержит EventId, CommandId, SimulationTick, PlatformSide и новое состояние. Повтор события идемпотентен. PlatformPaintDelta передаёт только изменённые клетки карты и обновлённое состояние `FullEnemyAreaTarget` для затронутых CellId; полная текстура не включается в снимок геометрии. Скрытая платформа соперника не отправляется клиенту до разрешённого правилами показа; арбитр продолжает проверять столкновения по полной авторитетной геометрии. В более поздней адаптивной версии снимок расширяется `TopologyVersion`, описанием ParentCellId/уровней/RestUV и упорядоченными операциями перестройки.
+На первой сеточной реализации сервер отправляет владельцу видимой платформы PlatformMeshSnapshot с частотой `PlatformSnapshotFrequencyHz` из GDD во время движения и сразу после событий закрепления. Снимок содержит SimulationTick (UInt32), постоянный `TopologyVersion`, CharacterPosition (2×Q16.16), `ManualBoundaryAnchorMask`, `PaintBoundaryAnchorMask`, координаты узлов фиксированной сетки в формате Q16.16 и `FullEnemyAreaTarget` по CellId для ячеек, которые достигли 100% чужой непрозрачности. Эффективная `BoundaryAnchorMask` вычисляется как OR двух масок. `TopologyVersion` остаётся постоянной в течение матча; инкрементальные перестройки и ParentCellId не передаются. `PlatformAnchorChanged` доставляется с надёжностью `PlatformAnchorEventReliability` из GDD и содержит EventId, SimulationTick, BoundaryPointId, источник `Paint` или `Manual`, новое состояние соответствующей маски и сохранённую мировую координату при переходе из полностью свободного состояния в закреплённое. Для Paint-источника передаётся ContactId, для Manual — CommandId. `PlatformRectAnchorChanged` содержит EventId, CommandId, SimulationTick, PlatformSide и новое состояние. Повтор события идемпотентен. PlatformPaintDelta передаёт только изменённые клетки карты, PoisonAppearanceMask, PoisonMarkedAt, PoisonExpiresAt и обновлённое состояние `FullEnemyAreaTarget` для затронутых CellId; соответствующие CanvasPaintDelta и TerritoryPaintDelta передают те же поля ядовитой метки для своих клеток. Полная текстура не включается в снимок геометрии. Скрытая платформа соперника не отправляется клиенту до разрешённого правилами показа; арбитр продолжает проверять столкновения по полной авторитетной геометрии. В более поздней адаптивной версии снимок расширяется `TopologyVersion`, описанием ParentCellId/уровней/RestUV и упорядоченными операциями перестройки.
 
 Размер снимка определяется `PlatformMeshResolution` и относится только к будущей сеточной модели; частота передачи задаётся `PlatformSnapshotFrequencyHz` в GDD; сетевой трафик прямоугольного прототипа будет существенно меньше и рассчитывается по PlatformRectState.
 
@@ -1774,10 +1787,9 @@ ShotCommand — команда подтверждения выстрела. Он
 |  **SecondaryCanvasTarget** | необязательная вторая точка на холсте для очистительного рикошета. |
 |  **DragDistance** | осевое отведение, из которого вычисляется сила. |
 |  **FuelShotUnits** | выбранное количество топлива на выстрел. |
-|  **PoisonedShotFlag** | признак добавления яда. |
 |  **SignedSpinAngleDegrees** | угол кручения в градусах со знаком. |
 
-Источник и доступность кручения проверяет арбитр. Он также проверяет топливо. Ненулевой угол без полученной возможности отклоняется без расхода. Клиент не утверждает попадание или выдачу награды. Итоговый счёт также определяет арбитр.
+Источник яда и `PoisonedAreaFraction` вычисляет только арбитр после фактического контакта с помеченной поверхностью; клиент не может назначить или снять яд полем команды. Сроки `PoisonMarkedAt` и `PoisonExpiresAt` также являются серверным состоянием. Источник и доступность кручения проверяет арбитр. Он также проверяет топливо. Ненулевой угол без полученной возможности отклоняется без расхода. Клиент не утверждает попадание или выдачу награды. Итоговый счёт также определяет арбитр.
 
 Принятие выстрела атомарно фиксирует его расход и число использованных атак. Одновременно сохраняется неизменяемое описание броска. Согласование ускоренного показа с реальным запуском предлагается таким:
 
@@ -1840,13 +1852,13 @@ ShotCommand — команда подтверждения выстрела. Он
 |  **Поле снимка** | **Данные и назначение** |
 | --- | --- |
 |  **Карты цвета** | раздельная непрозрачность обоих владельцев на доступных поверхностях. |
-|  **Признаки яда** | сохраняют ядовитый материал территории и платформы. |
+|  **Признаки яда** | сохраняют PoisonAppearanceMask и индивидуальные PoisonMarkedAt / PoisonExpiresAt для холста, территории и платформы. |
 |  **GridSpec** | описание детерминированной игровой решётки. |
 |  **Закрепление холста** | владельцы полностью захваченных пикселей. |
 |  **RoundId** | номер текущего раунда. |
 |  **Маска покрытия тела** | уже учтённая площадь внешних попаданий этого раунда. |
 |  **Загрязнение** | доля чужого цвета на персонаже. |
-|  **Заражение** | текущая стадия и её срок. |
+|  **Заражение** | текущая визуальная стадия персонажа и исходный PoisonExpiresAt. |
 |  **Топливо** | сохранившийся доступный запас. |
 |  **Счётчик атак** | уже использованные выстрелы раунда. |
 |  **Возможность кручения** | полученное состояние и обработанные идентификаторы выдач. |
@@ -1857,7 +1869,7 @@ ShotCommand — команда подтверждения выстрела. Он
 |  **Зафиксированная площадь чужой ячейки** | `FullEnemyAreaTarget` по CellId для ячеек с 100% чужой непрозрачностью; сохраняет площадь как жёсткое равенство без растяжения и сжатия. |
 |  **Скорости** | состояние движения персонажа и окна. |
 |  **EffectiveStickiness** | липкость с учётом заражения. |
-|  **Полёты** | незавершённые снаряды и их принятые параметры. |
+|  **Полёты** | незавершённые снаряды, принятые параметры, PoisonedAreaFraction и унаследованные PoisonMarkedAt / PoisonExpiresAt. |
 |  **ScheduledLaunchTime** | уже согласованное время запуска. |
 |  **MatchId** | идентификатор матча, задающий область уникальности ContactId. |
 |  **NextContactId** | следующий ещё не выданный идентификатор физического контакта. |
@@ -2041,7 +2053,7 @@ UDP и BLE требуют собственных гарантий порядка
 | **SpinGrantHitKind** | `SpinGrantHitKind` | `MainBlob` | только `MainBlob` в текущем базовом профиле | Определяет, какое попадание открывает кручёный снаряд. В текущем профиле награду даёт только попадание основной кляксой по персонажу соперника. |
 | **FirstReleaseNetworkScope** | `FirstReleaseNetworkScope` | `LANAndDirectAddress` | `LANAndDirectAddress` в текущем базовом профиле | Определяет, какие способы сетевого подключения доступны в первом выпуске. Текущий профиль поддерживает локальную сеть и прямое подключение по адресу. |
 | **SessionSwitchPolicy** | `SessionSwitchPolicy` | `ExplicitLeaveBeforeJoin` | `ExplicitLeaveBeforeJoin` в текущем базовом профиле | Определяет порядок перехода между сетевыми матчами. В текущем профиле игрок сначала явно покидает текущую сессию и только затем подключается к другой. |
-| **PoisonAppearanceMode** | `PoisonAppearanceMode` | `RGBInversion` | `RGBInversion` в текущем базовом профиле | Определяет внешний вид ядовитой краски. Текущий вариант инвертирует её цвет, сохраняя владельца и количество краски. |
+| **PoisonAppearanceMode** | `PoisonAppearanceMode` | `RGBInversion` | `RGBInversion` в текущем базовом профиле | Задаёт начальный вид метки яда: RGB-цвет помеченной краски инвертируется, затем постепенно возвращается к исходному по индивидуальному унаследованному таймеру клетки. Владелец и количество краски не меняются. |
 # Инструменты анализа и профилирования
 
 Инструменты выбираются по вопросу исследования. Статический анализ проверяет исходный код без запуска. Динамическая диагностика наблюдает работающую программу. Профилирование измеряет затраты времени и памяти. Ниже приведены рекомендации для разработки Klawing; эти инструменты не добавляются автоматически в зависимости готовой игры.
@@ -2242,7 +2254,7 @@ UDP и BLE требуют собственных гарантий порядка
 |  **Край платформы** | разлив должен выходить на открытую территорию. |
 |  **Спад интенсивности** | должен соответствовать формуле радиального затухания. |
 |  **Чужой цвет** | снятие и нанесение должны соответствовать `OppositePaintSplitFraction` и его дополнению до единицы. |
-|  **Яд** | проверить стадии шестьдесят и девяносто секунд с отдельным автоматическим отмыванием. |
+|  **Яд** | проверить две визуальные стадии персонажа длительностью 2 и 3 раунда, общий пятираундовый срок свежей метки, наследование остатка таймера и постепенный возврат цвета по индивидуальным срокам клеток. |
 
 Для брызг проверить:
 

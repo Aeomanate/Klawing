@@ -11,7 +11,7 @@ def test_gdd_distinguishes_projectile_from_impact_blob() -> None:
     assert "**Снаряд**" in GDD
     assert "игровой объект, который летит" in GDD
     assert "На стадии полировки вращается визуальный рисунок кляксы на снаряде" in GDD
-    assert "В полёте отравленный снаряд отличается" in GDD
+    assert "В полёте заражённая часть снаряда отображается инвертированным цветом" in GDD
     assert "клякса запускается" not in GDD
     assert "На стадии полировки вращается и сама клякса" not in GDD
     assert "В полёте отравленную кляксу отличает" not in GDD
@@ -32,7 +32,8 @@ def test_tdd_uses_projectile_for_flight_and_blob_for_impact() -> None:
         "Пока принятый снаряд находится в полёте",
         "запускает снаряд",
         "незавершённые снаряды",
-        "признак отравленного выстрела",
+        "`PoisonedAreaFraction` вычисляет только арбитр",
+        "`PoisonExpiresAt` также являются серверным состоянием",
         "Визуальное вращение рисунка кляксы на снаряде",
     )
     assert all(term in TDD for term in required)

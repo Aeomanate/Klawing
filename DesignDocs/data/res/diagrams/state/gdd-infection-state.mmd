@@ -1,7 +1,6 @@
 stateDiagram-v2
     [*] --> Clean
-    Clean --> Repaint_blocked: poisoned blob hit / platform poison contact
-    Repaint_blocked --> Cleanse_only: 2 rounds elapsed
-    Cleanse_only --> Clean: 3 rounds elapsed
-    Repaint_blocked --> Repaint_blocked: repeat poisoned main-blob hit resets 2 rounds
-    Cleanse_only --> Repaint_blocked: repeat poisoned main-blob hit resets 2 rounds
+    Clean --> Stage_1: fresh poison mark / first-stage time remains
+    Clean --> Stage_2: aged source
+    Stage_1 --> Stage_2: 2 rounds elapsed
+    Stage_2 --> Clean: source PoisonExpiresAt reached

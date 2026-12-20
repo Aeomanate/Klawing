@@ -1,8 +1,8 @@
 {
   "width": 1200,
   "height": 560,
-  "title": "Poison marker and surface-specific effects",
-  "description": "Poisoned paint uses an inverted central marker on projectiles, territory, and platform surfaces. Territory only displays the poison; platform contact infects and a cleaning shot removes it. Canvas paint remains ordinary.",
+  "title": "Poison mark and transfer across all surfaces",
+  "description": "Poison is a separate timed mark on a projectile and all three paint surfaces. The inverted colour gradually returns to the source colour. Projectile pickup transfers at most 25 percent of the resulting blot area and inherits the source expiry.",
   "output": "data/res/media/gdd/central-poison-marker-color-inversion.svg",
   "shapes": [
     {
@@ -76,7 +76,7 @@
       "type": "text",
       "x": 162,
       "y": 405,
-      "text": "inverted centre mark",
+      "text": "up to 25% poisoned area",
       "size": 16,
       "fill": "muted",
       "anchor": "middle"
@@ -135,7 +135,7 @@
       "type": "text",
       "x": 462,
       "y": 365,
-      "text": "VISUAL ONLY",
+      "text": "MARK + TRANSFER",
       "size": 20,
       "fill": "ink",
       "anchor": "middle",
@@ -145,7 +145,7 @@
       "type": "text",
       "x": 462,
       "y": 405,
-      "text": "no contact infection",
+      "text": "same timed poison layer",
       "size": 16,
       "fill": "muted",
       "anchor": "middle"
@@ -257,8 +257,8 @@
       "w": 168,
       "h": 118,
       "r": 16,
-      "fill": "orange_light",
-      "stroke": "orange",
+      "fill": "blue_light",
+      "stroke": "blue",
       "sw": 3
     },
     {
@@ -271,10 +271,19 @@
       "sw": 3
     },
     {
+      "type": "circle",
+      "x": 1050,
+      "y": 237,
+      "r": 13,
+      "fill": "teal",
+      "stroke": "white",
+      "sw": 2
+    },
+    {
       "type": "text",
       "x": 1050,
       "y": 365,
-      "text": "NORMAL PAINT",
+      "text": "POISON MARK",
       "size": 19,
       "fill": "ink",
       "anchor": "middle",
@@ -284,7 +293,7 @@
       "type": "text",
       "x": 1050,
       "y": 405,
-      "text": "no poison marker",
+      "text": "projectile pickup enabled",
       "size": 16,
       "fill": "muted",
       "anchor": "middle"
@@ -293,7 +302,7 @@
       "type": "text",
       "x": 600,
       "y": 535,
-      "text": "The inverted marker changes appearance only; paint ownership and quantity stay unchanged.",
+      "text": "Each cell fades on its inherited timer.",
       "size": 17,
       "fill": "ink",
       "anchor": "middle",
