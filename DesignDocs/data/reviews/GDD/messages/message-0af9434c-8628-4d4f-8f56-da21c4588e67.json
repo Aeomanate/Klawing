@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-9a34b5ab-4f57-4caf-bc0c-398528ef9c1e",
+  "id": "message-0af9434c-8628-4d4f-8f56-da21c4588e67",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Аналогично, это больше к презентации в первых главах. Текущая глава может ссылаться на эти изображения после переноса",
+  "createdAt": "2026-12-20T14:59:07.237Z"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-65f7fad3-2838-4655-83bb-cdfcb52aa303",
+  "id": "message-79baf194-59b6-4000-9024-6a62350b25d2",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Галочки для прочтения глав должны быть строго напротив глав, а не выше",
+  "createdAt": "2026-12-20T15:17:20.466Z"
+}

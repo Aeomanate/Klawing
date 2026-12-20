@@ -1,0 +1,228 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-3d307cae82e2be56",
+  "type": "baseline",
+  "chapterTitle": "Развитие и проверка игры",
+  "createdAt": "2026-12-20T15:16:48.531Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "c834c581"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "da8df002"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "137ceede"
+    },
+    {
+      "kind": "table-row",
+      "hash": "9626f2b5"
+    },
+    {
+      "kind": "table-row",
+      "hash": "10184d12"
+    },
+    {
+      "kind": "table-row",
+      "hash": "c7325a97"
+    },
+    {
+      "kind": "table-row",
+      "hash": "67e2d843"
+    },
+    {
+      "kind": "table-row",
+      "hash": "b68ed681"
+    },
+    {
+      "kind": "table-row",
+      "hash": "b20a7615"
+    },
+    {
+      "kind": "table-row",
+      "hash": "82605d82"
+    },
+    {
+      "kind": "table-row",
+      "hash": "7bf73ab9"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e8de20d6"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "3c9abbc0"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "84101ab3"
+    },
+    {
+      "kind": "table-row",
+      "hash": "bef7b623"
+    },
+    {
+      "kind": "table-row",
+      "hash": "7fe2e076"
+    },
+    {
+      "kind": "table-row",
+      "hash": "76e4e383"
+    },
+    {
+      "kind": "table-row",
+      "hash": "ee0033e3"
+    },
+    {
+      "kind": "table-row",
+      "hash": "aff4c2d6"
+    },
+    {
+      "kind": "table-row",
+      "hash": "8fe69e3d"
+    },
+    {
+      "kind": "table-row",
+      "hash": "aae16b49"
+    },
+    {
+      "kind": "table-row",
+      "hash": "f6d9c344"
+    },
+    {
+      "kind": "table-row",
+      "hash": "81770c78"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "9a3b0edc"
+    },
+    {
+      "kind": "heading",
+      "hash": "5a5c123a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "212d2bf4"
+    },
+    {
+      "kind": "table-row",
+      "hash": "1919f0e3"
+    },
+    {
+      "kind": "table-row",
+      "hash": "b6a458c7"
+    },
+    {
+      "kind": "table-row",
+      "hash": "8c5acc41"
+    },
+    {
+      "kind": "heading",
+      "hash": "aeec696a"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "6f915ea0"
+    },
+    {
+      "kind": "table-row",
+      "hash": "212d2bf4"
+    },
+    {
+      "kind": "table-row",
+      "hash": "4b7d56fa"
+    },
+    {
+      "kind": "table-row",
+      "hash": "6cd53f9d"
+    },
+    {
+      "kind": "table-row",
+      "hash": "3e647540"
+    },
+    {
+      "kind": "table-row",
+      "hash": "27764805"
+    },
+    {
+      "kind": "table-row",
+      "hash": "7be7fa08"
+    },
+    {
+      "kind": "table-row",
+      "hash": "263c648d"
+    },
+    {
+      "kind": "table-row",
+      "hash": "df23329a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "165ef39a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "96931e89"
+    },
+    {
+      "kind": "table-row",
+      "hash": "bb5f1e49"
+    },
+    {
+      "kind": "table-row",
+      "hash": "3f4b14ae"
+    },
+    {
+      "kind": "table-row",
+      "hash": "48fe38af"
+    },
+    {
+      "kind": "table-row",
+      "hash": "822bb5da"
+    },
+    {
+      "kind": "table-row",
+      "hash": "2d3e7e3f"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e18c5dea"
+    },
+    {
+      "kind": "table-row",
+      "hash": "7e280a08"
+    },
+    {
+      "kind": "table-row",
+      "hash": "8e7cefde"
+    },
+    {
+      "kind": "table-row",
+      "hash": "aaace757"
+    },
+    {
+      "kind": "table-row",
+      "hash": "c32ff347"
+    },
+    {
+      "kind": "table-row",
+      "hash": "cba9681a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "f94ace08"
+    },
+    {
+      "kind": "table-row",
+      "hash": "1e127c95"
+    }
+  ],
+  "revision": "0.154",
+  "clear": false
+}

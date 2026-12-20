@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-8720a523-f7e2-415b-8b76-6a79ae5d9810",
+  "id": "message-7a1226c4-c185-48bb-8196-085a9aa70a1b",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Фиксируем ничью, даём ачивку, ведь это очень рарное событие, учитывая вещественные числа для заполнения холста",
+  "createdAt": "2026-12-20T15:16:19.524Z"
+}

@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-32f87b89-4bc6-412a-8eb4-6ac0090f14e7",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Центральное окно, статистика и меню",
+    "chapterNumber": 20,
+    "paragraphNumber": 9,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Центральное окно, статистика и меню"
+      }
+    ],
+    "blockText": "Рисунок ЦО-02. Четыре этапа краткого показа подтверждённого броска. Ускоренная запись прицеливания добавляется на стадии полировки.",
+    "selectedText": "",
+    "blockHash": "1362cc79",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-20T15:08:38.002Z",
+  "updatedAt": "2026-12-20T15:08:38.002Z"
+}

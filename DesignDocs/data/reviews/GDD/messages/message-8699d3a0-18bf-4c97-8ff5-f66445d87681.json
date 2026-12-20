@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-381b4acc-2370-4457-a24d-374666b53d89",
+  "id": "message-8699d3a0-18bf-4c97-8ff5-f66445d87681",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Возврат каких окон? Возвращается к центру только центральный холст, т.к. он - разделяемый между игроками ресурс",
+  "createdAt": "2026-12-20T14:40:43.011Z"
+}

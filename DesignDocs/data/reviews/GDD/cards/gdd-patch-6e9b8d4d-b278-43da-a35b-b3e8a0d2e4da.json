@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-6e9b8d4d-b278-43da-a35b-b3e8a0d2e4da",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Режим ва-банк",
+    "chapterNumber": 17,
+    "paragraphNumber": 7,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Режим ва-банк"
+      }
+    ],
+    "blockText": "Рисунок ВБ-01. Увеличение платформы при включении ва-банка.",
+    "selectedText": "",
+    "blockHash": "e09ba655",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-20T13:56:07.447Z",
+  "updatedAt": "2026-12-20T13:56:07.447Z"
+}

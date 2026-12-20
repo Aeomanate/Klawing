@@ -1,0 +1,124 @@
+{
+  "format": "designdocs-reading-event",
+  "schemaVersion": 1,
+  "id": "reading-d026d12e3ec44832",
+  "type": "baseline",
+  "chapterTitle": "Рывки, удары и страдание",
+  "createdAt": "2026-12-20T15:17:42.028Z",
+  "blocks": [
+    {
+      "kind": "heading",
+      "hash": "ffae254d"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "2c9e14c8"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "d86935a9"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "20064ec8"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "97751336"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "9472539c"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "42a4d8d9"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "ea250227"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "156c9cdc"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "76673eb0"
+    },
+    {
+      "kind": "paragraph",
+      "hash": "66213ab5"
+    },
+    {
+      "kind": "heading",
+      "hash": "5a5c123a"
+    },
+    {
+      "kind": "table-row",
+      "hash": "212d2bf4"
+    },
+    {
+      "kind": "table-row",
+      "hash": "08133f3c"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e96cefb7"
+    },
+    {
+      "kind": "table-row",
+      "hash": "4c3ece89"
+    },
+    {
+      "kind": "table-row",
+      "hash": "e49bf421"
+    },
+    {
+      "kind": "heading",
+      "hash": "35e4d1bd"
+    },
+    {
+      "kind": "heading",
+      "hash": "20ce303e"
+    },
+    {
+      "kind": "table-row",
+      "hash": "ff41825f"
+    },
+    {
+      "kind": "table-row",
+      "hash": "cfa63943"
+    },
+    {
+      "kind": "table-row",
+      "hash": "0735f65f"
+    },
+    {
+      "kind": "table-row",
+      "hash": "df039c5d"
+    },
+    {
+      "kind": "heading",
+      "hash": "5a7af31e"
+    },
+    {
+      "kind": "table-row",
+      "hash": "6b8ec0d1"
+    },
+    {
+      "kind": "table-row",
+      "hash": "9575890e"
+    },
+    {
+      "kind": "table-row",
+      "hash": "70722faa"
+    },
+    {
+      "kind": "table-row",
+      "hash": "dc0cb5f7"
+    }
+  ],
+  "revision": "0.154",
+  "clear": false
+}

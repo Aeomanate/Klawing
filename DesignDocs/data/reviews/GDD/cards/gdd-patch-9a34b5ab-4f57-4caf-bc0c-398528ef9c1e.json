@@ -1,0 +1,28 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-9a34b5ab-4f57-4caf-bc0c-398528ef9c1e",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Внешность персонажа",
+    "chapterNumber": 19,
+    "paragraphNumber": 14,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Внешность персонажа"
+      },
+      {
+        "level": 2,
+        "title": "Настройки игрока"
+      }
+    ],
+    "blockText": "Рисунок ВП-04. Художественный образ попадания и промаха. Геометрия проверяется по игровым маскам.",
+    "selectedText": "",
+    "blockHash": "adc98092",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-20T14:59:07.237Z",
+  "updatedAt": "2026-12-20T14:59:07.237Z"
+}

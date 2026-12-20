@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-008ee136-17d7-43bb-b71c-47802d285d10",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Центральное окно, статистика и меню",
+    "chapterNumber": 20,
+    "paragraphNumber": 7,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Центральное окно, статистика и меню"
+      }
+    ],
+    "blockText": "Рисунок ЦО-01. Заголовок, холст, статистика и нижняя панель управления занимают отдельные области окна.",
+    "selectedText": "",
+    "blockHash": "e0cbeb10",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-20T15:00:15.583Z",
+  "updatedAt": "2026-12-20T15:00:15.583Z"
+}

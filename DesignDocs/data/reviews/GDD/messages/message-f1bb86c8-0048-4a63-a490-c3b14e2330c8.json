@@ -1,0 +1,10 @@
+{
+  "format": "designdocs-review-message",
+  "schemaVersion": 1,
+  "patchId": "gdd-patch-32f87b89-4bc6-412a-8eb4-6ac0090f14e7",
+  "id": "message-f1bb86c8-0048-4a63-a490-c3b14e2330c8",
+  "authorRole": "user",
+  "author": "User",
+  "text": "Рисунок маленький, а занимает весь экран. Не допускай такого - добавь в правила оформления рисунков",
+  "createdAt": "2026-12-20T15:08:38.002Z"
+}

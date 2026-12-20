@@ -1,0 +1,24 @@
+{
+  "format": "designdocs-review-card",
+  "schemaVersion": 1,
+  "id": "gdd-patch-b856e99d-5a68-44fa-85e3-c0f854f007df",
+  "kind": "note",
+  "status": "open",
+  "target": {
+    "chapterTitle": "Рывки, удары и страдание",
+    "chapterNumber": 18,
+    "paragraphNumber": 6,
+    "sectionPath": [
+      {
+        "level": 1,
+        "title": "Рывки, удары и страдание"
+      }
+    ],
+    "blockText": "Рисунок РУ-02. Рывок начинается выше порога скорости; если инерция приводит персонажа к краю, возникает удар.",
+    "selectedText": "если инерция приводит персонажа к краю, возникает удар.",
+    "blockHash": "18de40e1",
+    "blockType": "paragraph"
+  },
+  "createdAt": "2026-12-20T14:43:10.978Z",
+  "updatedAt": "2026-12-20T14:43:10.978Z"
+}
