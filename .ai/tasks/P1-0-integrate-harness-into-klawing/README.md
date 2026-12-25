@@ -14,7 +14,7 @@ P1 — establishes the shared repository workflow before further documentation m
 
 ## Context and constraints
 
-- Preserve the observed consumer workflow: protected `main`, short-lived task branches, pull requests directly into `main`, and user-owned review/merge.
+- Preserve the observed consumer workflow: protected `main` and `dev`, short-lived task branches, pull requests into `dev`, and release PRs from `dev` into `main`, and user-owned review/merge.
 - Do not create `dev`, change branch protection, change merge methods, or alter repository settings.
 - GitHub automatically deletes merged head branches; retain that owner configuration.
 - Use the stable Harness release channel. Initial integration selects Harness 1.14.0 and must pin the submodule and reusable workflows to the same exact release commit.
@@ -38,7 +38,7 @@ P1 — establishes the shared repository workflow before further documentation m
 - [x] Capture task scope | Preserve the request, constraints, dependencies, and acceptance plan in this record.
 - [x] Pin stable Harness submodule | Add the canonical `.harness/` gitlink and matching 1.14.0 reusable-workflow reference.
 - [x] Reorganize target instructions | Add the target index and keep shared rules in Harness, local rules in Klawing.
-- [x] Wire Harness CI and cleanup | Add the reusable CI caller and closed-PR cleanup for the protected `main` branch.
+- [x] Wire Harness CI and cleanup | Add the reusable CI caller and closed-PR cleanup for protected `main` and `dev`.
 - [x] Preserve DesignDocs validation | Keep the one-shot snapshot flow and run full project validation at the non-draft PR gate.
 - [x] Preserve snapshot build ordering | Build the exact-head source snapshot before generated documentation and test steps.
 - [ ] Validate work context and CI | Verify the exact target/Harness revisions, generated work context, workflow definitions, and target checks.

@@ -2,11 +2,11 @@ name: Repository CI
 
 on:
   push:
-    branches-ignore: [main]
+    branches-ignore: [main, dev]
     paths-ignore:
       - ".github/ci-config.json"
   pull_request:
-    branches: [main]
+    branches: [dev, main]
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
