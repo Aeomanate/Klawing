@@ -42,7 +42,7 @@ P1 — finish the existing design review without losing review history or silent
 ## Subtasks
 
 - [x] Capture task scope | Preserve the request, constraints, dependencies, and acceptance plan before implementation.
-- [ ] Establish exact current snapshot | Obtain and validate the newest target Actions artifact for the current `dev` base.
+- [ ] Establish exact current snapshot | Obtain and validate the newest target Actions artifact for the current `dev` base. The first fresh snapshot attempt exposed one pre-existing TDD validation error: an unformatted program-identifier assignment; correcting it before re-requesting the snapshot.
 - [ ] Inventory review history | Reconcile every card, message, status/target/delete event, retirement record, and source marker.
 - [ ] Reconcile GDD and TDD | Inspect all chapters and technical sections, formulas, parameters, states, protocols, tests, and illustrations.
 - [ ] Apply unambiguous corrections | Update canonical sources and affected illustrations without changing unresolved user decisions.
