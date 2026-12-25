@@ -39,6 +39,8 @@ P1 — establishes the shared repository workflow before further documentation m
 - [x] Pin stable Harness submodule | Add the canonical `.harness/` gitlink and matching 1.14.0 reusable-workflow reference.
 - [x] Reorganize target instructions | Add the target index and keep shared rules in Harness, local rules in Klawing.
 - [x] Wire Harness CI and cleanup | Add the reusable CI caller and closed-PR cleanup for protected `main` and `dev`.
+- [x] Target dev workflow | Route feature PRs to `dev`, release PRs to `main`, and protect both branch names from cleanup.
+- [x] Pin reusable workflows to release commit | Use the exact annotated-tag target commit so Harness receives a commit SHA, not the annotated tag-object SHA.
 - [x] Preserve DesignDocs validation | Keep the one-shot snapshot flow and run full project validation at the non-draft PR gate.
 - [x] Preserve snapshot build ordering | Build the exact-head source snapshot before generated documentation and test steps.
 - [ ] Validate work context and CI | Verify the exact target/Harness revisions, generated work context, workflow definitions, and target checks.
