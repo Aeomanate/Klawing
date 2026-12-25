@@ -106,9 +106,26 @@ def run() -> None:
     gdd_review = load_reviews(ROOT, PROJECT["projectId"], "gdd", docs["gdd"]["version"])
     gdd_open_count = sum(patch.get("status") == "open" for patch in gdd_review)
     gdd_closed_count = len(gdd_review) - gdd_open_count
-    require(len(gdd_review) == 122, "All 122 non-deleted GDD review cards must be materialized")
-    require(sum(len(patch.get("discussion", [])) for patch in gdd_review) == 257,
-            "All 257 messages attached to current GDD cards must survive migration")
+    gdd_store = DATA / "reviews" / "GDD"
+    gdd_cards = [json.loads(path.read_text(encoding="utf-8"))
+                 for path in sorted((gdd_store / "cards").glob("*.json"))]
+    gdd_messages = [json.loads(path.read_text(encoding="utf-8"))
+                    for path in sorted((gdd_store / "messages").glob("*.json"))]
+    gdd_changes = [json.loads(path.read_text(encoding="utf-8"))
+                   for path in sorted((gdd_store / "changes").glob("*.json"))]
+    deleted_patch_ids = {event["patchId"] for event in gdd_changes
+                         if event.get("type") == "delete"}
+    current_card_ids = {card["id"] for card in gdd_cards} - deleted_patch_ids
+    current_messages = [message for message in gdd_messages
+                        if message.get("patchId") in current_card_ids]
+    deleted_messages = [message for message in gdd_messages
+                        if message.get("patchId") in deleted_patch_ids]
+    require(len(gdd_messages) == len(current_messages) + len(deleted_messages),
+            "Every GDD message must belong to a current card or an explicit deletion tombstone")
+    require(len(gdd_review) == len(current_card_ids),
+            "Every non-deleted GDD review card must be materialized")
+    require(sum(len(patch.get("discussion", [])) for patch in gdd_review) == len(current_messages),
+            "Every message attached to a current GDD card must survive materialization")
     require(sum(patch.get("status") == "accepted" for patch in gdd_review) == 5,
             "Accepted GDD review decisions must survive migration")
     require(not (DATA / "reviews" / "GDD.json").exists()
