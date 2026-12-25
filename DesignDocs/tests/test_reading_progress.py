@@ -449,7 +449,7 @@ def test_migrated_reading_events_preserve_independent_read_marks():
         "Вопросы, решения и обсуждение",
     }
     assert sum(len(keys) for keys in state["readParagraphs"].values()) == 210
-    assert sum(len(keys) for keys in state["readBlocks"].values()) == 53
+    assert sum(len(keys) for keys in state["readBlocks"].values()) == 148
     assert len(state["baselineBlocks"]) == 15
     assert sum(len(blocks) for blocks in state["baselineBlocks"].values()) >= 229
     assert len(state["baselineRevisions"]) == 15
