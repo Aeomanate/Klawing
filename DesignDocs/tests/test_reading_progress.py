@@ -159,6 +159,12 @@ def _run_reading_fixture(
                 control.uncheck()
             elif action == "chapter-check":
                 page.locator(".chapter-read-control input").check()
+            elif action == "comment":
+                anchor_id = f"paragraph-{paragraph_number - 1}"
+                page.evaluate("anchorId => window.dispatchEvent(new CustomEvent('design-docs-review-commented', { detail: { anchorId } }))", anchor_id)
+            elif action == "comment-table":
+                anchor_id = f"table-row-{paragraph_number}"
+                page.evaluate("anchorId => window.dispatchEvent(new CustomEvent('design-docs-review-commented', { detail: { anchorId } }))", anchor_id)
             else:
                 raise ValueError(f"Unknown reading interaction: {action}")
             page.wait_for_function(
@@ -376,6 +382,35 @@ def test_checking_paragraph_marks_table_rows_above_it_read():
     )
     assert result["paragraph_checked"] == [True, True]
     assert result["table_row_checked"] == [True]
+
+
+def test_review_comment_marks_prefix_including_table_rows_before_paragraph():
+    result = _run_reading_fixture(
+        current_paragraphs=["Paragraph above.", "Paragraph target."],
+        baseline_paragraphs=["Paragraph above.", "Paragraph target."],
+        current_table_rows=["Table row above the paragraphs."],
+        baseline_table_rows=["Table row above the paragraphs."],
+        initially_read=False,
+        interaction=("comment", 2),
+        table_before_paragraphs=True,
+    )
+    assert result["paragraph_checked"] == [True, True]
+    assert result["table_row_checked"] == [True]
+    assert result["checked"]
+
+
+def test_review_comment_on_table_row_marks_prior_paragraphs_and_table():
+    result = _run_reading_fixture(
+        current_paragraphs=["Paragraph above.", "Second paragraph."],
+        baseline_paragraphs=["Paragraph above.", "Second paragraph."],
+        current_table_rows=["Table row target."],
+        baseline_table_rows=["Table row target."],
+        initially_read=False,
+        interaction=("comment-table", 0),
+    )
+    assert result["paragraph_checked"] == [True, True]
+    assert result["table_row_checked"] == [True]
+    assert result["checked"]
 
 
 def test_unchecking_paragraph_n_clears_n_and_every_later_paragraph():

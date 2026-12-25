@@ -601,6 +601,12 @@ def run() -> None:
         print(f"PASS: review display, {initial_patch_count} inline notes, preserved {initial_message_count}-message history")
         page.locator("#review-panel-toggle").click()
 
+        page.evaluate("""() => {
+          window.__reviewCommentedAnchors = [];
+          window.addEventListener('design-docs-review-commented', event => {
+            window.__reviewCommentedAnchors.push(event.detail?.anchorId || null);
+          });
+        }""")
         first_patch_card = page.locator(".review-card").first
         first_reply = first_patch_card.locator(".review-reply textarea")
         first_reply.fill("Browser test reply via Ctrl+Enter.")
@@ -608,6 +614,9 @@ def run() -> None:
         current_messages = initial_message_count + 1
         require(page.locator(".review-card .review-message").count() == current_messages,
                 "Ctrl+Enter did not add a discussion reply")
+        reply_anchor = first_patch_card.locator(".review-location").get_attribute("data-anchor-id")
+        require(bool(reply_anchor) and page.evaluate("window.__reviewCommentedAnchors.at(-1)") == reply_anchor,
+                "A discussion reply must mark reading progress through its linked review anchor")
 
         interactive_anchor = page.locator('.reviewable-wrap[data-review-anchor]').first.get_attribute('data-review-anchor')
         require(bool(interactive_anchor), "The current document needs at least one reviewable block")
@@ -638,6 +647,10 @@ def run() -> None:
         require(page.locator(".review-card").count() == current_patch_count
                 and page.locator(".review-annotation").count() == current_patch_count,
                 "Ctrl+Enter did not create an inline review")
+        require(page.evaluate("window.__reviewCommentedAnchors.at(-1)") == interactive_anchor,
+                "Creating a review must mark reading progress through its target anchor")
+        target_read = review_wrapper.locator(".paragraph-read-control input, .table-row-read-control input").first
+        require(target_read.is_checked(), "Creating a review must mark its target block read")
         print("PASS: hover-only plus button, one-field inline form, AI-owned category selection, Ctrl+Enter")
 
         formula = page.locator(".math-equation math").first

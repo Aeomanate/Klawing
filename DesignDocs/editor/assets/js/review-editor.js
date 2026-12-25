@@ -201,6 +201,7 @@
     const chapter = chapterForNode(target, index);
     const paragraph = target.matches('p') ? target : target.closest('p[data-anchor-id]');
     return {
+      anchorId: target.dataset.anchorId || '',
       chapterTitle: chapter?.title || '',
       chapterNumber: chapter?.number || null,
       paragraphNumber: paragraph ? Number(paragraph.dataset.paragraphNumber || 0) || null : null,
@@ -517,8 +518,10 @@
       createdAt: timestamp,
       updatedAt: timestamp,
     });
+    const anchorId = activeTarget.anchorId;
     closeInlineEditor();
     saveDraft();
+    if (anchorId) window.dispatchEvent(new CustomEvent('design-docs-review-commented', { detail: { anchorId } }));
     renderPatches();
     setSidebarOpen(true);
     showToast('Review added to the document and discussion panel.');
@@ -566,6 +569,7 @@
     const targetButton = element(isOpen && location?.linked ? 'button' : 'div', 'review-location', locationLabel);
     if (isOpen && location?.linked) {
       targetButton.type = 'button';
+      targetButton.dataset.anchorId = location.anchorId;
       targetButton.addEventListener('click', () => jumpToTarget(location.anchorId));
     }
     const quote = element('div', 'review-quote', normaliseText(patch.target.selectedText || patch.target.blockText || '', 360));
@@ -636,6 +640,9 @@
       patch.discussion.push({ id: makeId('message'), authorRole: 'user', author: 'User', text, createdAt: nowIso() });
       patch.updatedAt = nowIso();
       saveDraft();
+      if (location?.linked && location.anchorId) {
+        window.dispatchEvent(new CustomEvent('design-docs-review-commented', { detail: { anchorId: location.anchorId } }));
+      }
       renderPatches();
     });
     bindSubmitShortcut(reply);
