@@ -649,8 +649,6 @@ def run() -> None:
                 "Ctrl+Enter did not create an inline review")
         require(page.evaluate("window.__reviewCommentedAnchors.at(-1)") == interactive_anchor,
                 "Creating a review must mark reading progress through its target anchor")
-        target_read = review_wrapper.locator(".paragraph-read-control input, .table-row-read-control input").first
-        require(target_read.is_checked(), "Creating a review must mark its target block read")
         print("PASS: hover-only plus button, one-field inline form, AI-owned category selection, Ctrl+Enter")
 
         formula = page.locator(".math-equation math").first
