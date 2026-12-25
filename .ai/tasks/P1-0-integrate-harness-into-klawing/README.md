@@ -40,6 +40,7 @@ P1 — establishes the shared repository workflow before further documentation m
 - [x] Reorganize target instructions | Add the target index and keep shared rules in Harness, local rules in Klawing.
 - [x] Wire Harness CI and cleanup | Add the reusable CI caller and closed-PR cleanup for the protected `main` branch.
 - [x] Preserve DesignDocs validation | Keep the one-shot snapshot flow and run full project validation at the non-draft PR gate.
+- [x] Preserve snapshot build ordering | Build the exact-head source snapshot before generated documentation and test steps.
 - [ ] Validate work context and CI | Verify the exact target/Harness revisions, generated work context, workflow definitions, and target checks.
 - [ ] Review integration PR | Inspect the complete diff and evidence; leave merge authority with the user.
 

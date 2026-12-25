@@ -71,6 +71,12 @@ jobs:
           node --check .github/scripts/test-resolve-ci-config.js
           node .github/scripts/test-resolve-ci-config.js
 
+      - name: Build exact-head repository snapshot
+        if: github.event_name == 'push' && needs.resolve-request.outputs.snapshot_requested == 'true'
+        working-directory: .
+        shell: bash
+        run: bash .ai/harness/build_snapshot.sh
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -120,12 +126,6 @@ jobs:
         id: release
         if: github.event_name == 'push' && needs.resolve-request.outputs.snapshot_requested == 'true'
         run: echo "version=$(jq -r '.releaseVersion' data/project.json)" >> "$GITHUB_OUTPUT"
-
-      - name: Build exact-head repository snapshot
-        if: github.event_name == 'push' && needs.resolve-request.outputs.snapshot_requested == 'true'
-        working-directory: .
-        shell: bash
-        run: bash .ai/harness/build_snapshot.sh
 
       - name: Package the exact snapshot
         if: github.event_name == 'push' && needs.resolve-request.outputs.snapshot_requested == 'true'
