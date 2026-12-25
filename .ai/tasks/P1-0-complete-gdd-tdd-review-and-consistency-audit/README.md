@@ -64,7 +64,7 @@ P1 — finish the existing design review without losing review history or silent
 | 1e816092f167002f9d38e6a54130d3cbf3f4a699 | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Re-request snapshot after updating the preserved table-row count. |
 | db327d67cb49db6143f1771750a3e312d7de8165 | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Re-request snapshot after updating the chapter baseline count. |
 | ab4a596189da0bc8e7acffaae1389110aa5e711f | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Latest one-shot request for a passing exact-head snapshot. |
-| 61f5ce81f1c9b73a5cbdc3d5f1a07a0e3d5bcb8a | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Re-request exact-head snapshot after deriving review migration expectations from deletion tombstones. |
+| 61f5ce81f15f1da0cf8108dc7b193ab29679efdc | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Re-request exact-head snapshot after deriving review migration expectations from deletion tombstones. |
 | 79126d74bc1585dfbe4b17581f3d89c902675d62 | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Final one-shot request that produced the passing snapshot artifact. |
 
 ## Pull-request allocation
