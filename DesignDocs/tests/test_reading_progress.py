@@ -433,15 +433,21 @@ def test_new_chapter_can_be_read_progressively_from_its_first_paragraph():
 
 
 
-def test_migrated_reading_events_preserve_marks_but_reopen_the_edited_chapter():
+def test_migrated_reading_events_preserve_independent_read_marks():
     state = load_reading_state(
         ROOT, PROJECT["projectId"], "gdd", PROJECT["documentVersion"]
     )
     assert state["schemaVersion"] == 4
     assert len(state["knownChapters"]) == 22
-    # The sole previously completed chapter contains edited source paragraphs in this revision.
-    # Preserve its individual marks, but do not claim the changed chapter is fully read.
-    assert len(state["readChapters"]) == 0
+    # Preserve the five independently completed chapters. Source edits are detected against
+    # each chapter's baseline by the browser and reopen only the affected chapter.
+    assert set(state["readChapters"]) == {
+        "Режим ва-банк",
+        "Рывки, удары и страдание",
+        "Центральное окно, статистика и меню",
+        "Развитие и проверка игры",
+        "Вопросы, решения и обсуждение",
+    }
     assert sum(len(keys) for keys in state["readParagraphs"].values()) == 142
     assert sum(len(keys) for keys in state["readBlocks"].values()) == 53
     assert len(state["baselineBlocks"]) == 15

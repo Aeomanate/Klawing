@@ -48,6 +48,7 @@ P1 — finish the existing design review without losing review history or silent
 - [ ] Apply unambiguous corrections | Update canonical sources and affected illustrations without changing unresolved user decisions.
 - [ ] Resolve review lifecycle bookkeeping | Record dispositions and retire/supersede cards only under the documented append-only contract.
 - [ ] Verify document and editor invariants | Run all required validation and regression checks; verify reading progress and generated outputs.
+- [x] Preserve migrated reading progress | Correct the stale fixture assertion to retain five independent completed chapters; browser tests continue to verify changed-chapter invalidation.
 - [ ] Review audit PR | Inspect the complete diff and evidence; leave merge authority with the user.
 
 ## Historical commit mappings
