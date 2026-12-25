@@ -491,7 +491,7 @@ DeterministicGridPolicy задаёт одинаковые индексы игр�
 
 # Накопительная покраска и закрепление холста
 
-CanvasPaintPolicy хранит две независимые карты непрозрачности — OpacityPlayerA и OpacityPlayerB. Их сумма не используется для определения владельца или нормирования игрового результата; смешивание карт для RGB-изображения остаётся задачей материала/шейдера.
+CanvasPaintPolicy хранит две независимые карты непрозрачности — OpacityPlayerA и OpacityPlayerB. Для результата их значения нормируются внутри каждого пикселя и взвешиваются по площади; CanvasPixelOwner остаётся отдельным ограничителем обычной перекраски. Смешивание карт для RGB-изображения остаётся задачей материала/шейдера.
 
 На незакреплённом пикселе шаг кисти функция принимает единичное значение и весь шаг добавляется в собственную карту. Ограничения непрозрачности применяются к каждой карте отдельно. Если доля очистки превышает оставшуюся чужую непрозрачность, неиспользованный остаток шага не переносится в добавление своего цвета.
 
@@ -506,26 +506,18 @@ CanvasPixelOwner имеет состояния:
 | **Состояние** | **Условие / значение** |
 | --- | --- |
 | **None** | ни одна карта не достигла 100%; пиксель нейтрален, обе карты могут изменяться по правилам перекраски. |
-| **PlayerA** | непрозрачность A первой достигла 100%; A получает всю площадь пикселя, обычный рост B заблокирован. Если специальная очистка снижает непрозрачность A ниже 1, владелец сбрасывается в `None`; текущая непрозрачность A сохраняется, после чего обычная перекраска снова разрешена по общим правилам. |
-| **PlayerB** | непрозрачность B первой достигла 100%; B получает всю площадь пикселя, обычный рост A заблокирован. Если специальная очистка снижает непрозрачность B ниже 1, владелец сбрасывается в `None`; текущая непрозрачность B сохраняется, после чего обычная перекраска снова разрешена по общим правилам. |
+| **PlayerA** | непрозрачность A первой достигла 100%; обычный рост B заблокирован. Вклад в результат по-прежнему рассчитывается из обеих карт непрозрачности. Если специальная очистка снижает непрозрачность A ниже 1, владелец сбрасывается в `None`; текущая непрозрачность A сохраняется. |
+| **PlayerB** | непрозрачность B первой достигла 100%; обычный рост A заблокирован. Вклад в результат по-прежнему рассчитывается из обеих карт непрозрачности. Если специальная очистка снижает непрозрачность B ниже 1, владелец сбрасывается в `None`; текущая непрозрачность B сохраняется. |
 
 Для смешанного выстрела сервер сначала суммирует вклады каждого пигмента по всем слоям одного `ContactId`. Компонента с большей суммарной долей применяется первой; при равенстве первой считается чужая. После каждой компоненты проверяется `CanvasPixelOwner`: при достижении 1 он устанавливается немедленно, а последующая обычная компонента блокируется. Для независимых команд одного `SimulationTick` сохраняется детерминированный авторитетный серверный порядок. Исключение — `FullEnemyCellCleanupAvailable`: если специальная очистка снижает непрозрачность владельца ниже 1, `CanvasPixelOwner` немедленно сбрасывается в `None`, текущие значения непрозрачности сохраняются, а дальнейшая перекраска подчиняется обычным правилам. Одновременное ничейное закрепление не моделируется.
 
-Доля площади игрока определяется только состоянием CanvasPixelOwner:
+Доля каждого игрока в пикселе вычисляется из двух карт непрозрачности. Если сумма непрозрачностей не превышает единицу, незакрашенная часть остаётся нейтральной; если сумма превышает единицу, вклады игроков нормируются до полной площади пикселя.
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>A</mi></msub><mo>=</mo><mi>I</mi><mo>(</mo><mi mathvariant="normal">CanvasPixelOwner</mi><mo>=</mo><mi>PlayerA</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>15</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_A=I(CanvasPixelOwner=PlayerA)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>α</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mrow><mi>max</mi><mo>(</mo><mn>1</mn><mo>,</mo><msub><mi>α</mi><mrow><mi>A</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>α</mi><mrow><mi>B</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">s_{p,i}=rac{alpha_{p,i}}{max(1,alpha_{A,i}+alpha_{B,i})}</annotation></semantics></math>
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>B</mi></msub><mo>=</mo><mi>I</mi><mo>(</mo><mi mathvariant="normal">CanvasPixelOwner</mi><mo>=</mo><mi>PlayerB</mi><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>16</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">s_B=I(CanvasPixelOwner=PlayerB)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>s</mi><mrow><mi>A</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>s</mi><mrow><mi>B</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_i=1-s_{A,i}-s_{B,i}</annotation></semantics></math>
 
-Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>s</mi><mi>A</mi></msub></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>s</mi><mi>B</mi></msub></math> равны единице только для закреплённого владельца соответствующего игрока. При `CanvasPixelOwner=None` обе доли игроков равны нулю, а весь пиксель остаётся нейтральным.
-
-| **Пиксель** | **Доля A** | **Нейтрально** | **Доля B** |
-| --- | ---: | ---: | ---: |
-| A 35%, B 40%, ещё не закреплён | 0% | 100% | 0% |
-| A 100%, B 60%, владелец A | 100% | 0% | 0% |
-| A 45%, B 100%, владелец B | 0% | 0% | 100% |
-
-Общий результат учитывает площадь каждого игрового пикселя. При неодинаковых образцах используются их реальные веса.
+CanvasPixelOwner не заменяет эту формулу: он блокирует обычный рост противоположной карты после достижения 100%, но не присваивает весь вклад пикселя одному игроку.Общий результат учитывает площадь каждого игрового пикселя. При неодинаковых образцах используются их реальные веса.
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝐴 </mi> <mtext mathvariant="normal"> canv </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><msub><mi>N</mi><mi>pix</mi></msub><mo>−</mo><mn>1</mn></mrow></munderover> <msub> <mi> 𝑎 </mi> <mtext mathvariant="normal"> i </mtext> </msub><mspace width="1em"/><mo>(</mo><mn>17</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{A}_{\text{canv}}\text{ = }\sum_{i=0}^{N_{pix}-1}\mathit{a}_{\text{i}} </annotation> </semantics> </math>
 
@@ -537,15 +529,15 @@ CanvasPixelOwner имеет состояния:
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝐴 </mi> <mtext mathvariant="normal"> canv </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{A}_{\text{canv}} </annotation> </semantics> </math>** | полная площадь холста. |
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="N sub pix"><msub><mi>N</mi><mtext mathvariant="normal">pix</mtext></msub></math>** | количество игровых пикселей холста; сумма проходит по индексам от 0 до <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="N sub pix minus 1"><mrow><msub><mi>N</mi><mtext mathvariant="normal">pix</mtext></msub><mo>−</mo><mn>1</mn></mrow></math>. |
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑠 </mi> <mtext mathvariant="normal"> p,i </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{s}_{\text{p,i}} </annotation> </semantics> </math>** | доля данного пикселя для игрока <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math>; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math> принимает A или B, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="i"><mi>i</mi></math> — от 0 до <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="N sub pix minus 1"><mrow><msub><mi>N</mi><mtext mathvariant="normal">pix</mtext></msub><mo>−</mo><mn>1</mn></mrow></math>. |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mtext mathvariant="normal"> Score </mtext> <mtext mathvariant="normal"> p </mtext> </msub> <annotation encoding="application/x-tex"> \text{Score}_{\text{p}} </annotation> </semantics> </math> **ScorePercent** | процент всего холста, принадлежащий игроку по площади закреплённых пикселей |
+|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mtext mathvariant="normal"> Score </mtext> <mtext mathvariant="normal"> p </mtext> </msub> <annotation encoding="application/x-tex"> \text{Score}_{\text{p}} </annotation> </semantics> </math> **ScorePercent** | взвешенная доля всего холста по площади и нормированной непрозрачности обеих карт; состояние закрепления не заменяет этот расчёт |
 
-Физические блики и смешивание готовых RGB-цветов не меняют владельца пикселя или игровой результат. Нейтральная доля равна единице для `CanvasPixelOwner=None` и нулю для закреплённого пикселя.
+Физические блики и смешивание готовых RGB-цветов не меняют владельца пикселя или игровой результат. Нейтральная доля определяется формулой n_i; закрепление само по себе не превращает оставшийся цветовой вклад в нейтральный или принадлежащий владельцу.
 
 Полоса результата получает рассчитанные доли обоих игроков и нейтральный остаток. Корона доступна на стадии улучшения графики и при полировке. Условие её показа:
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mtext mathvariant="normal"> Score </mtext> <mtext mathvariant="normal"> p </mtext> </msub> <mo>&gt;</mo><mn>100</mn><mo>·</mo><mi mathvariant="normal">CrownThresholdFraction</mi><mspace width="1em"/><mo>(</mo><mn>19</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \text{Score}_{\text{p}} > 100\cdot\text{CrownThresholdFraction} </annotation> </semantics> </math>
 
-Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Score sub p"><msub><mi>Score</mi><mi>p</mi></msub></math> — процент холста, принадлежащий игроку <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math> по площади закреплённых пикселей; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="p"><mi>p</mi></math> принимает A или B; `CrownThresholdFraction` — настраиваемая в GDD доля холста из диапазона [0; 1), переводимая в проценты множителем 100 в формуле. Верхняя граница исключена, поскольку строгое сравнение с 100% не может выполниться. Условие проверяется после завершения раунда. При доле, равной порогу или меньшей него, корона скрыта. В прототипе она отсутствует. Сравнение двух малых результатов корону не создаёт.
+ScorePercent — взвешенная доля холста по нормированной непрозрачности и площади; CrownThresholdFraction — настраиваемый в GDD порог из диапазона [0; 1). Условие проверяется после завершения раунда; при равенстве порогу или меньшем значении корона скрыта. В прототипе корона отсутствует. Сравнение двух малых результатов корону не создаёт.
 
 |  **Поле / параметр** | **Значение и назначение** |
 | --- | --- |
@@ -556,11 +548,19 @@ CanvasPixelOwner имеет состояния:
 
 Шейдеры могут смешивать две карты для отображения, но не изменяют владельца пикселя или счёт.
 
+Авторитетная непрозрачность хранится целочисленно: OpacityUnitScale=65 535, диапазон OpacityUnits — от 0 до шкалы включительно. Вклад игрока в ячейке вычисляется целочисленным делением по нормированной формуле выше; ScoreUnits — сумма вкладов с целочисленными весами площади ячеек. ScorePercent является только отображаемым представлением и не используется для определения победителя.
+
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ShareUnits</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mi>floor</mi><mo>(</mo><mfrac><mrow><msub><mi>OpacityUnits</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>·</mo><mi>OpacityUnitScale</mi></mrow><mrow><mi>max</mi><mo>(</mo><mi>OpacityUnitScale</mi><mo>,</mo><msub><mi>OpacityUnits</mi><mrow><mi>A</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>OpacityUnits</mi><mrow><mi>B</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow></mfrac><mo>)</mo></mrow><annotation encoding="application/x-tex">ShareUnits_{p,i}=operatorname{floor}left(rac{OpacityUnits_{p,i}cdot OpacityUnitScale}{max(OpacityUnitScale,OpacityUnits_{A,i}+OpacityUnits_{B,i})}ight)</annotation></semantics></math>
+
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ScoreUnits</mi><mi>p</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>AreaWeightUnits</mi><mi>i</mi></msub><mo>·</mo><msub><mi>ShareUnits</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ScoreUnits_p=sum_{i=0}^{N-1}AreaWeightUnits_icdot ShareUnits_{p,i}</annotation></semantics></math>
+
+Точное равенство определяется сравнением ScoreUnits_A == ScoreUnits_B. Это равенство авторитетных целочисленных значений, а не сравнение плавающих чисел с допуском или эпсилон.
+
 |  **Пиксель** | **Доля левого** | **Нейтральный остаток** | **Доля правого** |
 | --- | ---: | ---: | ---: |
-|  Нет закрепления: 40% слева и 30% справа | 0% | 100% | 0% |
-|  Закреплён: 100% слева и 60% справа | 100% | 0% | 0% |
-|  Закреплён: 45% слева и 100% справа | 0% | 0% | 100% |
+|  35% слева и 40% справа, не закреплён | 35% | 25% | 40% |
+|  100% слева и 60% справа, владелец A | 62,5% | 0% | 37,5% |
+|  45% слева и 100% справа, владелец B | 31% | 0% | 69% |
 
 # Раунды, ресурс и независимые выстрелы
 
