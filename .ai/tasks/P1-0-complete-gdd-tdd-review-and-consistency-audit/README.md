@@ -50,7 +50,8 @@ P1 — finish the existing design review without losing review history or silent
 - [ ] Apply unambiguous corrections | Update canonical sources and affected illustrations without changing unresolved user decisions.
 - [ ] Resolve review lifecycle bookkeeping | Record dispositions and retire/supersede cards only under the documented append-only contract.
 - [ ] Verify document and editor invariants | Run all required validation and regression checks; verify reading progress and generated outputs.
-- [x] Preserve migrated reading progress | Correct the stale fixture assertion to retain five independent completed chapters; browser tests continue to verify changed-chapter invalidation.
+- [x] Preserve migrated reading progress | Correct stale fixture assertions to retain five independent completed chapters, 210 paragraph marks, 148 block marks, and 22 chapter baselines; browser tests continue to verify changed-chapter invalidation.
+- [x] Update review migration test counts | Expect 122 non-deleted GDD cards and 257 messages attached to them; retain all five accepted decisions and all 17 TDD cards/55 messages.
 - [ ] Review audit PR | Inspect the complete diff and evidence; leave merge authority with the user.
 
 ## Historical commit mappings
