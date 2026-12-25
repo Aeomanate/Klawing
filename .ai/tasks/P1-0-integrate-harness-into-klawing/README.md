@@ -43,6 +43,7 @@ P1 — establishes the shared repository workflow before further documentation m
 - [x] Preserve snapshot build ordering | Build the exact-head source snapshot before generated documentation and test steps.
 - [ ] Validate work context and CI | Verify the exact target/Harness revisions, generated work context, workflow definitions, and target checks.
 - [ ] Review integration PR | Inspect the complete diff and evidence; leave merge authority with the user.
+- [x] Record PR allocation | Link the task record to the created draft pull request.
 
 ## Historical commit mappings
 
@@ -51,4 +52,4 @@ P1 — establishes the shared repository workflow before further documentation m
 
 ## Pull-request allocation
 
-- Unassigned
+- PR #4: https://github.com/Aeomanate/Klawing/pull/4
