@@ -1,0 +1,53 @@
+# Integrate Harness into Klawing
+
+## Original request
+
+Задача 1 - интегрировать харнесс сюда тоже.
+
+## Severity
+
+Substantial
+
+## Priority
+
+P1 — establishes the shared repository workflow before further documentation maintenance.
+
+## Context and constraints
+
+- Preserve the observed consumer workflow: protected `main`, short-lived task branches, pull requests directly into `main`, and user-owned review/merge.
+- Do not create `dev`, change branch protection, change merge methods, or alter repository settings.
+- GitHub automatically deletes merged head branches; retain that owner configuration.
+- Use the stable Harness release channel. Initial integration selects Harness 1.14.0 and must pin the submodule and reusable workflows to the same exact release commit.
+- Preserve the target-owned DesignDocs snapshot workflow and project validation; integrate Harness without replacing the canonical GDD/TDD, review history, or quality backlog.
+- Keep shared Harness policy/procedure in the submodule; keep Klawing-specific rules, workflows, and project facts in the target repository.
+- Do not merge the PR or change user review decisions.
+
+## Acceptance criteria
+
+- Harness is registered as a direct `.harness/` Git submodule at the selected stable release commit.
+- The target root index and entry point establish a clear mandatory reading order without copying Harness policy.
+- Klawing-specific repository snapshot and DesignDocs procedures have canonical target-owned locations.
+- Harness reusable CI validates the existing protected-`main` PR workflow without post-merge validation or duplicate snapshot-triggered runs.
+- Closed-PR branch cleanup uses the target's actual protected branch set.
+- The exact-head Harness work-context package is generated and validated by CI.
+- The existing DesignDocs snapshot, build, validation, diagram, lint, and test responsibilities remain available.
+- The PR is reviewed, validated, and left for the user to merge.
+
+## Subtasks
+
+- [x] Capture task scope | Preserve the request, constraints, dependencies, and acceptance plan in this record.
+- [ ] Pin stable Harness submodule | Add the canonical `.harness/` gitlink and matching 1.14.0 reusable-workflow reference.
+- [ ] Reorganize target instructions | Add the target index and keep shared rules in Harness, local rules in Klawing.
+- [ ] Wire Harness CI and cleanup | Add the reusable CI caller and closed-PR cleanup for the protected `main` branch.
+- [ ] Preserve DesignDocs validation | Keep the one-shot snapshot flow and run full project validation at the non-draft PR gate.
+- [ ] Validate work context and CI | Verify the exact target/Harness revisions, generated work context, workflow definitions, and target checks.
+- [ ] Review integration PR | Inspect the complete diff and evidence; leave merge authority with the user.
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+
+## Pull-request allocation
+
+- Unassigned
