@@ -671,18 +671,17 @@ ScorePercent — взвешенная доля холста по нормиро�
 
 Предложение управляемого рикошета: начальная ось идёт от персонажа к первой точке, затем направление задаёт вторая. Выбор первой точки не расходует топливо до подтверждения. Состояния выбора точек разделены с отведением и отменой. Удобство двухточечного ввода остаётся открытым в GDD #17.
 
-Выбранная порция задаёт целевую непрозрачность. Целевая непрозрачность равна доле топлива, умноженной на `ModeEfficiency`, `ImpactOpacityFactor` и `ShotOpacityIntensityMultiplier`, с ограничением 0–1. Базовые значения `ImpactOpacityFactor` и `ShotOpacityIntensityMultiplier` определены в GDD; после вычисления отдельно применяются потери полёта, загрязнение и радиальное затухание.
+Выбранная порция задаёт целевую непрозрачность. Целевая непрозрачность определяется долей топлива, эффективностью режима и `ShotOpacityIntensityMultiplier`, с ограничением 0–1. Площадь и непрозрачность далее уменьшаются только потерями траектории; страдание не добавляет отдельного множителя.
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑓 </mi> <mtext mathvariant="normal"> pnt </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <mfrac> <msub> <mtext mathvariant="normal"> Fuel </mtext> <mtext mathvariant="normal"> shot </mtext> </msub> <msub> <mtext mathvariant="normal"> Fuel </mtext> <mtext mathvariant="normal"> cap </mtext> </msub> </mfrac><mspace width="1em"/><mo>(</mo><mn>28</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{f}_{\text{pnt}}\text{ = }\frac{\text{Fuel}_{\text{shot}}}{\text{Fuel}_{\text{cap}}} </annotation> </semantics> </math>
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mtext>tgt</mtext></msub><mo>=</mo><mtext>clamp</mtext><mo>(</mo><msub><mi>f</mi><mtext>pnt</mtext></msub><mo>·</mo><msub><mi>η</mi><mtext>mode</mtext></msub><mo>·</mo><msub><mi>k</mi><mtext>imp</mtext></msub><mo>·</mo><msub><mi>k</mi><mtext>shot</mtext></msub><mo>;</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>29</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\alpha_{tgt}=\operatorname{clamp}(f_{pnt}\cdot\eta_{mode}\cdot k_{imp}\cdot k_{shot};0;1)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mtext>tgt</mtext></msub><mo>=</mo><mtext>clamp</mtext><mo>(</mo><msub><mi>f</mi><mtext>pnt</mtext></msub><mo>·</mo><msub><mi>η</mi><mtext>mode</mtext></msub><mo>·</mo><msub><mi>k</mi><mtext>shot</mtext></msub><mo>;</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>)</mo><mspace width="1em"/><mo>(</mo><mn>29</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">\alpha_{tgt}=\operatorname{clamp}(f_{pnt}\cdot\eta_{mode}\cdot k_{shot};0;1)</annotation></semantics></math>
 
 |  **Обозначение / поле программы** | **Смысл** |
 | --- | --- |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑓 </mi> <mtext mathvariant="normal"> pnt </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{f}_{\text{pnt}} </annotation> </semantics> </math> **SelectedPaintFraction** | доля полной ёмкости, выбранная для выстрела |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> tgt </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{\alpha}_{\text{tgt}} </annotation> </semantics> </math> **ShotDesiredOpacity** | целевая непрозрачность до пространственного размазывания |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝜂 </mi> <mtext mathvariant="normal"> mode </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{\eta}_{\text{mode}} </annotation> </semantics> </math> **ModeEfficiency** | усиление режима: один для обычного выстрела, значение `SelfShotEfficiency` для выстрела под себя |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> imp </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{k}_{\text{imp}} </annotation> </semantics> </math> **ImpactOpacityFactor** | базовая доля интенсивности после штрафа за удары; значение задаётся в GDD. |
 |  **ShotOpacityIntensityMultiplier** (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="k sub shot"><msub><mi>k</mi><mtext mathvariant="normal">shot</mtext></msub></math>) | множитель целевой непрозрачности; значение задаётся в GDD. |
 
 Целевая непрозрачность `ShotDesiredOpacity` из формулы (29) распределяется между слоями по `LayerPaintShare`, заданному в GDD. Перед активацией профиля runtime проверяет нормировку долей. Сила и количество краски остаются независимыми; кнопки выбора меняют порцию на десять процентов полной ёмкости.
@@ -817,9 +816,9 @@ SpinAimMaterial в прототипе рисует число пунктирны
 
 Без кручения угол и его дополнительная потеря нулевые. Знак угла определяет направление визуального вращения; модуль задаёт скорость вращения, дополнительную потерю и разлёт капель. Изменение закона отражения и эффект SpinProjectileDensityMultiplier не определены до решения GDD #108; формулы (34), (41) и (50) не моделируют эти эффекты.
 
-Оставшаяся для приземления краска определяет область поддержки пятна. Потери уже уменьшают её площадь; повторно умножать интенсивность на ту же потерю нельзя.
+Оставшаяся для приземления краска определяет область поддержки пятна. Потери траектории уже уменьшают поддержку пятна; повторно умножать радиус или интенсивность на те же потери нельзя. Кручёный бросок с большим числом отскоков теряет больше энергии и оставляет меньшую кляксу.
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mtext>pnt</mtext></msub><mo>=</mo><msub><mi>r</mi><mtext>base</mtext></msub><mo>·</mo><msub><mi>D</mi><mtext>cpx</mtext></msub><mo>·</mo><msub><mi>k</mi><mtext>rad</mtext></msub><mo>·</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msub><mi>L</mi><mtext>tot</mtext></msub></mrow></msqrt><mo>·</mo><msqrt><msub><mi>k</mi><mtext>area</mtext></msub></msqrt><mspace width="1em"/><mo>(</mo><mn>43</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">r_{\text{pnt}}=r_{\text{base}}\cdot D_{\text{cpx}}\cdot k_{\text{rad}}\cdot\sqrt{1-L_{\text{tot}}}\cdot\sqrt{k_{\text{area}}}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mtext>pnt</mtext></msub><mo>=</mo><msub><mi>r</mi><mtext>base</mtext></msub><mo>·</mo><msub><mi>D</mi><mtext>cpx</mtext></msub><mo>·</mo><msub><mi>k</mi><mtext>rad</mtext></msub><mo>·</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msub><mi>L</mi><mtext>tot</mtext></msub></mrow></msqrt><mspace width="1em"/><mo>(</mo><mn>43</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">r_{pnt}=r_{base}\cdot D_{cpx}\cdot k_{rad}\cdot\sqrt{1-L_{tot}}</annotation></semantics></math>
 
 Здесь `BaseLandingRadiusDiameters` из GDD задаёт <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝑟</mi><mtext mathvariant="normal">base</mtext></msub><annotation encoding="application/x-tex">\mathit{r}_{\text{base}}</annotation></semantics></math> в диаметрах персонажа; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mtext mathvariant="normal">cpx</mtext></msub><annotation encoding="application/x-tex">D_{\text{cpx}}</annotation></semantics></math> переводит его в игровые пиксели по формуле (110). Поэтому `PaintSupportRadius` (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝑟</mi><mtext mathvariant="normal">pnt</mtext></msub><annotation encoding="application/x-tex">\mathit{r}_{\text{pnt}}</annotation></semantics></math>) измеряется в игровых пикселях, как координаты <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝑝</mi><annotation encoding="application/x-tex">\mathit{p}</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝑐</mi><mtext mathvariant="normal">spot</mtext></msub><annotation encoding="application/x-tex">\mathit{c}_{\text{spot}}</annotation></semantics></math> в формуле (44).
 
@@ -835,13 +834,11 @@ SpinAimMaterial в прототипе рисует число пунктирны
 | --- | --- |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> base </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{r}_{\text{base}} </annotation> </semantics> </math> **BaseLandingRadius** | базовый радиус без силы и потерь; `BaseLandingRadiusDiameters` задаётся в диаметрах персонажа |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> pnt </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{r}_{\text{pnt}} </annotation> </semantics> </math> **PaintSupportRadius** | радиус области покраски в игровых пикселях |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> area </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{k}_{\text{area}} </annotation> </semantics> </math> **ImpactAreaFactor** | доля площади после страдания; значение задаётся в GDD и строго положительное значение; диапазон `(0; 1]` по GDD |
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mi> 𝑝 </mi> <annotation encoding="application/x-tex"> \mathit{p} </annotation> </semantics> </math>** | координата обрабатываемого игрового пикселя. |
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑐 </mi> <mtext mathvariant="normal"> spot </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{c}_{\text{spot}} </annotation> </semantics> </math>** | центр пятна. |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mi> 𝜌 </mi> <annotation encoding="application/x-tex"> \mathit{\rho} </annotation> </semantics> </math> **NormalizedRadius** | расстояние до центра, нормированное на радиус пятна |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>f</mi><mtext>abs</mtext></msub></math> **LayerOpacityFactor** | экспоненциальное ослабление непрозрачности внутри каждого слоя по `SurfaceAbsorption`; применяется через профиль (56). |
 
-Профиль `LayerOpacityFactor` применяется отдельно к каждому слою внутри его круглой маски; за пределами маски вклад слоя равен нулю. Самовыстрел не имеет полёта и потерь в след, но использует тот же профиль `SurfaceAbsorption` для радиального распределения непрозрачности. Материал экрана не меняет профиль. Если вычисленный радиус поддержки неположителен, растеризация пропускается, а формулы (44)–(46) для этого контакта не вычисляются. `ImpactOpacityFactor` равен нулю — это не обнуляет радиус: по формуле (29) целевая непрозрачность становится нулевой; при нулевой целевой непрозрачности покраска пропускается отдельно, но физический контакт, `ContactId` и связанные события сохраняются.
 
 Для каждой капли выбираются две независимые равномерные случайные величины от нуля до единицы. По ним строится равномерное рассеяние по кругу вокруг текущей точки кляксы.
 
@@ -1262,7 +1259,6 @@ Canvas, Territory и PlatformSurface одинаково хранят и отоб
 
 SelfShot начинается, когда первая точка лежит в CharacterBoundingBox. Отведение в любую сторону определяет NormalizedForce, порция меняется обычными +/−. Нет рикошета и потерь в полёте. Разлив получает `ForceSpreadRadiusFactor` и радиальный профиль `SurfaceAbsorption` из общего раздела покраски. Маска может пересечь край платформы; видимая часть внутри неё получает PlatformSurface, остальная открытая часть — Territory. Край окна не обрезает весь разлив.
 
-Базовый радиус самовыстрела до расширения от силы равен `BaseLandingRadius` из формулы (43), умноженному на `SelfShotBaseRadiusMultiplier` из GDD. Для самовыстрела потери в полёте отсутствуют. Затем применяются общий `ForceSpreadRadiusFactor` и радиальный профиль `SurfaceAbsorption`; геометрия и цветовая интенсивность остаются раздельными. Общий коэффициент площади `ImpactAreaFactor` сохраняет действие по формуле (43), если он изменён после страдания персонажа.
 
 Доля топлива самовыстрела использует ту же нормированную долю, что и обычный выстрел:
 
@@ -1299,7 +1295,6 @@ SelfShot начинается, когда первая точка лежит в 
 | **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="s sub 2"><msub><mi>s</mi><mn>2</mn></msub></math> / SoilingAfterSelfShot** | доля загрязнения после обеих частей самовыстрела, от 0 до 1. |
 | **`BodyCleaningFactor`** | использует множитель ослабления интенсивности от размазывания. |
 
-Для базовых значений конфигурации при расходе на пороге `SelfShotEndTurnFraction` и силе не выше `SpreadStartForceFraction` загрязнение 10% сначала снимается, затем возвращается до 10%. Для других настроек результат пересчитывается через `SelfShotEfficiency`, `OppositePaintSplitFraction` и `ImpactOpacityFactor`. Для поверхностей используется попиксельная интенсивность разлива; доля снятия чужого цвета задаётся `OppositePaintSplitFraction`.
 
 Покраска разлива применяется на обеих достигнутых поверхностях в одних игровых координатах. Профиль `SurfaceAbsorption` и `ForceOpacityFactor` уменьшают интенсивность широкого края; доля работы, снимающая противоположный цвет, задаётся `OppositePaintSplitFraction`, а остаток добавляет собственный цвет. Результат на теле, карты поверхности и таймер яда обрабатываются разными событиями; очистка тела таймер яда не снимает.
 
@@ -1643,14 +1638,11 @@ CPU сервера решает игровую геометрию и автор�
 
 Система страдания хранит два независимых штрафа:
 
-Обновление `AreaFatigueFraction` / `OpacityFatigueFraction`, их преобразование в `ImpactAreaFactor` / `ImpactOpacityFactor` и точный момент восстановления или сброса пока не определены. GDD #112 фиксирует этот пробел. Формулы (29) и (43) используют уже зафиксированные значения множителей, но сами по себе не задают накопление штрафов.
 
 |  **Штраф** | **Условие и действие** |
 | --- | --- |
 |  **AreaFatigueFraction** | накопленное ослабление площади из-за вынужденного пути и ударов. |
 |  **OpacityFatigueFraction** | ослабление непрозрачности из-за ударов. |
-|  **ImpactAreaFactor** | строго положительный коэффициент площади из GDD, зафиксированный при принятии выстрела и применяемый в формуле (43) через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mi>area</mi></msub><annotation encoding="application/x-tex">k_{area}</annotation></semantics></math>. |
-|  **ImpactOpacityFactor** | доля оставшейся интенсивности, зафиксированная у того же выстрела. |
 
 При принятии броска накопленные штрафы расходуются один раз. Новые удары относятся к следующему броску.
 
