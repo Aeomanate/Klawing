@@ -1,27 +1,10 @@
-# Repository snapshot harness
+# Klawing exact-head snapshot tools
 
-GitHub Actions is the sole source of repository snapshots. Do not use Git Data API trees/blobs, a clone, or an unpinned archive as a substitute.
+This directory contains the target-owned source snapshot builder and installer used by `.github/workflows/design-docs.yml`.
 
-## Current trigger
+The request, trigger, artifact, installation, and integrity contract is documented in [the repository snapshot workflow](../workflows/REPOSITORY_SNAPSHOT.md).
 
-The one-shot request is stored in `.github/ci-config.json`. Keep `request` set to `null` during ordinary work. From a clean worktree on a non-main branch, run:
+- `build_snapshot.sh` creates the target's `snapshot.json` and `source.tar.gz`.
+- `fetch_repo_snapshot.sh` validates and installs the matching Actions artifact; run `--self-test` for its fixture contract.
 
-```bash
-bash DesignDocs/editor/tools/trigger_release_archive.sh
-```
-
-The helper changes `request` to `{"mode":"snapshot"}`, commits the config change, and pushes once. The workflow runs only when `.github/ci-config.json` changes. Its resolver verifies the request and branch head, clears the request in a `[skip ci]` commit, and passes that commit SHA to the quality job. The quality job checks out that exact commit, builds the source snapshot, and uploads `repo-snapshot-<commit-sha>` with `snapshot.json` and `source.tar.gz`.
-
-A stale request or a branch race fails closed; inspect the branch head and re-arm the request with the helper. Do not manually clear or recreate a pending request. `workflow_dispatch` runs validation without requesting a snapshot.
-
-## Install
-
-Download the matching Actions artifact ZIP. It contains exactly `snapshot.json` and `source.tar.gz`.
-
-```bash
-bash .ai/harness/fetch_repo_snapshot.sh --artifact repo-snapshot.zip --output ../Klawing_snapshot
-```
-
-The manifest records repository, ref, commit SHA, tree SHA, each tracked path, Git mode, Git blob SHA-1 and byte size. The installer checks artifact members, manifest schema, safe paths, archive/manifest file equality, sizes, Git blob SHA-1 values, file count, and executable permissions. Installation is staged and atomically swapped. The result contains no Git history.
-
-Run the fixture test with `bash .ai/harness/fetch_repo_snapshot.sh --self-test`.
+These scripts are not the shared Harness implementation. Reusable Harness snapshot and work-context tools live in `.harness/tools/harness/`.
