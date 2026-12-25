@@ -47,6 +47,7 @@ P1 — finish the existing design review without losing review history or silent
 - [x] Map snapshot requests | Record exact SHA mappings for one-shot snapshot request commits without task-prefixed subjects.
 - [ ] Inventory review history | Reconcile every card, message, status/target/delete event, retirement record, and source marker.
 - [x] Implement comment-triggered reading progress | New review and reply events mark all prior paragraphs/table rows through the target; unit and browser tests cover paragraph and table-row targets.
+- [x] Reply to outstanding GDD comment | Added the missing assistant response to `gdd-patch-0366a174-d3a0-4170-bd1e-826d4b5ce261`; preserved its open review status.
 - [ ] Reconcile GDD and TDD | Inspect all chapters and technical sections, formulas, parameters, states, protocols, tests, and illustrations.
 - [ ] Apply unambiguous corrections | Update canonical sources and affected illustrations without changing unresolved user decisions.
 - [ ] Resolve review lifecycle bookkeeping | Record dispositions and retire/supersede cards only under the documented append-only contract.
