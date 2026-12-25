@@ -42,7 +42,9 @@ P1 — finish the existing design review without losing review history or silent
 ## Subtasks
 
 - [x] Capture task scope | Preserve the request, constraints, dependencies, and acceptance plan before implementation.
-- [ ] Establish exact current snapshot | Obtain and validate the newest target Actions artifact for the current `dev` base. The first fresh snapshot attempt exposed one pre-existing TDD validation error: an unformatted program-identifier assignment; correcting it before re-requesting the snapshot.
+- [ ] Establish exact current snapshot | Obtain and validate the newest target Actions artifact for the current `dev` base. The first fresh snapshot attempt exposed one pre-existing TDD validation error: an unformatted program-identifier assignment; it was corrected before the latest request. The existing reading-state migration test also had stale counts; the current five read chapters, 210 paragraph marks, 148 block marks, and 22 chapter baselines are now asserted.
+- [x] Format poison policy assignment | Wrap the unformatted `PoisonContactProcessingOrder=...` assignment as code so the existing TDD MathML/code validator accepts it.
+- [x] Map snapshot requests | Record exact SHA mappings for one-shot snapshot request commits without task-prefixed subjects.
 - [ ] Inventory review history | Reconcile every card, message, status/target/delete event, retirement record, and source marker.
 - [ ] Reconcile GDD and TDD | Inspect all chapters and technical sections, formulas, parameters, states, protocols, tests, and illustrations.
 - [ ] Apply unambiguous corrections | Update canonical sources and affected illustrations without changing unresolved user decisions.
@@ -55,6 +57,12 @@ P1 — finish the existing design review without losing review history or silent
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| 16865cac608c7d2d37a5ecdc20ac1255a7ee690e | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Initial one-shot request for an exact-head repository snapshot. |
+| 41f6c64cac004c7b2f385c32cf35fd155baceab8 | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Re-request snapshot after correcting the TDD identifier formatting. |
+| c114718d55ecf64d0276bab07594e0fcd29cfe1c | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Re-request snapshot after updating the preserved reading-progress chapter and paragraph counts. |
+| 1e816092f167002f9d38e6a54130d3cbf3f4a699 | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Re-request snapshot after updating the preserved table-row count. |
+| db327d67cb49db6143f1771750a3e312d7de8165 | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Re-request snapshot after updating the chapter baseline count. |
+| ab4a596189da0bc8e7acffaae1389110aa5e711f | Complete GDD/TDD review and consistency audit | Establish exact current snapshot | Latest one-shot request for a passing exact-head snapshot. |
 
 ## Pull-request allocation
 
