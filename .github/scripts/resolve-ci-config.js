@@ -57,7 +57,7 @@ module.exports = async ({ github, context, core }) => {
       path: configPath,
       branch,
       sha: file.data.sha,
-      message: "[skip ci] ci: consume one-shot repository snapshot request",
+      message: "[Integrate Harness into Klawing] Consume one-shot snapshot request: clear the consumed config [skip ci]",
       content
     });
 
