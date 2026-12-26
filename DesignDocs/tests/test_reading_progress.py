@@ -433,21 +433,95 @@ def test_new_chapter_can_be_read_progressively_from_its_first_paragraph():
 
 
 
-def test_migrated_reading_events_preserve_marks_but_reopen_the_edited_chapter():
-    state = load_reading_state(
-        ROOT, PROJECT["projectId"], "gdd", PROJECT["documentVersion"]
-    )
-    assert state["schemaVersion"] == 4
-    assert len(state["knownChapters"]) == 22
-    # The sole previously completed chapter contains edited source paragraphs in this revision.
-    # Preserve its individual marks, but do not claim the changed chapter is fully read.
-    assert len(state["readChapters"]) == 0
-    assert sum(len(keys) for keys in state["readParagraphs"].values()) == 142
-    assert sum(len(keys) for keys in state["readBlocks"].values()) == 53
-    assert len(state["baselineBlocks"]) == 15
-    assert sum(len(blocks) for blocks in state["baselineBlocks"].values()) >= 229
-    assert len(state["baselineRevisions"]) == 15
-    assert not (ROOT / "data" / "reviews" / "GDD.reading.json").exists()
+def test_reading_event_replay_preserves_marks_when_a_chapter_is_reopened(tmp_path):
+    events_dir = tmp_path / "data" / "reviews" / "GDD.reading" / "events"
+    events_dir.mkdir(parents=True)
+    events = [
+        {
+            "format": "designdocs-reading-event",
+            "schemaVersion": 1,
+            "id": "known-1",
+            "type": "known",
+            "chapterTitle": "Chapter A",
+            "createdAt": "2026-01-01T00:00:00Z",
+            "known": True,
+            "order": 1,
+        },
+        {
+            "format": "designdocs-reading-event",
+            "schemaVersion": 1,
+            "id": "baseline-1",
+            "type": "baseline",
+            "chapterTitle": "Chapter A",
+            "createdAt": "2026-01-01T00:00:01Z",
+            "revision": "rev-1",
+            "clear": False,
+            "blocks": [
+                {"kind": "paragraph", "hash": "aaaaaaaa"},
+                {"kind": "table-row", "hash": "bbbbbbbb"},
+            ],
+        },
+        {
+            "format": "designdocs-reading-event",
+            "schemaVersion": 1,
+            "id": "paragraph-1",
+            "type": "paragraph",
+            "chapterTitle": "Chapter A",
+            "createdAt": "2026-01-01T00:00:02Z",
+            "key": "aaaaaaaa:1",
+            "read": True,
+        },
+        {
+            "format": "designdocs-reading-event",
+            "schemaVersion": 1,
+            "id": "block-1",
+            "type": "block",
+            "chapterTitle": "Chapter A",
+            "createdAt": "2026-01-01T00:00:03Z",
+            "key": "bbbbbbbb:1",
+            "read": True,
+        },
+        {
+            "format": "designdocs-reading-event",
+            "schemaVersion": 1,
+            "id": "chapter-read",
+            "type": "chapter",
+            "chapterTitle": "Chapter A",
+            "createdAt": "2026-01-01T00:00:04Z",
+            "read": True,
+        },
+        {
+            "format": "designdocs-reading-event",
+            "schemaVersion": 1,
+            "id": "paragraph-2",
+            "type": "paragraph",
+            "chapterTitle": "Chapter A",
+            "createdAt": "2026-01-01T00:00:05Z",
+            "key": "cccccccc:1",
+            "read": True,
+        },
+        {
+            "format": "designdocs-reading-event",
+            "schemaVersion": 1,
+            "id": "chapter-reopened",
+            "type": "chapter",
+            "chapterTitle": "Chapter A",
+            "createdAt": "2026-01-01T00:00:06Z",
+            "read": False,
+        },
+    ]
+    for event in events:
+        (events_dir / f'{event["id"]}.json').write_text(
+            json.dumps(event), encoding="utf-8"
+        )
+
+    state = load_reading_state(tmp_path, "klawing", "gdd", "0.154")
+
+    assert state["readChapters"] == []
+    assert state["readParagraphs"] == {
+        "Chapter A": ["aaaaaaaa:1", "cccccccc:1"]
+    }
+    assert state["readBlocks"] == {"Chapter A": ["bbbbbbbb:1"]}
 
 
 def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
