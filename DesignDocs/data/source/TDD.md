@@ -510,7 +510,7 @@ CanvasPixelOwner имеет состояния:
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ScoreUnits</mi><mi>p</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>AreaWeightUnits</mi><mi>i</mi></msub><mo>·</mo><msub><mi>ShareUnits</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ScoreUnits_p=\sum_{i=0}^{N-1}AreaWeightUnits_i\cdot ShareUnits_{p,i}</annotation></semantics></math>
 
-<code>AreaWeightUnits_i</code> — целочисленный вес фактической площади ячейки из серверной модели площади, рассчитанный в общей для матча шкале. <code>ScoreUnits</code> — авторитетная целочисленная оценка; <code>ScorePercent</code> используется только для интерфейса. Точное равенство определяется прямым сравнением <code>ScoreUnits_A == ScoreUnits_B</code> без чисел с плавающей точкой, допуска или эпсилон.
+`AreaWeightUnits_i` — целочисленный вес фактической площади ячейки из серверной модели площади, рассчитанный в общей для матча шкале. `ScoreUnits` — авторитетная целочисленная оценка; `ScorePercent` используется только для интерфейса. Точное равенство определяется прямым сравнением `ScoreUnits_A == ScoreUnits_B` без чисел с плавающей точкой, допуска или эпсилон.
 
 Условие короны остаётся строгим:
 
