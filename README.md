@@ -29,7 +29,7 @@ Changing the canvas height changes the direction of shots and their subsequent r
 3. **Fire and react.** A confirmed shot is sent immediately. The opponent sees the permitted shot presentation and can dodge by dragging their own window. Movement remains available during either player's round.
 4. **Finish the turn.** A turn ends after its allowed shot count or when its 30-second timer expires. There is no early-end button. An accepted projectile and its presentation finish before control passes to the opponent; the next round waits for all accepted projectiles to resolve.
 
-A normal turn allows one shot. The **all-in** mode allows two within the same turn time limit.
+A normal turn allows one shot in the base profile. The **all-in** mode allows two within the same turn time limit; the firing mode is selected before the first shot and cannot be switched mid-turn.
 
 ### Paint, fuel, and consequences
 
