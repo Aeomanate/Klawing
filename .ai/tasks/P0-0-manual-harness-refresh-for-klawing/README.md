@@ -42,7 +42,7 @@ Update the existing consumer integration in Klawing to the current Harness manua
 
 - [x] Capture task scope | Preserve the manual-refresh requirement and exact current-dev contract.
 - [x] Inspect canonical integration example | Read Harness dev guide, target caller example, and current Klawing workflows.
-- [ ] Pin Harness submodule to current dev | Update `.harness` to the exact current Harness dev SHA.
+- [x] Pin Harness submodule to current dev | Update `.harness` to the exact current Harness dev SHA.
 - [ ] Pin all reusable callers | Use the same full SHA in CI and merge-deleter callers.
 - [ ] Add local freshness gate | Fail before reusable workflow on stale gitlink or caller refs.
 - [ ] Remove automatic pin maintenance | Remove mutable refs, updater inputs, dispatch and write permissions.
@@ -59,5 +59,5 @@ Update the existing consumer integration in Klawing to the current Harness manua
 - Title: `P0 - Manual Harness refresh in Klawing`
 - Branch: `P0-0-manual-harness-refresh-for-klawing`
 - Base: `dev`
-- PR: pending
+- PR: [#7](https://github.com/Aeomanate/Klawing/pull/7)
 - Draft until exact-head validation passes.
