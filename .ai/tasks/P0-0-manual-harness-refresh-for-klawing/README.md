@@ -43,11 +43,11 @@ Update the existing consumer integration in Klawing to the current Harness manua
 - [x] Capture task scope | Preserve the manual-refresh requirement and exact current-dev contract.
 - [x] Inspect canonical integration example | Read Harness dev guide, target caller example, and current Klawing workflows.
 - [x] Pin Harness submodule to current dev | Update `.harness` to the exact current Harness dev SHA.
-- [ ] Pin all reusable callers | Use the same full SHA in CI and merge-deleter callers.
-- [ ] Add local freshness gate | Fail before reusable workflow on stale gitlink or caller refs.
-- [ ] Remove automatic pin maintenance | Remove mutable refs, updater inputs, dispatch and write permissions.
-- [ ] Preserve scan-only triggers | Keep schedule and dev-push stale scans without post-merge validation.
-- [ ] Verify stale-pin failure | Confirm stale gitlink and stale caller each block PR validation.
+- [x] Pin all reusable callers | Use the same full SHA in CI and merge-deleter callers.
+- [x] Add local freshness gate | Fail before reusable workflow on stale gitlink or caller refs.
+- [x] Remove automatic pin maintenance | Remove mutable refs, updater inputs, dispatch and write permissions.
+- [x] Preserve scan-only triggers | Keep schedule and dev-push stale scans without post-merge validation.
+- [x] Verify stale-pin failure | Confirm stale gitlink and stale caller each block PR validation.
 - [ ] Verify current-pin success | Confirm exact current-dev pins pass the local and reusable gates.
 - [ ] Refresh open dev PRs | Update every open PR based on dev and rebuild its work context.
 - [ ] Validate exact-head integration | Pass Harness and DesignDocs checks on the final PR head.

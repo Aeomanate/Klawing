@@ -2,19 +2,17 @@ name: Repository CI
 
 on:
   push:
-    branches: ["**"]
+    branches: ["**", "!main"]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   schedule:
     - cron: "17 3 * * *"
-  workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  pull-requests: read
   checks: write
   issues: write
-  actions: write
 
 concurrency:
   group: repository-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref_name }}
@@ -76,8 +74,4 @@ jobs:
   harness:
     needs: harness-pin-freshness
     if: ${{ needs.harness-pin-freshness.result == 'success' || (github.event_name == 'push' && github.ref == 'refs/heads/dev') || github.event_name == 'schedule' }}
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@stable
-    with:
-      # The integration PR's base does not yet contain .harness; dev pushes and scheduled scans maintain the pin after merge.
-      auto-update-pin: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.ref != 'harness/integrate-klawing' }}
-      pin-update-base: dev
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@98b237622adcbcc18bc0308b62c8c94314332818
