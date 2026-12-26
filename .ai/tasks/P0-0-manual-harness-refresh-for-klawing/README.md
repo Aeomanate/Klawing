@@ -15,6 +15,7 @@ P0 — Klawing's current consumer integration still uses the previous stable-cha
 ## Context and constraints
 
 - Harness PR #155 is merged into Harness `dev`; current exact commit at task creation: `98b237622adcbcc18bc0308b62c8c94314332818`.
+- Harness PR #160 later advanced `dev` to `a8f672eef2e48a9d5a87f730699117a2b10efb96`; Klawing PR #6 was an obsolete automatic stable-pin PR and was closed, with its branch removed by merge-deleter.
 - Klawing PR #4 integrated the previous model: `.harness` at stable `99437a1`, reusable callers at `@stable`, automatic pin maintenance and `workflow_dispatch`.
 - Harness now requires an exact current-dev SHA in the submodule and every reusable-workflow caller. A local consumer freshness gate must fail before the reusable workflow executes when any pin is stale.
 - No silent or automatic pin updates, generated pin-update PRs, mutable channel refs, or workflow dispatch.
@@ -49,6 +50,7 @@ Update the existing consumer integration in Klawing to the current Harness manua
 - [x] Preserve scan-only triggers | Keep schedule and dev-push stale scans without post-merge validation.
 - [x] Verify stale-pin failure | Confirm stale gitlink and stale caller each block PR validation.
 - [ ] Verify current-pin success | Confirm exact current-dev pins pass the local and reusable gates.
+- [ ] Recheck after Harness dev advances | Confirm the existing consumer PR fails on the new current-dev SHA before manual refresh.
 - [ ] Refresh open dev PRs | Update every open PR based on dev and rebuild its work context.
 - [ ] Validate exact-head integration | Pass Harness and DesignDocs checks on the final PR head.
 - [ ] Verify required status checks | Confirm branch protection requires the intended freshness and validation checks.
