@@ -51,6 +51,8 @@ Update the existing consumer integration in Klawing to the current Harness manua
 - [x] Verify stale-pin failure | Confirm stale gitlink and stale caller each block PR validation.
 - [ ] Verify current-pin success | Confirm exact current-dev pins pass the local and reusable gates.
 - [x] Recheck after Harness dev advances | Confirm the existing consumer PR fails on the new current-dev SHA before manual refresh.
+- [ ] Recheck after latest Harness dev advance | Confirm the previous current-dev pin is rejected before refreshing.
+- [ ] Repin after latest Harness dev advance | Update .harness and every reusable caller to the exact new dev SHA.
 - [ ] Refresh open dev PRs | Update every open PR based on dev and rebuild its work context.
 - [ ] Validate exact-head integration | Pass Harness and DesignDocs checks on the final PR head.
 - [ ] Verify required status checks | Confirm branch protection requires the intended freshness and validation checks.
@@ -63,3 +65,10 @@ Update the existing consumer integration in Klawing to the current Harness manua
 - Base: `dev`
 - PR: [#7](https://github.com/Aeomanate/Klawing/pull/7)
 - Draft until exact-head validation passes.
+
+
+## Follow-up finding — Harness dev advanced after the consumer refresh
+
+Harness PR #163 merged to dev after Klawing had pinned the previous Harness dev commit. The current Harness dev is now `a26bd4a4d561f9968d62a5e0182214a5556d106c`, while Klawing PR #7 still pins `a8f672eef2e48a9d5a87f730699117a2b10efb96`.
+
+The consumer must first demonstrate the stale-pin failure on the new current-dev SHA. Only then may the agent manually update the submodule gitlink and both reusable-workflow callers, rebuild the exact-head work context, reread changed Harness instructions and rerun validation.
