@@ -74,4 +74,4 @@ jobs:
   harness:
     needs: harness-pin-freshness
     if: ${{ needs.harness-pin-freshness.result == 'success' || (github.event_name == 'push' && github.ref == 'refs/heads/dev') || github.event_name == 'schedule' }}
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@98b237622adcbcc18bc0308b62c8c94314332818
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@a8f672eef2e48a9d5a87f730699117a2b10efb96

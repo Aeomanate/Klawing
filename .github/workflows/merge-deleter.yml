@@ -15,6 +15,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/merge-deleter-reusable.yml@98b237622adcbcc18bc0308b62c8c94314332818
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/merge-deleter-reusable.yml@a8f672eef2e48a9d5a87f730699117a2b10efb96
     with:
       protected_branches: main,dev
