@@ -45,6 +45,7 @@ P1 — establishes the shared repository workflow before further documentation m
 - [x] Record exact subtask ownership | Add the exact task/subtask entries required to reconcile the branch's existing commits.
 - [x] Preserve DesignDocs validation | Keep the one-shot snapshot flow and run full project validation at the non-draft PR gate.
 - [x] Preserve snapshot build ordering | Build the exact-head source snapshot before generated documentation and test steps.
+- [x] Validate integration snapshot | Run the exact-head target validation and verify that the source manifest records the pinned Harness submodule.
 - [ ] Validate work context and CI | Verify the exact target/Harness revisions, generated work context, workflow definitions, and target checks.
 - [ ] Review integration PR | Inspect the complete diff and evidence; leave merge authority with the user.
 - [x] Record PR allocation | Link the task record to the created draft pull request.
