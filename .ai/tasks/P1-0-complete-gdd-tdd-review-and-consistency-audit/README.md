@@ -41,6 +41,8 @@ P1 — finish the existing design review without losing review history or silent
 
 ## Subtasks
 
+- [ ] Correct MathML prose formatting | Format variable identifiers and arithmetic prose so the existing document validator accepts the TDD.
+
 - [x] Capture task scope | Preserve the request, constraints, dependencies, and acceptance plan before implementation.
 - [x] Establish exact current snapshot | Obtained and validated Actions artifact `repo-snapshot-09e0e034780ea615d23ee6b5ec587aa63a6198c9` from run `51775444118`; snapshot commit `09e0e034780ea615d23ee6b5ec587aa63a6198c9`, tree `fcc0e7050cdab2d0078bf288822929649ef96b97`. Installer content/hash/mode validation and installer self-test passed. The first fresh snapshot attempt exposed one pre-existing TDD validation error: an unformatted program-identifier assignment; it was corrected before the latest request. The existing reading-state migration test also had stale counts; the current five read chapters, 210 paragraph marks, 148 block marks, and 22 chapter baselines are now asserted.
 - [x] Format poison policy assignment | Wrap the unformatted `PoisonContactProcessingOrder=...` assignment as code so the existing TDD MathML/code validator accepts it.
