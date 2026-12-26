@@ -1,7 +1,5 @@
 stateDiagram-v2
     [*] --> Connected
-    Connected --> Reconnect_window: client disconnected
-    Reconnect_window --> Connected: client returned before DisconnectGraceSeconds / restore snapshot
-    Reconnect_window --> Timeout_decision: DisconnectGraceSeconds expired / policy unresolved
-    Connected --> Interrupted: authority stopped
-    Reconnect_window --> Interrupted: authority stopped
+    Connected --> Reconnect_window: client or authority disconnected
+    Reconnect_window --> Connected: returned before DisconnectGraceSeconds / restore snapshot
+    Reconnect_window --> Interrupted: grace expired / no winner; choose new session
