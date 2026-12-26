@@ -1,0 +1,63 @@
+# Manual Harness refresh in Klawing
+
+## Original request
+
+> The idea of auto-updating the harness on client is in blocking pr before the agent working on it updated its own context with new harness logic. Ensure the harness repo instructs to do exactly this. We don't need auto-silent harness updates. You must bump into the pr check fail before you manually update the harness on dev and all based on dev prs. It's a strict requirement to be updated with latest harness.
+
+## Severity
+
+Substantial
+
+## Priority
+
+P0 — Klawing's current consumer integration still uses the previous stable-channel and automatic pin-update model. This blocks further repository work until every consumer entry point is aligned with the current Harness dev contract.
+
+## Context and constraints
+
+- Harness PR #155 is merged into Harness `dev`; current exact commit at task creation: `98b237622adcbcc18bc0308b62c8c94314332818`.
+- Klawing PR #4 integrated the previous model: `.harness` at stable `99437a1`, reusable callers at `@stable`, automatic pin maintenance and `workflow_dispatch`.
+- Harness now requires an exact current-dev SHA in the submodule and every reusable-workflow caller. A local consumer freshness gate must fail before the reusable workflow executes when any pin is stale.
+- No silent or automatic pin updates, generated pin-update PRs, mutable channel refs, or workflow dispatch.
+- Keep the daily schedule and `dev` push for stale-PR scanning only. Do not run post-merge repository validation on protected long-lived branches.
+- Preserve Klawing's `main <- dev <- feature` routing, owner-controlled release promotion, target snapshot procedure, DesignDocs validation, and merge-deleter behavior.
+- At task start, Klawing had no open PRs. Recheck before updating any PR based on `dev`; every such PR must receive the same manual exact-SHA refresh and rebuilt work context.
+
+## Scope
+
+Update the existing consumer integration in Klawing to the current Harness manual-refresh contract. Do not change DesignDocs behavior, project rules, GDD/TDD content, or unrelated branch-cleanup/backlog work.
+
+## Acceptance criteria
+
+- `.harness` is a direct Git submodule pinned to the exact current Harness `dev` commit.
+- Every Harness reusable-workflow caller uses that same full commit SHA.
+- A local preflight job checks the committed gitlink and every caller ref against live Harness `dev` before invoking the reusable workflow; stale or malformed pins fail closed.
+- The reusable workflow independently verifies its selected workflow SHA, consumer gitlink, and current Harness `dev`.
+- No mutable `@stable`, automatic pin updater, generated pin-update PR, `workflow_dispatch`, `actions: write`, or `pull-requests: write`.
+- Daily schedule and `dev` pushes still invoke scan-only stale-PR notification; `main` pushes do not run validation.
+- A Harness `dev` advance makes stale consumer PRs fail until the agent manually updates the submodule and all callers, then rebuilds and rereads the work context.
+- Existing target snapshot and DesignDocs workflows remain unchanged and pass their exact-head validation.
+- The final PR targets `dev`; full validation passes before merge.
+
+## Subtasks
+
+- [x] Capture task scope | Preserve the manual-refresh requirement and exact current-dev contract.
+- [x] Inspect canonical integration example | Read Harness dev guide, target caller example, and current Klawing workflows.
+- [ ] Pin Harness submodule to current dev | Update `.harness` to the exact current Harness dev SHA.
+- [ ] Pin all reusable callers | Use the same full SHA in CI and merge-deleter callers.
+- [ ] Add local freshness gate | Fail before reusable workflow on stale gitlink or caller refs.
+- [ ] Remove automatic pin maintenance | Remove mutable refs, updater inputs, dispatch and write permissions.
+- [ ] Preserve scan-only triggers | Keep schedule and dev-push stale scans without post-merge validation.
+- [ ] Verify stale-pin failure | Confirm stale gitlink and stale caller each block PR validation.
+- [ ] Verify current-pin success | Confirm exact current-dev pins pass the local and reusable gates.
+- [ ] Refresh open dev PRs | Update every open PR based on dev and rebuild its work context.
+- [ ] Validate exact-head integration | Pass Harness and DesignDocs checks on the final PR head.
+- [ ] Verify required status checks | Confirm branch protection requires the intended freshness and validation checks.
+- [ ] Review and merge to dev | Merge only after all required validation and ownership checks pass.
+
+## PR allocation
+
+- Title: `P0 - Manual Harness refresh in Klawing`
+- Branch: `P0-0-manual-harness-refresh-for-klawing`
+- Base: `dev`
+- PR: pending
+- Draft until exact-head validation passes.
