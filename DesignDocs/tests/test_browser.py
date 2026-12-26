@@ -117,6 +117,8 @@ def run() -> None:
         == sum(card.get("status") == "accepted" for card in gdd_source_cards),
         "GDD review decisions must survive materialization",
     )
+    gdd_open_count = sum(patch.get("status") == "open" for patch in gdd_review)
+    gdd_closed_count = len(gdd_review) - gdd_open_count
     require(not (DATA / "reviews" / "GDD.json").exists()
             and not (DATA / "reviews" / "TDD.json").exists(),
             "Monolithic review snapshots must be removed")
