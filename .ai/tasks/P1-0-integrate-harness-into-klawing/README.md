@@ -46,6 +46,7 @@ P1 — establishes the shared repository workflow before further documentation m
 - [x] Preserve DesignDocs validation | Keep the one-shot snapshot flow and run full project validation at the non-draft PR gate.
 - [x] Preserve snapshot build ordering | Build the exact-head source snapshot before generated documentation and test steps.
 - [x] Validate integration snapshot | Run the exact-head target validation and verify that the source manifest records the pinned Harness submodule.
+- [x] Configure commit-validation integration boundary | Set the exact first submodule integration timestamp and warn only for older commits.
 - [x] Consume one-shot snapshot request | Clear the request with a task-linked `[skip ci]` commit so automated commits pass Harness ownership validation.
 - [ ] Validate work context and CI | Verify the exact target/Harness revisions, generated work context, workflow definitions, and target checks.
 - [ ] Review integration PR | Inspect the complete diff and evidence; leave merge authority with the user.
