@@ -54,6 +54,7 @@ Update the existing consumer integration in Klawing to the current Harness manua
 - [x] Recheck after latest Harness dev advance | PR head 25c108c failed on stale Harness pins before the manual refresh.
 - [x] Repin after latest Harness dev advance | .harness, consumer-ci.yml and merge-deleter.yml now all pin a26bd4a4d561f9968d62a5e0182214a5556d106c.
 - [x] Refresh open dev PRs | PR #7 is the only open Klawing PR targeting dev; its exact-head Harness workflow rebuilt the work context successfully.
+- [x] Inspect required status checks | Active MainProtect ruleset covers main and dev but contains no required_status_checks rule.
 - [ ] Validate exact-head integration | Pass Harness and DesignDocs checks on the final PR head.
 - [ ] Verify required status checks | Confirm branch protection requires the intended freshness and validation checks.
 - [ ] Review and merge to dev | Merge only after all required validation and ownership checks pass.
@@ -72,3 +73,10 @@ Update the existing consumer integration in Klawing to the current Harness manua
 Harness PR #163 merged the exact-workflow-source checkout fix to dev. Klawing PR #7 first failed its freshness check at head `25c108c` while the `.harness` gitlink still referenced `a8f672eef2e48a9d5a87f730699117a2b10efb96`.
 
 The manual refresh then moved the gitlink and both reusable-workflow callers to current Harness dev `a26bd4a4d561f9968d62a5e0182214a5556d106c`. The exact PR head `b775c9e` passed the local pin check and reusable workflow, including work-context generation. Full validation remains pending the owner-controlled Ready for review transition.
+
+
+## Merge gate finding
+
+The active repository ruleset `MainProtect` applies to the default branch and `dev`. Its current rules require deletion protection, non-fast-forward protection and pull requests with merge commits, but do not include a `required_status_checks` rule. The exact PR head `ae5cb6e` has successful `Harness pin freshness` and `Harness freshness` checks, but the active ruleset does not currently make `Harness freshness` a merge blocker.
+
+**Owner action required:** add the `Harness freshness` status check as a required check to `MainProtect` for both `main` and `dev`. The connector cannot update repository rulesets or read classic branch-protection settings; no merge should occur until the required-check rule is confirmed.
