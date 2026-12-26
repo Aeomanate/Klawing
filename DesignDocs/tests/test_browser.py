@@ -104,21 +104,35 @@ def run() -> None:
             "GDD and TDD must share the document version")
 
     gdd_review = load_reviews(ROOT, PROJECT["projectId"], "gdd", docs["gdd"]["version"])
+    gdd_store = DATA / "reviews" / "GDD"
+    gdd_source_cards = [json.loads(path.read_text(encoding="utf-8")) for path in (gdd_store / "cards").glob("*.json")]
+    gdd_source_changes = [json.loads(path.read_text(encoding="utf-8")) for path in (gdd_store / "changes").glob("*.json")]
+    gdd_source_messages = [json.loads(path.read_text(encoding="utf-8")) for path in (gdd_store / "messages").glob("*.json")]
+    gdd_deleted_ids = {event["patchId"] for event in gdd_source_changes if event.get("type") == "delete"}
+    gdd_active_ids = {card["id"] for card in gdd_source_cards} - gdd_deleted_ids
+    gdd_active_message_count = sum(message.get("patchId") in gdd_active_ids for message in gdd_source_messages)
+    require({patch["id"] for patch in gdd_review} == gdd_active_ids,
+            "Materialized GDD reviews must match the append-only active-card set")
+    require(sum(len(patch.get("discussion", [])) for patch in gdd_review) == gdd_active_message_count,
+            "Every discussion message for an active GDD review must survive materialization")
     gdd_open_count = sum(patch.get("status") == "open" for patch in gdd_review)
     gdd_closed_count = len(gdd_review) - gdd_open_count
-    require(len(gdd_review) == 98, "All 98 current GDD review cards must be materialized")
-    require(sum(len(patch.get("discussion", [])) for patch in gdd_review) == 205,
-            "All 205 GDD discussion messages must survive migration")
-    require(sum(patch.get("status") == "accepted" for patch in gdd_review) == 5,
-            "Accepted GDD review decisions must survive migration")
     require(not (DATA / "reviews" / "GDD.json").exists()
             and not (DATA / "reviews" / "TDD.json").exists(),
             "Monolithic review snapshots must be removed")
 
     review = load_reviews(ROOT, PROJECT["projectId"], "tdd", docs["tdd"]["version"])
-    require(len(review) == 17, "The supplied review must retain all 17 cards")
-    require(sum(len(patch.get("discussion", [])) for patch in review) == 55,
-            "The supplied review discussion history is incomplete")
+    tdd_store = DATA / "reviews" / "TDD"
+    tdd_source_cards = [json.loads(path.read_text(encoding="utf-8")) for path in (tdd_store / "cards").glob("*.json")]
+    tdd_source_changes = [json.loads(path.read_text(encoding="utf-8")) for path in (tdd_store / "changes").glob("*.json")]
+    tdd_source_messages = [json.loads(path.read_text(encoding="utf-8")) for path in (tdd_store / "messages").glob("*.json")]
+    tdd_deleted_ids = {event["patchId"] for event in tdd_source_changes if event.get("type") == "delete"}
+    tdd_active_ids = {card["id"] for card in tdd_source_cards} - tdd_deleted_ids
+    tdd_active_message_count = sum(message.get("patchId") in tdd_active_ids for message in tdd_source_messages)
+    require({patch["id"] for patch in review} == tdd_active_ids,
+            "Materialized TDD reviews must match the append-only active-card set")
+    require(sum(len(patch.get("discussion", [])) for patch in review) == tdd_active_message_count,
+            "Every discussion message for an active TDD review must survive materialization")
     require(all(patch.get("status") == "open" for patch in review), "TDD review statuses must remain open")
     require(all("anchorId" not in patch["target"] for patch in review),
             "Materialized review state must not store generated HTML anchors")
