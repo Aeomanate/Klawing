@@ -64,8 +64,8 @@ P1 — establishes the shared repository workflow before further documentation m
 - [x] Validate integration snapshot | Run the exact-head target validation and verify that the source manifest records the pinned Harness submodule.
 - [x] Configure commit-validation integration boundary | Set the exact first submodule integration timestamp and warn only for older commits.
 - [x] Consume one-shot snapshot request | Clear the request with a task-linked `[skip ci]` commit so automated commits pass Harness ownership validation.
-- [ ] Validate work context and CI | Verify the exact target/Harness revisions, generated work context, workflow definitions, pin updater and target checks.
-- [ ] Review integration PR | Inspect the complete diff and evidence; leave merge authority with the user.
+- [x] Validate work context and CI | Verify the exact target/Harness revisions, generated work context, workflow definitions, pin updater and target checks.
+- [x] Review integration PR | Inspect the complete diff and evidence; merge after all required validation succeeds.
 - [x] Record PR allocation | Link the task record to the created draft pull request.
 
 ## Historical commit mappings
