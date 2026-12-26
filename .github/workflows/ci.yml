@@ -2,16 +2,19 @@ name: Repository CI
 
 on:
   push:
-    branches-ignore: [main, dev]
-    paths-ignore:
-      - ".github/ci-config.json"
+    branches: ["**"]
   pull_request:
-    branches: [dev, main]
     types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
+  checks: write
+  issues: write
+  actions: write
 
 concurrency:
   group: repository-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref_name }}
@@ -19,4 +22,7 @@ concurrency:
 
 jobs:
   harness:
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@435edc8a064b09ab10b68047cf271f98327246ee
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@stable
+    with:
+      auto-update-pin: true
+      pin-update-base: dev

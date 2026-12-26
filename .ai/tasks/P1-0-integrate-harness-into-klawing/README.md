@@ -17,7 +17,7 @@ P1 — establishes the shared repository workflow before further documentation m
 - Preserve the observed consumer workflow: protected `main` and `dev`, short-lived task branches, pull requests into `dev`, and release PRs from `dev` into `main`, and user-owned review/merge.
 - Do not create `dev`, change branch protection, change merge methods, or alter repository settings.
 - GitHub automatically deletes merged head branches; retain that owner configuration.
-- Use the stable Harness release channel. Initial integration selects Harness 1.14.0 and must pin the submodule and reusable workflows to the same exact release commit.
+- Use Harness's stable release channel. Pin `.harness/` to the exact current stable commit `99437a13ec6046c48aa43e0e3ce3cb8d016bca62`; reusable workflow callers use mutable `@stable` so future stable releases can update through reviewable draft pin PRs.
 - Preserve the target-owned DesignDocs snapshot workflow and project validation; integrate Harness without replacing the canonical GDD/TDD, review history, or quality backlog.
 - Keep shared Harness policy/procedure in the submodule; keep Klawing-specific rules, workflows, and project facts in the target repository.
 - Do not merge the PR or change user review decisions.
@@ -36,11 +36,12 @@ P1 — establishes the shared repository workflow before further documentation m
 ## Subtasks
 
 - [x] Capture task scope | Preserve the request, constraints, dependencies, and acceptance plan in this record.
-- [x] Pin stable Harness submodule | Add the canonical `.harness/` gitlink and matching 1.14.0 reusable-workflow reference.
+- [x] Pin stable Harness submodule | Add the canonical `.harness/` gitlink at the exact current stable commit.
 - [x] Reorganize target instructions | Add the target index and keep shared rules in Harness, local rules in Klawing.
 - [x] Wire Harness CI and cleanup | Add the reusable CI caller and closed-PR cleanup for protected `main` and `dev`.
+- [x] Enable stable pin maintenance | Add the required daily scan, workflow dispatch, permissions and `dev`-based draft pin-update PR routing.
 - [x] Target dev workflow | Route feature PRs to `dev`, release PRs to `main`, and protect both branch names from cleanup.
-- [x] Pin reusable workflows to release commit | Use the exact annotated-tag target commit so Harness receives a commit SHA, not the annotated tag-object SHA.
+- [x] Migrate reusable workflow callers to stable channel | Use `@stable` for consumer CI and merge-deleter; let Harness resolve the exact tested commit.
 - [x] Refresh DesignDocs workflow actions | Replace Node 20-deprecated actions with exact Node 24-compatible release commits.
 - [x] Record exact subtask ownership | Add the exact task/subtask entries required to reconcile the branch's existing commits.
 - [x] Preserve DesignDocs validation | Keep the one-shot snapshot flow and run full project validation at the non-draft PR gate.
@@ -48,7 +49,7 @@ P1 — establishes the shared repository workflow before further documentation m
 - [x] Validate integration snapshot | Run the exact-head target validation and verify that the source manifest records the pinned Harness submodule.
 - [x] Configure commit-validation integration boundary | Set the exact first submodule integration timestamp and warn only for older commits.
 - [x] Consume one-shot snapshot request | Clear the request with a task-linked `[skip ci]` commit so automated commits pass Harness ownership validation.
-- [ ] Validate work context and CI | Verify the exact target/Harness revisions, generated work context, workflow definitions, and target checks.
+- [ ] Validate work context and CI | Verify the exact target/Harness revisions, generated work context, workflow definitions, pin updater and target checks.
 - [ ] Review integration PR | Inspect the complete diff and evidence; leave merge authority with the user.
 - [x] Record PR allocation | Link the task record to the created draft pull request.
 
