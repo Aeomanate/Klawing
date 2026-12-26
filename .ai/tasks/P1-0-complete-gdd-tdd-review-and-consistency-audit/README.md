@@ -41,6 +41,8 @@ P1 — finish the existing design review without losing review history or silent
 
 ## Subtasks
 
+- [ ] Remove literal-presence documentation tests | Remove tests that only assert source strings or formulas; retain behavior and repository-wide text-quality checks.
+
 - [ ] Correct MathML prose formatting | Format variable identifiers and arithmetic prose so the existing document validator accepts the TDD.
 
 - [x] Capture task scope | Preserve the request, constraints, dependencies, and acceptance plan before implementation.
