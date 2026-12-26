@@ -278,11 +278,11 @@ IServerBootstrap отвечает за жизненный цикл сервер�
 
 ## Вопросы по разделу
 
-### Проблема #80 · Действия после срока восстановления · Решено
+### Проблема #80 · Действия после срока восстановления · Частично
 
-| **Проблема** | Не определено, как завершать матч, если игрок не вернулся в течение окна восстановления. |
+| **Проблема** | Поведение после истечения `DisconnectGraceSeconds` задано GDD; не определено восстановление после полного аварийного перезапуска процесса арбитра. |
 | --- | --- |
-| **Вопрос** | Какой статус получает матч после истечения `DisconnectGraceSeconds` без переподключения? |
+| **Вопрос** | Как восстановить авторитетный снимок матча после полного аварийного перезапуска арбитра? |
 | **Обсуждение** | Ранее рассматривались техническое поражение, сохранение матча и передача хоста. Выбранное правило GDD: по истечении окна матч получает статус `Interrupted`; победитель и корона не назначаются, игроку показывается экран выбора новой сессии. Возврат в пределах окна восстанавливает авторитетный снимок без повторного списания топлива или повторного применения подтверждённых выстрелов. |
 | **Итог** | Техническое поражение `ForfeitDisconnectedPlayer` не применяется. Отключение клиента и арбитра использует одно окно ожидания; восстановление после полного аварийного перезапуска процесса арбитра остаётся отдельной инфраструктурной задачей. |
 
@@ -535,7 +535,7 @@ ScorePercent — взвешенная доля холста по нормиро�
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ScoreUnits</mi><mi>p</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>AreaWeightUnits</mi><mi>i</mi></msub><mo>·</mo><msub><mi>ShareUnits</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ScoreUnits_p=\sum_{i=0}^{N-1}AreaWeightUnits_i\cdot ShareUnits_{p,i}</annotation></semantics></math>
 
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>ScoreUnits</mi><mi>p</mi></msub></math> — авторитетная целочисленная оценка игрока <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>AreaWeightUnits</mi><mi>i</mi></msub></math> — целочисленный вес фактической площади ячейки из серверной модели площади, рассчитанный в общей для матча шкале. `ScorePercent` — только отображаемое представление; победитель и ничья определяются по `ScoreUnits`. Точное равенство — <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ScoreUnits</mi><mi>A</mi></msub><mo>=</mo><msub><mi>ScoreUnits</mi><mi>B</mi></msub></mrow></math>, без сравнения чисел с плавающей точкой, допуска или эпсилон.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>ScoreUnits</mi><mi>p</mi></msub></math> — авторитетная целочисленная оценка игрока <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>AreaWeightUnits</mi><mi>i</mi></msub></math> — целочисленный вес фактической площади ячейки из серверной модели площади, рассчитанный в общей для матча шкале. `ScorePercent` — только отображаемое представление; победитель и ничья определяются по `ScoreUnits`. Точное равенство определяется прямым сравнением целочисленных значений <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>ScoreUnits</mi><mi>A</mi></msub></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>ScoreUnits</mi><mi>B</mi></msub></math>, без сравнения чисел с плавающей точкой, допуска или эпсилон.
 |  **Пиксель** | **Доля левого** | **Нейтральный остаток** | **Доля правого** |
 | --- | ---: | ---: | ---: |
 |  40% слева и 30% справа, не закреплён | 40% | 30% | 30% |
