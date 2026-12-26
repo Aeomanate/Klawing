@@ -33,7 +33,7 @@
       "title": "Форма и размер кляксы",
       "retiredIn": "2.34.51",
       "reason": "Размер и радиальное затухание получили стартовые коэффициенты; способ отображения перекрытий вынесен в конфиг как режим наложения.",
-      "replacement": "GDD/TDD: `BaseLandingRadiusDiameters`, `SpreadGrowthExponent`, `RadialFalloffExponent`, `SurfaceAbsorption`, `ImpactAreaFactor`, `ExplosionAreaMultiplier`, `PaintBlendMode`."
+      "replacement": "GDD: `BaseLandingRadiusDiameters`, `SpreadGrowthExponent`, `RadialFalloffExponent`, `SurfaceAbsorption` и `PaintBlendMode`; TDD: общая модель распределения краски и радиального затухания. Старые `ImpactAreaFactor`, `ImpactOpacityFactor` и `ExplosionAreaMultiplier` не являются действующими параметрами."
     },
     {
       "documentId": "gdd",
@@ -81,7 +81,7 @@
       "title": "Завершение матча",
       "retiredIn": "2.32.47",
       "reason": "Вопрос сводился к числу раундов и численному порогу досрочной победы.",
-      "replacement": "GDD/TDD: параметры `MatchRoundCount`, `EarlyMatchEndEnabled`, `EarlyWinCanvasShare`, `EarlyWinConfirmationRounds`, `MatchTiePolicy`, `MatchTieBreakMaxRounds`."
+      "replacement": "GDD: `MatchRoundCount`, `EarlyMatchEndEnabled`, `EarlyWinCanvasShare` и `EarlyWinConfirmationRounds`; точная ничья после лимита раундов завершает матч результатом Draw. Дополнительные раунды и `MatchTieBreakMaxRounds` не используются."
     },
     {
       "documentId": "gdd",
@@ -89,7 +89,7 @@
       "title": "Оплата первого прохода ва-банка",
       "retiredIn": "2.42.80",
       "reason": "Базовый вариант из обсуждения принят: используется обычная цена чужого пикселя, а при нехватке топлива весь проход равномерно ослабляется. Отдельная карточка настройки не нужна.",
-      "replacement": "GDD: раздел «Режим ва-банк»; TDD: `AllInPaintPassShortagePolicy=ScaleWholePassProportionally`."
+      "replacement": "GDD: раздел «Режим ва-банк», `EnemyPaintCostPerFullPassUnits` и расчёт по площади × фактически снятой вражеской непрозрачности; TDD: `AllInPaintPassShortagePolicy=ScaleWholePassProportionally`, единый коэффициент масштабирования всего прохода."
     },
     {
       "documentId": "gdd",
@@ -193,7 +193,7 @@
       "title": "Одновременное закрепление пикселя",
       "retiredIn": "2.50.91",
       "reason": "Пользователь уточнил механику: сумма непрозрачностей не определяет владельца; пиксель закрепляется за игроком, чья собственная непрозрачность первой достигает 100%. Сервер применяет конкурирующие операции в детерминированном порядке. Ничейного закрепления и отдельной политики Draw нет.",
-      "replacement": "GDD: «Покраска холста и результат», раздел «Состояния пикселя и учёт площади»; TDD: «Накопительная покраска и закрепление холста»."
+      "replacement": "GDD: «Покраска холста и результат», раздел «Состояния пикселя и учёт площади»; TDD: «Накопительная покраска и закрепление холста». Владелец определяется первым достижением 100% собственной непрозрачности; сумма двух карт не определяет владельца и не нормирует результат."
     }
   ]
 }
