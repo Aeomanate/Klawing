@@ -41,7 +41,9 @@ P1 — establishes the shared repository workflow before further documentation m
 - [x] Wire Harness CI and cleanup | Add the reusable CI caller and closed-PR cleanup for protected `main` and `dev`.
 - [x] Enable stable pin maintenance | Add the required daily scan, workflow dispatch, permissions and `dev`-based draft pin-update PR routing.
 - [x] Target dev workflow | Route feature PRs to `dev`, release PRs to `main`, and protect both branch names from cleanup.
+- [x] Pin reusable workflows to release commit | Use the exact annotated-tag target commit so Harness receives a commit SHA, not the annotated tag-object SHA.
 - [x] Migrate reusable workflow callers to stable channel | Use `@stable` for consumer CI and merge-deleter; let Harness resolve the exact tested commit.
+- [x] Skip pin maintenance until integration lands | Defer pin PR creation while the target base lacks the Harness gitlink; enable it on dev pushes and scheduled scans.
 - [x] Refresh DesignDocs workflow actions | Replace Node 20-deprecated actions with exact Node 24-compatible release commits.
 - [x] Record exact subtask ownership | Add the exact task/subtask entries required to reconcile the branch's existing commits.
 - [x] Preserve DesignDocs validation | Keep the one-shot snapshot flow and run full project validation at the non-draft PR gate.
@@ -56,6 +58,8 @@ P1 — establishes the shared repository workflow before further documentation m
 ## Historical commit mappings
 
 | Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| ce8076ea3c47a1eac5350f44d033a0f7a93da4c8 | Integrate Harness into Klawing | Migrate reusable workflow callers to stable channel | Preserve the stable-channel migration without rewriting the assistant-authored commit. |
 |---|---|---|---|
 | 0219f5fbfc42cf0a2229c5a5b6c9686c8c0daaf0 | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |
 | fa912edea77a4607d8fee4cd9217480fae439ea0 | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |

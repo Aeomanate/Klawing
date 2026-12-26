@@ -24,5 +24,6 @@ jobs:
   harness:
     uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@stable
     with:
-      auto-update-pin: true
+      # The integration PR's base does not yet contain .harness; dev pushes and scheduled scans maintain the pin after merge.
+      auto-update-pin: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.ref != 'harness/integrate-klawing' }}
       pin-update-base: dev
