@@ -21,7 +21,61 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  harness-pin-freshness:
+    name: Harness pin freshness
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact target revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require exact current Harness dev pin
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const { stdout } = await exec.getExecOutput('git', ['ls-tree', 'HEAD', '--', '.harness']);
+            const pin = stdout.match(/^160000 commit ([0-9a-f]{40})\\t\\.harness$/m);
+            if (!pin) {
+              core.setFailed('The .harness path is not a committed submodule gitlink.');
+              return;
+            }
+            const current = await github.rest.git.getRef({
+              owner: 'Aeomanate', repo: 'Harness-for-free-ChatGPT', ref: 'heads/dev',
+            });
+            const expected = current.data.object.sha;
+            if (pin[1] !== expected) {
+              core.setFailed('Harness gitlink is stale. Manually update .harness and every reusable-workflow caller to ' + expected + ', then rebuild and reread the work context.');
+              return;
+            }
+            const workflowDir = '.github/workflows';
+            const workflowFiles = fs.readdirSync(workflowDir).filter((name) => /\\.ya?ml$/i.test(name));
+            const refs = [];
+            const pattern = /Aeomanate\\/Harness-for-free-ChatGPT\\/\\.github\\/workflows\\/(?:consumer-ci|merge-deleter-reusable)\\.yml@([^\\s#]+)/g;
+            for (const name of workflowFiles) {
+              const source = fs.readFileSync(path.join(workflowDir, name), 'utf8');
+              for (const match of source.matchAll(pattern)) refs.push({ file: name, ref: match[1] });
+            }
+            if (!refs.length) {
+              core.setFailed('No Harness reusable-workflow caller was found.');
+              return;
+            }
+            const stale = refs.filter((entry) => entry.ref !== expected);
+            if (stale.length) {
+              core.setFailed('Harness workflow callers must all use the exact current dev SHA ' + expected + ': ' + stale.map((entry) => entry.file + '@' + entry.ref).join(', '));
+            } else {
+              core.info('Harness gitlink and all reusable-workflow callers match current dev ' + expected);
+            }
+
   harness:
+    needs: harness-pin-freshness
+    if: ${{ needs.harness-pin-freshness.result == 'success' || (github.event_name == 'push' && github.ref == 'refs/heads/dev') || github.event_name == 'schedule' }}
     uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@stable
     with:
       # The integration PR's base does not yet contain .harness; dev pushes and scheduled scans maintain the pin after merge.
