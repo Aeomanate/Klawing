@@ -468,7 +468,7 @@ DeterministicGridPolicy задаёт одинаковые индексы игр�
 При нехватке топлива политика `AllInPaintPassShortagePolicy=ScaleWholePassProportionally` вычисляет один коэффициент как минимум из единицы и отношения доступного топлива к оценочной стоимости прохода. Один коэффициент применяется ко всем ячейкам; области не получают приоритет, а фактическое списание не может превысить доступное топливо.
 # Накопительная покраска и закрепление холста
 
-CanvasPaintPolicy хранит две независимые карты непрозрачности — OpacityPlayerA и OpacityPlayerB. Для результата их значения нормируются внутри каждого пикселя и взвешиваются по площади; CanvasPixelOwner остаётся отдельным ограничителем обычной перекраски. Смешивание карт для RGB-изображения остаётся задачей материала/шейдера.
+CanvasPaintPolicy хранит две независимые карты непрозрачности — OpacityPlayerA и OpacityPlayerB. Вклад каждого игрока определяется его собственной непрозрачностью и площадью игрового пикселя; сумма карт не определяет владельца и не нормирует результат. Нейтральный остаток вычисляется отдельно. CanvasPixelOwner остаётся ограничителем обычной перекраски. Смешивание карт для RGB-изображения остаётся задачей материала/шейдера.
 
 На незакреплённом пикселе шаг кисти функция принимает единичное значение и весь шаг добавляется в собственную карту. Ограничения непрозрачности применяются к каждой карте отдельно. Если доля очистки превышает оставшуюся чужую непрозрачность, неиспользованный остаток шага не переносится в добавление своего цвета.
 
@@ -488,25 +488,27 @@ CanvasPixelOwner имеет состояния:
 
 Для смешанного выстрела сервер сначала суммирует вклады каждого пигмента по всем слоям одного `ContactId`. Компонента с большей суммарной долей применяется первой; при равенстве первой считается чужая. После каждой компоненты проверяется `CanvasPixelOwner`: при достижении 1 он устанавливается немедленно, а последующая обычная компонента блокируется. Для независимых команд одного `SimulationTick` сохраняется детерминированный авторитетный серверный порядок. Исключение — `FullEnemyCellCleanupAvailable`: если специальная очистка снижает непрозрачность владельца ниже 1, `CanvasPixelOwner` немедленно сбрасывается в `None`, текущие значения непрозрачности сохраняются, а дальнейшая перекраска подчиняется обычным правилам. Одновременное ничейное закрепление не моделируется.
 
-Доля игрока в пикселе рассчитывается из двух независимых карт непрозрачности. Если сумма непрозрачностей не превышает единицу, незакрашенная часть остаётся нейтральной. Если сумма больше единицы, вклады игроков нормируются пропорционально до полной площади пикселя. Закрепление владельца ограничивает обычную перекраску, но не подменяет расчёт вклада в результат.
+Вклад каждого игрока в пикселе равен собственной непрозрачности его карты. Карты хранятся независимо; их сумма не используется для определения владельца или нормирования результата. Инвариант симуляции требует, чтобы сумма двух непрозрачностей не превышала единицу. Если сумма меньше единицы, остаток является нейтральным.
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>α</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mrow><mi>max</mi><mo>(</mo><mn>1</mn><mo>,</mo><msub><mi>α</mi><mrow><mi>A</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>α</mi><mrow><mi>B</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">s_{p,i}=\frac{\alpha_{p,i}}{\max(1,\alpha_{A,i}+\alpha_{B,i})}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>α</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">s_{p,i}=\alpha_{p,i}</annotation></semantics></math>
 
-Здесь s_{p,i} — нормированная доля игрока p в пикселе i. Сумма долей обоих игроков не превышает единицу; остаток является нейтральным.
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>α</mi><mrow><mi>A</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>α</mi><mrow><mi>B</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_i=1-\alpha_{A,i}-\alpha_{B,i}</annotation></semantics></math>
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>s</mi><mrow><mi>A</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>s</mi><mrow><mi>B</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_i=1-s_{A,i}-s_{B,i}</annotation></semantics></math>
+Здесь s_{p,i} — вклад игрока p в пикселе i, а n_i — нейтральный остаток. Значение n_i вне [0; 1] означает нарушение инварианта двух карт и должно приводить к диагностируемой ошибке состояния, а не к нормированию или молчаливому исправлению.
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mtext>canv</mtext></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><msub><mi>N</mi><mtext>pix</mtext></msub><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>a</mi><mi>i</mi></msub><mspace width="1em"/><mo>(</mo><mn>17</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">A_{canv}=\sum_{i=0}^{N_{pix}-1}a_i\quad(17)</annotation></semantics></math>
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Score</mi><mi>p</mi></msub><mo>=</mo><mfrac><mn>100</mn><msub><mi>A</mi><mtext>canv</mtext></msub></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><msub><mi>N</mi><mtext>pix</mtext></msub><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>s</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>·</mo><msub><mi>a</mi><mi>i</mi></msub><mspace width="1em"/><mo>(</mo><mn>18</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">Score_p=\frac{100}{A_{canv}}\sum_{i=0}^{N_{pix}-1}s_{p,i}\cdot a_i\quad(18)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Score</mi><mi>p</mi></msub><mo>=</mo><mfrac><mn>100</mn><msub><mi>A</mi><mtext>canv</mtext></msub></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><msub><mi>N</mi><mtext>pix</mtext></msub><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>α</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>·</mo><msub><mi>a</mi><mi>i</mi></msub><mspace width="1em"/><mo>(</mo><mn>18</mn><mo>)</mo></mrow><annotation encoding="application/x-tex">Score_p=\frac{100}{A_{canv}}\sum_{i=0}^{N_{pix}-1}\alpha_{p,i}\cdot a_i\quad(18)</annotation></semantics></math>
 
 Здесь a_i — фактическая площадь игрового пикселя i; A_canv — площадь холста из формулы (17); N_pix — число игровых пикселей холста. ScorePercent — отображаемое значение Score_p в процентах. При неодинаковых образцах используются их реальные веса площади.
 
-Авторитетная непрозрачность хранится целочисленно в диапазоне [0; OpacityUnitScale]. Для детерминированного подсчёта нормированная доля вычисляется целочисленным делением с округлением вниз:
+Авторитетная непрозрачность хранится целочисленно в диапазоне [0; OpacityUnitScale]. Вклад игрока в пикселе равен исходному целочисленному значению его карты:
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ShareUnits</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mi>floor</mi><mo>(</mo><mfrac><mrow><msub><mi>OpacityUnits</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>·</mo><mi>OpacityUnitScale</mi></mrow><mrow><mi>max</mi><mo>(</mo><mi>OpacityUnitScale</mi><mo>,</mo><msub><mi>OpacityUnits</mi><mrow><mi>A</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>OpacityUnits</mi><mrow><mi>B</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow></mfrac><mo>)</mo></mrow><annotation encoding="application/x-tex">ShareUnits_{p,i}=\operatorname{floor}\left(\frac{OpacityUnits_{p,i}\cdot OpacityUnitScale}{\max(OpacityUnitScale,OpacityUnits_{A,i}+OpacityUnits_{B,i})}\right)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ShareUnits</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>OpacityUnits</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ShareUnits_{p,i}=OpacityUnits_{p,i}</annotation></semantics></math>
 
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>NeutralUnits</mi><mi>i</mi></msub><mo>=</mo><mi>OpacityUnitScale</mi><mo>−</mo><msub><mi>ShareUnits</mi><mrow><mi>A</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>ShareUnits</mi><mrow><mi>B</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">NeutralUnits_i=OpacityUnitScale-ShareUnits_{A,i}-ShareUnits_{B,i}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>NeutralUnits</mi><mi>i</mi></msub><mo>=</mo><mi>OpacityUnitScale</mi><mo>−</mo><msub><mi>OpacityUnits</mi><mrow><mi>A</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>OpacityUnits</mi><mrow><mi>B</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">NeutralUnits_i=OpacityUnitScale-OpacityUnits_{A,i}-OpacityUnits_{B,i}</annotation></semantics></math>
+
+Если NeutralUnits_i меньше нуля, сервер фиксирует нарушение инварианта и не вычисляет счёт из повреждённого состояния.
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ScoreUnits</mi><mi>p</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>AreaWeightUnits</mi><mi>i</mi></msub><mo>·</mo><msub><mi>ShareUnits</mi><mrow><mi>p</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ScoreUnits_p=\sum_{i=0}^{N-1}AreaWeightUnits_i\cdot ShareUnits_{p,i}</annotation></semantics></math>
 
@@ -522,9 +524,9 @@ CrownThresholdFraction — параметр GDD из диапазона [0; 1). 
 
 | **Пиксель** | **Доля A** | **Нейтральный остаток** | **Доля B** |
 | --- | ---: | ---: | ---: |
-| 35% A и 40% B, не закреплён | 35% | 25% | 40% |
-| 100% A и 60% B, владелец A | 62,5% | 0% | 37,5% |
-| 45% A и 100% B, владелец B | 31% | 0% | 69% |
+| 40% A и 30% B, не закреплён | 40% | 30% | 30% |
+| 100% A и 0% B, владелец A | 100% | 0% | 0% |
+| 0% A и 100% B, владелец B | 0% | 0% | 100% |
 # Раунды, ресурс и независимые выстрелы
 
 Арбитр последовательно проходит состояния хода:
