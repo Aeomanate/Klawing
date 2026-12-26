@@ -55,6 +55,13 @@ P1 — establishes the shared repository workflow before further documentation m
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| 0219f5fbfc42cf0a2229c5a5b6c9686c8c0daaf0 | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |
+| fa912edea77a4607d8fee4cd9217480fae439ea0 | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |
+| 0a77d3a849eb4a8c764f62bce481a5894e656b50 | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |
+| 5dfda8ee6161ad9dc7cb865c7649d33bc89e29d7 | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |
+| 918f779f0e7527b18d4e22e45b015fd0c6adde3e | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |
+| 551435a9a02ad67d9c0c513a4a503414f35208c8 | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |
+| 27876881c3a846b2bed4571d1d1c6690478b3630 | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |
 
 ## Pull-request allocation
 
