@@ -41,7 +41,7 @@ jobs:
             const fs = require('node:fs');
             const path = require('node:path');
             const { stdout } = await exec.getExecOutput('git', ['ls-tree', 'HEAD', '--', '.harness']);
-            const pin = stdout.match(/^160000 commit ([0-9a-f]{40})\\t\\.harness$/m);
+            const pin = stdout.match(/^160000 commit ([0-9a-f]{40})\t\.harness$/m);
             if (!pin) {
               core.setFailed('The .harness path is not a committed submodule gitlink.');
               return;
@@ -55,9 +55,9 @@ jobs:
               return;
             }
             const workflowDir = '.github/workflows';
-            const workflowFiles = fs.readdirSync(workflowDir).filter((name) => /\\.ya?ml$/i.test(name));
+            const workflowFiles = fs.readdirSync(workflowDir).filter((name) => /\.ya?ml$/i.test(name));
             const refs = [];
-            const pattern = /Aeomanate\\/Harness-for-free-ChatGPT\\/\\.github\\/workflows\\/(?:consumer-ci|merge-deleter-reusable)\\.yml@([^\\s#]+)/g;
+            const pattern = /Aeomanate\/Harness-for-free-ChatGPT\/\.github\/workflows\/(?:consumer-ci|merge-deleter-reusable)\.yml@([^\\s#]+)/g;
             for (const name of workflowFiles) {
               const source = fs.readFileSync(path.join(workflowDir, name), 'utf8');
               for (const match of source.matchAll(pattern)) refs.push({ file: name, ref: match[1] });
