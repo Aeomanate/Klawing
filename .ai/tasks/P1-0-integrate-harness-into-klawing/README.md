@@ -46,6 +46,19 @@ P1 — establishes the shared repository workflow before further documentation m
 - [x] Skip pin maintenance until integration lands | Defer pin PR creation while the target base lacks the Harness gitlink; enable it on dev pushes and scheduled scans.
 - [x] Refresh DesignDocs workflow actions | Replace Node 20-deprecated actions with exact Node 24-compatible release commits.
 - [x] Record exact subtask ownership | Add the exact task/subtask entries required to reconcile the branch's existing commits.
+- [x] Preserve exact-head snapshots | Record submodule pins in manifests without adding gitlinks to the source archive.
+- [x] Validate submodule-aware snapshot | Verify exact-head snapshot manifests preserve recorded submodule pins.
+- [x] Stabilize reading-progress tests | Exercise reading-event replay with an isolated fixture.
+- [x] Revalidate integration | Run full exact-head target checks after integration changes.
+- [x] Remove brittle workflow text assertions | Exercise actual CI behavior instead of checking source-string presence.
+- [x] Revalidate workflow and target checks | Request an exact-head snapshot and run relevant checks.
+- [x] Validate review materialization | Compare loaded review history with append-only source records.
+- [x] Revalidate review materialization | Request exact-head target checks after materialization changes.
+- [x] Restore derived review counters | Preserve browser panel behavior assertions.
+- [x] Revalidate browser review panel | Run exact-head target checks for browser review behavior.
+- [x] Account for deleted review cards | Validate active append-only review records.
+- [x] Revalidate active review materialization | Request exact-head checks after deletion handling.
+- [x] Record missing historical task labels | Restore exact task labels referenced by existing implementation commits.
 - [x] Preserve DesignDocs validation | Keep the one-shot snapshot flow and run full project validation at the non-draft PR gate.
 - [x] Preserve snapshot build ordering | Build the exact-head source snapshot before generated documentation and test steps.
 - [x] Validate integration snapshot | Run the exact-head target validation and verify that the source manifest records the pinned Harness submodule.
@@ -60,7 +73,6 @@ P1 — establishes the shared repository workflow before further documentation m
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
 | ce8076ea3c47a1eac5350f44d033a0f7a93da4c8 | Integrate Harness into Klawing | Migrate reusable workflow callers to stable channel | Preserve the stable-channel migration without rewriting the assistant-authored commit. |
-|---|---|---|---|
 | 0219f5fbfc42cf0a2229c5a5b6c9686c8c0daaf0 | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |
 | fa912edea77a4607d8fee4cd9217480fae439ea0 | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |
 | 0a77d3a849eb4a8c764f62bce481a5894e656b50 | Integrate Harness into Klawing | Consume one-shot snapshot request | Preserve the existing resolver commit without rewriting history. |
