@@ -162,6 +162,18 @@ Klawing `dev` still pins `94f752f`, so it is stale against Harness `e165a974`. P
 - [ ] Only after that failure, refresh PR #7's gitlink and callers, rebuild its exact work-context package, and read the package index and manifest.
 
 
+
+
+## Follow-up — stale Harness pin skips the required freshness check (2026-12-27)
+
+After Harness advanced to `4ca11029f3648b0276d5a972cb320d5e6ca0b657`, PR #26's `Harness pin freshness` job correctly failed. However, the top-level `harness` reusable-workflow job was conditioned on that check succeeding, so it was skipped. Its publisher therefore never updated the required `Harness freshness` check; the old check remained green with `CURRENT_HARNESS_SHA=undefined`. The protected ruleset consequently still reports the required check as expected.
+
+The consumer workflow must run its pinned reusable workflow on PR events even when the separate pin-freshness job fails. The reusable workflow's refresh step then fails closed against current Harness dev and publishes the required `Harness freshness` failure. The PR must remain blocked until the gitlink and both workflow callers are manually refreshed.
+
+### Routing correction subtask
+
+- [ ] Run reusable workflow when PR pin is stale | Publish a failing required freshness check instead of skipping the reusable workflow.
+
 ## Follow-up — consumer stale-notification fix merged to Harness dev (2026-12-27)
 
 Harness PR #192 merged as `7f7cc58f20a91c46c5fa976da04f9346d75adb20`; this is the new exact Harness `dev` SHA. The only changed paths since `e165a974` are `.github/scripts/notify-stale-consumer-prs.js`, its behavior tests and the P1-0 task record. The notifier now treats only permission-denied comment listing/creation as best-effort after publishing the required freshness check; unrelated API errors still fail. No root instructions, workflows, templates or integration configuration changed.
