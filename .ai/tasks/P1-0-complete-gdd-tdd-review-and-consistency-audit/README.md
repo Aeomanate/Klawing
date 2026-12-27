@@ -6,7 +6,7 @@ Continue the existing GDD/TDD review from the current protected `dev` baseline. 
 
 ## Branch audit and salvage decision
 
-The former `audit/gdd-tdd-review-completion` branch diverged from current `dev` (94 commits ahead, 100 behind). Its GDD/TDD source, backlog, README and diagram changes contain later conflicting decisions or outdated snapshots and are not carried forward. The only clearly valid missing behavior found in its final tree is the comment-driven reading-progress integration and the outstanding response to GDD review card `gdd-patch-0366a174-d3a0-4170-bd1e-826d4b5ce261`.
+The former `audit/gdd-tdd-review-completion` branch diverged from current `dev` (94 commits ahead, 100 behind), so its full tree is not safe to merge. Selective comparison found valid unique changes that were missing from current `dev`: comment-driven reading progress, its outstanding GDD response, fuel-only suffering, the 30-second disconnect expiry rule, and the area/opacity-based paint-pass cost model. These are being ported selectively. The old all-in per-turn budget and final tie-policy changes are not ported because the available user decisions leave them unresolved.
 
 This branch is based on current Klawing `dev` at `b35c4cb751695eb4aa2cfd01897051ce77a6ff43`. Port only that behavior; continue the full review against the current documents and records.
 
@@ -25,6 +25,7 @@ This branch is based on current Klawing `dev` at `b35c4cb751695eb4aa2cfd01897051
 - [ ] Reconcile every shared mechanic, parameter, formula, unit, range, authority, lifecycle, state transition, protocol field, test contract, illustration and caption.
 - [x] Replace the obsolete next-shot area/opacity fatigue model with fuel-only suffering costs; resolve GDD #112.
 - [x] Define the 30-second disconnect grace expiry as an interrupted match with no winner and a new-session choice; retain process-restart recovery as an infrastructure question.
+- [x] Port the confirmed relative-speed contact model and per-cell repaint cost inputs without adopting the stale all-in budget or tie-policy changes.
 - [ ] Apply only unambiguous corrections; preserve unresolved user decisions and review history.
 - [ ] Reconcile the quality backlog so it contains only current unresolved work and implementation gaps.
 - [ ] Run exact-head full CI and review the complete diff; leave the PR for user merge.
