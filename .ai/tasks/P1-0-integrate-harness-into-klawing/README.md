@@ -77,7 +77,7 @@ The original stable-channel pin strategy above is superseded for ongoing consume
 
 Harness PR #205 merged the fresh-check-run publisher fix into Harness `dev` at `65243f05eada533522dcdf48b633e197f45c2389`. Klawing `dev` currently consumes the preceding Harness revision `a701a97c1acfd874e25fb62870cdfaff16b3f706`; refresh the consumer gitlink and both reusable-workflow callers before revalidating the pending exact `main` → `dev` synchronization PR.
 
-- [ ] Refresh Harness pin after freshness fix | Align the gitlink and both workflow callers to the exact merged Harness dev SHA, then rebuild and validate the consumer work context.
+- [x] Refresh Harness pin after freshness fix | Align the gitlink and both workflow callers to the exact merged Harness dev SHA, then rebuild and validate the consumer work context.
 ## Historical commit mappings
 
 | Commit SHA | Original task | Subtask label | Reason |
@@ -95,3 +95,4 @@ Harness PR #205 merged the fresh-check-run publisher fix into Harness `dev` at `
 
 - PR #4: https://github.com/Aeomanate/Klawing/pull/4
 - PR #29: https://github.com/Aeomanate/Klawing/pull/29
+- PR #30: https://github.com/Aeomanate/Klawing/pull/30
