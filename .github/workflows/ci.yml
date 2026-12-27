@@ -73,8 +73,10 @@ jobs:
 
   harness:
     needs: harness-pin-freshness
-    if: ${{ needs.harness-pin-freshness.result == 'success' || (github.event_name == 'push' && github.ref == 'refs/heads/dev') || github.event_name == 'schedule' }}
-    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@94f752f870cbc62f8422d17854b2b029f92948e1
+    # PRs must still invoke the pinned reusable workflow when the separate pin gate fails,
+    # so its refresh step can publish the required Harness freshness failure on the PR head.
+    if: ${{ always() && (needs.harness-pin-freshness.result == 'success' || github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/dev') || github.event_name == 'schedule') }}
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/consumer-ci.yml@570d213a77a82039187448d635df036cbfd849ed
 
     with:
       synchronization-head-ref: main
