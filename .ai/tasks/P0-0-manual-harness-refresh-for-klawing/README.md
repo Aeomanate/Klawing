@@ -103,6 +103,7 @@ The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable 
 - [x] Open consumer-dev refresh PR | PR #25 targets `dev` and remains separate from the stale feature PR #7.
 - [x] Preserve stale-PR scanning | Keep the daily schedule and dev push; exclude main pushes and keep scan-only behavior.
 - [x] Configure exact synchronization refs | Exempt only the exact same-repository `main` → `dev` sync PR from commit-subject validation.
+- [x] Record exact commit mapping | Preserve the implementation commit created before its task record could be committed first.
 - [ ] Move PR #25 to Ready after verifying its exact head; merge only after full validation succeeds.
 - [ ] Observe PR #7 fail `Harness freshness` against the refreshed dev context.
 - [ ] Only after that failure, update PR #7's gitlink and all callers to `bdbac5f5007b3171ba99e4b0a040362aa0676dc0`.
@@ -118,3 +119,10 @@ The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable 
 - Base: `dev`
 - PR: [#25](https://github.com/Aeomanate/Klawing/pull/25)
 - Draft until exact-head validation passes.
+
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| f82e1151c9bc7a2ca35eeb0250ce9d7603d95336 | Manual Harness refresh in Klawing | Prepare focused consumer-dev refresh | The task record was introduced with the grouped pin and workflow commit; preserve exact ownership without rewriting history. |
