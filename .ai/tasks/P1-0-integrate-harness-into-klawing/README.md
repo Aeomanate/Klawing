@@ -73,6 +73,11 @@ P1 — establishes the shared repository workflow before further documentation m
 The original stable-channel pin strategy above is superseded for ongoing consumer maintenance by the explicit instruction to pin the exact current Harness `dev` commit in `.harness/` and every reusable-workflow caller. When Harness `dev` advances, refresh the consumer's `dev` branch through a focused reviewed PR; then let stale feature PRs fail freshness and refresh each affected branch only after reading its new work context. CI never mutates pins.
 
 - [x] Refresh Harness pin to current dev | Align the gitlink and both workflow callers to one exact SHA, rebuild and reread the work context, and pass exact-head validation.
+## Follow-up — consume the Harness freshness publisher fix
+
+Harness PR #205 merged the fresh-check-run publisher fix into Harness `dev` at `65243f05eada533522dcdf48b633e197f45c2389`. Klawing `dev` currently consumes the preceding Harness revision `a701a97c1acfd874e25fb62870cdfaff16b3f706`; refresh the consumer gitlink and both reusable-workflow callers before revalidating the pending exact `main` → `dev` synchronization PR.
+
+- [x] Refresh Harness pin after freshness fix | Align the gitlink and both workflow callers to the exact merged Harness dev SHA, then rebuild and validate the consumer work context.
 ## Historical commit mappings
 
 | Commit SHA | Original task | Subtask label | Reason |
@@ -90,3 +95,4 @@ The original stable-channel pin strategy above is superseded for ongoing consume
 
 - PR #4: https://github.com/Aeomanate/Klawing/pull/4
 - PR #29: https://github.com/Aeomanate/Klawing/pull/29
+- PR #30: https://github.com/Aeomanate/Klawing/pull/30
