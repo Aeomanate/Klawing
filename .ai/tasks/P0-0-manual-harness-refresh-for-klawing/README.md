@@ -125,6 +125,9 @@ The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable 
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| 4a1a878758f39c3f90e3880ae5c255fceababd8d | Manual Harness refresh in Klawing | Merge current dev into PR #7 branch | The historical merge commit used an earlier task label; this exact mapping binds it to the current canonical merge-and-preserve subtask. |
+| a583419e9d32612165fac5d04277dac457d1716e | Manual Harness refresh in Klawing | Record PR #7 post-merge failure | The failure-capture commit predates the reconciled task record; this exact mapping binds it to the current post-merge failure record. |
+| 6d4b391d17c499aff8525fe86ceeeef08236b124 | Manual Harness refresh in Klawing | Audit unique PR #7 commits | The planning commit introduced the commit-level audit method; this exact mapping binds it to the completed audit subtask. |
 | 10830f53e8c3475b2d8cc59fac71c371d4112374 | Manual Harness refresh in Klawing | Run reusable workflow when PR pin is stale | This task-capture commit recorded the routing issue before implementation; exact SHA mapping binds it to the canonical routing subtask without rewriting history. |
 | f82e1151c9bc7a2ca35eeb0250ce9d7603d95336 | Manual Harness refresh in Klawing | Prepare focused consumer-dev refresh | The task record was introduced with the grouped pin and workflow commit; preserve exact ownership without rewriting history. |
 
@@ -236,5 +239,6 @@ The branch contains 21 commits not in current `dev` and is 12 commits behind. Ev
 - [x] Align PR #7 workflow routing and merge deleter | Carried over the current PR stale-pin routing condition and trusted issue-comment cleanup trigger/cache policy.
 - [x] Merge current dev into PR #7 branch | Preserved all 21 branch commits and incorporated PR #26's current dev tree as the second merge parent.
 - [x] Audit unique PR #7 commits | All 21 commit patches and the final four-path diff were inspected; no product or GDD/TDD content is unique.
+- [x] Record historical PR7 commit mappings | Bind the earlier merge, failure-capture and audit-plan commits to canonical subtasks.
 - [ ] Rebuild and verify exact PR #7 work context | Verify target head/base, Harness workflow/current/pinned revisions, gitlink and all manifest checksums.
 - [ ] Validate and merge PR #7 | Pass exact-head fast/full checks and confirm MainProtect accepts the required freshness check.
