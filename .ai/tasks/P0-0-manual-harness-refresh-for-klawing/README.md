@@ -52,10 +52,10 @@ Update the existing consumer integration in Klawing to the current Harness manua
 - [x] Verify current-pin success | PR #7 head b775c9e passes the local gitlink/caller gate and reusable workflow; both pin a26bd4a4d561f9968d62a5e0182214a5556d106c.
 - [x] Recheck after Harness dev advances | Confirm the existing consumer PR fails on the new current-dev SHA before manual refresh.
 - [x] Recheck after latest Harness dev advance | PR head 25c108c failed on stale Harness pins before the manual refresh.
-- [x] Repin after latest Harness dev advance | .harness, ci.yml and merge-deleter.yml now all pin 94f752f870cbc62f8422d17854b2b029f92948e1.
+- [x] Repin after latest Harness dev advance | .harness, ci.yml and merge-deleter.yml now all pin a26bd4a4d561f9968d62a5e0182214a5556d106c.
 - [x] Refresh open dev PRs | PR #7 is the only open Klawing PR targeting dev; its exact-head Harness workflow rebuilt the work context successfully.
-- [x] Inspect required status checks | Initial inspection found no required check; the owner later configured and we verified Harness freshness for both main and dev.
-- [x] Repin after #162 and #165 | Updated the gitlink and both callers to current Harness dev; later advances are recorded below.
+- [x] Inspect required status checks | Active MainProtect ruleset covers main and dev but contains no required_status_checks rule.
+- [ ] Repin after #162 and #165 | Update the gitlink and both callers to current Harness dev.
 - [ ] Verify required status checks | Confirm branch protection requires the intended freshness and validation checks.
 - [ ] Review and merge to dev | Merge only after all required validation and ownership checks pass.
 - [x] Verify latest Harness dev after release merges | The exact PR-head gate failed on the stale gitlink and reported current Harness dev.
@@ -90,9 +90,9 @@ The earlier successful PR run #51987076351 validated the previous Harness revisi
 
 ## Follow-up — refresh consumer dev before feature PRs (2026-12-27)
 
-Harness PRs #181 and #182 were merged to Harness `dev`. Stable promotion PR #183 published `1.21.0` with exactly those two PRs; the earlier missing `1.20.0` release was also backfilled for its own batch. PR #184 synchronized the stable main tree back into Harness dev. The current exact Harness dev commit is `94f752f870cbc62f8422d17854b2b029f92948e1`.
+At the time of the first consumer refresh, Harness PRs #181 and #182 had merged to `dev`; PR #183 published `1.21.0`, and PR #184 synchronized `main` back into `dev` at `94f752f`. The subsequent PR #188/#189 promotion and sync are recorded below.
 
-At the start of this follow-up, Klawing `dev` still carried the old `.harness` gitlink `99437a13ec6046c48aa43e0e3ce3cb8d016bca62` and the `@stable`/automatic-pin caller. PR #7 was deliberately left stale at `c7d15abc3cee4a905927ead3d385c970916a27ed` until the focused dev refresh merged and its failing `Harness freshness` check was observed; that gate has now been satisfied.
+Before PR #25 merged, Klawing `dev` still carried the old `.harness` gitlink `99437a13ec6046c48aa43e0e3ce3cb8d016bca62` and the `@stable`/automatic-pin caller. PR #7 was deliberately left stale until the focused dev refresh merged and its failing `Harness freshness` check was observed.
 
 The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable `consumer-ci.yml` workflow. The merge-deleter caller is `.github/workflows/merge-deleter.yml`. Both callers and the `.harness` gitlink must use the same full Harness dev SHA. The caller configures the exact `main` → `dev` synchronization exemption so the later stable-to-dev sync remains validated without weakening ordinary feature PR checks.
 
@@ -105,10 +105,10 @@ The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable 
 - [x] Configure exact synchronization refs | Exempt only the exact same-repository `main` → `dev` sync PR from commit-subject validation.
 - [x] Record exact commit mapping | Preserve the implementation commit created before its task record could be committed first.
 - [x] Verify PR #25 full validation against the final Harness dev pin; merge only after every required check passes | Exact-head Harness CI and full DesignDocs validation passed; merged as `8322c6d5e68ba7774a0c3aa49d7ec6756f13166a`.
-- [x] Observe PR #7 fail `Harness freshness` against the refreshed dev context | Check run `161033379466` failed on old head `a5df877`; it reported base `8322c6d5` and Harness dev `94f752f`.
-- [x] Only after that failure, update PR #7's gitlink and all callers to `94f752f870cbc62f8422d17854b2b029f92948e1` | Merged the current dev tree into the feature branch, preserving its history.
+- [x] Observe PR #7 fail `Harness freshness` against the refreshed dev context | Check run `161033379466` failed on old head `a5df877`; it reported the new base and Harness `94f752f`.
+- [x] Only after that failure, update PR #7's gitlink and all callers to `94f752f870cbc62f8422d17854b2b029f92948e1` | PR #7 was refreshed after the observed failure; a later Harness dev advance is handled in the next follow-up.
 - [ ] Rebuild PR #7's exact work-context package; verify target head/base, Harness workflow SHA, current Harness dev SHA and committed gitlink.
-- [x] Reread both repositories' root indexes and every changed Harness instruction, workflow, template and script before resuming PR #7 implementation | Completed the mandatory Harness and target reading sets, including the release publisher, consumer workflow and stale-PR notifier.
+- [x] Reread both repositories' root indexes and every changed Harness instruction, workflow, template and script before resuming PR #7 implementation | Completed the mandatory reading sets; no instruction files changed between Harness `94f752f` and `e165a974`.
 - [ ] Run full validation on PR #7 and merge only after all required checks pass.
 
 
@@ -118,13 +118,14 @@ The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable 
 - Branch: `P0-0-manual-harness-dev-refresh`
 - Base: `dev`
 - PR: [#25](https://github.com/Aeomanate/Klawing/pull/25)
-- Merged to `dev` in commit `8322c6d5e68ba7774a0c3aa49d7ec6756f13166a`; exact-head validation passed.
+- Merged to `dev` as `8322c6d5e68ba7774a0c3aa49d7ec6756f13166a`; exact-head validation passed.
 
 
 ## Historical commit mappings
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| 10830f53e8c3475b2d8cc59fac71c371d4112374 | Manual Harness refresh in Klawing | Run reusable workflow when PR pin is stale | This task-capture commit recorded the routing issue before implementation; exact SHA mapping binds it to the canonical routing subtask without rewriting history. |
 | f82e1151c9bc7a2ca35eeb0250ce9d7603d95336 | Manual Harness refresh in Klawing | Prepare focused consumer-dev refresh | The task record was introduced with the grouped pin and workflow commit; preserve exact ownership without rewriting history. |
 
 
@@ -134,7 +135,7 @@ The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable 
 
 After PR #25 was marked Ready with pin `bdbac5f`, Harness PR #185 advanced `dev` to `4467e9c`; the required `Harness freshness` check correctly failed. I reread the changed release-flow documentation and publisher logic, verified PR #186's immutable-tag collision fix, and confirmed there are no further open Harness PRs to `dev`.
 
-Harness PR #186 is merged. The current exact Harness `dev` SHA is `94f752f870cbc62f8422d17854b2b029f92948e1`. Publisher run `52107460474` succeeded: it published `1.21.1-dev` for PR #185 and `1.21.2-dev` for PR #186, converted all 78 existing release descriptions to v3, and preserved the checked immutable tag targets. The consumer pin and both callers were refreshed to this final SHA; no further Harness code changes are pending.
+Harness PR #186 is merged. Publisher run `52107460474` succeeded: it published `1.21.1-dev` for PR #185 and `1.21.2-dev` for PR #186, converted all 78 existing release descriptions to v3, and preserved the checked immutable tag targets. The consumer pin and both callers were refreshed to `94f752f`; the later stable promotion and synchronization are recorded below.
 
 ### Follow-up subtasks
 
@@ -143,71 +144,97 @@ Harness PR #186 is merged. The current exact Harness `dev` SHA is `94f752f870cbc
 - [x] Map prior task-record commit | Add exact SHA ownership after later subtasks made its late-task inference ambiguous.
 - [x] Verify Harness publisher completion | Run `52107460474` succeeded; both dev releases exist, all 78 release descriptions are v3, and checked tag refs are unchanged.
 - [x] Verify PR #25 exact-head full checks and merge it | PR #25 merged as `8322c6d5e68ba7774a0c3aa49d7ec6756f13166a`.
-- [x] Observe PR #7 fail `Harness freshness` against the newly refreshed dev context before updating PR #7 | The failure was recorded before the pin refresh.
+- [x] Observe PR #7 fail `Harness freshness` against the newly refreshed dev context before updating PR #7 | The pre-second-refresh failure was recorded; a new failure after PR #26 is still required.
 
 
 
-## Follow-up — PR #7 stale failure and exact-dev branch refresh (2026-12-27)
+## Follow-up — Harness stable promotion and main-to-dev synchronization (2026-12-27)
 
-After PR #25 merged, the current Klawing `dev` base became `8322c6d5e68ba7774a0c3aa49d7ec6756f13166a`; the current Harness `dev` remained `94f752f870cbc62f8422d17854b2b029f92948e1`. PR #7's old head `a5df877dd036d83cc716fc4fa025e1be675f3659` received the expected required `Harness freshness` failure (check run `161033379466`) before any pin change. Its summary identified the new consumer base and current Harness SHA.
+Harness PR #188 promoted stable release `1.22.0` (merge `f0c0fcbe`); PR #189 then synchronized `main` into `dev` (current exact `dev` SHA `e165a974281f0bbe0655c8de41ea1af6e57db376`). Publisher run `52109084096` succeeded and the stable release is v3. Comparing `94f752f` to `e165a974` shows only those two merge commits and zero changed files, so no instructions, workflows, templates or scripts changed; the previously read Harness context remains current.
 
-The dev-push scanner created the failing check, then its optional issue-comment request returned 403 `Resource not accessible by integration` despite `issues: write` being present in both the caller and reusable job. The check run is authoritative and required by Klawing `MainProtect`; no PAT or broader token permission was introduced. The failure was also recorded manually on PR #7.
+Klawing `dev` still pins `94f752f`, so it is stale against Harness `e165a974`. PR #7 head `4a1a878758f39c3f90e3880ae5c255fceababd8d` also pins `94f752f`; its freshness check has failed against the new Harness SHA, but that failure occurred before the second consumer dev refresh. Per the required order, refresh Klawing `dev` first, then wait for the dev-push scan to publish a fresh failure on PR #7 before changing that feature branch.
 
-Klawing `MainProtect` (ruleset `30493016`) requires `Harness freshness` for `main` and `dev`. Harness `MainProtect` (ruleset `29922125`) requires `validate` for both branches. Bot-generated stable-pin PR #24 was closed as superseded by manual exact-dev PR #25; no automatic pin update was merged.
+### Second consumer-dev refresh subtasks
 
-The PR #7 branch had 16 commits ahead and 7 behind. Every unique commit was inspected: all touched only the task record, `.github/workflows/ci.yml`, `.github/workflows/merge-deleter.yml`, or the `.harness` gitlink. The current dev tree already contains the local freshness gate and scan-only behavior; the remaining implementation differences were the stale Harness SHA and missing exact synchronization inputs. Merging current dev into PR #7 preserves all 16 commits and incorporates the current workflow callers, pin and task history; no product or GDD/TDD content is being discarded.
-
-The feature branch now uses the current dev versions of `ci.yml`, `merge-deleter.yml` and the `.harness` gitlink. The exact-head work-context package and full PR validation remain pending.
-
-### PR #7 refresh subtasks
-
-- [x] Merge current dev into manual refresh branch | Preserve the 16 unique PR commits and incorporate the focused PR #25 refresh.
-- [x] Refresh PR #7 pin and callers after observed failure | The gitlink and both reusable-workflow callers now use `94f752f870cbc62f8422d17854b2b029f92948e1`.
-- [x] Audit unique PR #7 content | All 16 commits and four changed paths were inspected; the final implementation is already represented in current dev.
-- [x] Verify branch protection | Klawing requires `Harness freshness`; Harness requires `validate` on both protected branches.
-- [x] Close obsolete bot stable-pin PR #24 | Closed as superseded by manual current-dev PR #25.
-- [ ] Rebuild the exact PR #7 work-context package and verify target head/base, Harness workflow SHA, current Harness dev SHA and committed gitlink.
-- [ ] Read the generated package `INDEX.md` and `manifest.json` first; compare the task plan and implementation against the refreshed context.
-- [ ] Run exact-head full validation and merge PR #7 only if every required check passes.
+- [x] Plan second consumer-dev refresh | Recorded PR #188 stable promotion, PR #189 synchronization and the exact new Harness SHA before changing the consumer pin.
+- [x] Refresh consumer dev after stable promotion | Updated the `.harness` gitlink and both reusable-workflow callers to `e165a974281f0bbe0655c8de41ea1af6e57db376`.
+- [ ] Verify exact-head fast and full checks, then merge the focused consumer-dev refresh PR.
+- [ ] Observe the post-merge dev-push `Harness freshness` failure on PR #7.
+- [ ] Only after that failure, refresh PR #7's gitlink and callers, rebuild its exact work-context package, and read the package index and manifest.
 
 
-## Follow-up — PR #7 stale again after PR #26 merged (2026-12-27)
-
-Klawing PR #26 merged to `dev` as `e8b3afcec207527a410ac08c3ae4d2330f71997f`. The dev-push scan run `52116690851` published the required `Harness freshness` failure (check run `161152014669`) on exact PR #7 head `4a1a878758f39c3f90e3880ae5c255fceababd8d`. The check reports current consumer base `e8b3afc` and current Harness `dev` `b52ae33823a6a4c2e62618824bb763951773a5eb`; this failure was observed before any PR #7 pin change.
-
-Harness advanced from `570d213a` to `b52ae338` by two commits with zero changed files. No new Harness instructions, workflows, scripts or templates were introduced after the context used for PR #26. PR #7 still pins `94f752f` in its gitlink and both callers. The next steps are to refresh that exact pin, rebuild and verify the work-context package, then compare every unique PR commit against the new `dev` tree before deciding whether any useful implementation remains.
-
-### PR #7 second refresh subtasks
-
-- [x] Record PR #7 stale failure | Check run `161152014669` failed on exact old head `4a1a8787` after PR #26 merged.
-- [ ] Refresh PR #7 pin and callers | Update the gitlink and both reusable-workflow callers to exact Harness `dev` `b52ae33823a6a4c2e62618824bb763951773a5eb`.
-- [ ] Rebuild exact PR #7 work context | Verify target head/base, workflow SHA, current Harness SHA, gitlink and all manifest checksums.
-- [ ] Reread package indexes and changed instructions | Read package `INDEX.md` and `manifest.json` first; no Harness instruction paths changed since `570d213a`.
-- [ ] Reassess unique PR #7 content against current dev | Verify every unique commit and path is still useful, not obsolete or already superseded by PR #26.
-- [ ] Validate and merge or retire PR #7 | Merge only if meaningful work remains and exact-head checks pass; otherwise close as superseded after proving no useful unique content remains.
 
 
-## Follow-up — PR #7 failed freshness after PR #26 merged (2026-12-27)
 
-PR #26 merged to Klawing `dev` as `e8b3afcec207527a410ac08c3ae4d2330f71997f`. The dev-push scan run `52116690851` published required `Harness freshness` failure `161152014669` on PR #7's exact head `4a1a878758f39c3f90e3880ae5c255fceababd8d`; the check reports current consumer base `e8b3afc` and Harness `dev` `b52ae33823a6a4c2e62618824bb763951773a5eb`. The failure was observed before any PR #7 change.
 
-Harness advanced from `570d213a` to `b52ae338` by two commits with zero changed files. No new Harness instructions, workflows, scripts or templates were introduced. The PR #7 branch still pins `94f752f` in its gitlink and both callers. A preliminary branch comparison shows 18 commits ahead and 12 behind current dev, with only the task record in the net file diff; the full unique-commit history still requires inspection after context refresh.
 
-### Unique-content audit method
 
-Before deciding whether to merge or retire PR #7:
+## Follow-up — Harness dev advanced with explicit connector cleanup support (2026-12-27)
 
-1. Enumerate every commit reachable from the PR head but not from current `dev`; inspect each commit's complete changed-file list and patch, not only the net PR diff.
-2. Compare the branch's final tree against current `dev` and identify any file that remains different after the current base is included.
-3. For every unique change, classify it as still-needed implementation, superseded implementation, historical task evidence, or obsolete/conflicting state. A commit being unique by SHA is not proof that its content is still useful.
-4. Preserve useful historical task evidence in the current `dev` task record before closing the PR. Do not preserve stale pin values, outdated branch counts, or completed checklist states as current facts.
-5. Close PR #7 as superseded only if every implementation change is already represented in current `dev` and all remaining task-history facts have been reconciled.
+Harness dev advanced again from `4ca11029` to `570d213a77a82039187448d635df036cbfd849ed`. PR #26's exact head `029c78c2f0f15eafc02740710bb68d2cc58f9896` then received a failed required `Harness freshness` check (run `52115610636`, check run `161148710698`) before this pin update. The changed Harness files were read: session branch-cleanup procedure, consumer integration guide, merge-deleter implementation/tests, reusable workflow, Harness caller, consumer example, workflow contract and P1-5 task record.
 
-### PR #7 post-merge refresh subtasks
+The new merge-deleter supports an exact newly-created `/delete-branch` issue comment from a trusted repository collaborator when connector-driven PR closure does not trigger the cleanup workflow. It re-resolves the PR and retains protected-branch, same-repository, other-open-PR and exact-head safeguards. The consumer caller must now listen for `issue_comment.created`, use the issue/PR number for concurrency, and set `cache-mode: none`.
 
-- [x] Record PR #7 post-merge failure | Check run `161152014669` failed on exact old head `4a1a8787` after PR #26 merged.
-- [x] Refresh PR #7 pin and callers | Updated gitlink and both reusable-workflow callers to exact Harness `dev` `b52ae33823a6a4c2e62618824bb763951773a5eb`.
-- [x] Align PR #7 workflow routing and merge deleter | Carried over the PR #26 stale-pin routing fix and current issue-comment cleanup trigger/cache policy.
-- [ ] Rebuild exact PR #7 work context | Verify target head/base, Harness workflow/current/pinned revisions, gitlink and every manifest checksum.
-- [ ] Reassess all unique PR #7 commits | Inspect each commit's files and determine whether its content is already in current dev or is still useful.
-- [ ] Preserve useful task history and retire superseded PR #7 | Archive any unique historical information in dev before closing; never discard useful work.
+### Fifth consumer-dev refresh subtasks
+
+- [x] Record stale-pin commit mapping | Add exact SHA ownership for the routing capture commit.
+
+- [x] Observe required freshness failure after second Harness advance | Check run `161148710698` failed on exact PR head `029c78c2` before updating the pin.
+- [x] Refresh consumer dev after cleanup support | Updated the gitlink and both reusable-workflow callers to exact Harness dev `570d213a77a82039187448d635df036cbfd849ed`.
+- [x] Align consumer merge-deleter caller | Added trusted issue-comment trigger, issue-number concurrency and `cache-mode: none` from the current integration example.
+- [ ] Rebuild and verify the latest work-context package | Read package index/manifest and verify all revisions and file checksums.
+- [ ] Validate and merge the consumer-dev refresh | Pass exact-head fast/full checks and confirm MainProtect accepts the current freshness check.
+
+## Follow-up — required freshness failure after the Harness publisher fix (2026-12-27)
+
+Harness PR #194 merged to dev as `4ca11029f3648b0276d5a972cb320d5e6ca0b657`. Its publisher now receives the exact current Harness SHA and fails closed when revision evidence is absent or inconsistent. Comparing `7f7cc58f` to the new dev commit shows only the publisher helper/tests, adapter entries, reusable workflow publisher and its task record; these changed files have been read.
+
+After enabling the pinned reusable workflow to run despite the separate pin gate failure, PR #26 published the required `Harness freshness` failure on exact head `4a280af2772f55d21a30e98d791d2fcb12650a10` (check run `161147984592`). This is the required observed failure; only now may the gitlink and both reusable-workflow callers be refreshed to `4ca11029f3648b0276d5a972cb320d5e6ca0b657`.
+
+### Fourth consumer-dev refresh subtasks
+
+- [x] Observe required freshness failure after Harness advance | Check run `161147984592` failed on exact PR head `4a280af2` before updating the pin.
+- [x] Refresh consumer dev after publisher fix | Updated the gitlink and both reusable-workflow callers to exact Harness dev `4ca11029f3648b0276d5a972cb320d5e6ca0b657`.
+- [ ] Rebuild and verify the refreshed work-context package | Read package index/manifest and verify all revisions and file checksums.
+- [ ] Validate and merge refreshed consumer dev | Pass fast and full validation; confirm the required freshness check is green and accepted by MainProtect.
+
+## Follow-up — stale Harness pin skips the required freshness check (2026-12-27)
+
+After Harness advanced to `4ca11029f3648b0276d5a972cb320d5e6ca0b657`, PR #26's `Harness pin freshness` job correctly failed. However, the top-level `harness` reusable-workflow job was conditioned on that check succeeding, so it was skipped. Its publisher therefore never updated the required `Harness freshness` check; the old check remained green with `CURRENT_HARNESS_SHA=undefined`. The protected ruleset consequently still reports the required check as expected.
+
+The consumer workflow must run its pinned reusable workflow on PR events even when the separate pin-freshness job fails. The reusable workflow's refresh step then fails closed against current Harness dev and publishes the required `Harness freshness` failure. The PR must remain blocked until the gitlink and both workflow callers are manually refreshed.
+
+### Routing correction subtask
+
+- [x] Run reusable workflow when PR pin is stale | Invoke the pinned workflow on PR events after pin-gate failure so it publishes the required freshness failure.
+
+## Follow-up — consumer stale-notification fix merged to Harness dev (2026-12-27)
+
+Harness PR #192 merged as `7f7cc58f20a91c46c5fa976da04f9346d75adb20`; this is the new exact Harness `dev` SHA. The only changed paths since `e165a974` are `.github/scripts/notify-stale-consumer-prs.js`, its behavior tests and the P1-0 task record. The notifier now treats only permission-denied comment listing/creation as best-effort after publishing the required freshness check; unrelated API errors still fail. No root instructions, workflows, templates or integration configuration changed.
+
+PR #26 was still pinned to `e165a974` when Harness advanced. Its exact head `1ead0f2` then received the expected `Harness freshness` failure in run `52111399935`, reporting current Harness `dev` `7f7cc58f`. That failure was observed before updating the pin; the refresh is recorded in the subtasks below.
+
+### Third consumer-dev refresh subtasks
+
+- [x] Record Harness consumer-notifier update | PR #192 merged as `7f7cc58f`; changed paths and behavior were read and reviewed.
+- [x] Observe PR #26 fail `Harness freshness` against `7f7cc58f` before changing its pin | Run `52111399935` failed on exact head `1ead0f2` before the pin update.
+- [x] Refresh consumer dev after notifier fix | Updated the `.harness` gitlink and both callers to exact Harness `dev` SHA `7f7cc58f20a91c46c5fa976da04f9346d75adb20`.
+- [ ] Rebuild PR #26's exact work-context package; read its package `INDEX.md` and `manifest.json` first, then verify all revisions and checksums.
+- [ ] Move PR #26 to Ready only after the refreshed context and fast checks pass; run full validation and merge.
+
+
+## PR #7 refresh after PR #26 integration (2026-12-27)
+
+PR #26 merged to `dev` as `e8b3afc`; PR #7's post-merge dev-push scan published the required stale `Harness freshness` failure `161152014669` before the branch was changed. Harness `dev` is now `b52ae33823a6a4c2e62618824bb763951773a5eb`; the comparison from `570d213a` contains two commits and zero changed files, so no new Harness instructions or workflows needed rereading.
+
+The branch contains 21 commits not in current `dev` and is 12 commits behind. Every one of the 21 commit patches was inspected. They touch only the task record, `.github/workflows/ci.yml`, `.github/workflows/merge-deleter.yml` and `.harness`; no product code or GDD/TDD content is unique. The final tree difference is exactly those four paths. The code changes are still needed: update the gitlink and both callers from Harness `570d213a` to `b52ae338`, and retain the current issue-comment cleanup trigger/cache policy. The old task record contained stale branch counts and pin/status claims; this section replaces those claims with the current audit while preserving the useful history.
+
+### PR #7 final refresh subtasks
+
+- [x] Record PR #7 post-merge failure | Check run `161152014669` failed on old head `4a1a8787` after PR #26 merged.
+- [x] Refresh PR #7 pin and callers | Updated the gitlink and both reusable-workflow callers to exact Harness `dev` `b52ae33823a6a4c2e62618824bb763951773a5eb`.
+- [x] Align PR #7 workflow routing and merge deleter | Carried over the current PR stale-pin routing condition and trusted issue-comment cleanup trigger/cache policy.
+- [x] Merge current dev into PR #7 branch | Preserved all 21 branch commits and incorporated PR #26's current dev tree as the second merge parent.
+- [x] Audit unique PR #7 commits | All 21 commit patches and the final four-path diff were inspected; no product or GDD/TDD content is unique.
+- [ ] Rebuild and verify exact PR #7 work context | Verify target head/base, Harness workflow/current/pinned revisions, gitlink and all manifest checksums.
+- [ ] Validate and merge PR #7 | Pass exact-head fast/full checks and confirm MainProtect accepts the required freshness check.
