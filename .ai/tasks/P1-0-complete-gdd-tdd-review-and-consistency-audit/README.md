@@ -28,6 +28,7 @@ This branch is based on current Klawing `dev` at `b35c4cb751695eb4aa2cfd01897051
 - [x] Remove the stale technical-forfeit policy from TDD protocol and connection-state diagram; apply the same temporary grace to client and arbiter network loss.
 - [x] Port the confirmed relative-speed contact model and per-cell repaint cost inputs without adopting the stale all-in budget or tie-policy changes.
 - [x] Align TDD repaint cost and canvas scoring with the GDD: area × enemy opacity, independent color maps, neutral remainder and integer score units.
+- [x] Resolve GDD #110: cost the full repaint pass by area × enemy opacity and scale the entire pass uniformly when fuel is insufficient.
 - [x] Record independent per-player all-in availability while leaving same-player repeat activation unresolved.
 - [ ] Apply only unambiguous corrections; preserve unresolved user decisions and review history.
 - [ ] Reconcile the quality backlog so it contains only current unresolved work and implementation gaps.
