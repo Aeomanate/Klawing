@@ -128,6 +128,8 @@ The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable 
 | f82e1151c9bc7a2ca35eeb0250ce9d7603d95336 | Manual Harness refresh in Klawing | Prepare focused consumer-dev refresh | The task record was introduced with the grouped pin and workflow commit; preserve exact ownership without rewriting history. |
 
 
+| 72fef68b2e47b37ecbe26dc87dc46e148370e215 | Manual Harness refresh in Klawing | Open consumer-dev refresh PR | Records the PR allocation before later follow-up subtasks were added; preserve exact ownership without rewriting history. |
+
 ## Follow-up — Harness advanced during PR #25 validation (2026-12-27)
 
 After PR #25 was marked Ready with pin `bdbac5f`, Harness PR #185 advanced `dev` to `4467e9c`; the required `Harness freshness` check correctly failed. I reread the changed release-flow documentation and publisher logic, verified PR #186's immutable-tag collision fix, and confirmed there are no further open Harness PRs to `dev`.
@@ -143,4 +145,3 @@ Harness PR #186 is merged. The current exact Harness `dev` SHA is `94f752f870cbc
 - [ ] Verify PR #25 exact-head full checks and merge it.
 - [ ] Observe PR #7 fail `Harness freshness` against the newly refreshed dev context before updating PR #7.
 
-| 72fef68b2e47b37ecbe26dc87dc46e148370e215 | Manual Harness refresh in Klawing | Open consumer-dev refresh PR | Records the PR allocation before later follow-up subtasks were added; preserve exact ownership without rewriting history. |
