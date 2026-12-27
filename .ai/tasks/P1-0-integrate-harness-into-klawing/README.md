@@ -68,6 +68,11 @@ P1 — establishes the shared repository workflow before further documentation m
 - [x] Review integration PR | Inspect the complete diff and evidence; merge after all required validation succeeds.
 - [x] Record PR allocation | Link the task record to the created draft pull request.
 
+## Follow-up — refresh the consumer pin to current Harness dev
+
+The original stable-channel pin strategy above is superseded for ongoing consumer maintenance by the explicit instruction to pin the exact current Harness `dev` commit in `.harness/` and every reusable-workflow caller. When Harness `dev` advances, refresh the consumer's `dev` branch through a focused reviewed PR; then let stale feature PRs fail freshness and refresh each affected branch only after reading its new work context. CI never mutates pins.
+
+- [ ] Refresh Harness pin to current dev | Align the gitlink and both workflow callers to one exact SHA, rebuild and reread the work context, and pass exact-head validation.
 ## Historical commit mappings
 
 | Commit SHA | Original task | Subtask label | Reason |
