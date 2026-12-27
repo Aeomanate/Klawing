@@ -296,6 +296,31 @@
     if (!state.knownChapters.includes(chapter.title)) state.knownChapters.push(chapter.title);
   }
 
+  function markReadThroughAnchor(anchorId) {
+    if (!anchorId) return;
+    const chapters = currentSnapshot();
+    const chapter = chapters.find(item => item.blocks.some(block => block.node.dataset.anchorId === anchorId));
+    if (!chapter) return;
+    const targetIndex = chapter.blocks.findIndex(block => block.node.dataset.anchorId === anchorId);
+    const targetBlock = progressBlocks(chapter)
+      .filter(block => chapter.blocks.indexOf(block) <= targetIndex)
+      .at(-1);
+    if (!targetBlock) return;
+    setReadThrough(chapter, targetBlock, true);
+    const paragraphs = new Set(state.readParagraphs[chapter.title] || []);
+    const rows = new Set(state.readBlocks[chapter.title] || []);
+    if (progressBlocks(chapter).every(item => item.kind === "paragraph"
+      ? paragraphs.has(item.paragraphKey)
+      : rows.has(item.blockKey))) readSet.add(chapter.title);
+    else readSet.delete(chapter.title);
+    state.readChapters = [...readSet];
+    if (!applyMarkers()) saveState();
+  }
+
+  window.addEventListener("design-docs-review-commented", event => {
+    markReadThroughAnchor(event.detail?.anchorId);
+  });
+
   function installChapterToggle(chapter) {
     const wrapper = chapter.heading.closest('.reviewable-wrap');
     if (!wrapper) return;
