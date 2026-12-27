@@ -169,3 +169,19 @@ The feature branch now uses the current dev versions of `ci.yml`, `merge-deleter
 - [ ] Rebuild the exact PR #7 work-context package and verify target head/base, Harness workflow SHA, current Harness dev SHA and committed gitlink.
 - [ ] Read the generated package `INDEX.md` and `manifest.json` first; compare the task plan and implementation against the refreshed context.
 - [ ] Run exact-head full validation and merge PR #7 only if every required check passes.
+
+
+## Follow-up — PR #7 stale again after PR #26 merged (2026-12-27)
+
+Klawing PR #26 merged to `dev` as `e8b3afcec207527a410ac08c3ae4d2330f71997f`. The dev-push scan run `52116690851` published the required `Harness freshness` failure (check run `161152014669`) on exact PR #7 head `4a1a878758f39c3f90e3880ae5c255fceababd8d`. The check reports current consumer base `e8b3afc` and current Harness `dev` `b52ae33823a6a4c2e62618824bb763951773a5eb`; this failure was observed before any PR #7 pin change.
+
+Harness advanced from `570d213a` to `b52ae338` by two commits with zero changed files. No new Harness instructions, workflows, scripts or templates were introduced after the context used for PR #26. PR #7 still pins `94f752f` in its gitlink and both callers. The next steps are to refresh that exact pin, rebuild and verify the work-context package, then compare every unique PR commit against the new `dev` tree before deciding whether any useful implementation remains.
+
+### PR #7 second refresh subtasks
+
+- [x] Record PR #7 stale failure | Check run `161152014669` failed on exact old head `4a1a8787` after PR #26 merged.
+- [ ] Refresh PR #7 pin and callers | Update the gitlink and both reusable-workflow callers to exact Harness `dev` `b52ae33823a6a4c2e62618824bb763951773a5eb`.
+- [ ] Rebuild exact PR #7 work context | Verify target head/base, workflow SHA, current Harness SHA, gitlink and all manifest checksums.
+- [ ] Reread package indexes and changed instructions | Read package `INDEX.md` and `manifest.json` first; no Harness instruction paths changed since `570d213a`.
+- [ ] Reassess unique PR #7 content against current dev | Verify every unique commit and path is still useful, not obsolete or already superseded by PR #26.
+- [ ] Validate and merge or retire PR #7 | Merge only if meaningful work remains and exact-head checks pass; otherwise close as superseded after proving no useful unique content remains.
