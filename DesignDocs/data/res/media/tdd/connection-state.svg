@@ -37,8 +37,8 @@
 <title>Reconnect_window&#45;&gt;Connected</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M175.34,-136.01C180.34,-142.43 185.88,-149.91 190.5,-157 200.37,-172.16 210.16,-190 217.47,-204.01"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="215.28,-205.49 221.05,-210.95 219.94,-203.08 215.28,-205.49"/>
-<text text-anchor="middle" x="271" y="-182" font-family="Arial" font-size="10.00">client returned before</text>
-<text text-anchor="middle" x="271" y="-171" font-family="Arial" font-size="10.00">DisconnectGraceSeconds /</text>
+<text text-anchor="middle" x="271" y="-182" font-family="Arial" font-size="10.00">client or authority returned</text>
+<text text-anchor="middle" x="271" y="-171" font-family="Arial" font-size="10.00">before DisconnectGraceSeconds /</text>
 <text text-anchor="middle" x="271" y="-160" font-family="Arial" font-size="10.00">restore snapshot</text>
 </g>
 <!-- Interrupted -->
@@ -52,35 +52,16 @@
 <title>Reconnect_window&#45;&gt;Interrupted</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M189.65,-99.89C200.29,-93.39 212.48,-85.9 223.5,-79 243.82,-66.29 266.47,-51.84 284.44,-40.31"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="285.95,-42.46 290.84,-36.2 283.11,-38.04 285.95,-42.46"/>
-<text text-anchor="middle" x="301.5" y="-65.5" font-family="Arial" font-size="10.00">authority stopped</text>
-</g>
-<!-- Forfeit -->
-<g id="node5" class="node">
-<title>Forfeit</title>
-<path fill="#eef5fb" stroke="#6f8ca5" stroke-width="1.6" d="M137,-36C137,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 137,0 137,0 143,0 149,-6 149,-12 149,-12 149,-24 149,-24 149,-30 143,-36 137,-36"/>
-<text text-anchor="middle" x="74.5" y="-14.9" font-family="Arial" font-size="12.00">Forfeit</text>
-</g>
-<!-- Reconnect_window&#45;&gt;Forfeit -->
-<g id="edge4" class="edge">
-<title>Reconnect_window&#45;&gt;Forfeit</title>
-<path fill="none" stroke="#647b90" stroke-width="1.4" d="M95.24,-99.95C85.86,-94.73 77.41,-87.9 71.5,-79 64.76,-68.83 64.8,-55.42 66.84,-43.86"/>
-<polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="69.48,-44.1 68.51,-36.22 64.35,-42.98 69.48,-44.1"/>
-<text text-anchor="middle" x="145.5" y="-71" font-family="Arial" font-size="10.00">DisconnectGraceSeconds expired /</text>
-<text text-anchor="middle" x="145.5" y="-60" font-family="Arial" font-size="10.00">ForfeitDisconnectedPlayer</text>
+<text text-anchor="middle" x="301.5" y="-65.5" font-family="Arial" font-size="10.00">grace expired / no winner</text>
+<text text-anchor="middle" x="301.5" y="-54.5" font-family="Arial" font-size="10.00">choose new session</text>
 </g>
 <!-- Connected&#45;&gt;Reconnect_window -->
 <g id="edge2" class="edge">
 <title>Connected&#45;&gt;Reconnect_window</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M184.17,-220.88C150.29,-214.53 108.08,-204.05 97.5,-190 88.68,-178.28 90.24,-169.75 97.5,-157 101.19,-150.51 106.47,-145.02 112.44,-140.4"/>
 <polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="113.98,-142.53 118.61,-136.07 110.96,-138.24 113.98,-142.53"/>
-<text text-anchor="middle" x="142" y="-171" font-family="Arial" font-size="10.00">client disconnected</text>
+<text text-anchor="middle" x="142" y="-171" font-family="Arial" font-size="10.00">client or authority disconnected</text>
 </g>
-<!-- Connected&#45;&gt;Interrupted -->
-<g id="edge5" class="edge">
-<title>Connected&#45;&gt;Interrupted</title>
-<path fill="none" stroke="#647b90" stroke-width="1.4" d="M274.62,-223.74C297.59,-219.12 323.88,-209.59 339.5,-190 376.49,-143.59 372.68,-112.44 351.5,-57 349.46,-51.66 346.28,-46.59 342.67,-42"/>
-<polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="344.43,-40.02 337.55,-36.05 340.46,-43.45 344.43,-40.02"/>
-<text text-anchor="middle" x="410.5" y="-115.5" font-family="Arial" font-size="10.00">authority stopped</text>
 </g>
 </g>
 </svg>

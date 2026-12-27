@@ -25,6 +25,7 @@ This branch is based on current Klawing `dev` at `b35c4cb751695eb4aa2cfd01897051
 - [ ] Reconcile every shared mechanic, parameter, formula, unit, range, authority, lifecycle, state transition, protocol field, test contract, illustration and caption.
 - [x] Replace the obsolete next-shot area/opacity fatigue model with fuel-only suffering costs; resolve GDD #112.
 - [x] Define the 30-second disconnect grace expiry as an interrupted match with no winner and a new-session choice; retain process-restart recovery as an infrastructure question.
+- [x] Remove the stale technical-forfeit policy from TDD protocol and connection-state diagram; apply the same temporary grace to client and arbiter network loss.
 - [x] Port the confirmed relative-speed contact model and per-cell repaint cost inputs without adopting the stale all-in budget or tie-policy changes.
 - [x] Align TDD repaint cost and canvas scoring with the GDD: area × enemy opacity, independent color maps, neutral remainder and integer score units.
 - [ ] Apply only unambiguous corrections; preserve unresolved user decisions and review history.
