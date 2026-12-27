@@ -125,6 +125,7 @@ The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable 
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| 10830f53e8c3475b2d8cc59fac71c371d4112374 | Manual Harness refresh in Klawing | Run reusable workflow when PR pin is stale | This task-capture commit recorded the routing issue before implementation; exact SHA mapping binds it to the canonical routing subtask without rewriting history. |
 | f82e1151c9bc7a2ca35eeb0250ce9d7603d95336 | Manual Harness refresh in Klawing | Prepare focused consumer-dev refresh | The task record was introduced with the grouped pin and workflow commit; preserve exact ownership without rewriting history. |
 
 
@@ -175,6 +176,8 @@ Harness dev advanced again from `4ca11029` to `570d213a77a82039187448d635df036cb
 The new merge-deleter supports an exact newly-created `/delete-branch` issue comment from a trusted repository collaborator when connector-driven PR closure does not trigger the cleanup workflow. It re-resolves the PR and retains protected-branch, same-repository, other-open-PR and exact-head safeguards. The consumer caller must now listen for `issue_comment.created`, use the issue/PR number for concurrency, and set `cache-mode: none`.
 
 ### Fifth consumer-dev refresh subtasks
+
+- [x] Record stale-pin commit mapping | Add exact SHA ownership for the routing capture commit.
 
 - [x] Observe required freshness failure after second Harness advance | Check run `161148710698` failed on exact PR head `029c78c2` before updating the pin.
 - [x] Refresh consumer dev after cleanup support | Updated the gitlink and both reusable-workflow callers to exact Harness dev `570d213a77a82039187448d635df036cbfd849ed`.
