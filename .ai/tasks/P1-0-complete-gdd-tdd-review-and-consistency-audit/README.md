@@ -26,6 +26,7 @@ This branch is based on current Klawing `dev` at `b35c4cb751695eb4aa2cfd01897051
 - [x] Replace the obsolete next-shot area/opacity fatigue model with fuel-only suffering costs; resolve GDD #112.
 - [x] Define the 30-second disconnect grace expiry as an interrupted match with no winner and a new-session choice; retain process-restart recovery as an infrastructure question.
 - [x] Port the confirmed relative-speed contact model and per-cell repaint cost inputs without adopting the stale all-in budget or tie-policy changes.
+- [x] Align TDD repaint cost and canvas scoring with the GDD: area × enemy opacity, independent color maps, neutral remainder and integer score units.
 - [ ] Apply only unambiguous corrections; preserve unresolved user decisions and review history.
 - [ ] Reconcile the quality backlog so it contains only current unresolved work and implementation gaps.
 - [ ] Run exact-head full CI and review the complete diff; leave the PR for user merge.
