@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "adapter": "klawing",
+  "commit_validation": {
+    "integration_date": "2026-12-25T10:48:17Z",
+    "pre_integration_mode": "warn"
+  },
+  "fast": [],
+  "full": [],
+  "pr": []
+}

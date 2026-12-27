@@ -11,22 +11,30 @@ git diff --cached --quiet HEAD -- || fail 'Index differs from HEAD; refusing a n
 : "${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is required}"
 : "${GITHUB_REF_NAME:?GITHUB_REF_NAME is required}"
 OUT="$ROOT/snapshot"
-printf '[snapshot] archive tracked source files from exact HEAD\n'
+printf '[snapshot] build exact-head source archive\n'
 mkdir -p "$OUT"
-git ls-files -z > "$OUT/paths.list"
-tar -czf "$OUT/source.tar.gz" --null -T "$OUT/paths.list"
+: > "$OUT/paths.list"
 : > "$OUT/files.jsonl"
-printf '[snapshot] build Git-blob manifest\n'
+: > "$OUT/submodules.jsonl"
+printf '[snapshot] build blob manifest and record submodule pins\n'
 while IFS= read -r -d '' record; do
   meta="${record%%$'\t'*}"
   path="${record#*$'\t'}"
   read -r mode type sha <<< "$meta"
+  [[ "$path" != *$'\n'* && "$path" != *$'\r'* && "$path" != *$'\t'* ]] || fail 'Control character in tracked path'
+  if [[ "$type" == commit ]]; then
+    [[ "$mode" == 160000 ]] || fail "Unsupported tree object: $path ($mode $type)"
+    jq -cn --arg path "$path" --arg commit "$sha" '{path:$path,commit:$commit}' >> "$OUT/submodules.jsonl"
+    continue
+  fi
   [[ "$type" == blob ]] || fail "Unsupported tracked object: $path ($type)"
   [[ "$mode" == 100644 || "$mode" == 100755 ]] || fail "Unsupported tracked mode: $path ($mode)"
-  [[ "$path" != *$'\n'* && "$path" != *$'\r'* && "$path" != *$'\t'* ]] || fail 'Control character in tracked path'
+  printf '%s\0' "$path" >> "$OUT/paths.list"
   size="$(git cat-file -s "$sha")"
   jq -cn --arg path "$path" --arg mode "$mode" --arg blob_sha "$sha" --argjson size "$size" '{path:$path,mode:$mode,blob_sha:$blob_sha,size:$size}' >> "$OUT/files.jsonl"
 done < <(git ls-tree -r -z --full-tree HEAD)
-jq -s --arg repository "$GITHUB_REPOSITORY" --arg ref "$GITHUB_REF_NAME" --arg commit "$(git rev-parse HEAD)" --arg tree "$(git rev-parse 'HEAD^{tree}')" '{schema_version:1,repository:$repository,ref:$ref,commit:$commit,tree:$tree,files:.}' "$OUT/files.jsonl" > "$OUT/snapshot.json"
-rm "$OUT/paths.list" "$OUT/files.jsonl"
-printf '[snapshot] commit=%s files=%s archive_bytes=%s\n' "$(git rev-parse HEAD)" "$(jq '.files|length' "$OUT/snapshot.json")" "$(wc -c < "$OUT/source.tar.gz" | tr -d ' ')"
+tar -czf "$OUT/source.tar.gz" --null -T "$OUT/paths.list"
+jq -s '.' "$OUT/submodules.jsonl" > "$OUT/submodules.json"
+jq -s --arg repository "$GITHUB_REPOSITORY" --arg ref "$GITHUB_REF_NAME" --arg commit "$(git rev-parse HEAD)" --arg tree "$(git rev-parse 'HEAD^{tree}')" --slurpfile submodules "$OUT/submodules.json" '{schema_version:1,repository:$repository,ref:$ref,commit:$commit,tree:$tree,files:.,submodules:$submodules[0]}' "$OUT/files.jsonl" > "$OUT/snapshot.json"
+rm "$OUT/paths.list" "$OUT/files.jsonl" "$OUT/submodules.jsonl" "$OUT/submodules.json"
+printf '[snapshot] commit=%s files=%s submodules=%s archive_bytes=%s\n' "$(git rev-parse HEAD)" "$(jq '.files|length' "$OUT/snapshot.json")" "$(jq '.submodules|length' "$OUT/snapshot.json")" "$(wc -c < "$OUT/source.tar.gz" | tr -d ' ')"

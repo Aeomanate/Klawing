@@ -1,0 +1,23 @@
+name: Merge deleter
+
+on:
+  pull_request:
+    types: [closed]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+concurrency:
+  group: merge-deleter-${{ github.repository }}-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  delete-closed-head:
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: Aeomanate/Harness-for-free-ChatGPT/.github/workflows/merge-deleter-reusable.yml@434020388df8b0fbc95c1e0dd05f72ee0c263f07
+    cache-mode: none
+    with:
+      protected_branches: main,dev
