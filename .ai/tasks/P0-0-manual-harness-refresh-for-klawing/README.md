@@ -185,3 +185,19 @@ Harness advanced from `570d213a` to `b52ae338` by two commits with zero changed 
 - [ ] Reread package indexes and changed instructions | Read package `INDEX.md` and `manifest.json` first; no Harness instruction paths changed since `570d213a`.
 - [ ] Reassess unique PR #7 content against current dev | Verify every unique commit and path is still useful, not obsolete or already superseded by PR #26.
 - [ ] Validate and merge or retire PR #7 | Merge only if meaningful work remains and exact-head checks pass; otherwise close as superseded after proving no useful unique content remains.
+
+
+## Follow-up — PR #7 failed freshness after PR #26 merged (2026-12-27)
+
+PR #26 merged to Klawing `dev` as `e8b3afcec207527a410ac08c3ae4d2330f71997f`. The dev-push scan run `52116690851` published required `Harness freshness` failure `161152014669` on PR #7's exact head `4a1a878758f39c3f90e3880ae5c255fceababd8d`; the check reports current consumer base `e8b3afc` and Harness `dev` `b52ae33823a6a4c2e62618824bb763951773a5eb`. The failure was observed before any PR #7 change.
+
+Harness advanced from `570d213a` to `b52ae338` by two commits with zero changed files. No new Harness instructions, workflows, scripts or templates were introduced. The PR #7 branch still pins `94f752f` in its gitlink and both callers. A preliminary branch comparison shows 18 commits ahead and 12 behind current dev, with only the task record in the net file diff; the full unique-commit history still requires inspection after context refresh.
+
+### PR #7 post-merge refresh subtasks
+
+- [x] Record PR #7 post-merge failure | Check run `161152014669` failed on exact old head `4a1a8787` after PR #26 merged.
+- [ ] Refresh PR #7 pin and callers | Update gitlink and both reusable-workflow callers to exact Harness `dev` `b52ae33823a6a4c2e62618824bb763951773a5eb`.
+- [ ] Align PR #7 workflow routing and merge deleter | Carry over the PR #26 stale-pin routing fix and current issue-comment cleanup trigger/cache policy.
+- [ ] Rebuild exact PR #7 work context | Verify target head/base, Harness workflow/current/pinned revisions, gitlink and every manifest checksum.
+- [ ] Reassess all unique PR #7 commits | Inspect each commit's files and determine whether its content is already in current dev or is still useful.
+- [ ] Preserve useful task history and retire superseded PR #7 | Archive any unique historical information in dev before closing; never discard useful work.
