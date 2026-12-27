@@ -164,6 +164,21 @@ Klawing `dev` still pins `94f752f`, so it is stale against Harness `e165a974`. P
 
 
 
+
+
+## Follow-up — required freshness failure after the Harness publisher fix (2026-12-27)
+
+Harness PR #194 merged to dev as `4ca11029f3648b0276d5a972cb320d5e6ca0b657`. Its publisher now receives the exact current Harness SHA and fails closed when revision evidence is absent or inconsistent. Comparing `7f7cc58f` to the new dev commit shows only the publisher helper/tests, adapter entries, reusable workflow publisher and its task record; these changed files have been read.
+
+After enabling the pinned reusable workflow to run despite the separate pin gate failure, PR #26 published the required `Harness freshness` failure on exact head `4a280af2772f55d21a30e98d791d2fcb12650a10` (check run `161147984592`). This is the required observed failure; only now may the gitlink and both reusable-workflow callers be refreshed to `4ca11029f3648b0276d5a972cb320d5e6ca0b657`.
+
+### Fourth consumer-dev refresh subtasks
+
+- [x] Observe required freshness failure after Harness advance | Check run `161147984592` failed on exact PR head `4a280af2` before updating the pin.
+- [ ] Refresh consumer dev after publisher fix | Update the gitlink and both reusable-workflow callers to exact Harness dev `4ca11029f3648b0276d5a972cb320d5e6ca0b657`.
+- [ ] Rebuild and verify the refreshed work-context package | Read package index/manifest and verify all revisions and file checksums.
+- [ ] Validate and merge refreshed consumer dev | Pass fast and full validation; confirm the required freshness check is green and accepted by MainProtect.
+
 ## Follow-up — stale Harness pin skips the required freshness check (2026-12-27)
 
 After Harness advanced to `4ca11029f3648b0276d5a972cb320d5e6ca0b657`, PR #26's `Harness pin freshness` job correctly failed. However, the top-level `harness` reusable-workflow job was conditioned on that check succeeding, so it was skipped. Its publisher therefore never updated the required `Harness freshness` check; the old check remained green with `CURRENT_HARNESS_SHA=undefined`. The protected ruleset consequently still reports the required check as expected.
