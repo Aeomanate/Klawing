@@ -138,6 +138,9 @@ Harness PR #186 is merged. The current exact Harness `dev` SHA is `94f752f870cbc
 
 - [x] Refresh dev pin after Harness advances | Update the `.harness` gitlink and both reusable workflow refs to `94f752f870cbc62f8422d17854b2b029f92948e1` after the stale-pin failure.
 - [x] Read changed Harness release-flow files | Verify PR #185 and PR #186 changes in the README, task record, publisher and lifecycle tests.
+- [x] Map prior task-record commit | Add exact SHA ownership after later subtasks made its late-task inference ambiguous.
 - [ ] Verify Harness publisher completion | Confirm both dev releases, v3 historical backfill and unchanged immutable tag refs.
 - [ ] Verify PR #25 exact-head full checks and merge it.
 - [ ] Observe PR #7 fail `Harness freshness` against the newly refreshed dev context before updating PR #7.
+
+| 72fef68b2e47b37ecbe26dc87dc46e148370e215 | Manual Harness refresh in Klawing | Open consumer-dev refresh PR | Records the PR allocation before later follow-up subtasks were added; preserve exact ownership without rewriting history. |
