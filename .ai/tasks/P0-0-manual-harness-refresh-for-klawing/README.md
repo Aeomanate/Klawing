@@ -177,8 +177,8 @@ The new merge-deleter supports an exact newly-created `/delete-branch` issue com
 ### Fifth consumer-dev refresh subtasks
 
 - [x] Observe required freshness failure after second Harness advance | Check run `161148710698` failed on exact PR head `029c78c2` before updating the pin.
-- [ ] Refresh consumer dev after cleanup support | Update the gitlink and both reusable-workflow callers to exact Harness dev `570d213a77a82039187448d635df036cbfd849ed`.
-- [ ] Align consumer merge-deleter caller | Add the trusted issue-comment trigger, issue-number concurrency and cache mode from the current integration example.
+- [x] Refresh consumer dev after cleanup support | Updated the gitlink and both reusable-workflow callers to exact Harness dev `570d213a77a82039187448d635df036cbfd849ed`.
+- [x] Align consumer merge-deleter caller | Added trusted issue-comment trigger, issue-number concurrency and `cache-mode: none` from the current integration example.
 - [ ] Rebuild and verify the latest work-context package | Read package index/manifest and verify all revisions and file checksums.
 - [ ] Validate and merge the consumer-dev refresh | Pass exact-head fast/full checks and confirm MainProtect accepts the current freshness check.
 
