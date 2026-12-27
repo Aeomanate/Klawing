@@ -251,4 +251,5 @@ The branch contains 21 commits not in current `dev` and is 12 commits behind. Ev
 
 The automatic Klawing dev-push freshness scan detected Harness advancing from `b52ae338` to `848675fd746dac4c54ae8c18313a1c69ee8227d4` and failed the feature-branch push gate before any pin change. The new Harness revision changes only the release-severity policy in `.ai/workflows/TASKS_AND_COMMITS.md` and its owning task record; the complete updated mandatory reading set was loaded. No Harness CI implementation or consumer-integration procedure changed. The consumer must still refresh all three exact references (submodule gitlink and both reusable-workflow callers), regenerate the work context, and pass exact-head validation.
 
+- [x] Record Harness dev advance | Capture the automatically detected shared Harness revision and its changed task/commit policy.
 - [ ] Refresh PR #7 pin after Harness dev advance | Update `.harness` and both workflow callers to exact current Harness `dev` `848675fd746dac4c54ae8c18313a1c69ee8227d4`, then regenerate and verify the exact-head work context.
