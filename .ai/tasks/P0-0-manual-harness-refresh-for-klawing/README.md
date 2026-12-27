@@ -193,6 +193,16 @@ PR #26 merged to Klawing `dev` as `e8b3afcec207527a410ac08c3ae4d2330f71997f`. Th
 
 Harness advanced from `570d213a` to `b52ae338` by two commits with zero changed files. No new Harness instructions, workflows, scripts or templates were introduced. The PR #7 branch still pins `94f752f` in its gitlink and both callers. A preliminary branch comparison shows 18 commits ahead and 12 behind current dev, with only the task record in the net file diff; the full unique-commit history still requires inspection after context refresh.
 
+### Unique-content audit method
+
+Before deciding whether to merge or retire PR #7:
+
+1. Enumerate every commit reachable from the PR head but not from current `dev`; inspect each commit's complete changed-file list and patch, not only the net PR diff.
+2. Compare the branch's final tree against current `dev` and identify any file that remains different after the current base is included.
+3. For every unique change, classify it as still-needed implementation, superseded implementation, historical task evidence, or obsolete/conflicting state. A commit being unique by SHA is not proof that its content is still useful.
+4. Preserve useful historical task evidence in the current `dev` task record before closing the PR. Do not preserve stale pin values, outdated branch counts, or completed checklist states as current facts.
+5. Close PR #7 as superseded only if every implementation change is already represented in current `dev` and all remaining task-history facts have been reconciled.
+
 ### PR #7 post-merge refresh subtasks
 
 - [x] Record PR #7 post-merge failure | Check run `161152014669` failed on exact old head `4a1a8787` after PR #26 merged.
