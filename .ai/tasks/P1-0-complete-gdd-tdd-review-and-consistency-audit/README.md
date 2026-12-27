@@ -23,6 +23,8 @@ This branch is based on current Klawing `dev` at `b35c4cb751695eb4aa2cfd01897051
 
 - [ ] Inventory every GDD/TDD card, message, lifecycle event, deletion tombstone, retired question and `ПРАВКА:` marker on the current dev snapshot.
 - [ ] Reconcile every shared mechanic, parameter, formula, unit, range, authority, lifecycle, state transition, protocol field, test contract, illustration and caption.
+- [x] Replace the obsolete next-shot area/opacity fatigue model with fuel-only suffering costs; resolve GDD #112.
+- [x] Define the 30-second disconnect grace expiry as an interrupted match with no winner and a new-session choice; retain process-restart recovery as an infrastructure question.
 - [ ] Apply only unambiguous corrections; preserve unresolved user decisions and review history.
 - [ ] Reconcile the quality backlog so it contains only current unresolved work and implementation gaps.
 - [ ] Run exact-head full CI and review the complete diff; leave the PR for user merge.

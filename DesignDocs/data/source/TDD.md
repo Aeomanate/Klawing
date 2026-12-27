@@ -248,7 +248,7 @@ IServerBootstrap отвечает за жизненный цикл сервер�
 |  **FuelAllocationPolicy** | • Выстрел — однократное списание при принятии команды.; Кисти — списание за оплачиваемую перекраску.; Ударная краска — согласованная обработка одного контакта. | Все списания атомарны. Нельзя расходовать отрицательный остаток. Резерва второй атаки нет. |
 |  **ShotBudgetPolicy** | • Обычная порция.; независимая порция ва-банка. | Каждый AllIn Shot ограничен `AllInShotMaxFraction` от `FuelCapacityUnits`; текущий остаток дополнительно ограничивает выбор. |
 |  **RefillPolicy** | • Полный запас.; частичный.; сбор своей краски и капель.; зарядные зоны.; ограниченные награды за покрытие, точный удар или отказ от атаки. | Пополнение отделено от визуального заполнения и не образует ресурсного цикла. Текущий профиль использует полное пополнение; остальные варианты остаются кандидатами из GDD. |
-|  **SufferingPolicy** | • AreaFatigueFraction от пути.; OpacityFatigueFraction от ударов. | Сохраняет полные имена штрафов и фиксирует их у принятого Shot. Анимация попадания не создаёт страдание. |
+|  **SufferingPolicy** | • ContactBlotMaxFuelFraction.; WarningTrailMaxFuelFraction. | Страдание влияет только на доступный запас топлива через стоимость контактной кляксы и отдельного предупредительного следа. Площадь и непрозрачность следующего снаряда не уменьшаются дополнительными множителями. Анимация попадания не создаёт страдание. |
 |  **PlatformShapePolicy** | • Прямоугольник — базовая маска поверхности.; круг — круглая маска поверхности.; связный пресет — проверенная готовая форма.; пользовательская маска — форма из рисунка игрока после проверки. | Определяет кисть и коллизию внутри окна любого backend. Не стирает оставшуюся чужую краску при сужении. |
 |  **InputMappingStrategy** | • Колёсико и +/−.; две сенсорные половины прицела. | Первая выбранная порция задаётся `InitialShotFuelFraction`; колёсико и кнопки изменяют `FuelShotUnits` шагами `FuelSelectionStepFraction` от полной ёмкости. Выбор ограничивается доступным остатком; сервер повторно проверяет порцию при принятии Shot. Осевое отведение независимо от расхода; основной и дополнительный указатели имеют разные роли. |
 |  **OverloadCueStrategy** | • Пунктир по `OverloadDragRatio`; цвет всей стрелки. | Радиус прицела и порог `OverloadDragRatio` берутся из одной RuleVersion; метка не выбирает количество краски. |
@@ -280,11 +280,11 @@ IServerBootstrap отвечает за жизненный цикл сервер�
 
 ### Проблема #80 · Действия после срока восстановления · Частично
 
-| **Проблема** | Не определено, как завершать матч, если игрок не вернулся в течение 30-секундной паузы восстановления. |
+| **Проблема** | Поведение после истечения `DisconnectGraceSeconds` задано GDD; не определено восстановление после полного аварийного перезапуска процесса арбитра. |
 | --- | --- |
-| **Вопрос** | После истечения срока матч продолжается без игрока, завершается техническим поражением, сохраняется или передаётся другому хосту? |
-| **Обсуждение** | **ИИ · предложение v0.15–0.21:** Одна серверная пауза длительностью до `DisconnectGraceSeconds` на игрока; обрыв клиента и прекращение самого арбитра различаются. При остановке арбитра матч получает статус `Interrupted`. **Открыто:** сохранение, перенос хоста или техническое поражение после долгого обрыва. |
-| **Итог** | Возвращение не выдаёт новый запас или дополнительный выстрел. Базовая политика после `DisconnectGraceSeconds` — `ForfeitDisconnectedPlayer`; изменение поведения после срока остаётся принципиальным вопросом. |
+| **Вопрос** | Как восстановить авторитетный снимок матча после полного аварийного перезапуска арбитра? |
+| **Обсуждение** | Ранее рассматривались техническое поражение, сохранение матча и передача хоста. Выбранное правило GDD: по истечении окна матч получает статус `Interrupted`; победитель и корона не назначаются, игроку показывается экран выбора новой сессии. Возврат в пределах окна восстанавливает авторитетный снимок без повторного списания топлива или повторного применения подтверждённых выстрелов. |
+| **Итог** | Техническое поражение `ForfeitDisconnectedPlayer` не применяется. Отключение клиента и арбитра использует одно окно ожидания; восстановление после полного аварийного перезапуска процесса арбитра остаётся отдельной инфраструктурной задачей. |
 
 ### Проблема #83 · Объём интернет-функций · Частично
 
@@ -695,7 +695,7 @@ CanvasPixelOwner имеет состояния:
 
 Предложение управляемого рикошета: начальная ось идёт от персонажа к первой точке, затем направление задаёт вторая. Выбор первой точки не расходует топливо до подтверждения. Состояния выбора точек разделены с отведением и отменой. Удобство двухточечного ввода остаётся открытым в GDD #17.
 
-Выбранная порция задаёт целевую непрозрачность. Целевая непрозрачность равна доле топлива, умноженной на `ModeEfficiency`, `ImpactOpacityFactor` и `ShotOpacityIntensityMultiplier`, с ограничением 0–1. Базовые значения `ImpactOpacityFactor` и `ShotOpacityIntensityMultiplier` определены в GDD; после вычисления отдельно применяются потери полёта, загрязнение и радиальное затухание.
+Выбранная порция задаёт целевую непрозрачность. Целевая непрозрачность определяется долей топлива, эффективностью режима и `ShotOpacityIntensityMultiplier`, с ограничением 0–1. Площадь и непрозрачность далее уменьшаются только потерями траектории; страдание не добавляет отдельного множителя.
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mrow> <msub> <mi> 𝑓 </mi> <mtext mathvariant="normal"> pnt </mtext> </msub> <mrow> <mspace width="0.333em"> </mspace> <mtext mathvariant="normal"> = </mtext> <mspace width="0.333em"> </mspace> </mrow> <mfrac> <msub> <mtext mathvariant="normal"> Fuel </mtext> <mtext mathvariant="normal"> shot </mtext> </msub> <msub> <mtext mathvariant="normal"> Fuel </mtext> <mtext mathvariant="normal"> cap </mtext> </msub> </mfrac><mspace width="1em"/><mo>(</mo><mn>28</mn><mo>)</mo></mrow> <annotation encoding="application/x-tex"> \mathit{f}_{\text{pnt}}\text{ = }\frac{\text{Fuel}_{\text{shot}}}{\text{Fuel}_{\text{cap}}} </annotation> </semantics> </math>
 
@@ -706,7 +706,6 @@ CanvasPixelOwner имеет состояния:
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑓 </mi> <mtext mathvariant="normal"> pnt </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{f}_{\text{pnt}} </annotation> </semantics> </math> **SelectedPaintFraction** | доля полной ёмкости, выбранная для выстрела |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝛼 </mi> <mtext mathvariant="normal"> tgt </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{\alpha}_{\text{tgt}} </annotation> </semantics> </math> **ShotDesiredOpacity** | целевая непрозрачность до пространственного размазывания |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝜂 </mi> <mtext mathvariant="normal"> mode </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{\eta}_{\text{mode}} </annotation> </semantics> </math> **ModeEfficiency** | усиление режима: один для обычного выстрела, значение `SelfShotEfficiency` для выстрела под себя |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> imp </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{k}_{\text{imp}} </annotation> </semantics> </math> **ImpactOpacityFactor** | базовая доля интенсивности после штрафа за удары; значение задаётся в GDD. |
 |  **ShotOpacityIntensityMultiplier** (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="k sub shot"><msub><mi>k</mi><mtext mathvariant="normal">shot</mtext></msub></math>) | множитель целевой непрозрачности; значение задаётся в GDD. |
 
 Целевая непрозрачность `ShotDesiredOpacity` из формулы (29) распределяется между слоями по `LayerPaintShare`, заданному в GDD. Перед активацией профиля runtime проверяет нормировку долей. Сила и количество краски остаются независимыми; кнопки выбора меняют порцию на десять процентов полной ёмкости.
@@ -859,13 +858,12 @@ SpinAimMaterial в прототипе рисует число пунктирны
 | --- | --- |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> base </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{r}_{\text{base}} </annotation> </semantics> </math> **BaseLandingRadius** | базовый радиус без силы и потерь; `BaseLandingRadiusDiameters` задаётся в диаметрах персонажа |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑟 </mi> <mtext mathvariant="normal"> pnt </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{r}_{\text{pnt}} </annotation> </semantics> </math> **PaintSupportRadius** | радиус области покраски в игровых пикселях |
-|  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑘 </mi> <mtext mathvariant="normal"> area </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{k}_{\text{area}} </annotation> </semantics> </math> **ImpactAreaFactor** | доля площади после страдания; значение задаётся в GDD и строго положительное значение; диапазон `(0; 1]` по GDD |
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mi> 𝑝 </mi> <annotation encoding="application/x-tex"> \mathit{p} </annotation> </semantics> </math>** | координата обрабатываемого игрового пикселя. |
 |  **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <msub> <mi> 𝑐 </mi> <mtext mathvariant="normal"> spot </mtext> </msub> <annotation encoding="application/x-tex"> \mathit{c}_{\text{spot}} </annotation> </semantics> </math>** | центр пятна. |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"> <semantics> <mi> 𝜌 </mi> <annotation encoding="application/x-tex"> \mathit{\rho} </annotation> </semantics> </math> **NormalizedRadius** | расстояние до центра, нормированное на радиус пятна |
 |  <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>f</mi><mtext>abs</mtext></msub></math> **LayerOpacityFactor** | экспоненциальное ослабление непрозрачности внутри каждого слоя по `SurfaceAbsorption`; применяется через профиль (56). |
 
-Профиль `LayerOpacityFactor` применяется отдельно к каждому слою внутри его круглой маски; за пределами маски вклад слоя равен нулю. Самовыстрел не имеет полёта и потерь в след, но использует тот же профиль `SurfaceAbsorption` для радиального распределения непрозрачности. Материал экрана не меняет профиль. Если вычисленный радиус поддержки неположителен, растеризация пропускается, а формулы (44)–(46) для этого контакта не вычисляются. `ImpactOpacityFactor` равен нулю — это не обнуляет радиус: по формуле (29) целевая непрозрачность становится нулевой; при нулевой целевой непрозрачности покраска пропускается отдельно, но физический контакт, `ContactId` и связанные события сохраняются.
+Профиль `LayerOpacityFactor` применяется отдельно к каждому слою внутри его круглой маски; за пределами маски вклад слоя равен нулю. Самовыстрел не имеет полёта и потерь в след, но использует тот же профиль `SurfaceAbsorption` для радиального распределения непрозрачности. Материал экрана не меняет профиль. Если вычисленный радиус поддержки неположителен, растеризация пропускается, а формулы (44)–(46) для этого контакта не вычисляются.
 
 Для каждой капли выбираются две независимые равномерные случайные величины от нуля до единицы. По ним строится равномерное рассеяние по кругу вокруг текущей точки кляксы.
 
@@ -1286,7 +1284,7 @@ Canvas, Territory и PlatformSurface одинаково хранят и отоб
 
 SelfShot начинается, когда первая точка лежит в CharacterBoundingBox. Отведение в любую сторону определяет NormalizedForce, порция меняется обычными +/−. Нет рикошета и потерь в полёте. Разлив получает `ForceSpreadRadiusFactor` и радиальный профиль `SurfaceAbsorption` из общего раздела покраски. Маска может пересечь край платформы; видимая часть внутри неё получает PlatformSurface, остальная открытая часть — Territory. Край окна не обрезает весь разлив.
 
-Базовый радиус самовыстрела до расширения от силы равен `BaseLandingRadius` из формулы (43), умноженному на `SelfShotBaseRadiusMultiplier` из GDD. Для самовыстрела потери в полёте отсутствуют. Затем применяются общий `ForceSpreadRadiusFactor` и радиальный профиль `SurfaceAbsorption`; геометрия и цветовая интенсивность остаются раздельными. Общий коэффициент площади `ImpactAreaFactor` сохраняет действие по формуле (43), если он изменён после страдания персонажа.
+Базовый радиус самовыстрела до расширения от силы равен `BaseLandingRadius` из формулы (43), умноженному на `SelfShotBaseRadiusMultiplier` из GDD. Для самовыстрела потери в полёте отсутствуют. Затем применяются общий `ForceSpreadRadiusFactor` и радиальный профиль `SurfaceAbsorption`; геометрия и цветовая интенсивность остаются раздельными.
 
 Доля топлива самовыстрела использует ту же нормированную долю, что и обычный выстрел:
 
@@ -1323,7 +1321,7 @@ SelfShot начинается, когда первая точка лежит в 
 | **<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="s sub 2"><msub><mi>s</mi><mn>2</mn></msub></math> / SoilingAfterSelfShot** | доля загрязнения после обеих частей самовыстрела, от 0 до 1. |
 | **`BodyCleaningFactor`** | использует множитель ослабления интенсивности от размазывания. |
 
-Для базовых значений конфигурации при расходе на пороге `SelfShotEndTurnFraction` и силе не выше `SpreadStartForceFraction` загрязнение 10% сначала снимается, затем возвращается до 10%. Для других настроек результат пересчитывается через `SelfShotEfficiency`, `OppositePaintSplitFraction` и `ImpactOpacityFactor`. Для поверхностей используется попиксельная интенсивность разлива; доля снятия чужого цвета задаётся `OppositePaintSplitFraction`.
+Для базовых значений конфигурации при расходе на пороге `SelfShotEndTurnFraction` и силе не выше `SpreadStartForceFraction` загрязнение 10% сначала снимается, затем возвращается до 10%. Для других настроек результат пересчитывается через `SelfShotEfficiency`, `OppositePaintSplitFraction`. Для поверхностей используется попиксельная интенсивность разлива; доля снятия чужого цвета задаётся `OppositePaintSplitFraction`.
 
 Покраска разлива применяется на обеих достигнутых поверхностях в одних игровых координатах. Профиль `SurfaceAbsorption` и `ForceOpacityFactor` уменьшают интенсивность широкого края; доля работы, снимающая противоположный цвет, задаётся `OppositePaintSplitFraction`, а остаток добавляет собственный цвет. Результат на теле, карты поверхности и таймер яда обрабатываются разными событиями; очистка тела таймер яда не снимает.
 
@@ -1665,18 +1663,7 @@ CPU сервера решает игровую геометрию и автор�
 
 Фактический порог рассчитывается по значениям `BaseShakeSpeed`, `BaseStickiness` и `InfectionStickinessMultiplier` из GDD. При превышении порога часть избытка передаётся относительной скорости тела. Автосужение и декоративный возврат этот импульс не создают.
 
-Система страдания хранит два независимых штрафа:
-
-Обновление `AreaFatigueFraction` / `OpacityFatigueFraction`, их преобразование в `ImpactAreaFactor` / `ImpactOpacityFactor` и точный момент восстановления или сброса пока не определены. GDD #112 фиксирует этот пробел. Формулы (29) и (43) используют уже зафиксированные значения множителей, но сами по себе не задают накопление штрафов.
-
-|  **Штраф** | **Условие и действие** |
-| --- | --- |
-|  **AreaFatigueFraction** | накопленное ослабление площади из-за вынужденного пути и ударов. |
-|  **OpacityFatigueFraction** | ослабление непрозрачности из-за ударов. |
-|  **ImpactAreaFactor** | строго положительный коэффициент площади из GDD, зафиксированный при принятии выстрела и применяемый в формуле (43) через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mi>area</mi></msub><annotation encoding="application/x-tex">k_{area}</annotation></semantics></math>. |
-|  **ImpactOpacityFactor** | доля оставшейся интенсивности, зафиксированная у того же выстрела. |
-
-При принятии броска накопленные штрафы расходуются один раз. Новые удары относятся к следующему броску.
+Страдание не хранит множители площади или непрозрачности следующего снаряда. Его топливные последствия возникают в момент контакта: контактная клякса списывает топливо в пределах `ContactBlotMaxFuelFraction`, предупредительный след — в пределах `WarningTrailMaxFuelFraction` из GDD. Эти две стоимости учитываются отдельно; дополнительный третий штраф не начисляется. Площадь и непрозрачность следующего снаряда определяются его силой и энергией после потерь траектории. Анимация попадания не создаёт страдание и не меняет расход топлива.
 
 Контакт проверяется непрерывно вдоль пути, чтобы персонаж не перескакивал через край за большой шаг. При касании используются:
 
