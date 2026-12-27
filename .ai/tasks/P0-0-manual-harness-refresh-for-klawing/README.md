@@ -55,10 +55,10 @@ Update the existing consumer integration in Klawing to the current Harness manua
 - [x] Repin after latest Harness dev advance | .harness, consumer-ci.yml and merge-deleter.yml now all pin a26bd4a4d561f9968d62a5e0182214a5556d106c.
 - [x] Refresh open dev PRs | PR #7 is the only open Klawing PR targeting dev; its exact-head Harness workflow rebuilt the work context successfully.
 - [x] Inspect required status checks | Active MainProtect ruleset covers main and dev but contains no required_status_checks rule.
-- [ ] Validate exact-head integration | Pass Harness and DesignDocs checks on the final PR head.
+- [ ] Repin after #162 and #165 | Update the gitlink and both callers to current Harness dev.
 - [ ] Verify required status checks | Confirm branch protection requires the intended freshness and validation checks.
 - [ ] Review and merge to dev | Merge only after all required validation and ownership checks pass.
-- [ ] Verify latest Harness dev after release merges | Re-run freshness after Harness #162 and #165 advanced dev.
+- [x] Verify latest Harness dev after release merges | The exact PR-head gate failed on the stale gitlink and reported current Harness dev.
 
 ## PR allocation
 
@@ -87,4 +87,4 @@ The active repository ruleset `MainProtect` applies to the default branch and `d
 
 Harness PRs #162 and #165 have both merged. Current Harness `dev` is now `c7d15abc3cee4a905927ead3d385c970916a27ed`, while this consumer PR still pins `a26bd4a4d561f9968d62a5e0182214a5556d106c` in the submodule and reusable-workflow callers.
 
-The earlier successful PR run #51987076351 validated the previous Harness revision only; it is not evidence for the current pin. Re-run the exact PR freshness gate without first changing the pin, record its stale-pin failure, then read the current Harness work-context instructions and refresh the submodule and every caller. Rebuild and verify the exact-head work context before resuming implementation.
+The earlier successful PR run #51987076351 validated the previous Harness revision only; it is not evidence for the current pin. The exact PR-head gate was rerun without changing the pin and failed closed, reporting the current Harness SHA. The new Harness instructions and affected integration files have been reviewed. Next update the submodule and every caller to the exact current SHA, then rebuild and verify the exact-head work context before resuming implementation.
