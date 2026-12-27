@@ -196,8 +196,8 @@ Harness advanced from `570d213a` to `b52ae338` by two commits with zero changed 
 ### PR #7 post-merge refresh subtasks
 
 - [x] Record PR #7 post-merge failure | Check run `161152014669` failed on exact old head `4a1a8787` after PR #26 merged.
-- [ ] Refresh PR #7 pin and callers | Update gitlink and both reusable-workflow callers to exact Harness `dev` `b52ae33823a6a4c2e62618824bb763951773a5eb`.
-- [ ] Align PR #7 workflow routing and merge deleter | Carry over the PR #26 stale-pin routing fix and current issue-comment cleanup trigger/cache policy.
+- [x] Refresh PR #7 pin and callers | Updated gitlink and both reusable-workflow callers to exact Harness `dev` `b52ae33823a6a4c2e62618824bb763951773a5eb`.
+- [x] Align PR #7 workflow routing and merge deleter | Carried over the PR #26 stale-pin routing fix and current issue-comment cleanup trigger/cache policy.
 - [ ] Rebuild exact PR #7 work context | Verify target head/base, Harness workflow/current/pinned revisions, gitlink and every manifest checksum.
 - [ ] Reassess all unique PR #7 commits | Inspect each commit's files and determine whether its content is already in current dev or is still useful.
 - [ ] Preserve useful task history and retire superseded PR #7 | Archive any unique historical information in dev before closing; never discard useful work.
