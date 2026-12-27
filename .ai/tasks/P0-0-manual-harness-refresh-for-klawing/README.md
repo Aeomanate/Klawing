@@ -58,6 +58,7 @@ Update the existing consumer integration in Klawing to the current Harness manua
 - [ ] Validate exact-head integration | Pass Harness and DesignDocs checks on the final PR head.
 - [ ] Verify required status checks | Confirm branch protection requires the intended freshness and validation checks.
 - [ ] Review and merge to dev | Merge only after all required validation and ownership checks pass.
+- [ ] Verify latest Harness dev after release merges | Re-run freshness after Harness #162 and #165 advanced dev.
 
 ## PR allocation
 
@@ -80,3 +81,10 @@ The manual refresh then moved the gitlink and both reusable-workflow callers to 
 The active repository ruleset `MainProtect` applies to the default branch and `dev`. Its current rules require deletion protection, non-fast-forward protection and pull requests with merge commits, but do not include a `required_status_checks` rule. The exact PR head `ae5cb6e` has successful `Harness pin freshness` and `Harness freshness` checks, but the active ruleset does not currently make `Harness freshness` a merge blocker.
 
 **Owner action required:** add the `Harness freshness` status check as a required check to `MainProtect` for both `main` and `dev`. The connector cannot update repository rulesets or read classic branch-protection settings; no merge should occur until the required-check rule is confirmed.
+
+
+## Follow-up finding — Harness release-note PRs advanced dev again
+
+Harness PRs #162 and #165 have both merged. Current Harness `dev` is now `c7d15abc3cee4a905927ead3d385c970916a27ed`, while this consumer PR still pins `a26bd4a4d561f9968d62a5e0182214a5556d106c` in the submodule and reusable-workflow callers.
+
+The earlier successful PR run #51987076351 validated the previous Harness revision only; it is not evidence for the current pin. Re-run the exact PR freshness gate without first changing the pin, record its stale-pin failure, then read the current Harness work-context instructions and refresh the submodule and every caller. Rebuild and verify the exact-head work context before resuming implementation.
