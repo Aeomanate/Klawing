@@ -125,6 +125,7 @@ The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable 
 
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
+| 90729e69bd61b2d4d1caf91adffa8d72e73f080d | Manual Harness refresh in Klawing | Record ambiguous PR #7 pin commit mapping | The commit was created while two identical task labels existed; this exact SHA mapping preserves its ownership after the duplicate label was removed. |
 | 358833b8acbd02c882ad5dfe61d6ddb951108481 | Manual Harness refresh in Klawing | Refresh PR #7 pin and callers | The original refresh label appears more than once in the reconciled history; this unique label resolves the exact implementation commit. |
 | 4a1a878758f39c3f90e3880ae5c255fceababd8d | Manual Harness refresh in Klawing | Merge current dev into PR #7 branch | The historical merge commit used an earlier task label; this exact mapping binds it to the current canonical merge-and-preserve subtask. |
 | a583419e9d32612165fac5d04277dac457d1716e | Manual Harness refresh in Klawing | Record PR #7 post-merge failure | The failure-capture commit predates the reconciled task record; this exact mapping binds it to the current post-merge failure record. |
@@ -253,3 +254,5 @@ The automatic Klawing dev-push freshness scan detected Harness advancing from `b
 
 - [x] Record Harness dev advance | Capture the automatically detected shared Harness revision and its changed task/commit policy.
 - [ ] Refresh PR #7 pin after Harness dev advance | Update `.harness` and both workflow callers to exact current Harness `dev` `848675fd746dac4c54ae8c18313a1c69ee8227d4`, then regenerate and verify the exact-head work context.
+
+- [x] Record PR #7 task mapping repair | Preserve exact ownership for the commit created while duplicate task labels existed.
