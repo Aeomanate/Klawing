@@ -175,7 +175,7 @@ After enabling the pinned reusable workflow to run despite the separate pin gate
 ### Fourth consumer-dev refresh subtasks
 
 - [x] Observe required freshness failure after Harness advance | Check run `161147984592` failed on exact PR head `4a280af2` before updating the pin.
-- [ ] Refresh consumer dev after publisher fix | Update the gitlink and both reusable-workflow callers to exact Harness dev `4ca11029f3648b0276d5a972cb320d5e6ca0b657`.
+- [x] Refresh consumer dev after publisher fix | Updated the gitlink and both reusable-workflow callers to exact Harness dev `4ca11029f3648b0276d5a972cb320d5e6ca0b657`.
 - [ ] Rebuild and verify the refreshed work-context package | Read package index/manifest and verify all revisions and file checksums.
 - [ ] Validate and merge refreshed consumer dev | Pass fast and full validation; confirm the required freshness check is green and accepted by MainProtect.
 
