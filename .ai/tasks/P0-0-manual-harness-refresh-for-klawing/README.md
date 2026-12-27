@@ -166,6 +166,22 @@ Klawing `dev` still pins `94f752f`, so it is stale against Harness `e165a974`. P
 
 
 
+
+
+## Follow-up — Harness dev advanced with explicit connector cleanup support (2026-12-27)
+
+Harness dev advanced again from `4ca11029` to `570d213a77a82039187448d635df036cbfd849ed`. PR #26's exact head `029c78c2f0f15eafc02740710bb68d2cc58f9896` then received a failed required `Harness freshness` check (run `52115610636`, check run `161148710698`) before this pin update. The changed Harness files were read: session branch-cleanup procedure, consumer integration guide, merge-deleter implementation/tests, reusable workflow, Harness caller, consumer example, workflow contract and P1-5 task record.
+
+The new merge-deleter supports an exact newly-created `/delete-branch` issue comment from a trusted repository collaborator when connector-driven PR closure does not trigger the cleanup workflow. It re-resolves the PR and retains protected-branch, same-repository, other-open-PR and exact-head safeguards. The consumer caller must now listen for `issue_comment.created`, use the issue/PR number for concurrency, and set `cache-mode: none`.
+
+### Fifth consumer-dev refresh subtasks
+
+- [x] Observe required freshness failure after second Harness advance | Check run `161148710698` failed on exact PR head `029c78c2` before updating the pin.
+- [ ] Refresh consumer dev after cleanup support | Update the gitlink and both reusable-workflow callers to exact Harness dev `570d213a77a82039187448d635df036cbfd849ed`.
+- [ ] Align consumer merge-deleter caller | Add the trusted issue-comment trigger, issue-number concurrency and cache mode from the current integration example.
+- [ ] Rebuild and verify the latest work-context package | Read package index/manifest and verify all revisions and file checksums.
+- [ ] Validate and merge the consumer-dev refresh | Pass exact-head fast/full checks and confirm MainProtect accepts the current freshness check.
+
 ## Follow-up — required freshness failure after the Harness publisher fix (2026-12-27)
 
 Harness PR #194 merged to dev as `4ca11029f3648b0276d5a972cb320d5e6ca0b657`. Its publisher now receives the exact current Harness SHA and fails closed when revision evidence is absent or inconsistent. Comparing `7f7cc58f` to the new dev commit shows only the publisher helper/tests, adapter entries, reusable workflow publisher and its task record; these changed files have been read.
