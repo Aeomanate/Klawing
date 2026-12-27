@@ -166,12 +166,12 @@ Klawing `dev` still pins `94f752f`, so it is stale against Harness `e165a974`. P
 
 Harness PR #192 merged as `7f7cc58f20a91c46c5fa976da04f9346d75adb20`; this is the new exact Harness `dev` SHA. The only changed paths since `e165a974` are `.github/scripts/notify-stale-consumer-prs.js`, its behavior tests and the P1-0 task record. The notifier now treats only permission-denied comment listing/creation as best-effort after publishing the required freshness check; unrelated API errors still fail. No root instructions, workflows, templates or integration configuration changed.
 
-PR #26 still pins `e165a974`. Do not update it yet: first observe the new `Harness freshness` failure on its exact current head after this Harness advance, then refresh the consumer-dev branch and rebuild its work-context package.
+PR #26 was still pinned to `e165a974` when Harness advanced. Its exact head `1ead0f2` then received the expected `Harness freshness` failure in run `52111399935`, reporting current Harness `dev` `7f7cc58f`. That failure was observed before updating the pin; the refresh is recorded in the subtasks below.
 
 ### Third consumer-dev refresh subtasks
 
 - [x] Record Harness consumer-notifier update | PR #192 merged as `7f7cc58f`; changed paths and behavior were read and reviewed.
-- [ ] Observe PR #26 fail `Harness freshness` against `7f7cc58f` before changing its pin.
-- [ ] Refresh PR #26 `.harness` gitlink and both callers to exact Harness `dev` SHA `7f7cc58f20a91c46c5fa976da04f9346d75adb20`.
+- [x] Observe PR #26 fail `Harness freshness` against `7f7cc58f` before changing its pin | Run `52111399935` failed on exact head `1ead0f2` before the pin update.
+- [x] Refresh consumer dev after notifier fix | Updated the `.harness` gitlink and both callers to exact Harness `dev` SHA `7f7cc58f20a91c46c5fa976da04f9346d75adb20`.
 - [ ] Rebuild PR #26's exact work-context package; read its package `INDEX.md` and `manifest.json` first, then verify all revisions and checksums.
 - [ ] Move PR #26 to Ready only after the refreshed context and fast checks pass; run full validation and merge.
