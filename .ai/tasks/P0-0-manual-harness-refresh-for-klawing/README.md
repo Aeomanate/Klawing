@@ -253,6 +253,13 @@ The branch contains 21 commits not in current `dev` and is 12 commits behind. Ev
 The automatic Klawing dev-push freshness scan detected Harness advancing from `b52ae338` to `848675fd746dac4c54ae8c18313a1c69ee8227d4` and failed the feature-branch push gate before any pin change. The new Harness revision changes only the release-severity policy in `.ai/workflows/TASKS_AND_COMMITS.md` and its owning task record; the complete updated mandatory reading set was loaded. No Harness CI implementation or consumer-integration procedure changed. The consumer must still refresh all three exact references (submodule gitlink and both reusable-workflow callers), regenerate the work context, and pass exact-head validation.
 
 - [x] Record Harness dev advance | Capture the automatically detected shared Harness revision and its changed task/commit policy.
-- [ ] Refresh PR #7 pin after Harness dev advance | Update `.harness` and both workflow callers to exact current Harness `dev` `848675fd746dac4c54ae8c18313a1c69ee8227d4`, then regenerate and verify the exact-head work context.
+- [x] Refresh PR #7 pin after Harness dev advance | Updated `.harness` and both callers to `848675fd`; exact-head work context and push CI passed before the next Harness advance.
 
 - [x] Record PR #7 task mapping repair | Preserve exact ownership for the commit created while duplicate task labels existed.
+
+## Follow-up — Harness dev advanced again (2026-12-27)
+
+The automatic Klawing push gate detected Harness advancing from `848675fd746dac4c54ae8c18313a1c69ee8227d4` to `434020388df8b0fbc95c1e0dd05f72ee0c263f07`. The exact failure was published on PR #7 branch head `6f3e57b5128eb9d3fa83b995fc543083a44c73ee` by freshness job `161162539114`, before changing the pin. The Harness diff contains only `.ai/tasks/P1-5-dev-only-merge-routing-and-branch-cleanup/README.md`; the updated task record confirms the stale branch audit and cleanup work is complete and only `main` and `dev` remain. Root instructions, shared standards/workflows, CI and reusable integration procedures are unchanged.
+
+- [x] Record latest Harness dev advance | Capture the automatic stale-pin failure and verify the exact Harness diff.
+- [ ] Refresh PR #7 pin after next Harness advance | Update `.harness` and both workflow callers to exact current Harness `dev` `434020388df8b0fbc95c1e0dd05f72ee0c263f07`, then regenerate and verify the exact-head work context.
