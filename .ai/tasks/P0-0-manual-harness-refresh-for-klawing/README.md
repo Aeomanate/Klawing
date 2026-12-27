@@ -172,7 +172,7 @@ The consumer workflow must run its pinned reusable workflow on PR events even wh
 
 ### Routing correction subtask
 
-- [ ] Run reusable workflow when PR pin is stale | Publish a failing required freshness check instead of skipping the reusable workflow.
+- [x] Run reusable workflow when PR pin is stale | Invoke the pinned workflow on PR events after pin-gate failure so it publishes the required freshness failure.
 
 ## Follow-up — consumer stale-notification fix merged to Harness dev (2026-12-27)
 
