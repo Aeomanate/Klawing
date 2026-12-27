@@ -155,8 +155,8 @@ Klawing `dev` still pins `94f752f`, so it is stale against Harness `e165a974`. P
 
 ### Second consumer-dev refresh subtasks
 
-- [ ] Plan second consumer-dev refresh | Record PR #188 stable promotion, PR #189 synchronization and the exact new Harness SHA before changing the consumer pin.
-- [ ] Refresh consumer dev after stable promotion | Update the `.harness` gitlink and both reusable-workflow callers to `e165a974281f0bbe0655c8de41ea1af6e57db376`.
+- [x] Plan second consumer-dev refresh | Recorded PR #188 stable promotion, PR #189 synchronization and the exact new Harness SHA before changing the consumer pin.
+- [x] Refresh consumer dev after stable promotion | Updated the `.harness` gitlink and both reusable-workflow callers to `e165a974281f0bbe0655c8de41ea1af6e57db376`.
 - [ ] Verify exact-head fast and full checks, then merge the focused consumer-dev refresh PR.
 - [ ] Observe the post-merge dev-push `Harness freshness` failure on PR #7.
 - [ ] Only after that failure, refresh PR #7's gitlink and callers, rebuild its exact work-context package, and read the package index and manifest.
