@@ -151,12 +151,34 @@ def main() -> int:
         errors.append("GDD must define permeable entry into both player territories and the shared paint-allocation scope.")
     if not all(term in source for term in ("`MatchId`", "`NextContactId`", "`ProcessedContactIds`")):
         errors.append("The match snapshot must persist the ContactId namespace, next counter, and processed-ID set.")
-    if any(f"<mn>{number}</mn>" not in source for number in range(100, 106)):
-        errors.append("TDD equations (100)-(105) must remain present for their documented references.")
     if not all(term in source for term in ("ConfigChangeRequest", "ExpectedConfigRevision", "ConfigChanged", "PresentationConfigHash")):
         errors.append("Server and presentation configuration-change contracts must remain documented.")
-    if any(f"<mn>{number}</mn>" not in source for number in range(1, 114)):
-        errors.append("The numbered TDD formula sequence (1)-(113) must remain complete.")
+    numbered_formula_numbers = []
+    for formula in html.select("#doc-content math[display='block']"):
+        label = formula.get("aria-label", "")
+        match = re.search(r"\\((\\d+)\\)\\s*$", label)
+        if match:
+            numbered_formula_numbers.append(int(match.group(1)))
+            continue
+        for row in formula.find_all("mrow"):
+            children = [child for child in row.children if getattr(child, "name", None) and child.name != "mspace"]
+            if len(children) >= 3:
+                suffix = children[-3:]
+                if (
+                    [node.name for node in suffix] == ["mo", "mn", "mo"]
+                    and suffix[0].get_text(strip=True) == "("
+                    and suffix[2].get_text(strip=True) == ")"
+                    and suffix[1].get_text(strip=True).isdecimal()
+                ):
+                    numbered_formula_numbers.append(int(suffix[1].get_text(strip=True)))
+                    break
+    if (
+        not numbered_formula_numbers
+        or len(numbered_formula_numbers) != len(set(numbered_formula_numbers))
+        or min(numbered_formula_numbers) != 1
+        or max(numbered_formula_numbers) != 116
+    ):
+        errors.append("Rendered TDD block formulas must have unique MathML equation labels spanning 1 through 116.")
     inline_code = re.sub(r"```[\s\S]*?```", "", source)
     math_code_spans = re.findall(r"`([^`\n]+)`", inline_code)
     if any(re.search(r"[αβγΔΣπρλ≤≥≈∑√∫−×÷]|\\\\(?:alpha|beta|Delta|le|ge|cdot|frac|sqrt|sum)|<math", span) for span in math_code_spans):

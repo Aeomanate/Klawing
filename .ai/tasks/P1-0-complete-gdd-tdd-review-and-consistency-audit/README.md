@@ -95,3 +95,5 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Add original request task metadata | Satisfy Harness task ownership validation for this task record.
 
 - [x] Allow formula references outside chapter order | Validate uniqueness and range without imposing document order.
+
+- [x] Replace formula presence checks with structural validation | Parse rendered MathML labels instead of searching for literal equation numbers.
