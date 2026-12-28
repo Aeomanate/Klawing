@@ -25,9 +25,28 @@ def issue_ids(source: str) -> set[int]:
 
 
 def parse_table_row(line: str):
-    if not line.strip().startswith("|"):
+    value = line.strip()
+    if not value.startswith("|"):
         return None
-    cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+    value = value[1:]
+    if value.endswith("|"):
+        backslashes = len(value[:-1]) - len(value[:-1].rstrip("\\"))
+        if backslashes % 2 == 0:
+            value = value[:-1]
+    cells = []
+    current = []
+    escaped = False
+    for character in value:
+        if character == "|" and not escaped:
+            cells.append("".join(current).strip())
+            current = []
+        else:
+            current.append(character)
+        if character == "\\" and not escaped:
+            escaped = True
+        else:
+            escaped = False
+    cells.append("".join(current).strip())
     if cells and all(set(cell) <= {"-", ":", " "} for cell in cells):
         return None
     return cells
@@ -44,11 +63,11 @@ def issue_table_rows(lines: list[str], heading_index: int) -> list[list[str]]:
     rows = []
     for line in lines[heading_index + 1:]:
         if not line.strip():
-            if rows:
-                break
             continue
         cells = parse_table_row(line)
         if cells is None:
+            if line.strip().startswith("|"):
+                continue
             if rows:
                 break
             continue

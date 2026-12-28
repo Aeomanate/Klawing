@@ -150,4 +150,4 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 4. No active test or fixture treats a retired gameplay parameter as current configuration.
 5. Ruff, editor tests, host tests, document validation, browser integration, diagram checks and release-package validation pass on the exact PR head.
 
-- [ ] Escape issue-card table pipes | Preserve mathematical absolute-value notation without breaking Markdown table structure.
+- [x] Escape issue-card table pipes | Preserve mathematical absolute-value notation without breaking Markdown table structure.

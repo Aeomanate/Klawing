@@ -1,6 +1,7 @@
 """Behavior tests for the issue lifecycle parser and structural validators."""
 from validate_klawing import (
     issue_ids,
+    issue_table_rows,
     markdown_table_rows,
     validate_issue_references,
     parse_issue_heading,
@@ -35,6 +36,26 @@ def test_issue_reference_validator_ignores_unrelated_hash_numbers():
         set(),
     )
     assert errors == ["GDD contains dangling issue reference 18"]
+
+
+def test_markdown_table_parser_preserves_escaped_pipe_characters():
+    assert list(markdown_table_rows(r"| **Обсуждение** | Абсолютное значение \\|r\\| в формуле. |")) == [
+        ["**Обсуждение**", r"Абсолютное значение \\|r\\| в формуле."]
+    ]
+
+
+def test_issue_card_parser_accepts_blank_lines_between_schema_rows():
+    source = [
+        "### Проблема #17 · Synthetic issue · Частично",
+        "| **Проблема** | Description |",
+        "",
+        "| **Вопрос** | Question |",
+        "",
+        "| **Обсуждение** | Discussion |",
+        "",
+        "| **Итог** | Outcome |",
+    ]
+    assert len(issue_table_rows(source, 0)) == 4
 
 
 def test_markdown_table_parser_skips_separator_rows_and_preserves_cells():
