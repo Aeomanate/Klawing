@@ -16,7 +16,7 @@ def test_numbered_equations_render_as_unique_contiguous_mathml_blocks():
         expression = formula.find("mrow")
         assert expression is not None
         label = formula.get("aria-label", "")
-        match = re.search(r"\\((\\d+)\\)\\s*$", label)
+        match = re.search(r"\((\d+)\)\s*$", label)
         if match:
             numbers.append(int(match.group(1)))
             continue
