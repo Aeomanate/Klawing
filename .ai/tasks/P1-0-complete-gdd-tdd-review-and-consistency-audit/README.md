@@ -118,3 +118,5 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Align issue retirement task mapping | Match the exact commit subtask label to its owning task entry.
 
 - [x] Clarify retired replacement references | Include the current pixel-ownership and full-pass fuel-cost contracts.
+
+- [x] Fix validator and diagram-test import formatting | Apply Ruff's required separation after future imports.

@@ -1,5 +1,6 @@
 """Geometry and reproducibility checks for editable diagram scenes."""
 from __future__ import annotations
+
 import json
 import math
 import re

@@ -1,5 +1,6 @@
 """Validate document schemas and cross-reference integrity without prose-presence tests."""
 from __future__ import annotations
+
 import json
 import re
 from pathlib import Path
