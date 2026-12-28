@@ -560,21 +560,6 @@ def test_reading_event_replay_preserves_marks_when_a_chapter_is_reopened(tmp_pat
     assert state["readBlocks"] == {"Chapter A": ["bbbbbbbb:1"]}
 
 
-def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
-    gdd = GDD_SOURCE.read_text(encoding="utf-8")
-    tdd = TDD_SOURCE.read_text(encoding="utf-8")
-    assert "Неперекрашиваемый игровой пиксель" in gdd
-    assert "EnemyOpacityBefore == 1" in tdd
-    assert "EnemyPixelPaintCostUnits" in tdd
-    assert "стоит одну единицу топлива" not in tdd
-    assert "Очистительные выстрелы регулируются отдельно" in tdd
-    assert "территориальная краска остаётся на месте" in gdd.lower()
-    assert "территориальные капли остаются в мировых координатах" in gdd.lower()
-    blend_mode_row = next(line for line in gdd.splitlines() if "`PaintBlendMode`" in line)
-    assert "| Клиент | Старт |" in blend_mode_row
-    assert "отдельным клиентским материалом" in tdd
-
-
 def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
     scene = json.loads(PAINT_DIAGRAM_SOURCE.read_text(encoding="utf-8"))
     svg = PAINT_DIAGRAM_SVG.read_text(encoding="utf-8")

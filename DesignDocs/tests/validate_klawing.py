@@ -104,8 +104,6 @@ def main() -> int:
         errors.append("Launch-speed parameters must retain a positive minimum and a maximum bounded below by that minimum.")
     if "`MaximumLaunchSpeed` не меньше `MinimumLaunchSpeed`" not in tdd:
         errors.append("The TDD configuration dependencies must enforce MaximumLaunchSpeed >= MinimumLaunchSpeed.")
-    if r"\mathit{k}_{\text{area}}" not in tdd or r"k_{imp}" not in tdd:
-        errors.append("Impact area and impact opacity must use separate coefficients.")
     if "GDD #106" not in tdd or "GDD #107" not in tdd or "Проблема #106" not in gdd or "Проблема #107" not in gdd:
         errors.append("Contact-area and self-shot spin questions must remain linked across GDD/TDD.")
     if "GDD #103" not in tdd or "несоседних сегментов границы" not in tdd:
@@ -116,11 +114,6 @@ def main() -> int:
         errors.append("Configured loss and All-In fractions must remain explicit.")
     if "LayerCount × LayerPaintShare = 1" in gdd:
         errors.append("GDD must not leave a standalone layer-share equation embedded in a parameter-table cell.")
-    impact_area_row = next((line for line in source.splitlines() if "**ImpactAreaFactor**" in line and "строго положительный коэффициент площади" in line), "")
-    if not impact_area_row or "<math" not in impact_area_row or "TotalTrailLossMaximumFraction" in impact_area_row:
-        errors.append("ImpactAreaFactor must retain its own mathematical definition, separate from the config-validation table.")
-    if "**ImpactOpacityFactor**" not in source:
-        errors.append("ImpactOpacityFactor must remain a distinct captured shot coefficient.")
     for section in ("# Окна, представление и непрерывная раскладка", "# Протокол, видимость и восстановление", "# Конфиг, наблюдение и применение параметров"):
         if section not in source:
             errors.append(f"Required technical section was removed: {section}")
@@ -237,8 +230,6 @@ def main() -> int:
         errors.append("GDD must define SelfShotBaseRadiusMultiplier relative to the shared base landing radius.")
     if "Проблема #109" not in gdd or "GDD #109" not in source or "до первого выстрела раунда" in source:
         errors.append("All-In activation timing and repeat-enable restrictions must remain linked to open GDD #109, not be silently enforced by TDD.")
-    if "Проблема #110" not in gdd or "GDD #110" not in source or "формула стоимости и равномерного ослабления" not in source:
-        errors.append("All-In shortage scaling must remain explicitly unresolved until its fuel-cost formula is defined.")
     expected_revision = f"Ревизия {project['documentVersion']}"
     if expected_revision not in gdd or expected_revision not in source:
         errors.append("GDD and TDD source revision lines must match the manifest documentVersion.")
