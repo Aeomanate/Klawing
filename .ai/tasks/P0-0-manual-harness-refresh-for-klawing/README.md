@@ -285,3 +285,20 @@ PR #31 was opened on exact head `9bcc6a327c81a833dcf1dac5f9de2781a9b6f4f2`. Its 
 - [x] Pin gitlink and reusable workflows to current dev | Set `.harness` and both caller refs to the exact current Harness SHA.
 - [ ] Validate and merge consumer-dev refresh | Require exact-head Harness freshness and full CI before integrating into dev.
 - [ ] After dev refresh merges, process each stale feature PR | Wait for its freshness failure, then rebuild its exact work context, reread changed instructions and refresh its gitlink/callers.
+
+
+## Follow-up — Harness dev advanced to 9e2c2e8 (2026-12-28)
+
+PR #34 on exact head `c0264e3e77d96429ace736a04dbae76a40019712` failed the required Harness freshness gate before any pin change (Repository CI run `52309568911`, freshness job `161776444809`). The failure reported current Harness `dev` `9e2c2e8c4b70c44e03951afa6e7aa8435ef8c871`; Klawing `dev` still pins `d70782c63dd1fcb6c570db2f89af4810795b99f5` in the gitlink and both reusable callers.
+
+Compared the 75-commit Harness advance and read the updated mandatory instructions, standards, workflow procedures, task/commit policy, integration guide, work-context rules, CI workflow and content-policy utilities. The changed shared guidance now requires ASCII-only tracked non-Markdown text, changed-file em-dash normalization, and source-text tests based on behavior and structure.
+
+Klawing `main` is `515fe8bd6e982ce0a514d5d07843888fe3b96064`; `dev` is `db164c9c1b9d4bd7ffe793712cab79b7dcfb5668`. The single main-only commit after merge base `4b7c465548f26ce470891995c387a9bf4f8a3a1a` changes no files. A merge-only commit `651b9c8626dc8c6bcc8ee3bba5069023f8f10599` records current `dev` as first parent and current `main` as second parent, retaining the exact `dev` tree while restoring main ancestry. The focused refresh branch starts from that merge commit.
+
+### Refresh subtasks
+
+- [ ] Refresh consumer dev after Harness advances | Update the gitlink and both reusable workflow callers to exact Harness dev `9e2c2e8c4b70c44e03951afa6e7aa8435ef8c871` in the protected-dev PR.
+- [ ] Rebuild and verify the exact-head work context | Check target base/head, Harness workflow/current/pinned SHA, gitlink and every manifest checksum.
+- [ ] Pass exact-head fast/full validation and merge the consumer-dev refresh | Preserve the merge-only main ancestry commit.
+- [ ] Observe the post-merge Harness freshness failure on PR #34 | Wait for the dev-push scan to publish a fresh failure before changing the feature branch.
+- [ ] Refresh PR #34 after its failure | Merge current dev, update the gitlink and both callers, rebuild the work context and reread the package index/manifest before continuing the test audit.
