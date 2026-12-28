@@ -59,6 +59,9 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Remove obsolete text-presence tests and replace formula checks with structural MathML validation | Drop tests tied to removed mechanics and deleted diagrams; retain rendered formula structure and numbering checks.
 - [x] Support both accessible MathML render variants in formula inventory tests | Validate semantic annotations when present and accessible labels for direct MathML output.
 - [x] Fix formula-test import ordering | Keep Ruff validation clean after the structural test rewrite.
+- [x] Remove obsolete source-presence tests | Use structural formula validation instead of checking document strings.
+- [x] Validate rendered MathML variants | Support semantic and accessible-label render paths.
+- [x] Map overlength test-cleanup subjects | Preserve original commit subjects with exact SHA ownership.
 
 
 ## Historical commit mappings
@@ -66,5 +69,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 | Commit SHA | Original task | Subtask label | Reason |
 |---|---|---|---|
 | 7a598e856c44a6aa68bf1d38e8b81c0870c1ad6f | Complete GDD/TDD review and consistency audit | Align TDD all-in and diagram sources | The implementation subject used a combined overlength label; this exact mapping binds it to the concise canonical subtask without rewriting history. |
+| 5bd60e6b702b4e94a36d1eb5ba53f2beb4f25888 | Complete GDD/TDD review and consistency audit | Remove obsolete source-presence tests | The original subject exceeded the task-label word limit; preserve it and map to this concise canonical subtask. |
+| 0019c7a6bab827b75ed05ad5ec6415da7bbcaf49 | Complete GDD/TDD review and consistency audit | Validate rendered MathML variants | The original subject exceeded the task-label word limit; preserve it and map to this concise canonical subtask. |
 
 - [x] Repair source-alignment task mapping | Record the exact SHA mapping for the source-alignment implementation commit.
