@@ -135,6 +135,7 @@ The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable 
 
 
 | 72fef68b2e47b37ecbe26dc87dc46e148370e215 | Manual Harness refresh in Klawing | Open consumer-dev refresh PR | Records the PR allocation before later follow-up subtasks were added; preserve exact ownership without rewriting history. |
+| 916b233925e67bc05ae38d72a41916e3f50a088d | Manual Harness refresh in Klawing | Record latest Harness dev advance and observed PR freshness failure | The task-capture commit was rejected because its late subtask label was not an exact match; this mapping preserves ownership without rewriting history. |
 
 ## Follow-up — Harness advanced during PR #25 validation (2026-12-27)
 
@@ -270,6 +271,8 @@ The automatic Klawing push gate detected Harness advancing from `848675fd746dac4
 PR #31 was opened on exact head `9bcc6a327c81a833dcf1dac5f9de2781a9b6f4f2`. Its `Harness pin freshness` check failed before any pin change and reported current Harness `dev` `d70782c63dd1fcb6c570db2f89af4810795b99f5`; the target still pinned `65243f05eada533522dcdf48b633e197f45c2389` in the gitlink and both reusable-workflow callers. The comparison from `65243f0` to `d70782c` contains 21 commits and only task-record changes; the complete mandatory Harness reading set was loaded and no new shared instructions or workflows were introduced. Per the canonical refresh sequence, update consumer `dev` first through a focused PR. Do not refresh PR #31 or other feature PRs until that dev refresh is merged and their own freshness failures are observed.
 
 - [x] Observe PR #31 freshness failure before changing any pin | Run `52283459213`, job `161689078996`, failed on exact head `9bcc6a3` and reported current Harness `d70782c`.
+- [x] Record latest Harness dev advance and observed PR freshness failure | Capture the current SHA and exact failed check before refreshing consumer dev.
+- [x] Repair task ownership mapping | Add an exact SHA mapping for the task-record commit rejected by the first refreshed PR validation.
 - [x] Compare and reread Harness changes | 21 commits, 11 changed files, all task records; mandatory shared reading set unchanged.
 - [x] Refresh consumer dev | Set the gitlink and both reusable-workflow callers to exact Harness dev `d70782c63dd1fcb6c570db2f89af4810795b99f5`.
 - [ ] Validate and merge consumer-dev refresh | Require exact-head Harness freshness and full CI before integrating into dev.
