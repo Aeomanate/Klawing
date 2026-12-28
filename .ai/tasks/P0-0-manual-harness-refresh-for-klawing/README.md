@@ -138,6 +138,8 @@ The current consumer caller is `.github/workflows/ci.yml`; it pins the reusable 
 | 916b233925e67bc05ae38d72a41916e3f50a088d | Manual Harness refresh in Klawing | Record latest Harness dev advance and observed PR freshness failure | The task-capture commit was rejected because its late subtask label was not an exact match; this mapping preserves ownership without rewriting history. |
 | be9f3d1c11c6c24701a1449a282268e9e5250dce | Manual Harness refresh in Klawing | Pin gitlink and reusable workflows to current dev | The implementation commit preceded the exact task-label repair; this mapping preserves ownership without rewriting history. |
 | db69f933ca641e839c3611d5858aea90005f470d | Manual Harness refresh in Klawing | Repair implementation commit ownership mapping | This task-history repair commit needs an exact mapping because the same repair label was already used once; preserve history without rewriting it. |
+| 367a610269f5b60cf2a3dc4d9c6e9c60311f5abe | Manual Harness refresh in Klawing | Repair task ownership mapping | The repair commit introduced two late task entries; this exact mapping resolves its intended task item without rewriting history. |
+| 8cc82a80d5e4907a1803808d0a4b5d199b794e3b | Manual Harness refresh in Klawing | Repair implementation commit ownership mapping | The repair commit introduced multiple late entries; this exact mapping preserves its original task ownership without rewriting history. |
 
 ## Follow-up — Harness advanced during PR #25 validation (2026-12-27)
 
@@ -277,6 +279,7 @@ PR #31 was opened on exact head `9bcc6a327c81a833dcf1dac5f9de2781a9b6f4f2`. Its 
 - [x] Repair task ownership mapping | Add an exact SHA mapping for the task-record commit rejected by the first refreshed PR validation.
 - [x] Repair implementation commit ownership mapping | Add an exact SHA mapping for the pin-refresh implementation commit rejected by PR validation.
 - [x] Map the final task-history repair commit | Record the exact SHA ownership of the latest task-record repair commit.
+- [x] Repair remaining task mappings | Map the earlier task-history repair commits to their exact task entries.
 - [x] Compare and reread Harness changes | 21 commits, 11 changed files, all task records; mandatory shared reading set unchanged.
 - [x] Refresh consumer dev | Set the gitlink and both reusable-workflow callers to exact Harness dev `d70782c63dd1fcb6c570db2f89af4810795b99f5`.
 - [x] Pin gitlink and reusable workflows to current dev | Set `.harness` and both caller refs to the exact current Harness SHA.
