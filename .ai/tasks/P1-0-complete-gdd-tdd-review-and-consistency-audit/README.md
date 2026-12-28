@@ -51,4 +51,14 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Align the legacy TDD all-in block with GDD #109 and #110 | Remove the stale EnemyPixelPaintCostUnits reference and old unresolved #110 wording; preserve same-player reactivation as unresolved.
 - [x] Restore generated diagram source parity | Revert SVG-only edits to the current JSON-generated output or update JSON sources and regenerate; never keep hand-edited generated SVGs.
 - [x] Correct the GDD suffering glossary | State that suffering reduces available fuel, not the next shot's area or opacity.
+- [x] Align TDD all-in and diagram sources | Reconcile the legacy all-in block and restore both generated SVGs to their JSON source.
 - [ ] Reconcile the quality backlog and complete the exact-head audit | Recount records and preserve only current unresolved questions and implementation gaps.
+
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+| 7a598e856c44a6aa68bf1d38e8b81c0870c1ad6f | Complete GDD/TDD review and consistency audit | Align TDD all-in and diagram sources | The implementation subject used a combined overlength label; this exact mapping binds it to the concise canonical subtask without rewriting history. |
+
+- [x] Repair source-alignment task mapping | Record the exact SHA mapping for the source-alignment implementation commit.
