@@ -101,3 +101,5 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Correct MathML label parsing in validator | Match the rendered equation-number format.
 
 - [x] Clarify paint-pass step bound | Replace the malformed prose expansion of the step-count expression.
+
+- [x] Clarify repaint split prose | Avoid inline standalone equations where the document validator requires display formulas.
