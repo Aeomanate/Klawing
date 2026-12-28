@@ -16,11 +16,12 @@ def test_numbered_equations_render_as_unique_contiguous_mathml_blocks():
         expression = formula.find("mrow")
         assert expression is not None
         label = formula.get("aria-label", "")
-        match = re.search(r"\((\d+)\)\s*$", label)
+        match = re.search(r"\\((\\d+)\\)\\s*$", label)
         if match:
             numbers.append(int(match.group(1)))
-        else:
-            children = [child for child in expression.children if getattr(child, "name", None)]
+            continue
+        for row in formula.find_all("mrow"):
+            children = [child for child in row.children if getattr(child, "name", None) and child.name != "mspace"]
             if len(children) >= 3:
                 suffix = children[-3:]
                 if (
@@ -30,6 +31,7 @@ def test_numbered_equations_render_as_unique_contiguous_mathml_blocks():
                     and suffix[1].get_text(strip=True).isdecimal()
                 ):
                     numbers.append(int(suffix[1].get_text(strip=True)))
+                    break
 
     assert numbers == list(range(1, 117))
 

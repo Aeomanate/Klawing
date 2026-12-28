@@ -79,3 +79,5 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Consolidate reviewed audit changes | Port validated docs, tests, and editor behavior.
 
 - [x] Combine MathML number checks | Satisfy Ruff without changing the formula test behavior.
+
+- [x] Find nested equation-number nodes | Detect rendered equation numbers across nested MathML rows.
