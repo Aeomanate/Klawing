@@ -303,5 +303,5 @@ Klawing `main` is `515fe8bd6e982ce0a514d5d07843888fe3b96064`; `dev` is `db164c9c
 - [ ] Observe the post-merge Harness freshness failure on PR #34 | Wait for the dev-push scan to publish a fresh failure before changing the feature branch.
 - [ ] Refresh PR #34 after its failure | Merge current dev, update the gitlink and both callers, rebuild the work context and reread the package index/manifest before continuing the test audit.
 
-- [ ] Record exact Harness pin update | Record the current Harness SHA and the two caller paths before changing the pin.
-- [ ] Update exact Harness pin | Set the `.harness` gitlink and both reusable workflow callers to the exact current Harness dev SHA.
+- [x] Record exact Harness pin update | Record the current Harness SHA and the two caller paths before changing the pin.
+- [x] Update exact Harness pin | Set the `.harness` gitlink and both reusable workflow callers to the exact current Harness dev SHA.
