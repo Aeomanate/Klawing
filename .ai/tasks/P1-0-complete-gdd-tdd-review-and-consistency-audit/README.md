@@ -48,7 +48,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 
 - [x] Refresh PR31 after dev pin update | Record the post-merge stale scan and exact current Harness revision before merging current dev into this feature branch.
 - [x] Prepare current-dev refresh merge | Add a merge subtask before bringing the exact current dev head into this feature branch.
-- [ ] Align the legacy TDD all-in block with GDD #109 and #110 | Remove the stale EnemyPixelPaintCostUnits reference and old unresolved #110 wording; preserve same-player reactivation as unresolved.
-- [ ] Restore generated diagram source parity | Revert SVG-only edits to the current JSON-generated output or update JSON sources and regenerate; never keep hand-edited generated SVGs.
-- [ ] Correct the GDD suffering glossary | State that suffering reduces available fuel, not the next shot's area or opacity.
+- [x] Align the legacy TDD all-in block with GDD #109 and #110 | Remove the stale EnemyPixelPaintCostUnits reference and old unresolved #110 wording; preserve same-player reactivation as unresolved.
+- [x] Restore generated diagram source parity | Revert SVG-only edits to the current JSON-generated output or update JSON sources and regenerate; never keep hand-edited generated SVGs.
+- [x] Correct the GDD suffering glossary | State that suffering reduces available fuel, not the next shot's area or opacity.
 - [ ] Reconcile the quality backlog and complete the exact-head audit | Recount records and preserve only current unresolved questions and implementation gaps.
