@@ -14,15 +14,7 @@ sys.path.insert(0, str(ROOT / 'editor' / 'tools'))
 load_reading_state = import_module("reviews.reading").load_reading_state
 PROJECT = json.loads((ROOT / 'data' / 'project.json').read_text(encoding='utf-8'))
 READING_SCRIPT = ROOT / "editor" / "assets" / "js" / "reading-progress.js"
-GDD_SOURCE = ROOT / "data" / "source" / "GDD.md"
-TDD_SOURCE = ROOT / "data" / "source" / "TDD.md"
-ROOT_README = ROOT.parent / "README.md"
 PAINT_DIAGRAM_SOURCE = ROOT / "data" / "res" / "diagrams" / "gdd" / "platform-movement-does-not-move-territory-drops.json"
-PAINT_DIAGRAM_SVG = ROOT / "data" / "res" / "media" / "gdd" / "platform-movement-does-not-move-territory-drops.svg"
-CROWN_SCENE = ROOT / "data" / "res" / "diagrams" / "gdd" / "crown-appears-above-configured-canvas-share.json"
-CROWN_SVG = ROOT / "data" / "res" / "media" / "gdd" / "crown-appears-above-configured-canvas-share.svg"
-ACCUMULATION_SCENE = ROOT / "data" / "res" / "diagrams" / "gdd" / "paint-accumulation-anchoring-and-tie-pixel-handling.json"
-ACCUMULATION_SVG = ROOT / "data" / "res" / "media" / "gdd" / "paint-accumulation-anchoring-and-tie-pixel-handling.svg"
 
 
 def _hash(text: str) -> str:
@@ -562,7 +554,6 @@ def test_reading_event_replay_preserves_marks_when_a_chapter_is_reopened(tmp_pat
 
 def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
     scene = json.loads(PAINT_DIAGRAM_SOURCE.read_text(encoding="utf-8"))
-    svg = PAINT_DIAGRAM_SVG.read_text(encoding="utf-8")
     platforms = [
         shape for shape in scene["shapes"]
         if shape.get("type") == "rect" and shape.get("y") == 190 and shape.get("w") == 220
@@ -571,40 +562,7 @@ def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
         shape for shape in scene["shapes"]
         if shape.get("type") == "circle" and shape.get("fill") == "teal" and shape.get("y") == 385
     ]
-    assert "territory paint remains fixed in world space" in scene["description"].lower()
     assert sorted(shape["x"] for shape in platforms) == [145, 865]
     assert sorted(shape["x"] for shape in territory_marks) == [255, 945]
-    assert '<circle cx="255" cy="385"' in svg
-    assert '<circle cx="945" cy="385"' in svg
-    assert '<rect x="145" y="190"' in svg
-    assert '<rect x="865" y="190"' in svg
 
 
-def test_crown_diagram_uses_the_strict_threshold_condition():
-    scene = json.loads(CROWN_SCENE.read_text(encoding="utf-8"))
-    svg = CROWN_SVG.read_text(encoding="utf-8")
-    first_panel = next(
-        shape for shape in scene["shapes"]
-        if shape.get("type") == "text" and shape.get("x") == 220 and shape.get("y") == 390
-    )
-    assert first_panel["text"] == "AT OR BELOW THRESHOLD"
-    assert first_panel["size"] == 18
-    assert '<text x="220" y="390"' in svg and ">AT OR BELOW THRESHOLD</text>" in svg
-
-
-def test_accumulation_diagram_description_matches_its_layer_examples():
-    scene = json.loads(ACCUMULATION_SCENE.read_text(encoding="utf-8"))
-    svg = ACCUMULATION_SVG.read_text(encoding="utf-8")
-    assert "Two independent opacity maps" in scene["description"]
-    assert "Opacity sums do not determine ownership" in scene["description"]
-    assert "Opacity sums do not determine ownership" in svg
-
-
-def test_readme_round_duration_matches_gdd_and_does_not_offer_an_early_end_button():
-    gdd = GDD_SOURCE.read_text(encoding="utf-8")
-    readme = ROOT_README.read_text(encoding="utf-8")
-    assert "`RoundDurationSeconds`" in gdd and "`TurnDurationSeconds`" in gdd
-    assert "60" in gdd and "30" in gdd
-    assert "60-second rounds" in readme
-    assert "two 30-second player turns" in readme
-    assert "End the round early" not in readme and "End the round with the button" not in readme

@@ -83,3 +83,5 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Find nested equation-number nodes | Detect rendered equation numbers across nested MathML rows.
 
 - [x] Correct nested equation-number regex | Match actual MathML parenthesis labels.
+
+- [x] Remove remaining documentation-presence assertions | Keep automated tests focused on behavior and scene geometry.
