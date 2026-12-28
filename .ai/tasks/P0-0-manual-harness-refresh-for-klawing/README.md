@@ -263,3 +263,14 @@ The automatic Klawing push gate detected Harness advancing from `848675fd746dac4
 
 - [x] Record latest Harness dev advance | Capture the automatic stale-pin failure and verify the exact Harness diff.
 - [ ] Refresh PR #7 pin after next Harness advance | Update `.harness` and both workflow callers to exact current Harness `dev` `434020388df8b0fbc95c1e0dd05f72ee0c263f07`, then regenerate and verify the exact-head work context.
+
+
+## Follow-up — current Harness dev advance detected on PR #31 (2026-12-28)
+
+PR #31 was opened on exact head `9bcc6a327c81a833dcf1dac5f9de2781a9b6f4f2`. Its `Harness pin freshness` check failed before any pin change and reported current Harness `dev` `d70782c63dd1fcb6c570db2f89af4810795b99f5`; the target still pinned `65243f05eada533522dcdf48b633e197f45c2389` in the gitlink and both reusable-workflow callers. The comparison from `65243f0` to `d70782c` contains 21 commits and only task-record changes; the complete mandatory Harness reading set was loaded and no new shared instructions or workflows were introduced. Per the canonical refresh sequence, update consumer `dev` first through a focused PR. Do not refresh PR #31 or other feature PRs until that dev refresh is merged and their own freshness failures are observed.
+
+- [x] Observe PR #31 freshness failure before changing any pin | Run `52283459213`, job `161689078996`, failed on exact head `9bcc6a3` and reported current Harness `d70782c`.
+- [x] Compare and reread Harness changes | 21 commits, 11 changed files, all task records; mandatory shared reading set unchanged.
+- [ ] Refresh consumer dev | Set the gitlink and both reusable-workflow callers to exact Harness dev `d70782c63dd1fcb6c570db2f89af4810795b99f5`.
+- [ ] Validate and merge consumer-dev refresh | Require exact-head Harness freshness and full CI before integrating into dev.
+- [ ] After dev refresh merges, process each stale feature PR | Wait for its freshness failure, then rebuild its exact work context, reread changed instructions and refresh its gitlink/callers.
