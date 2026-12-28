@@ -85,3 +85,5 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Correct nested equation-number regex | Match actual MathML parenthesis labels.
 
 - [x] Remove remaining documentation-presence assertions | Keep automated tests focused on behavior and scene geometry.
+
+- [x] Allow intentional equation-number gaps | Validate unique ordered labels without requiring obsolete contiguous numbering.

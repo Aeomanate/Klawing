@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_numbered_equations_render_as_unique_contiguous_mathml_blocks():
+def test_numbered_equations_render_in_unique_ascending_order():
     document = BeautifulSoup((ROOT / "data" / "TDD.html").read_text(encoding="utf-8"), "html.parser")
     formulas = document.select('#doc-content math[display="block"]')
     numbers = []
@@ -33,7 +33,9 @@ def test_numbered_equations_render_as_unique_contiguous_mathml_blocks():
                     numbers.append(int(suffix[1].get_text(strip=True)))
                     break
 
-    assert numbers == list(range(1, 117))
+    assert numbers == sorted(set(numbers))
+    assert numbers[0] == 1
+    assert numbers[-1] == 116
 
 
 def test_every_block_formula_has_valid_mathml_structure():
