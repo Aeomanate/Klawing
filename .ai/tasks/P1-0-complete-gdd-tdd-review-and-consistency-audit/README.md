@@ -120,3 +120,32 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Clarify retired replacement references | Include the current pixel-ownership and full-pass fuel-cost contracts.
 
 - [x] Fix validator and diagram-test import formatting | Apply Ruff's required separation after future imports.
+
+
+## Follow-up — complete test-contract audit (2026-12-28)
+
+- [ ] Audit document-dependent tests | Classify every test module and replace brittle document-content assumptions while preserving behavioral and structural contracts.
+
+### Planned changes
+
+- `editor/tests/test_create_project.py`: replace exact starter-heading assertions with checks of generated Markdown structure and populated sections; remove the README `append-only` phrase assertion. Verify append-only persistence through actual event-write behavior already covered by review/reading tests.
+- `tests/test_browser.py`: remove dependencies on the current chapter title, one named parameter key, one discussion's prose location, a fixed historical document revision, and one real glossary term. Move feature scenarios to a small synthetic document fixture where feasible; keep the real GDD/TDD run as an integration smoke test. Select tables, long keys and review targets from fixture data or DOM structure.
+- `tests/test_source_citations.py`: remove the fixed S1–S34 inventory. Derive all citation and bibliography IDs from the document; require unique IDs, exactly one clickable bibliography entry per ID, a resolvable entry for every citation, and matching URLs. Permit any valid inventory size.
+- `tests/validate_klawing.py`: remove the fixed Russian placeholder vocabulary. Validate required values through schema semantics (non-empty value/range and type/range compatibility where the parameter type permits it). Keep issue-heading and four-row card layout checks as document schema. Narrow issue-reference detection to explicit issue-reference contexts instead of every `#number` in prose.
+- `tests/test_formula_inventory.py`: remove the fixed maximum formula number. Require every block formula to expose one positive, unique rendered number; allow intentional gaps and references whose order differs from chapter order. Keep MathML structure and accessibility checks.
+- `tests/test_generated_diagrams.py`: retain JSON scene schema, renderer determinism, and actual mathematical invariants. Remove assertions tied only to specific layout coordinates, colors, primitive counts, or decorative arrangement.
+- `tests/test_state_diagrams.py` and `editor/tools/render_state_diagrams.py`: remove the fixed four-source count, ASCII-content assertion, and the current `--check` path that only checks file existence and an `<svg` substring. Do not assert a Mermaid-source/SVG pair as a test contract. Keep the renderer as an authoring tool; test its parser on synthetic transitions. Validate shipped SVGs independently as XML assets when referenced by GDD/TDD.
+- `tests/test_reading_progress.py`: keep the exact save-status assertion only if it remains a documented user-visible UI result; remove unrelated diagram-coordinate assertions from this reading-progress suite and retain them only if they express a genuine mathematical invariant elsewhere.
+- `editor/tests/test_translation.py`: preserve tests for source/context separation, protected-token preservation, language validation and rejection of context leakage. Remove assertions tied only to prompt wording when an equivalent behavioral assertion is possible; keep exact delimiters only if they are a required model-facing protocol.
+- `tests/test_issue_lifecycle.py`: retain synthetic-input parser and lifecycle behavior tests. Literal examples and expected errors are allowed here because they exercise parser input/output rather than requiring prose in canonical GDD/TDD.
+- Keep behavior-focused modules unchanged unless the audit finds a specific source-content dependency: `editor/tests/test_configuration.py`, `test_markdown_source.py`, `test_project_paths.py`, `test_reading_progress.py`, `test_release_package.py`, `test_reviews.py`, `test_server_disconnects.py`, `test_table_classification.py`, `test_translation_cache_store.py`.
+- Search every test, fixture and validator for retired parameters `ImpactAreaFactor`, `ImpactOpacityFactor`, `AreaFatigueFraction`, `OpacityFatigueFraction`, and `EnemyPixelPaintCostUnits`. Remove stale expectations; retain historical identifiers only where a migration/history test explicitly needs them.
+- Keep the JSON-scene renderer parity check: JSON is the actual source consumed by `generate_diagrams.py`, and its `--check` compares generated SVG content against the committed output. This is a real reproducibility contract. Mermaid state SVG validation is a separate asset-integrity concern.
+
+### Acceptance criteria
+
+1. No test requires a particular prose phrase, chapter title, glossary term, current parameter key, fixed source-ID inventory, or historical document version to remain in GDD/TDD.
+2. Tests still exercise document schema, review/reading behavior, citation integrity, MathML structure, diagram calculations, generated-asset integrity, and release packaging.
+3. State-diagram tests do not claim source/output parity unless they actually render and compare semantics; SVG validity is checked independently.
+4. No active test or fixture treats a retired gameplay parameter as current configuration.
+5. Ruff, editor tests, host tests, document validation, browser integration, diagram checks and release-package validation pass on the exact PR head.
