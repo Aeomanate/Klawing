@@ -105,3 +105,6 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Clarify repaint split prose | Avoid inline standalone equations where the document validator requires display formulas.
 
 - [x] Keep paint split equations in prose | Avoid standalone inline MathML for the coefficient rule.
+
+- [x] Retire resolved GDD questions #110 and #112 | Keep the decisions in canonical mechanics, move history to the retired registry, and remove obsolete issue cards from source.
+- [x] Resolve stale All-In shortage policy wording | State the accepted uniform scaling rule and area-opacity cost basis.
