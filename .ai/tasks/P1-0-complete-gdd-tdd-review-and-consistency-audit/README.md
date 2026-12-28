@@ -63,6 +63,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Validate rendered MathML variants | Support semantic and accessible-label render paths.
 - [x] Map overlength test-cleanup subjects | Preserve original commit subjects with exact SHA ownership.
 - [x] Read equation numbers from MathML structure | Support accessible labels and semantic equation-number nodes.
+- [x] Correct equation-number label parsing | Use the rendered label's actual parenthesized number.
 
 
 ## Historical commit mappings
