@@ -57,6 +57,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Plan orphaned asset cleanup | Record the six source/output paths and the release-package invariant.
 - [ ] Reconcile the quality backlog and complete the exact-head audit | Recount records and preserve only current unresolved questions and implementation gaps.
 - [x] Remove obsolete text-presence tests and replace formula checks with structural MathML validation | Drop tests tied to removed mechanics and deleted diagrams; retain rendered formula structure and numbering checks.
+- [x] Support both accessible MathML render variants in formula inventory tests | Validate semantic annotations when present and accessible labels for direct MathML output.
 
 
 ## Historical commit mappings
