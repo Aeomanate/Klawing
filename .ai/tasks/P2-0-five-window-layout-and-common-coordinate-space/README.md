@@ -45,6 +45,7 @@ P2 — a planned client presentation capability with no immediate release blocke
 - [ ] Enforce layout constraints | Apply canvas bounds, non-overlap, territory placement, and character/platform containment.
 - [ ] Add behavior coverage | Verify transforms, precision, layout boundaries, surface mapping, and display-scale independence.
 - [ ] Run focused validation | Build and run the relevant behavior tests; record exact results before PR readiness.
+- [x] Open and record task PR | Create the draft PR against dev and record its number here.
 
 ## Historical commit mappings
 
@@ -55,4 +56,4 @@ P2 — a planned client presentation capability with no immediate release blocke
 
 - Branch: `P2-0-five-window-layout-and-common-coordinate-space`
 - Base: `dev`
-- PR: Unassigned
+- PR: [#36](https://github.com/Aeomanate/Klawing/pull/36)
