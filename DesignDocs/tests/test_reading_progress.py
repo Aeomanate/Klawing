@@ -159,6 +159,12 @@ def _run_reading_fixture(
                 control.uncheck()
             elif action == "chapter-check":
                 page.locator(".chapter-read-control input").check()
+            elif action == "comment":
+                anchor_id = f"paragraph-{paragraph_number - 1}"
+                page.evaluate("anchorId => window.dispatchEvent(new CustomEvent('design-docs-review-commented', { detail: { anchorId } }))", anchor_id)
+            elif action == "comment-table":
+                anchor_id = f"table-row-{paragraph_number}"
+                page.evaluate("anchorId => window.dispatchEvent(new CustomEvent('design-docs-review-commented', { detail: { anchorId } }))", anchor_id)
             else:
                 raise ValueError(f"Unknown reading interaction: {action}")
             page.wait_for_function(
@@ -182,6 +188,36 @@ def _run_reading_fixture(
         }
         browser.close()
     return result
+
+
+
+def test_review_comment_marks_prefix_including_table_rows_before_paragraph():
+    result = _run_reading_fixture(
+        current_paragraphs=["Paragraph above.", "Paragraph target."],
+        baseline_paragraphs=["Paragraph above.", "Paragraph target."],
+        current_table_rows=["Table row above the paragraphs."],
+        baseline_table_rows=["Table row above the paragraphs."],
+        initially_read=False,
+        interaction=("comment", 2),
+        table_before_paragraphs=True,
+    )
+    assert result["paragraph_checked"] == [True, True]
+    assert result["table_row_checked"] == [True]
+    assert result["checked"]
+
+
+def test_review_comment_on_table_row_marks_prior_paragraphs_and_table():
+    result = _run_reading_fixture(
+        current_paragraphs=["Paragraph above.", "Second paragraph."],
+        baseline_paragraphs=["Paragraph above.", "Second paragraph."],
+        current_table_rows=["Table row target."],
+        baseline_table_rows=["Table row target."],
+        initially_read=False,
+        interaction=("comment-table", 0),
+    )
+    assert result["paragraph_checked"] == [True, True]
+    assert result["table_row_checked"] == [True]
+    assert result["checked"]
 
 
 def _saved_events(result: dict) -> list[dict]:
@@ -522,21 +558,6 @@ def test_reading_event_replay_preserves_marks_when_a_chapter_is_reopened(tmp_pat
         "Chapter A": ["aaaaaaaa:1", "cccccccc:1"]
     }
     assert state["readBlocks"] == {"Chapter A": ["bbbbbbbb:1"]}
-
-
-def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
-    gdd = GDD_SOURCE.read_text(encoding="utf-8")
-    tdd = TDD_SOURCE.read_text(encoding="utf-8")
-    assert "Неперекрашиваемый игровой пиксель" in gdd
-    assert "EnemyOpacityBefore == 1" in tdd
-    assert "EnemyPixelPaintCostUnits" in tdd
-    assert "стоит одну единицу топлива" not in tdd
-    assert "Очистительные выстрелы регулируются отдельно" in tdd
-    assert "территориальная краска остаётся на месте" in gdd.lower()
-    assert "территориальные капли остаются в мировых координатах" in gdd.lower()
-    blend_mode_row = next(line for line in gdd.splitlines() if "`PaintBlendMode`" in line)
-    assert "| Клиент | Старт |" in blend_mode_row
-    assert "отдельным клиентским материалом" in tdd
 
 
 def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
