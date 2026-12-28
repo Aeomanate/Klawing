@@ -1,5 +1,9 @@
 # Complete GDD/TDD review and consistency audit
 
+## Original request
+
+Complete the GDD/TDD review from the current dev baseline, reconcile shared gameplay and technical rules, preserve unresolved decisions and append-only review history, and reduce the quality backlog to current actionable work.
+
 ## Purpose
 
 Continue the existing GDD/TDD review from the current protected `dev` baseline. Do not merge the stale audit branch wholesale.
@@ -87,3 +91,5 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Remove remaining documentation-presence assertions | Keep automated tests focused on behavior and scene geometry.
 
 - [x] Allow intentional equation-number gaps | Validate unique ordered labels without requiring obsolete contiguous numbering.
+
+- [x] Add original request task metadata | Satisfy Harness task ownership validation for this task record.
