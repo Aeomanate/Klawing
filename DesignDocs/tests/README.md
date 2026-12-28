@@ -7,8 +7,8 @@ These checks depend on Klawing's current GDD/TDD data and stay outside the reusa
 - validate_klawing.py — structural validation of issue cards, retired IDs, cross-references, and tester/technical parameter-table schemas. It does not assert prose phrases or literal parameter mentions.
 - test_issue_lifecycle.py — unit tests for issue-heading, Markdown-table, and retired-registry parsers using isolated fixtures.
 - test_formula_inventory.py — structural MathML checks for numbered equations.
-- test_generated_diagrams.py — editable-scene geometry, SVG structure, source coverage, and reproducibility.
-- test_state_diagrams.py — state-diagram source/output structure and reproducibility.
+- test_generated_diagrams.py — JSON scene schema, referenced outputs, and exact renderer reproducibility.
+- test_state_diagrams.py — Mermaid parser behavior and independent XML validation of shipped SVG assets.
 - test_source_citations.py — bibliography and citation-link integrity.
 
 The former platform-input, projectile/blob terminology, and poison-marker source-presence tests were removed: they asserted literal prose presence rather than exercising behavior. Their unresolved specifications remain in the GDD/TDD review and quality backlog.

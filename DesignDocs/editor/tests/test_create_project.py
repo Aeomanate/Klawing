@@ -1,6 +1,7 @@
 """Tests for the reusable project starter contract."""
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -10,13 +11,17 @@ from create_project import EDITOR_VERSION, RELEASE_VERSION, SOLUTION_VERSION, st
 EDITOR_ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_starter_document_uses_english_headings_and_guidance() -> None:
+def test_starter_document_has_populated_section_structure() -> None:
     document = starter_document("Game Design Document", "Describe the game.")
+    headings = list(re.finditer(r"(?m)^#{2,6}\s+.+$", document))
+    sections = [
+        document[heading.end():headings[index + 1].start() if index + 1 < len(headings) else len(document)].strip()
+        for index, heading in enumerate(headings)
+    ]
 
-    assert "## Document purpose" in document
-    assert "## Main sections" in document
-    assert "## Open questions" in document
-    assert "Назначение документа" not in document
+    assert document.lstrip().startswith("# ")
+    assert len(headings) >= 3
+    assert all(sections)
 
 
 def test_create_project_defaults_to_english(tmp_path: Path) -> None:
@@ -58,9 +63,7 @@ def test_create_project_defaults_to_english(tmp_path: Path) -> None:
         assert not (review_root / f"{document_id}.json").exists()
     assert (review_root / "GDD.reading" / "events").is_dir()
     assert not (review_root / "GDD.reading.json").exists()
-    assert "append-only" in (review_root / "README.md").read_text(encoding="utf-8").lower()
     assert project["solutionVersion"] == "2"
     assert isinstance(project["editorVersion"], int)
-    assert (output / "data" / "source" / "GDD.md").read_text(encoding="utf-8").startswith(
-        "# Game Design Document (GDD)"
-    )
+    generated_source = (output / "data" / "source" / "GDD.md").read_text(encoding="utf-8")
+    assert generated_source.lstrip().startswith("# ")

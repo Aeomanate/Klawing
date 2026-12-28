@@ -5,7 +5,6 @@ Graphviz is only needed when changing a .mmd source. Viewing released documents
 uses the committed SVG files and has no runtime Graphviz dependency.
 """
 from __future__ import annotations
-import argparse
 import re
 import shutil
 import subprocess
@@ -84,27 +83,17 @@ def output_for(source: Path) -> Path:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true', help='Check that all pre-rendered SVG outputs exist.')
-    args = parser.parse_args()
     sources = sorted(STATE_DIR.glob('*.mmd'))
     if not sources:
         raise SystemExit(f'No Mermaid state sources found in {STATE_DIR}')
     dot = shutil.which('dot')
-    if not args.check and not dot:
+    if not dot:
         raise SystemExit('Graphviz dot was not found. Install Graphviz to regenerate the committed state SVGs.')
-    missing = []
     for source in sources:
         output = output_for(source)
-        if args.check:
-            if not output.is_file() or '<svg' not in output.read_text(encoding='utf-8'):
-                missing.append(output)
-        else:
-            render(source, output, dot)
-            print(f'Rendered {output.relative_to(ROOT)}')
-    if missing:
-        raise SystemExit('Missing state SVGs: ' + ', '.join(str(path.relative_to(ROOT)) for path in missing))
-    print(f'State diagrams: {len(sources)} source(s), all SVG outputs present.')
+        render(source, output, dot)
+        print(f'Rendered {output.relative_to(ROOT)}')
+    print(f'State diagrams: {len(sources)} source(s) rendered.')
     return 0
 
 

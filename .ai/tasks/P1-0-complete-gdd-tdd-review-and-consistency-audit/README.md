@@ -124,7 +124,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 
 ## Follow-up — complete test-contract audit (2026-12-28)
 
-- [ ] Audit document-dependent tests | Classify every test module and replace brittle document-content assumptions while preserving behavioral and structural contracts.
+- [x] Audit document-dependent tests | Classify every test module and replace brittle document-content assumptions while preserving behavioral and structural contracts.
 
 ### Planned changes
 

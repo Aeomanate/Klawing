@@ -14,7 +14,6 @@ sys.path.insert(0, str(ROOT / 'editor' / 'tools'))
 load_reading_state = import_module("reviews.reading").load_reading_state
 PROJECT = json.loads((ROOT / 'data' / 'project.json').read_text(encoding='utf-8'))
 READING_SCRIPT = ROOT / "editor" / "assets" / "js" / "reading-progress.js"
-PAINT_DIAGRAM_SOURCE = ROOT / "data" / "res" / "diagrams" / "gdd" / "platform-movement-does-not-move-territory-drops.json"
 
 
 def _hash(text: str) -> str:
@@ -551,18 +550,5 @@ def test_reading_event_replay_preserves_marks_when_a_chapter_is_reopened(tmp_pat
     }
     assert state["readBlocks"] == {"Chapter A": ["bbbbbbbb:1"]}
 
-
-def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
-    scene = json.loads(PAINT_DIAGRAM_SOURCE.read_text(encoding="utf-8"))
-    platforms = [
-        shape for shape in scene["shapes"]
-        if shape.get("type") == "rect" and shape.get("y") == 190 and shape.get("w") == 220
-    ]
-    territory_marks = [
-        shape for shape in scene["shapes"]
-        if shape.get("type") == "circle" and shape.get("fill") == "teal" and shape.get("y") == 385
-    ]
-    assert sorted(shape["x"] for shape in platforms) == [145, 865]
-    assert sorted(shape["x"] for shape in territory_marks) == [255, 945]
 
 

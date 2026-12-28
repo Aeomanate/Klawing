@@ -2,6 +2,7 @@
 from validate_klawing import (
     issue_ids,
     markdown_table_rows,
+    validate_issue_references,
     parse_issue_heading,
     validate_issue_table,
     validate_retired_registry,
@@ -23,6 +24,17 @@ A reference to GDD #17 is not a card.
 ### Проблема #17 · Управление рикошетом · Частично
 """
     assert issue_ids(source) == {17}
+
+
+def test_issue_reference_validator_ignores_unrelated_hash_numbers():
+    errors = validate_issue_references(
+        "Цветовой токен #123 — обычный текст; см. вопрос #18.",
+        "",
+        {17},
+        set(),
+        set(),
+    )
+    assert errors == ["GDD contains dangling issue reference 18"]
 
 
 def test_markdown_table_parser_skips_separator_rows_and_preserves_cells():

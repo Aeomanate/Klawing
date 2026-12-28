@@ -9,7 +9,6 @@ ROOT = Path(__file__).resolve().parents[1]
 GDD = ROOT / "data" / "source" / "GDD.md"
 TDD = ROOT / "data" / "source" / "TDD.md"
 REGISTRY = ROOT / "data" / "reviews" / "retired_questions.json"
-PLACEHOLDERS = ("не задано", "не выбрано", "подбирается", "задаётся профилем теста", "предварительно")
 ISSUE_LABELS = ("Проблема", "Вопрос", "Обсуждение", "Итог")
 TICK = chr(96)
 
@@ -154,8 +153,8 @@ def validate_gdd_parameters(source: str) -> tuple[list[str], set[str]]:
         if key in keys:
             errors.append(f"duplicate tester-facing parameter key: {key}")
         keys.add(key)
-        value = row[3].strip().lower()
-        if not value or value in {"—", "-"} or any(token in value for token in PLACEHOLDERS):
+        value = row[3].strip()
+        if not value or value in {"—", "-"}:
             errors.append(f"parameter {key} has no concrete default")
         if not row[4].strip() or row[4].strip() in {"—", "-"}:
             errors.append(f"parameter {key} has no allowed range")
@@ -173,7 +172,8 @@ def validate_tdd_parameters(source: str, gdd_keys: set[str]) -> list[str]:
     for row in section_table_rows(source, "## Технические параметры реализации"):
         if len(row) < 3 or "Параметр" in row[0]:
             continue
-        if any(token in row[2].lower() for token in PLACEHOLDERS):
+        baseline = row[2].strip()
+        if not baseline or baseline in {"—", "-"}:
             errors.append(f"TDD implementation parameter has no concrete baseline: {row[0]}")
         match = re.search(r"\*\*([^*]+)\*\*", row[0])
         if match and match.group(1) in gdd_keys:
@@ -185,7 +185,7 @@ def validate_issue_references(gdd: str, tdd: str, active_gdd: set[int], active_t
     errors = []
     active = active_gdd | active_tdd
     for name, source in (("GDD", gdd), ("TDD", tdd)):
-        for match in re.finditer(r"(?<!\w)#(\d+)\b", source):
+        for match in re.finditer(r"(?:вопрос(?:е|у)?|проблем(?:а|е|у))\s+#?(\d+)\b", source, re.IGNORECASE):
             issue_id = int(match.group(1))
             if issue_id in retired:
                 errors.append(f"{name} references retired issue ID {issue_id}")

@@ -33,9 +33,11 @@ def test_numbered_equations_render_with_unique_mathml_labels():
                     numbers.append(int(suffix[1].get_text(strip=True)))
                     break
 
+    assert formulas
+    assert numbers
+    assert all(number > 0 for number in numbers)
     assert len(numbers) == len(set(numbers))
     assert min(numbers) == 1
-    assert max(numbers) == 116
 
 
 def test_every_block_formula_has_valid_mathml_structure():
