@@ -99,3 +99,5 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Replace formula presence checks with structural validation | Parse rendered MathML labels instead of searching for literal equation numbers.
 
 - [x] Correct MathML label parsing in validator | Match the rendered equation-number format.
+
+- [x] Clarify paint-pass step bound | Replace the malformed prose expansion of the step-count expression.
