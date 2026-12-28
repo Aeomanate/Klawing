@@ -39,8 +39,8 @@ def test_issue_reference_validator_ignores_unrelated_hash_numbers():
 
 
 def test_markdown_table_parser_preserves_escaped_pipe_characters():
-    assert list(markdown_table_rows(r"| **Обсуждение** | Абсолютное значение \|r\| в формуле. |")) == [
-        ["**Обсуждение**", r"Абсолютное значение \|r\| в формуле."]
+    assert list(markdown_table_rows(r"| **Обсуждение** | Абсолютное значение \\\|r\\\| в формуле. |")) == [
+        ["**Обсуждение**", r"Абсолютное значение \\\|r\\\| в формуле."]
     ]
 
 
