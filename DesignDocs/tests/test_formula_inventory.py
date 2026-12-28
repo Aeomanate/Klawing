@@ -23,9 +23,13 @@ def test_numbered_equations_render_as_unique_contiguous_mathml_blocks():
             children = [child for child in expression.children if getattr(child, "name", None)]
             if len(children) >= 3:
                 suffix = children[-3:]
-                if [node.name for node in suffix] == ["mo", "mn", "mo"]:
-                    if suffix[0].get_text(strip=True) == "(" and suffix[2].get_text(strip=True) == ")" and suffix[1].get_text(strip=True).isdecimal():
-                        numbers.append(int(suffix[1].get_text(strip=True)))
+                if (
+                    [node.name for node in suffix] == ["mo", "mn", "mo"]
+                    and suffix[0].get_text(strip=True) == "("
+                    and suffix[2].get_text(strip=True) == ")"
+                    and suffix[1].get_text(strip=True).isdecimal()
+                ):
+                    numbers.append(int(suffix[1].get_text(strip=True)))
 
     assert numbers == list(range(1, 117))
 

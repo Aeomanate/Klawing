@@ -77,3 +77,5 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Repair source-alignment task mapping | Record the exact SHA mapping for the source-alignment implementation commit.
 
 - [x] Consolidate reviewed audit changes | Port validated docs, tests, and editor behavior.
+
+- [x] Combine MathML number checks | Satisfy Ruff without changing the formula test behavior.
