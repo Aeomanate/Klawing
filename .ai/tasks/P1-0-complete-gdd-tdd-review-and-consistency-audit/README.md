@@ -10,9 +10,9 @@ Continue the existing GDD/TDD review from the current protected `dev` baseline. 
 
 ## Branch audit and salvage decision
 
-The former `audit/gdd-tdd-review-completion` branch diverged from current `dev` (94 commits ahead, 100 behind), so its full tree is not safe to merge. Selective comparison found valid unique changes that were missing from current `dev`: comment-driven reading progress, its outstanding GDD response, fuel-only suffering, the 30-second disconnect expiry rule, and the area/opacity-based paint-pass cost model. These are being ported selectively. The old all-in per-turn budget and final tie-policy changes are not ported because the available user decisions leave them unresolved.
+The former `audit/gdd-tdd-review-completion` branch diverged from current `dev` (94 commits ahead, 108 behind), so its full tree is not safe to merge. Selective comparison found valid unique changes that were missing from current `dev`: comment-driven reading progress, its outstanding GDD response, fuel-only suffering, the 30-second disconnect expiry rule, and the area/opacity-based paint-pass cost model. These are being ported selectively. The old all-in per-turn budget and final tie-policy changes are not ported because the available user decisions leave them unresolved.
 
-This branch is based on current Klawing `dev` at `b35c4cb751695eb4aa2cfd01897051ce77a6ff43`. Port only that behavior; continue the full review against the current documents and records.
+This branch is based on current Klawing `dev` at `db164c9c1b9d4bd7ffe793712cab79b7dcfb5668`. Port only validated behavior; continue the full review against the current documents and records.
 
 ## Completed in this branch
 
@@ -34,8 +34,10 @@ This branch is based on current Klawing `dev` at `b35c4cb751695eb4aa2cfd01897051
 - [x] Align TDD repaint cost and canvas scoring with the GDD: area × enemy opacity, independent color maps, neutral remainder and integer score units.
 - [x] Resolve GDD #110: cost the full repaint pass by area × enemy opacity and scale the entire pass uniformly when fuel is insufficient.
 - [x] Record independent per-player all-in availability while leaving same-player repeat activation unresolved.
+- [x] Audit unique content from the divergent branch | Preserve current reading-progress behavior and its response; exclude stale All-In budget, stale tie-policy edits, obsolete workflow triggers, and superseded prose/tests. The editor implementation matches current dev; review history paths are preserved.
 - [ ] Apply only unambiguous corrections; preserve unresolved user decisions and review history.
 - [x] Reconcile the quality backlog | Replace historical plans with the current issue inventory and implementation gaps.
+- [x] Replace source-presence assertions with structural validation | Remove prose-string checks from host validators and retain parser, schema, geometry, and behavior tests.
 - [ ] Run exact-head full CI and review the complete diff; leave the PR for user merge.
 
 ## Constraints
