@@ -52,6 +52,8 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Restore generated diagram source parity | Revert SVG-only edits to the current JSON-generated output or update JSON sources and regenerate; never keep hand-edited generated SVGs.
 - [x] Correct the GDD suffering glossary | State that suffering reduces available fuel, not the next shot's area or opacity.
 - [x] Align TDD all-in and diagram sources | Reconcile the legacy all-in block and restore both generated SVGs to their JSON source.
+- [ ] Remove orphaned media and scene sources | Delete three unused diagram pairs after validating package references.
+- [ ] Plan orphaned asset cleanup | Record the six source/output paths and the release-package invariant.
 - [ ] Reconcile the quality backlog and complete the exact-head audit | Recount records and preserve only current unresolved questions and implementation gaps.
 
 
