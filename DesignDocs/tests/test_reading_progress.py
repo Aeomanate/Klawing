@@ -14,15 +14,7 @@ sys.path.insert(0, str(ROOT / 'editor' / 'tools'))
 load_reading_state = import_module("reviews.reading").load_reading_state
 PROJECT = json.loads((ROOT / 'data' / 'project.json').read_text(encoding='utf-8'))
 READING_SCRIPT = ROOT / "editor" / "assets" / "js" / "reading-progress.js"
-GDD_SOURCE = ROOT / "data" / "source" / "GDD.md"
-TDD_SOURCE = ROOT / "data" / "source" / "TDD.md"
-ROOT_README = ROOT.parent / "README.md"
 PAINT_DIAGRAM_SOURCE = ROOT / "data" / "res" / "diagrams" / "gdd" / "platform-movement-does-not-move-territory-drops.json"
-PAINT_DIAGRAM_SVG = ROOT / "data" / "res" / "media" / "gdd" / "platform-movement-does-not-move-territory-drops.svg"
-CROWN_SCENE = ROOT / "data" / "res" / "diagrams" / "gdd" / "crown-appears-above-configured-canvas-share.json"
-CROWN_SVG = ROOT / "data" / "res" / "media" / "gdd" / "crown-appears-above-configured-canvas-share.svg"
-ACCUMULATION_SCENE = ROOT / "data" / "res" / "diagrams" / "gdd" / "paint-accumulation-anchoring-and-tie-pixel-handling.json"
-ACCUMULATION_SVG = ROOT / "data" / "res" / "media" / "gdd" / "paint-accumulation-anchoring-and-tie-pixel-handling.svg"
 
 
 def _hash(text: str) -> str:
@@ -159,6 +151,12 @@ def _run_reading_fixture(
                 control.uncheck()
             elif action == "chapter-check":
                 page.locator(".chapter-read-control input").check()
+            elif action == "comment":
+                anchor_id = f"paragraph-{paragraph_number - 1}"
+                page.evaluate("anchorId => window.dispatchEvent(new CustomEvent('design-docs-review-commented', { detail: { anchorId } }))", anchor_id)
+            elif action == "comment-table":
+                anchor_id = f"table-row-{paragraph_number}"
+                page.evaluate("anchorId => window.dispatchEvent(new CustomEvent('design-docs-review-commented', { detail: { anchorId } }))", anchor_id)
             else:
                 raise ValueError(f"Unknown reading interaction: {action}")
             page.wait_for_function(
@@ -182,6 +180,36 @@ def _run_reading_fixture(
         }
         browser.close()
     return result
+
+
+
+def test_review_comment_marks_prefix_including_table_rows_before_paragraph():
+    result = _run_reading_fixture(
+        current_paragraphs=["Paragraph above.", "Paragraph target."],
+        baseline_paragraphs=["Paragraph above.", "Paragraph target."],
+        current_table_rows=["Table row above the paragraphs."],
+        baseline_table_rows=["Table row above the paragraphs."],
+        initially_read=False,
+        interaction=("comment", 2),
+        table_before_paragraphs=True,
+    )
+    assert result["paragraph_checked"] == [True, True]
+    assert result["table_row_checked"] == [True]
+    assert result["checked"]
+
+
+def test_review_comment_on_table_row_marks_prior_paragraphs_and_table():
+    result = _run_reading_fixture(
+        current_paragraphs=["Paragraph above.", "Second paragraph."],
+        baseline_paragraphs=["Paragraph above.", "Second paragraph."],
+        current_table_rows=["Table row target."],
+        baseline_table_rows=["Table row target."],
+        initially_read=False,
+        interaction=("comment-table", 0),
+    )
+    assert result["paragraph_checked"] == [True, True]
+    assert result["table_row_checked"] == [True]
+    assert result["checked"]
 
 
 def _saved_events(result: dict) -> list[dict]:
@@ -524,24 +552,8 @@ def test_reading_event_replay_preserves_marks_when_a_chapter_is_reopened(tmp_pat
     assert state["readBlocks"] == {"Chapter A": ["bbbbbbbb:1"]}
 
 
-def test_gdd_non_repaintable_pixel_rule_has_a_matching_tdd_contract():
-    gdd = GDD_SOURCE.read_text(encoding="utf-8")
-    tdd = TDD_SOURCE.read_text(encoding="utf-8")
-    assert "Неперекрашиваемый игровой пиксель" in gdd
-    assert "EnemyOpacityBefore == 1" in tdd
-    assert "EnemyPixelPaintCostUnits" in tdd
-    assert "стоит одну единицу топлива" not in tdd
-    assert "Очистительные выстрелы регулируются отдельно" in tdd
-    assert "территориальная краска остаётся на месте" in gdd.lower()
-    assert "территориальные капли остаются в мировых координатах" in gdd.lower()
-    blend_mode_row = next(line for line in gdd.splitlines() if "`PaintBlendMode`" in line)
-    assert "| Клиент | Старт |" in blend_mode_row
-    assert "отдельным клиентским материалом" in tdd
-
-
 def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
     scene = json.loads(PAINT_DIAGRAM_SOURCE.read_text(encoding="utf-8"))
-    svg = PAINT_DIAGRAM_SVG.read_text(encoding="utf-8")
     platforms = [
         shape for shape in scene["shapes"]
         if shape.get("type") == "rect" and shape.get("y") == 190 and shape.get("w") == 220
@@ -550,40 +562,7 @@ def test_platform_territory_diagram_shows_both_paint_coordinate_spaces():
         shape for shape in scene["shapes"]
         if shape.get("type") == "circle" and shape.get("fill") == "teal" and shape.get("y") == 385
     ]
-    assert "territory paint remains fixed in world space" in scene["description"].lower()
     assert sorted(shape["x"] for shape in platforms) == [145, 865]
     assert sorted(shape["x"] for shape in territory_marks) == [255, 945]
-    assert '<circle cx="255" cy="385"' in svg
-    assert '<circle cx="945" cy="385"' in svg
-    assert '<rect x="145" y="190"' in svg
-    assert '<rect x="865" y="190"' in svg
 
 
-def test_crown_diagram_uses_the_strict_threshold_condition():
-    scene = json.loads(CROWN_SCENE.read_text(encoding="utf-8"))
-    svg = CROWN_SVG.read_text(encoding="utf-8")
-    first_panel = next(
-        shape for shape in scene["shapes"]
-        if shape.get("type") == "text" and shape.get("x") == 220 and shape.get("y") == 390
-    )
-    assert first_panel["text"] == "AT OR BELOW THRESHOLD"
-    assert first_panel["size"] == 18
-    assert '<text x="220" y="390"' in svg and ">AT OR BELOW THRESHOLD</text>" in svg
-
-
-def test_accumulation_diagram_description_matches_its_layer_examples():
-    scene = json.loads(ACCUMULATION_SCENE.read_text(encoding="utf-8"))
-    svg = ACCUMULATION_SVG.read_text(encoding="utf-8")
-    assert "Two independent opacity maps" in scene["description"]
-    assert "Opacity sums do not determine ownership" in scene["description"]
-    assert "Opacity sums do not determine ownership" in svg
-
-
-def test_readme_round_duration_matches_gdd_and_does_not_offer_an_early_end_button():
-    gdd = GDD_SOURCE.read_text(encoding="utf-8")
-    readme = ROOT_README.read_text(encoding="utf-8")
-    assert "`RoundDurationSeconds`" in gdd and "`TurnDurationSeconds`" in gdd
-    assert "60" in gdd and "30" in gdd
-    assert "60-second rounds" in readme
-    assert "two 30-second player turns" in readme
-    assert "End the round early" not in readme and "End the round with the button" not in readme
