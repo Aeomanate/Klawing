@@ -156,7 +156,7 @@ def main() -> int:
     numbered_formula_numbers = []
     for formula in html.select("#doc-content math[display='block']"):
         label = formula.get("aria-label", "")
-        match = re.search(r"\\((\\d+)\\)\\s*$", label)
+        match = re.search(r"\((\d+)\)\s*$", label)
         if match:
             numbered_formula_numbers.append(int(match.group(1)))
             continue
