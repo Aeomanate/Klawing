@@ -93,3 +93,5 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Allow intentional equation-number gaps | Validate unique ordered labels without requiring obsolete contiguous numbering.
 
 - [x] Add original request task metadata | Satisfy Harness task ownership validation for this task record.
+
+- [x] Allow formula references outside chapter order | Validate uniqueness and range without imposing document order.
