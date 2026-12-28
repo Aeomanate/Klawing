@@ -62,6 +62,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 - [x] Remove obsolete source-presence tests | Use structural formula validation instead of checking document strings.
 - [x] Validate rendered MathML variants | Support semantic and accessible-label render paths.
 - [x] Map overlength test-cleanup subjects | Preserve original commit subjects with exact SHA ownership.
+- [x] Read equation numbers from MathML structure | Support accessible labels and semantic equation-number nodes.
 
 
 ## Historical commit mappings
