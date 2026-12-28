@@ -10,7 +10,7 @@ Continue the existing GDD/TDD review from the current protected `dev` baseline. 
 
 ## Branch audit and salvage decision
 
-The former `audit/gdd-tdd-review-completion` branch diverged from current `dev` (94 commits ahead, 108 behind), so its full tree is not safe to merge. Selective comparison found valid unique changes that were missing from current `dev`: comment-driven reading progress, its outstanding GDD response, fuel-only suffering, the 30-second disconnect expiry rule, and the area/opacity-based paint-pass cost model. These are being ported selectively. The old all-in per-turn budget and final tie-policy changes are not ported because the available user decisions leave them unresolved.
+The former `audit/gdd-tdd-review-completion` branch diverged from current `dev` (94 commits ahead, 108 behind), so its full tree is not safe to merge. Selective comparison found valid unique changes that were missing from current `dev`: comment-driven reading progress, its outstanding GDD response, fuel-only suffering, the 30-second disconnect expiry rule, and the area/opacity-based paint-pass cost model. These are being ported selectively. The old all-in per-turn budget and final tie-policy changes are not ported because the available user decisions leave them unresolved. The old branch's only additional paths are three SVG-only edits (`central-poison-marker-color-inversion.svg`, `paint-accumulation-anchoring-and-tie-pixel-handling.svg`, `platform-expansion-when-all-in-starts.svg`); their JSON sources were unchanged, so these edits are excluded and the current JSON renderer parity check remains authoritative.
 
 This branch is based on current Klawing `dev` at `db164c9c1b9d4bd7ffe793712cab79b7dcfb5668`. Port only validated behavior; continue the full review against the current documents and records.
 
@@ -25,7 +25,7 @@ This branch is based on current Klawing `dev` at `db164c9c1b9d4bd7ffe793712cab79
 
 ## Remaining audit work
 
-- [ ] Inventory every GDD/TDD card, message, lifecycle event, deletion tombstone, retired question and `ПРАВКА:` marker on the current dev snapshot.
+- [x] Inventory review records and document assets | GDD: 123 card files (122 active after one deletion tombstone), 259 messages, one delete event; TDD: 17 cards, 55 messages, no change events; 491 reading events; 26 retired questions; 10 active GDD issues and 5 active TDD issues; no `ПРАВКА:` markers. Assets: 44 JSON scenes, 4 Mermaid sources and 48 SVG files.
 - [ ] Reconcile every shared mechanic, parameter, formula, unit, range, authority, lifecycle, state transition, protocol field, test contract, illustration and caption.
 - [x] Replace the obsolete next-shot area/opacity fatigue model with fuel-only suffering costs; resolve GDD #112.
 - [x] Define the 30-second disconnect grace expiry as an interrupted match with no winner and a new-session choice; retain process-restart recovery as an infrastructure question.
