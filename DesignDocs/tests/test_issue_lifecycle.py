@@ -3,8 +3,8 @@ from validate_klawing import (
     issue_ids,
     issue_table_rows,
     markdown_table_rows,
-    validate_issue_references,
     parse_issue_heading,
+    validate_issue_references,
     validate_issue_table,
     validate_retired_registry,
 )

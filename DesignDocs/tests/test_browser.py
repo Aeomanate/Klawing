@@ -591,10 +591,11 @@ def run() -> None:
                 and page.locator("#review-closed-count").inner_text() == "1",
                 "Closed discussions must remain visible without being remapped")
         page.locator('#review-closed-group summary').click()
-        closed_location_text = page.locator(
-            f'#review-closed-list .review-card[data-patch-id="{first_patch_id}"] .review-location').inner_text()
-        require("dynamic matching is disabled" in closed_location_text,
-                "Closed discussions must not receive a dynamic location")
+        closed_location = page.locator(
+            f'#review-closed-list .review-card[data-patch-id="{first_patch_id}"] .review-location')
+        require(closed_location.evaluate(
+            "element => element.tagName === 'DIV' && !element.hasAttribute('data-anchor-id')"),
+            "Closed discussions must render as static, unlinked locations")
         page.locator(f'#review-closed-list .review-card[data-patch-id="{first_patch_id}"] select').select_option("open")
         page.wait_for_function(f"document.querySelector('#review-linked-count')?.textContent === '{initial_patch_count}'")
         page.locator("#review-open-only").check()

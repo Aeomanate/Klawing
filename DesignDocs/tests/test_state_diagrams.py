@@ -9,7 +9,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 STATE_DIR = ROOT / "data" / "res" / "diagrams" / "state"
 sys.path.insert(0, str(ROOT / "editor" / "tools"))
-from render_state_diagrams import parse_state_diagram  # noqa: E402
+from render_state_diagrams import parse_state_diagram
 
 IMAGE_REFERENCE = re.compile(r"!\[[^\]]*\]\(([^)\s]+\.svg)(?:\s+[^)]*)?\)")
 
