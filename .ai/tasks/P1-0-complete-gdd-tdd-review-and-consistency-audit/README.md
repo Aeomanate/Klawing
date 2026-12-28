@@ -77,6 +77,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 | 7a598e856c44a6aa68bf1d38e8b81c0870c1ad6f | Complete GDD/TDD review and consistency audit | Align TDD all-in and diagram sources | The implementation subject used a combined overlength label; this exact mapping binds it to the concise canonical subtask without rewriting history. |
 | 5bd60e6b702b4e94a36d1eb5ba53f2beb4f25888 | Complete GDD/TDD review and consistency audit | Remove obsolete source-presence tests | The original subject exceeded the task-label word limit; preserve it and map to this concise canonical subtask. |
 | 0019c7a6bab827b75ed05ad5ec6415da7bbcaf49 | Complete GDD/TDD review and consistency audit | Validate rendered MathML variants | The original subject exceeded the task-label word limit; preserve it and map to this concise canonical subtask. |
+| 7236609ab931113017f234e0d4065c476db2b029 | Complete GDD/TDD review and consistency audit | Retire resolved GDD issues 110 and 112 | The commit's concise subtask label differs from the task entry wording; preserve the exact commit and bind it to the recorded retirement item. |
 
 - [x] Repair source-alignment task mapping | Record the exact SHA mapping for the source-alignment implementation commit.
 
@@ -108,3 +109,6 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 
 - [x] Retire resolved GDD questions #110 and #112 | Keep the decisions in canonical mechanics, move history to the retired registry, and remove obsolete issue cards from source.
 - [x] Resolve stale All-In shortage policy wording | State the accepted uniform scaling rule and area-opacity cost basis.
+
+- [x] Correct retired blot-sizing parameter reference | Remove obsolete `ImpactAreaFactor` and stale `RadialFalloffExponent` from the historical replacement list.
+- [x] Map issue retirement commit | Bind the exact SHA for retiring resolved GDD issues 110 and 112.

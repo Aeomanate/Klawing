@@ -33,7 +33,7 @@
       "title": "Форма и размер кляксы",
       "retiredIn": "2.34.51",
       "reason": "Размер и радиальное затухание получили стартовые коэффициенты; способ отображения перекрытий вынесен в конфиг как режим наложения.",
-      "replacement": "GDD/TDD: `BaseLandingRadiusDiameters`, `SpreadGrowthExponent`, `RadialFalloffExponent`, `SurfaceAbsorption`, `ImpactAreaFactor`, `ExplosionAreaMultiplier`, `PaintBlendMode`."
+      "replacement": "GDD/TDD: `BaseLandingRadius`, `BaseLandingRadiusDiameters`, `SpreadGrowthExponent`, `SurfaceAbsorption`, `ExplosionAreaMultiplier`, `PaintBlendMode`."
     },
     {
       "documentId": "gdd",
