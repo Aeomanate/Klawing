@@ -30,10 +30,12 @@ from translation.validation import is_target_language, validate_tokens, validate
 
 class TranslationValidationTests(unittest.TestCase):
     def test_prompt_separates_source_and_context(self):
-        prompt = build_prompt("Игрок перемещает окно.", "H1: Game", "ru", "en")
-        self.assertIn("SOURCE TEXT:\nИгрок перемещает окно.", prompt)
-        self.assertIn("reference-only", prompt)
-        self.assertIn("H1: Game", prompt)
+        source = "Игрок перемещает окно."
+        context = "Synthetic chapter context"
+        prompt = build_prompt(source, context, "ru", "en")
+        self.assertEqual(prompt.count(source), 1)
+        self.assertEqual(prompt.count(context), 1)
+        self.assertLess(prompt.index(context), prompt.index(source))
 
     def test_target_language_detection(self):
         self.assertTrue(is_target_language("Players move the character window.", "ru", "en"))
@@ -133,11 +135,9 @@ class TableTranslationTests(unittest.TestCase):
         class FakeProvider:
             def __init__(self, settings): pass
             def translate(self, model, prompt, source_code, target_code, temperature, max_tokens):
-                self.assertion = "SOURCE TEXT:" in prompt
-                source = prompt.split("SOURCE TEXT:\n", 1)[1]
                 pieces = []
                 import re
-                for match in re.finditer(r"(⟦DD_[^⟧]+_START⟧)(.*?)(⟦DD_[^⟧]+_END⟧)", source, re.S):
+                for match in re.finditer(r"(⟦DD_[^⟧]+_START⟧)(.*?)(⟦DD_[^⟧]+_END⟧)", prompt, re.S):
                     pieces.append(match.group(1) + "Translated cell" + match.group(3))
                 return {"text": "\n".join(pieces), "model": model, "elapsedMs": 5, "promptTokens": 10, "outputTokens": 8}
 

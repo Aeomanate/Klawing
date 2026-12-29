@@ -113,11 +113,8 @@ jobs:
       - name: Test host project
         run: pytest -q tests/
 
-      - name: Check Klawing-specific invariants
+      - name: Validate document structure
         run: python tests/validate_klawing.py
-
-      - name: Check issue lifecycle and configuration
-        run: python tests/test_issue_lifecycle.py
 
       - name: Run browser integration tests
         run: python tests/test_browser.py

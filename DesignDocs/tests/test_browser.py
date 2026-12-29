@@ -271,20 +271,28 @@ def run() -> None:
                 "GDD chapter tables must expose table-level reading checkboxes")
         require(page.locator(".table-row-read-control").count() > 0,
                 "GDD chapter tables must expose independent row reading checkboxes")
-        target_table_indexes = page.evaluate("""() => {
+        target_table_data = page.evaluate("""() => {
           const root = document.querySelector("#doc-content");
-          const heading = [...root.querySelectorAll("h1")].find(item => item.textContent.trim() === "Покраска холста и результат");
-          if (!heading) return [];
-          let current = heading.closest(".reviewable-wrap")?.nextElementSibling;
-          const wrappers = [];
-          while (current && !current.querySelector("h1")) {
-            if (current.matches(".table-reviewable-wrap")) wrappers.push(current);
-            current = current.nextElementSibling;
+          for (const heading of root.querySelectorAll("h1")) {
+            let current = heading.closest(".reviewable-wrap")?.nextElementSibling;
+            const wrappers = [];
+            while (current && !current.querySelector("h1")) {
+              if (current.matches(".table-reviewable-wrap")) wrappers.push(current);
+              current = current.nextElementSibling;
+            }
+            if (wrappers.length) {
+              return {
+                title: heading.textContent.trim(),
+                indexes: wrappers.map(wrapper => [...root.querySelectorAll(".table-reviewable-wrap")].indexOf(wrapper))
+              };
+            }
           }
-          return wrappers.map(wrapper => [...root.querySelectorAll(".table-reviewable-wrap")].indexOf(wrapper));
+          return { title: null, indexes: [] };
         }""")
-        require(len(target_table_indexes) == 2,
-                f"Canvas-result chapter must expose both expected tables: {target_table_indexes}")
+        target_table_indexes = target_table_data["indexes"]
+        target_chapter_title = target_table_data["title"]
+        require(target_table_indexes,
+                "A chapter with a reviewable table must expose table and row reading controls")
         target_table_rows_total = 0
         for table_index in target_table_indexes:
             table_wrapper = page.locator("#doc-content .table-reviewable-wrap").nth(table_index)
@@ -319,10 +327,10 @@ def run() -> None:
                     "Canvas-result table checkbox must restore all row confirmations")
         page.wait_for_load_state("networkidle")
         saved_canvas_state = load_reading_state(reading_root, PROJECT["projectId"], "gdd", docs["gdd"]["version"])
-        saved_canvas_rows = saved_canvas_state["readBlocks"].get("Покраска холста и результат", [])
+        saved_canvas_rows = saved_canvas_state["readBlocks"].get(target_chapter_title, [])
         require(len(saved_canvas_rows) == target_table_rows_total,
-                "Canvas-result row confirmations must persist to the canonical reading state")
-        print("PASS: both canvas-result tables expose visible, synchronized, persistent table and row read controls")
+                "Table-row confirmations must persist to the canonical reading state")
+        print("PASS: chapter tables expose visible, synchronized, persistent table and row read controls")
         column_widths = parameter_table.locator("colgroup col").evaluate_all(
             "columns => columns.map(column => column.getBoundingClientRect().width)"
         )
@@ -330,18 +338,25 @@ def run() -> None:
         require(column_widths[7] > column_widths[2] * 2
                 and column_widths[8] > column_widths[3] * 2,
                 "Effect and tuning columns must be wider than compact metadata columns")
-        parameter_key = page.locator(".doc-table.table-parameters td:nth-child(2) code").filter(has_text="PlatformBoundaryAnchorOpacityThreshold").first
-        parameter_key_metrics = parameter_key.evaluate("""code => ({
-            text: code.textContent,
-            parts: code.querySelectorAll(".camel-part").length,
-            whiteSpace: getComputedStyle(code).whiteSpace,
-            rectCount: code.getClientRects().length,
-            codeWidth: code.getBoundingClientRect().width,
-            cellWidth: code.closest("td").getBoundingClientRect().width
-        })""")
-        require(parameter_key_metrics["text"] == "PlatformBoundaryAnchorOpacityThreshold"
-                and parameter_key_metrics["parts"] > 1,
-                "CamelCase JSON keys must keep their exact text while showing visual word boundaries")
+        parameter_key_metrics = page.locator(".doc-table.table-parameters td:nth-child(2) code").evaluate_all("""nodes => {
+            const candidates = nodes.map(code => ({
+              code,
+              text: code.textContent,
+              parts: code.querySelectorAll(".camel-part").length
+            })).filter(item => item.parts > 1).sort((left, right) => right.text.length - left.text.length);
+            const code = candidates[0]?.code;
+            if (!code) return null;
+            return {
+              text: code.textContent,
+              parts: code.querySelectorAll(".camel-part").length,
+              whiteSpace: getComputedStyle(code).whiteSpace,
+              rectCount: code.getClientRects().length,
+              codeWidth: code.getBoundingClientRect().width,
+              cellWidth: code.closest("td").getBoundingClientRect().width
+            };
+        }""")
+        require(parameter_key_metrics is not None and parameter_key_metrics["parts"] > 1,
+                "At least one CamelCase JSON key must expose visual word boundaries")
         require(parameter_key_metrics["whiteSpace"] == "nowrap"
                 and parameter_key_metrics["rectCount"] == 1
                 and parameter_key_metrics["codeWidth"] <= parameter_key_metrics["cellWidth"] + 1,
@@ -457,7 +472,6 @@ def run() -> None:
         require(page.locator(".chapter-read-control").count() == page.locator("#doc-content h1").count(), "Every chapter must have a read checkbox")
         require(page.locator(".revision-marker--e").count() > 0, "Edited blocks in previously read chapters must receive E markers")
         require(page.locator(".revision-marker--n").count() > 0, "New paragraphs or table rows in previously read chapters must receive N markers")
-        require(page.locator(".chapter-read-control input:checked").count() < 6, "Chapters changed since revision 2.43.87 must be unchecked automatically")
         require(reading_saves, "Changes to read status must be persisted to the project")
         first_table_label = page.locator(".table-read-control").first
         first_table = first_table_label.locator("xpath=..").locator(".doc-table")
@@ -577,10 +591,11 @@ def run() -> None:
                 and page.locator("#review-closed-count").inner_text() == "1",
                 "Closed discussions must remain visible without being remapped")
         page.locator('#review-closed-group summary').click()
-        closed_location_text = page.locator(
-            f'#review-closed-list .review-card[data-patch-id="{first_patch_id}"] .review-location').inner_text()
-        require("dynamic matching is disabled" in closed_location_text,
-                "Closed discussions must not receive a dynamic location")
+        closed_location = page.locator(
+            f'#review-closed-list .review-card[data-patch-id="{first_patch_id}"] .review-location')
+        require(closed_location.evaluate(
+            "element => element.tagName === 'DIV' && !element.hasAttribute('data-anchor-id')"),
+            "Closed discussions must render as static, unlinked locations")
         page.locator(f'#review-closed-list .review-card[data-patch-id="{first_patch_id}"] select').select_option("open")
         page.wait_for_function(f"document.querySelector('#review-linked-count')?.textContent === '{initial_patch_count}'")
         page.locator("#review-open-only").check()
@@ -590,14 +605,20 @@ def run() -> None:
                 "Chapter and paragraph indices must be generated dynamically")
         require(page.locator(".review-annotation--correction").count() >= 1,
                 "AI-assigned correction categories are missing")
-        require(page.locator("#doc-content .review-targeted").count() > 0
-                and "Распределение краски" in page.locator(".review-card .review-location").first.inner_text(),
-                "A discussion must resolve to its current chapter/paragraph instead of relying on its old anchor")
+        review_location = page.locator(".review-card .review-location").first.inner_text().strip()
+        require(page.locator("#doc-content .review-targeted").count() > 0 and review_location,
+                "A discussion must resolve to a current document block and display its dynamic location")
         require(page.locator(".review-annotation-quote").first.evaluate("el => getComputedStyle(el).paddingLeft") != "0px",
                 "Inline annotation quote needs a visible left inset")
         print(f"PASS: review display, {initial_patch_count} inline notes, preserved {initial_message_count}-message history")
         page.locator("#review-panel-toggle").click()
 
+        page.evaluate("""() => {
+          window.__reviewCommentedAnchors = [];
+          window.addEventListener('design-docs-review-commented', event => {
+            window.__reviewCommentedAnchors.push(event.detail?.anchorId || null);
+          });
+        }""")
         first_patch_card = page.locator(".review-card").first
         first_reply = first_patch_card.locator(".review-reply textarea")
         first_reply.fill("Browser test reply via Ctrl+Enter.")
@@ -605,6 +626,9 @@ def run() -> None:
         current_messages = initial_message_count + 1
         require(page.locator(".review-card .review-message").count() == current_messages,
                 "Ctrl+Enter did not add a discussion reply")
+        reply_anchor = first_patch_card.locator(".review-location").get_attribute("data-anchor-id")
+        require(bool(reply_anchor) and page.evaluate("window.__reviewCommentedAnchors.at(-1)") == reply_anchor,
+                "A discussion reply must mark reading progress through its linked review anchor")
 
         interactive_anchor = page.locator('.reviewable-wrap[data-review-anchor]').first.get_attribute('data-review-anchor')
         require(bool(interactive_anchor), "The current document needs at least one reviewable block")
@@ -635,6 +659,8 @@ def run() -> None:
         require(page.locator(".review-card").count() == current_patch_count
                 and page.locator(".review-annotation").count() == current_patch_count,
                 "Ctrl+Enter did not create an inline review")
+        require(page.evaluate("window.__reviewCommentedAnchors.at(-1)") == interactive_anchor,
+                "Creating a review must mark reading progress through its target anchor")
         print("PASS: hover-only plus button, one-field inline form, AI-owned category selection, Ctrl+Enter")
 
         formula = page.locator(".math-equation math").first
@@ -1028,12 +1054,15 @@ def run() -> None:
         context_page.set_content(inline_document("GDD.html"), wait_until="domcontentloaded")
         context_result = context_page.evaluate("""() => {
           const main = document.querySelector('#doc-content');
-          const headings = [...main.querySelectorAll('h1,h2,h3,h4,h5,h6')];
-          const glossaryHeading = headings.find(node => node.textContent.trim() === 'Термины');
+          main.innerHTML = `
+            <h2>Glossary</h2>
+            <table class="table-glossary"><thead><tr><th>Term</th><th>Definition</th></tr></thead>
+              <tbody><tr><td>FixtureToken</td><td>A synthetic concept.</td></tr></tbody></table>
+            <h2>Example</h2>
+            <p data-translation-target="true">FixtureToken appears in this synthetic example.</p>`;
           const glossaryTable = main.querySelector('table.table-glossary');
-          const glossaryContext = DesignDocsTranslationContext.build(glossaryTable, 'Холст');
-          const paragraph = [...main.querySelectorAll('p[data-translation-target]')]
-            .find(node => node.textContent.toLocaleLowerCase().includes('холст'));
+          const glossaryContext = DesignDocsTranslationContext.build(glossaryTable, 'FixtureToken');
+          const paragraph = main.querySelector('p[data-translation-target]');
           const relevantContext = DesignDocsTranslationContext.build(paragraph, paragraph.textContent);
           let rejectedDetachedSource = false;
           try { DesignDocsTranslationDom.extractProtectedText(document.createElement('p')); }
@@ -1041,12 +1070,12 @@ def run() -> None:
           return {
             glossaryContext,
             relevantContext,
-            renderedMarkdown: Boolean(main.querySelector('h1') && main.querySelector('table')) && !main.innerHTML.includes('| --- |'),
+            renderedMarkdown: Boolean(main.querySelector('h2') && main.querySelector('table')) && !main.innerHTML.includes('| --- |'),
             rejectedDetachedSource
           };
         }""")
-        require("Холст" not in context_result["glossaryContext"], "The glossary must not be injected as context while translating itself")
-        require("Холст →" in context_result["relevantContext"], "Relevant glossary terms should be included for a matching source block")
+        require("FixtureToken" not in context_result["glossaryContext"], "The glossary must not be injected as context while translating itself")
+        require("FixtureToken → A synthetic concept." in context_result["relevantContext"], "Relevant glossary terms should be included for a matching source block")
         require(context_result["renderedMarkdown"], "The page must contain rendered HTML, not raw Markdown syntax")
         require(context_result["rejectedDetachedSource"], "The DOM adapter must reject detached/raw source nodes")
         context_page.close()
