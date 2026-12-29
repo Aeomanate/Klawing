@@ -85,6 +85,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 | 8eaac747e2d24746cc34be16d86dc959b0c4e3f5 | Complete GDD/TDD review and consistency audit | Audit document-dependent tests | Preserve the exact SHA for the later implementation commit completing this audit subtask. |
 | ce37c845819bfc91b7578c8b88e33484ea4c879a | Complete GDD/TDD review and consistency audit | Refresh Harness pin | Preserve the exact SHA for the task-record repair commit that records the original Harness pin refresh. |
 | 4fcd788c96381294a3319fb75879063e0a91a203 | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the earlier escaped-table implementation commit; several late entries can own its subject. |
+| c0264e3e77d96429ace736a04dbae76a40019712 | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the later implementation commit with the same concise task label. |
 
 - [x] Repair source-alignment task mapping | Record the exact SHA mapping for the source-alignment implementation commit.
 
@@ -168,3 +169,12 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 - [x] Repair test-audit task mapping | Record exact ownership for the earlier document-dependent test audit commit.
 - [x] Complete remaining commit mappings | Record exact SHA ownership for duplicate audit and Harness-refresh commits.
 - [x] Repair escaped-table task mapping | Record exact ownership for the earlier Markdown table parser fix.
+
+
+## Follow-up — claim-level parameter inventory (2026-12-29)
+
+- [x] Inventory GDD parameter tables | Before this pass, 117 unique keys had concrete defaults, ranges, authority and lifecycle fields; every key was referenced in TDD. Three prose-only impact/suffering values are now formalized, bringing the table inventory to 120 unique keys.
+- [x] Formalize impact and suffering limits | Add `ImpactMaxWindowTravelFraction=0.50`, `ContactBlotMaxFuelFraction=0.10` and `WarningTrailMaxFuelFraction=0.03` to the GDD parameter table and align the issue discussion.
+- [x] Correct TDD parameter provenance | Define `BaseShakeSpeed` as a derived reference speed; stop claiming that `BaseStickiness` and `InertiaTransferGain` already have GDD definitions.
+- [ ] Resolve missing inertia inputs | Approve defaults, ranges and authority/lifecycle for `BaseStickiness` and `InertiaTransferGain`; preserve both as unresolved.
+- [x] Inventory TDD block formulas | 91 block MathML elements; 84 have unique positive equation labels. This is an inventory result; semantic verification of all formulas remains open.
