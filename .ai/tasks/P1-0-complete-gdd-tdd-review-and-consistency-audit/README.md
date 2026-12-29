@@ -255,6 +255,6 @@ Acceptance: all five geometry invariants pass without assertions on diagram pros
 - [x] Restore numeric diagram invariants | Test the five documented quantities from normalized scene geometry.
 - [x] Number standalone TDD formulas | Assign (6)–(12) to the seven existing unnumbered blocks.
 - [x] Strengthen formula inventory coverage | Require every block formula to have a unique number and preserve only intentional gaps.
-- [ ] Add editable infection timeline source | Generate infection-state.svg from a committed JSON scene.
-- [ ] Update validation documentation | Refresh the test index and current quality-backlog inventory.
+- [x] Add editable infection timeline source | Generate infection-state.svg from a committed JSON scene.
+- [x] Update validation documentation | Refresh the test index and current quality-backlog inventory.
 - [ ] Run complete validation and prepare PR | Repeat targeted, full DesignDocs and Harness checks until the final head is clean.

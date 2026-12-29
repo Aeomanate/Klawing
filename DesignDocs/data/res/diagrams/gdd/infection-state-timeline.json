@@ -1,0 +1,265 @@
+{
+  "width": 760,
+  "height": 540,
+  "title": "Character infection states and inherited poison timing",
+  "description": "A fresh five-round poison mark starts Stage 1 for two rounds, then Stage 2 for three rounds, then Clean. A projectile that inherits a partially expired mark can start directly in Stage 2 when the remaining time is no greater than the second-stage duration. The source expiry is never restarted.",
+  "output": "data/res/media/gdd/infection-state.svg",
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 28,
+      "y": 28,
+      "w": 704,
+      "h": 484,
+      "r": 20,
+      "fill": "panel",
+      "stroke": "line",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 380,
+      "y": 72,
+      "text": "Character infection timeline",
+      "size": 25,
+      "fill": "ink",
+      "anchor": "middle",
+      "weight": 700
+    },
+    {
+      "type": "rect",
+      "x": 70,
+      "y": 125,
+      "w": 180,
+      "h": 82,
+      "r": 14,
+      "fill": "#eef5fb",
+      "stroke": "#6f8ca5",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 160,
+      "y": 160,
+      "text": "Clean",
+      "size": 21,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 160,
+      "y": 187,
+      "text": "no active status",
+      "size": 13,
+      "fill": "muted"
+    },
+    {
+      "type": "rect",
+      "x": 500,
+      "y": 125,
+      "w": 180,
+      "h": 82,
+      "r": 14,
+      "fill": "#fbe5ef",
+      "stroke": "pink",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 590,
+      "y": 160,
+      "text": "Stage 1",
+      "size": 21,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 590,
+      "y": 187,
+      "text": "2 rounds in base profile",
+      "size": 13,
+      "fill": "muted"
+    },
+    {
+      "type": "rect",
+      "x": 500,
+      "y": 345,
+      "w": 180,
+      "h": 82,
+      "r": 14,
+      "fill": "#dff4f0",
+      "stroke": "teal",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 590,
+      "y": 380,
+      "text": "Stage 2",
+      "size": 21,
+      "fill": "ink",
+      "weight": 700
+    },
+    {
+      "type": "text",
+      "x": 590,
+      "y": 407,
+      "text": "3 rounds in base profile",
+      "size": 13,
+      "fill": "muted"
+    },
+    {
+      "type": "arrow",
+      "x1": 250,
+      "y1": 166,
+      "x2": 492,
+      "y2": 166,
+      "stroke": "muted",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 370,
+      "y": 145,
+      "text": "fresh mark",
+      "size": 13,
+      "fill": "muted",
+      "weight": 600
+    },
+    {
+      "type": "arrow",
+      "x1": 590,
+      "y1": 207,
+      "x2": 590,
+      "y2": 337,
+      "stroke": "muted",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 602,
+      "y": 278,
+      "text": "remaining time",
+      "size": 13,
+      "fill": "muted",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 602,
+      "y": 296,
+      "text": "reaches 3 rounds",
+      "size": 13,
+      "fill": "muted",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "line",
+      "x1": 500,
+      "y1": 386,
+      "x2": 360,
+      "y2": 386,
+      "stroke": "muted",
+      "sw": 3
+    },
+    {
+      "type": "line",
+      "x1": 360,
+      "y1": 386,
+      "x2": 360,
+      "y2": 468,
+      "stroke": "muted",
+      "sw": 3
+    },
+    {
+      "type": "line",
+      "x1": 360,
+      "y1": 468,
+      "x2": 160,
+      "y2": 468,
+      "stroke": "muted",
+      "sw": 3
+    },
+    {
+      "type": "arrow",
+      "x1": 160,
+      "y1": 468,
+      "x2": 160,
+      "y2": 215,
+      "stroke": "muted",
+      "sw": 3
+    },
+    {
+      "type": "text",
+      "x": 360,
+      "y": 450,
+      "text": "source PoisonExpiresAt reached",
+      "size": 13,
+      "fill": "muted",
+      "weight": 600
+    },
+    {
+      "type": "line",
+      "x1": 250,
+      "y1": 185,
+      "x2": 330,
+      "y2": 185,
+      "stroke": "orange",
+      "sw": 2.5,
+      "dash": true
+    },
+    {
+      "type": "line",
+      "x1": 330,
+      "y1": 185,
+      "x2": 330,
+      "y2": 386,
+      "stroke": "orange",
+      "sw": 2.5,
+      "dash": true
+    },
+    {
+      "type": "arrow",
+      "x1": 330,
+      "y1": 386,
+      "x2": 492,
+      "y2": 386,
+      "stroke": "orange",
+      "sw": 2.5,
+      "dash": true
+    },
+    {
+      "type": "text",
+      "x": 330,
+      "y": 250,
+      "text": "inherited mark",
+      "size": 13,
+      "fill": "orange",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 330,
+      "y": 269,
+      "text": "remaining time ≤ 3 rounds",
+      "size": 13,
+      "fill": "orange",
+      "anchor": "start",
+      "weight": 600
+    },
+    {
+      "type": "text",
+      "x": 380,
+      "y": 495,
+      "text": "Fresh mark: 2 + 3 = 5 rounds. Inherited expiry is never restarted.",
+      "size": 14,
+      "fill": "muted",
+      "weight": 600
+    }
+  ]
+}
