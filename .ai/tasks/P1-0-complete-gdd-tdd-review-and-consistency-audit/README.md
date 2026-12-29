@@ -93,7 +93,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 | 9526f6ddd485e192eae5828b094db84f3968d95e | Complete GDD/TDD review and consistency audit | Repair test-audit task mapping | Preserve exact ownership for the task-record mapping repair commit. |
 | 85ceef2ca35ceb650619b2e4400e3f84d06e4e38 | Complete GDD/TDD review and consistency audit | Complete remaining commit mappings | Preserve exact ownership for the follow-up mapping inventory commit. |
 | 2fa5cbd4304794125546f6e45460f7dac666a596 | Complete GDD/TDD review and consistency audit | Repair escaped-table task mapping | Preserve exact ownership for the additional escaped-table mapping commit. |
-| b841e5fd42d5ff23ece2d3a28d551bc3b2d30fae | Complete GDD/TDD review and consistency audit | Reconcile impact parameters | Preserve exact ownership for the impact parameter reconciliation commit. |
+| b841e5fd42d5ff23ece2d3a28d551bc3b2d30fae | Complete GDD/TDD review and consistency audit | Formalize impact and suffering limits | Preserve exact ownership for the commit that formalized the known impact and suffering parameter values. |
 | 40b773b5b278b2c04832d8c0b83084d33bd14ead | Complete GDD/TDD review and consistency audit | Correct audit inventories | Preserve exact ownership for the formula and asset inventory correction. |
 | e0284951bbda92dcd293addc458efee024c7e4c2 | Complete GDD/TDD review and consistency audit | Separate infection diagrams | Preserve exact ownership for the state graph/timeline output separation. |
 | 6c9111095cc7ea810663d317c2d4704dbb01336c | Complete GDD/TDD review and consistency audit | Repair rendered SVG asset | Preserve exact ownership for the boundary SVG repair commit. |
