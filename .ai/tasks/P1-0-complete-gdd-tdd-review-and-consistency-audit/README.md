@@ -152,3 +152,8 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 5. Ruff, editor tests, host tests, document validation, browser integration, diagram checks and release-package validation pass on the exact PR head.
 
 - [x] Escape issue-card table pipes | Preserve mathematical absolute-value notation without breaking Markdown table structure.
+
+
+## Follow-up - refresh to current Harness dev (2026-12-29)
+
+The exact-head stale-pin failure was already recorded for this PR before the update. Current Harness dev was verified as `9e2c2e8c4b70c44e03951afa6e7aa8435ef8c871`. Updated the `.harness` gitlink and both reusable-workflow callers (`.github/workflows/ci.yml` and `.github/workflows/merge-deleter.yml`) to that exact revision. The full work-context rebuild, manifest verification and exact-head CI are pending on this commit.
