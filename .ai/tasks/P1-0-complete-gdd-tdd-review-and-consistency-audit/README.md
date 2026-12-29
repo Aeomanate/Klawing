@@ -221,3 +221,14 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 - [x] Fix infection state SVG | Restore well-formed XML for the generated state machine after file transfer.
 - [x] Repair missing historical mapping for 084f | Add exact SHA ownership for the mapping-table commit.
 - [x] Repair historical task mapping | Add exact SHA ownership for the follow-up mapping-table correction commit.
+
+
+## Follow-up - refresh after consumer dev integration (2026-12-29)
+
+The consumer dev refresh merged as Klawing PR #35. Its merge also made the exact current main commit reachable from dev. The dev-push stale-PR scan then published a failing `Harness freshness` status on this PR's unchanged head before any feature-branch pin changes. Current Klawing dev is `2b657380fe2d24c6223de990f31abde164c9e8db`; current Harness dev is `8dd8dc8b077d4ccf2518227273c9a6b86dd3cb19`. The branch still carries the prior Harness revision in its gitlink and both reusable-workflow callers.
+
+- [x] Record post-refresh freshness failure | Capture the stale result after PR #35 merged and verify the exact current revisions.
+- [ ] Merge current dev into PR branch | Incorporate the latest protected dev baseline while preserving the audit implementation and commit history.
+- [ ] Refresh Harness gitlink and callers | Set `.harness` and both reusable-workflow references to exact current Harness dev.
+- [ ] Rebuild and reread exact work context | Verify target/base/Harness revisions, package hashes and paired instructions.
+- [ ] Pass full validation and review | Resolve actionable findings and validate the exact PR head before merge.
