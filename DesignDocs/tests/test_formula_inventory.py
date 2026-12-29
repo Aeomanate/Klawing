@@ -1,5 +1,6 @@
 """Every standalone TDD equation must have one unique rendered number."""
 from __future__ import annotations
+
 import re
 from pathlib import Path
 from bs4 import BeautifulSoup

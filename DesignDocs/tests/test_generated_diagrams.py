@@ -1,5 +1,6 @@
 """Reproducibility and numeric geometry checks for editable JSON scenes."""
 from __future__ import annotations
+
 import json
 import math
 import re
