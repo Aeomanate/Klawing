@@ -80,6 +80,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 | 5bd60e6b702b4e94a36d1eb5ba53f2beb4f25888 | Complete GDD/TDD review and consistency audit | Remove obsolete source-presence tests | The original subject exceeded the task-label word limit; preserve it and map to this concise canonical subtask. |
 | 0019c7a6bab827b75ed05ad5ec6415da7bbcaf49 | Complete GDD/TDD review and consistency audit | Validate rendered MathML variants | The original subject exceeded the task-label word limit; preserve it and map to this concise canonical subtask. |
 | 7236609ab931113017f234e0d4065c476db2b029 | Complete GDD/TDD review and consistency audit | Retire resolved GDD issues 110 and 112 | Preserve the exact commit and bind it to the matching task entry; no history rewrite. |
+| b600de5e7aae6f077d29c5f57a71e051866b4fc2 | Complete GDD/TDD review and consistency audit | Refresh Harness pin | The implementation subject exceeds the concise task-label limit; preserve the exact commit and map it to this canonical subtask. |
 
 - [x] Repair source-alignment task mapping | Record the exact SHA mapping for the source-alignment implementation commit.
 
@@ -157,3 +158,6 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 ## Follow-up - refresh to current Harness dev (2026-12-29)
 
 The exact-head stale-pin failure was already recorded for this PR before the update. Current Harness dev was verified as `9e2c2e8c4b70c44e03951afa6e7aa8435ef8c871`. Updated the `.harness` gitlink and both reusable-workflow callers (`.github/workflows/ci.yml` and `.github/workflows/merge-deleter.yml`) to that exact revision. The full work-context rebuild, manifest verification and exact-head CI are pending on this commit.
+
+
+- [x] Refresh Harness pin | Update the gitlink and both reusable workflow callers to the exact current Harness dev revision.
