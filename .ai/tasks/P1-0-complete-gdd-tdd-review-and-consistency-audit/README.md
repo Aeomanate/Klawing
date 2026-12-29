@@ -90,6 +90,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 | ef6b4abb36bc7fe16836077118f3a21621d1a197 | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the escaped-pipe fixture commit; the subject has multiple possible task owners. |
 | 91f434d17575855dcff17866c539e268949dc41f | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the math-pipe escaping correction; its subject does not uniquely identify the canonical subtask. |
 | 9f4b7e40c9aca8b2abdde243bd4ddb90d1c6beec | Complete GDD/TDD review and consistency audit | Inventory review records and document assets | Preserve the exact SHA for the review-record and asset inventory commit. |
+| 084f0ed8c01a5674ba33be5517f4db2c4fa92a4a | Complete GDD/TDD review and consistency audit | Map overlength test-cleanup subjects | Preserve exact ownership for the mapping-table commit itself. |
 | 9526f6ddd485e192eae5828b094db84f3968d95e | Complete GDD/TDD review and consistency audit | Repair test-audit task mapping | Preserve exact ownership for the task-record mapping repair commit. |
 | 85ceef2ca35ceb650619b2e4400e3f84d06e4e38 | Complete GDD/TDD review and consistency audit | Complete remaining commit mappings | Preserve exact ownership for the follow-up mapping inventory commit. |
 | 2fa5cbd4304794125546f6e45460f7dac666a596 | Complete GDD/TDD review and consistency audit | Repair escaped-table task mapping | Preserve exact ownership for the additional escaped-table mapping commit. |
@@ -203,3 +204,4 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 - [ ] Resolve duplicate GDD figure ID | `ДП-05` labels both the 17×17 fixed grid and the multiple-anchored-arcs figure; choose a unique suffix or renumbering sequence.
 
 - [x] Fix infection state SVG | Restore well-formed XML for the generated state machine after file transfer.
+- [x] Repair missing historical mapping for 084f | Add exact SHA ownership for the mapping-table commit.
