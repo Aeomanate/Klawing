@@ -36,6 +36,7 @@ This branch is based on current Klawing `dev` at `db164c9c1b9d4bd7ffe793712cab79
 - [x] Record independent per-player all-in availability while leaving same-player repeat activation unresolved.
 - [x] Audit unique content from the divergent branch | Preserve current reading-progress behavior and its response; exclude stale All-In budget, stale tie-policy edits, obsolete workflow triggers, and superseded prose/tests. The editor implementation matches current dev; review history paths are preserved.
 - [ ] Apply only unambiguous corrections; preserve unresolved user decisions and review history.
+- [ ] Define disconnect grace timer semantics | Specify whether `RoundDeadline`, `TurnDeadline`, effect durations and in-flight projectile segments freeze during the 30-second disconnect pause; the grace countdown itself continues.
 - [x] Clarify self-shot surface split scope | Keep body soiling tied to target opacity and current SoilingFraction; limit OppositePaintSplitFraction to surface repaint per formula (13).
 - [x] Reconcile the quality backlog | Replace historical plans with the current issue inventory and implementation gaps.
 - [x] Replace source-presence assertions with structural validation | Remove prose-string checks from host validators and retain parser, schema, geometry, and behavior tests.
