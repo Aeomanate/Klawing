@@ -64,7 +64,7 @@ P2 — a planned client presentation capability with no immediate release blocke
 The consumer dev refresh merged as Klawing PR #35. Its merge also made the exact current main commit reachable from dev. The dev-push stale-PR scan then published a failing `Harness freshness` status on this draft's unchanged head before any feature-branch pin changes. Current Klawing dev is `2b657380fe2d24c6223de990f31abde164c9e8db`; current Harness dev is `8dd8dc8b077d4ccf2518227273c9a6b86dd3cb19`. The branch still carries the prior Harness revision in its gitlink and both reusable-workflow callers.
 
 - [x] Record post-refresh freshness failure | Capture the stale result after PR #35 merged and verify the exact current revisions.
-- [ ] Merge current dev into PR branch | Incorporate the latest protected dev baseline while preserving the user-owned implementation branch.
-- [ ] Refresh Harness gitlink and callers | Set `.harness` and both reusable-workflow references to exact current Harness dev.
+- [x] Merge current dev into PR branch | Merge commit `06af27dfa2194acb7663d37b10444948f4db9913` retains current Klawing dev `2b657380fe2d24c6223de990f31abde164c9e8db` as its first parent.
+- [x] Refresh Harness gitlink and callers | Set `.harness`, `ci.yml` and `merge-deleter.yml` to exact Harness dev `674eaaf28024fc4d682797d9f7b3562a408fd33c`.
 - [ ] Rebuild and reread exact work context | Verify target/base/Harness revisions, package hashes and paired instructions.
 - [ ] Keep draft until implementation is complete | Preserve the user's implementation ownership and validate only the refresh work.
