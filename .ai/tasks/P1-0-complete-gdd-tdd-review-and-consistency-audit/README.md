@@ -86,6 +86,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 | ce37c845819bfc91b7578c8b88e33484ea4c879a | Complete GDD/TDD review and consistency audit | Refresh Harness pin | Preserve the exact SHA for the task-record repair commit that records the original Harness pin refresh. |
 | 4fcd788c96381294a3319fb75879063e0a91a203 | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the earlier escaped-table implementation commit; several late entries can own its subject. |
 | c0264e3e77d96429ace736a04dbae76a40019712 | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the later implementation commit with the same concise task label. |
+| 243feff344eb80066277da2c0d25bede52ec5cc8 | Complete GDD/TDD review and consistency audit | Remove discussion prose-location assertion | Preserve the exact SHA for the earlier browser-test change; its subject has several possible late task owners. |
 
 - [x] Repair source-alignment task mapping | Record the exact SHA mapping for the source-alignment implementation commit.
 
@@ -175,6 +176,10 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 
 - [x] Inventory GDD parameter tables | Before this pass, 117 unique keys had concrete defaults, ranges, authority and lifecycle fields; every key was referenced in TDD. Three prose-only impact/suffering values are now formalized, bringing the table inventory to 120 unique keys.
 - [x] Formalize impact and suffering limits | Add `ImpactMaxWindowTravelFraction=0.50`, `ContactBlotMaxFuelFraction=0.10` and `WarningTrailMaxFuelFraction=0.03` to the GDD parameter table and align the issue discussion.
-- [x] Correct TDD parameter provenance | Define `BaseShakeSpeed` as a derived reference speed; stop claiming that `BaseStickiness` and `InertiaTransferGain` already have GDD definitions.
+- [x] Correct TDD parameter provenance | Treat `BaseShakeSpeed` as a derived reference speed; record that its exact conversion remains open, and stop claiming that `BaseStickiness` and `InertiaTransferGain` already have GDD definitions.
 - [ ] Resolve missing inertia inputs | Approve defaults, ranges and authority/lifecycle for `BaseStickiness` and `InertiaTransferGain`; preserve both as unresolved.
-- [x] Inventory TDD block formulas | 91 block MathML elements; 84 have unique positive equation labels. This is an inventory result; semantic verification of all formulas remains open.
+- [x] Inventory TDD block formulas | 114 block MathML elements; 107 have unique positive equation labels, 7 are unnumbered expressions, and all formula references found by the scan resolve. This is an inventory result; semantic verification of all formulas remains open.
+
+- [ ] Define reference-speed conversion | Specify how `ImpactMaxWindowTravelFraction` and the remaining allowed path per step produce `BaseShakeSpeed`.
+- [x] Inventory document figures | All 53 embedded GDD/TDD image references resolve to existing assets and have a following figure caption.
+- [x] Correct audit inventories | Correct formula and asset inventories and record the remaining technical inputs.
