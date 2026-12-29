@@ -40,7 +40,7 @@ This branch is based on current Klawing `dev` at `db164c9c1b9d4bd7ffe793712cab79
 - [x] Clarify self-shot surface split scope | Keep body soiling tied to target opacity and current SoilingFraction; limit OppositePaintSplitFraction to surface repaint per formula (13).
 - [x] Reconcile the quality backlog | Replace historical plans with the current issue inventory and implementation gaps.
 - [x] Replace source-presence assertions with structural validation | Remove prose-string checks from host validators and retain parser, schema, geometry, and behavior tests.
-- [ ] Run exact-head full CI and review the complete diff; leave the PR for user merge.
+- [x] Run exact-head full CI and review the complete diff; leave the PR for user merge. | HEAD `7fc7e254fff0359aa617e7a2fc7bfa7392fed51d`: DesignDocs CI `52560082447` and Harness target validation `52560083028` both passed; PR remains open, non-draft and mergeable for user merge.
 
 ## Constraints
 
