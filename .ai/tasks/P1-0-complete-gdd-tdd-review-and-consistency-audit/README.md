@@ -25,7 +25,7 @@ This branch is based on current Klawing `dev` at `db164c9c1b9d4bd7ffe793712cab79
 
 ## Remaining audit work
 
-- [x] Inventory review records and document assets | GDD: 123 card files (122 active after one deletion tombstone), 259 messages, one delete event; TDD: 17 cards, 55 messages, no change events; 491 reading events; 26 retired questions; 10 active GDD issues and 5 active TDD issues; no `ПРАВКА:` markers. Assets: 44 JSON scenes, 4 Mermaid sources and 48 SVG files.
+- [x] Inventory review records and document assets | GDD: 123 card files (122 active after one deletion tombstone), 259 messages, one delete event; TDD: 17 cards, 55 messages, no change events; 491 reading events; 26 retired questions; 10 active GDD issues and 5 active TDD issues; no `ПРАВКА:` markers. Assets: 44 JSON scenes, 4 Mermaid sources and 49 SVG files (44 JSON-generated outputs, 4 Graphviz state graphs, one separate infection timeline).
 - [ ] Reconcile every shared mechanic, parameter, formula, unit, range, authority, lifecycle, state transition, protocol field, test contract, illustration and caption.
 - [x] Replace the obsolete next-shot area/opacity fatigue model with fuel-only suffering costs; resolve GDD #112.
 - [x] Define the 30-second disconnect grace expiry as an interrupted match with no winner and a new-session choice; retain process-restart recovery as an infrastructure question.
@@ -88,6 +88,8 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 | c0264e3e77d96429ace736a04dbae76a40019712 | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the later implementation commit with the same concise task label. |
 | 243feff344eb80066277da2c0d25bede52ec5cc8 | Complete GDD/TDD review and consistency audit | Remove discussion prose-location assertion | Preserve the exact SHA for the earlier browser-test change; its subject has several possible late task owners. |
 | ef6b4abb36bc7fe16836077118f3a21621d1a197 | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the escaped-pipe fixture commit; the subject has multiple possible task owners. |
+| 91f434d17575855dcff17866c539e268949dc41f | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the math-pipe escaping correction; its subject does not uniquely identify the canonical subtask. |
+| 9f4b7e40c9aca8b2abdde243bd4ddb90d1c6beec | Complete GDD/TDD review and consistency audit | Inventory review records and document assets | Preserve the exact SHA for the review-record and asset inventory commit. |
 
 - [x] Repair source-alignment task mapping | Record the exact SHA mapping for the source-alignment implementation commit.
 
@@ -186,3 +188,4 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 - [x] Correct audit inventories | Correct formula and asset inventories and record the remaining technical inputs.
 - [x] Separate infection diagrams | Give the MMD state graph its own SVG path, preserve the authored timeline, and refresh the affected Graphviz output.
 - [ ] Add an editable source for the separately authored infection timeline SVG.
+- [x] Repair rendered SVG asset | Restore the regenerated boundary-state SVG as valid XML after the file transfer.
