@@ -201,7 +201,7 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 - [x] Repair rendered SVG asset | Restore the regenerated boundary-state SVG as valid XML after the file transfer.
 
 - [x] Record figure numbering conflict | Preserve the duplicate `ДП-05` finding without choosing a renumbering scheme.
-- [ ] Resolve duplicate GDD figure ID | `ДП-05` labels both the 17×17 fixed grid and the multiple-anchored-arcs figure; choose a unique suffix or renumbering sequence.
+- [x] Resolve duplicate GDD figure ID | Keep `ДП-05` for the 17×17 fixed grid and assign `ДП-05а` to the multiple-anchored-arcs figure.
 
 - [x] Fix infection state SVG | Restore well-formed XML for the generated state machine after file transfer.
 - [x] Repair missing historical mapping for 084f | Add exact SHA ownership for the mapping-table commit.
