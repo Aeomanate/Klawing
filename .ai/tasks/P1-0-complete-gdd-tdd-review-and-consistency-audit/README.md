@@ -200,6 +200,7 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 - [x] Verify platform motion and area formulas | Audit equations (79)–(96), (100), (102)–(111) for units, time-step scaling, XPBD constraint signs, area preservation, cell scaling and equivalent diameter; no algebraic inconsistency found. Equations (97)–(99) and (101) remain open pending inertia inputs.
 - [x] Verify painting, scoring and spin formulas | Audit numbered equations (1)–(5), (13)–(14), (17)–(34) for paint allocation, pixel ownership, score normalization, fuel limits, aim projection and signed spin; gaps (6)–(12) and (15)–(16) are absent and unreferenced.
 - [x] Verify launch and continuous flight formulas | Audit equations (112)–(116) for launch-speed units, linear flight, mirror reflection, normalized directional input and analytic exponential stopping; no contradiction found.
+- [x] Verify remaining numbered formula groups | Audit equations (1)–(5), (13)–(14), (17)–(34), (112)–(116); confirm numbering gaps (6)–(12) and (15)–(16) have no references.
 
 - [ ] Define reference-speed conversion | Specify how `ImpactMaxWindowTravelFraction` and the remaining allowed path per step produce `BaseShakeSpeed`.
 - [x] Inventory document figures | All 54 embedded GDD/TDD image references resolve to existing assets and have a following figure caption.
