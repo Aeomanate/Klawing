@@ -189,3 +189,6 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 - [x] Separate infection diagrams | Give the MMD state graph its own SVG path, preserve the authored timeline, and refresh the affected Graphviz output.
 - [ ] Add an editable source for the separately authored infection timeline SVG.
 - [x] Repair rendered SVG asset | Restore the regenerated boundary-state SVG as valid XML after the file transfer.
+
+- [x] Record figure numbering conflict | Preserve the duplicate `ДП-05` finding without choosing a renumbering scheme.
+- [ ] Resolve duplicate GDD figure ID | `ДП-05` labels both the 17×17 fixed grid and the multiple-anchored-arcs figure; choose a unique suffix or renumbering sequence.
