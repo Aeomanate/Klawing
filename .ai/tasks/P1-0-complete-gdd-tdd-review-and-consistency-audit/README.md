@@ -197,6 +197,7 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 - [x] Verify projectile trail and scatter formulas | Audit equations (35)–(51): normalized-force bounds, monotonic spread/loss, area-preserving radius/opacity scaling, dimensionally consistent radii and uniform-disk sampling; no contradiction found.
 - [x] Verify paint, layer and soiling formulas | Audit equations (52)–(68) for area aggregation, opacity weighting, inverse radial masks, layer allocation, coverage deltas, decay and quiet deadlines; no contradiction found.
 - [x] Verify infection and self-shot formulas | Audit equations (69)–(78) for stage timing, bounded poison opacity, selected-fuel normalization and sequential own/enemy cleanup; clarify surface-only scope of OppositePaintSplitFraction.
+- [x] Verify platform motion and area formulas | Audit equations (79)–(96), (100), (102)–(111) for units, time-step scaling, XPBD constraint signs, area preservation, cell scaling and equivalent diameter; no algebraic inconsistency found. Equations (97)–(99) and (101) remain open pending inertia inputs.
 
 - [ ] Define reference-speed conversion | Specify how `ImpactMaxWindowTravelFraction` and the remaining allowed path per step produce `BaseShakeSpeed`.
 - [x] Inventory document figures | All 54 embedded GDD/TDD image references resolve to existing assets and have a following figure caption.
