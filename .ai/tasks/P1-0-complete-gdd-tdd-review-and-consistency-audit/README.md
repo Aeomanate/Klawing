@@ -257,4 +257,4 @@ Acceptance: all five geometry invariants pass without assertions on diagram pros
 - [x] Strengthen formula inventory coverage | Require every block formula to have a unique number and preserve only intentional gaps.
 - [x] Add editable infection timeline source | Generate infection-state.svg from a committed JSON scene.
 - [x] Update validation documentation | Refresh the test index and current quality-backlog inventory.
-- [ ] Run complete validation and prepare PR | Repeat targeted, full DesignDocs and Harness checks until the final head is clean.
+- [x] Run complete validation and prepare PR | Targeted, full DesignDocs and Harness consumer validation passed on the completed correction head.
