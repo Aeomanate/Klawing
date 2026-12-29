@@ -192,3 +192,5 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 
 - [x] Record figure numbering conflict | Preserve the duplicate `ДП-05` finding without choosing a renumbering scheme.
 - [ ] Resolve duplicate GDD figure ID | `ДП-05` labels both the 17×17 fixed grid and the multiple-anchored-arcs figure; choose a unique suffix or renumbering sequence.
+
+- [x] Fix infection state SVG | Restore well-formed XML for the generated state machine after file transfer.

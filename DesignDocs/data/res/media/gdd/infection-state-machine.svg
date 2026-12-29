@@ -55,7 +55,7 @@
 <g id="edge5" class="edge">
 <title>Stage_2&#45;&gt;Clean</title>
 <path fill="none" stroke="#647b90" stroke-width="1.4" d="M185.18,-25.7C218.22,-34.18 266.51,-52.37 289,-89 318.61,-137.22 238.22,-175.51 187.97,-193.97"/>
-<polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="186.96,-191.54 180.79,-196.55 188.74,-196.48 186.96,-191.54"/>
+<polygon fill="#647b90" stroke-width="1.4" points="186.96,-191.54 180.79,-196.55 188.74,-196.48 186.96,-191.54"/>
 <text text-anchor="middle" x="366.5" y="-104.5" font-family="Arial" font-size="10.00">source PoisonExpiresAt reached</text>
 </g>
 <!-- __start_0 -->
@@ -66,7 +66,8 @@
 <!-- __start_0&#45;&gt;Clean -->
 <g id="edge1" class="edge">
 <title>__start_0&#45;&gt;Clean</title>
-<path fill="none" stroke="#647b90" stroke-width="1.4" d="M51,-267.9C51,-260.37 51,-245.76 51,-232.86"/>
-<polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="53.63,-232.62 51,-225.12 48.38,-232.62 53.63,-232.62"/>
+<path fill="none" stroke="#647b90" stroke-width="1.4" d="M151,-267.9C151,-260.37 151,-245.76 151,-232.86"/>
+<polygon fill="#647b90" stroke="#647b90" stroke-width="1.4" points="153.63,-232.62 151,-225.12 148.38,-232.62 153.63,-232.62"/>
+</g>
 </g>
 </svg>
