@@ -329,7 +329,7 @@ Klawing PR #35 still referenced the previous Harness revision and granted `check
 - [x] Merge Harness publisher correction | Merge Harness PR #223 at `8dd8dc8b077d4ccf2518227273c9a6b86dd3cb19`.
 - [x] Refresh PR #35 after status publisher fix | Update the gitlink and every reusable-workflow caller to the exact merged Harness SHA.
 - [x] Grant statuses permission to caller | Pass `statuses: write` and remove the unused check-write grant.
-- [ ] Rebuild and reread work context | Verify the exact target/Harness revisions and reread the package index and changed instructions.
+- [x] Rebuild and reread work context | Verify the exact target/Harness revisions and reread the package index and changed instructions.
 - [ ] Verify commit-status acceptance | Confirm context, source integration and MainProtect acceptance on the exact PR head.
 - [ ] Merge PR #35 after full validation | Merge normally after all required checks pass.
 
