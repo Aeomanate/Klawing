@@ -90,6 +90,15 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 | ef6b4abb36bc7fe16836077118f3a21621d1a197 | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the escaped-pipe fixture commit; the subject has multiple possible task owners. |
 | 91f434d17575855dcff17866c539e268949dc41f | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the math-pipe escaping correction; its subject does not uniquely identify the canonical subtask. |
 | 9f4b7e40c9aca8b2abdde243bd4ddb90d1c6beec | Complete GDD/TDD review and consistency audit | Inventory review records and document assets | Preserve the exact SHA for the review-record and asset inventory commit. |
+| 9526f6ddd485e192eae5828b094db84f3968d95e | Complete GDD/TDD review and consistency audit | Repair test-audit task mapping | Preserve exact ownership for the task-record mapping repair commit. |
+| 85ceef2ca35ceb650619b2e4400e3f84d06e4e38 | Complete GDD/TDD review and consistency audit | Complete remaining commit mappings | Preserve exact ownership for the follow-up mapping inventory commit. |
+| 2fa5cbd4304794125546f6e45460f7dac666a596 | Complete GDD/TDD review and consistency audit | Repair escaped-table task mapping | Preserve exact ownership for the additional escaped-table mapping commit. |
+| b841e5fd42d5ff23ece2d3a28d551bc3b2d30fae | Complete GDD/TDD review and consistency audit | Reconcile impact parameters | Preserve exact ownership for the impact parameter reconciliation commit. |
+| 40b773b5b278b2c04832d8c0b83084d33bd14ead | Complete GDD/TDD review and consistency audit | Correct audit inventories | Preserve exact ownership for the formula and asset inventory correction. |
+| e0284951bbda92dcd293addc458efee024c7e4c2 | Complete GDD/TDD review and consistency audit | Separate infection diagrams | Preserve exact ownership for the state graph/timeline output separation. |
+| 6c9111095cc7ea810663d317c2d4704dbb01336c | Complete GDD/TDD review and consistency audit | Repair rendered SVG asset | Preserve exact ownership for the boundary SVG repair commit. |
+| 6b528c41f4f1141ae3eed5caadb108bcfb2d2a10 | Complete GDD/TDD review and consistency audit | Record figure numbering conflict | Preserve exact ownership for the duplicate figure-ID finding. |
+| 26915b9ad6f01d3b8a73e79e0239775c71b4adc1 | Complete GDD/TDD review and consistency audit | Fix infection state SVG | Preserve exact ownership for the final well-formed infection state SVG. |
 
 - [x] Repair source-alignment task mapping | Record the exact SHA mapping for the source-alignment implementation commit.
 
