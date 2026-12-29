@@ -192,6 +192,7 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 - [x] Correct TDD parameter provenance | Treat `BaseShakeSpeed` as a derived reference speed; record that its exact conversion remains open, and stop claiming that `BaseStickiness` and `InertiaTransferGain` already have GDD definitions.
 - [ ] Resolve missing inertia inputs | Approve defaults, ranges and authority/lifecycle for `BaseStickiness` and `InertiaTransferGain`; preserve both as unresolved.
 - [x] Inventory TDD block formulas | 114 block MathML elements; 107 have unique positive equation labels, 7 are unnumbered expressions, and all formula references found by the scan resolve. This is an inventory result; semantic verification of all formulas remains open.
+- [x] Verify projectile trail and scatter formulas | Audit equations (35)–(51): normalized-force bounds, monotonic spread/loss, area-preserving radius/opacity scaling, dimensionally consistent radii and uniform-disk sampling; no contradiction found.
 
 - [ ] Define reference-speed conversion | Specify how `ImpactMaxWindowTravelFraction` and the remaining allowed path per step produce `BaseShakeSpeed`.
 - [x] Inventory document figures | All 54 embedded GDD/TDD image references resolve to existing assets and have a following figure caption.
