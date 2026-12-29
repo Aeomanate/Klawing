@@ -87,6 +87,7 @@ Harness pin refresh PR #32 merged into Klawing dev as db164c9c1b9d4bd7ffe793712c
 | 4fcd788c96381294a3319fb75879063e0a91a203 | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the earlier escaped-table implementation commit; several late entries can own its subject. |
 | c0264e3e77d96429ace736a04dbae76a40019712 | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the later implementation commit with the same concise task label. |
 | 243feff344eb80066277da2c0d25bede52ec5cc8 | Complete GDD/TDD review and consistency audit | Remove discussion prose-location assertion | Preserve the exact SHA for the earlier browser-test change; its subject has several possible late task owners. |
+| ef6b4abb36bc7fe16836077118f3a21621d1a197 | Complete GDD/TDD review and consistency audit | Escape issue-card table pipes | Preserve the exact SHA for the escaped-pipe fixture commit; the subject has multiple possible task owners. |
 
 - [x] Repair source-alignment task mapping | Record the exact SHA mapping for the source-alignment implementation commit.
 
@@ -181,5 +182,7 @@ The exact-head stale-pin failure was already recorded for this PR before the upd
 - [x] Inventory TDD block formulas | 114 block MathML elements; 107 have unique positive equation labels, 7 are unnumbered expressions, and all formula references found by the scan resolve. This is an inventory result; semantic verification of all formulas remains open.
 
 - [ ] Define reference-speed conversion | Specify how `ImpactMaxWindowTravelFraction` and the remaining allowed path per step produce `BaseShakeSpeed`.
-- [x] Inventory document figures | All 53 embedded GDD/TDD image references resolve to existing assets and have a following figure caption.
+- [x] Inventory document figures | All 54 embedded GDD/TDD image references resolve to existing assets and have a following figure caption.
 - [x] Correct audit inventories | Correct formula and asset inventories and record the remaining technical inputs.
+- [x] Separate infection diagrams | Give the MMD state graph its own SVG path, preserve the authored timeline, and refresh the affected Graphviz output.
+- [ ] Add an editable source for the separately authored infection timeline SVG.

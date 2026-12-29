@@ -74,12 +74,18 @@ def render(source_path: Path, output_path: Path, dot_executable: str) -> None:
 
 
 def output_for(source: Path) -> Path:
-    name = source.stem
-    if name.startswith('gdd-'):
-        return MEDIA_DIRS['gdd'] / (name.removeprefix('gdd-').replace('-state', '') + '-state.svg')
-    if name.startswith('tdd-'):
-        return MEDIA_DIRS['tdd'] / (name.removeprefix('tdd-').replace('-state', '') + '-state.svg')
-    raise ValueError(f'Unknown state diagram prefix: {source.name}')
+    # The infection timeline is a separately authored SVG. Its state-machine
+    # source must render to a distinct file so regeneration preserves the timeline.
+    outputs = {
+        'gdd-boundary-anchor-state': MEDIA_DIRS['gdd'] / 'boundary-anchor-state.svg',
+        'gdd-infection-state': MEDIA_DIRS['gdd'] / 'infection-state-machine.svg',
+        'gdd-round-and-turn-state': MEDIA_DIRS['gdd'] / 'round-and-turn-state.svg',
+        'tdd-connection-state': MEDIA_DIRS['tdd'] / 'connection-state.svg',
+    }
+    try:
+        return outputs[source.stem]
+    except KeyError as error:
+        raise ValueError(f'Unknown state diagram source: {source.name}') from error
 
 
 def main() -> int:
