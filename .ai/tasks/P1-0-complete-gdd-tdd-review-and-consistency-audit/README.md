@@ -232,3 +232,29 @@ The consumer dev refresh merged as Klawing PR #35. Its merge also made the exact
 - [x] Refresh Harness gitlink and callers | Set `.harness`, `ci.yml` and `merge-deleter.yml` to exact Harness dev `674eaaf28024fc4d682797d9f7b3562a408fd33c`.
 - [ ] Rebuild and reread exact work context | Verify target/base/Harness revisions, package hashes and paired instructions.
 - [ ] Pass full validation and review | Resolve actionable findings and validate the exact PR head before merge.
+
+## Follow-up — approved diagram and formula corrections (2026-12-29)
+
+The approved review correction pass closes three remaining review gaps while preserving all unresolved gameplay decisions.
+
+### Scope, dependencies and acceptance
+
+- Restore five numeric diagram invariants through normalized scene geometry: All-In remaining area (60%), opacity-weighted four-layer contamination (40% contribution and its geometric mask share), capture-band partition (10% / 8% / 82%), paint transfer (35% / 40% to 40% / 35%), and eight flight droplets split evenly across force cases.
+- Number the seven standalone TDD formulas currently lacking labels with (6)–(12). Strengthen the rendered MathML inventory so every block formula has one unique number. Keep (15)–(16) intentionally unassigned.
+- Add an editable JSON scene for the infection timeline and generate its existing SVG from that source. Keep the Mermaid state parser and SVG XML checks independent.
+- Update the test index and quality backlog to reflect the authoritative source and validation coverage.
+- Preserve open gameplay decisions, review-card statuses, append-only records and reading-progress identities.
+
+Dependencies: canonical GDD/TDD sources, the existing JSON scene renderer, the host-project test suite, and the current Harness pin already present on this branch.
+
+Acceptance: all five geometry invariants pass without assertions on diagram prose, literal labels, colours or fixed coordinates; all TDD block formulas are numbered uniquely with only the documented (15)–(16) gaps; the infection timeline SVG is reproducible from its JSON scene; full DesignDocs validation and Harness consumer validation pass on the final PR head.
+
+### Implementation subtasks
+
+- [x] Add approved correction plan | Record the scoped follow-up, dependencies and acceptance criteria before implementation.
+- [ ] Restore numeric diagram invariants | Test the five documented quantities from normalized scene geometry.
+- [ ] Number standalone TDD formulas | Assign (6)–(12) to the seven existing unnumbered blocks.
+- [ ] Strengthen formula inventory coverage | Require every block formula to have a unique number and preserve only intentional gaps.
+- [ ] Add editable infection timeline source | Generate infection-state.svg from a committed JSON scene.
+- [ ] Update validation documentation | Refresh the test index and current quality-backlog inventory.
+- [ ] Run complete validation and prepare PR | Repeat targeted, full DesignDocs and Harness checks until the final head is clean.
