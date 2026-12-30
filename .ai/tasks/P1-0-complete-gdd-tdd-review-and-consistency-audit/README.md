@@ -258,3 +258,56 @@ Acceptance: all five geometry invariants pass without assertions on diagram pros
 - [x] Add editable infection timeline source | Generate infection-state.svg from a committed JSON scene.
 - [x] Update validation documentation | Refresh the test index and current quality-backlog inventory.
 - [x] Run complete validation and prepare PR | Targeted, full DesignDocs and Harness consumer validation passed on the completed correction head.
+
+## Follow-up — final claim-level audit and confirmed match-tie decision (2026-12-30)
+
+### Severity and priority
+
+- **Severity: Substantial.** The audit reconciles authoritative GDD/TDD gameplay and technical contracts, including the match-ending rule for equal canvas scores.
+- **Priority: P1.** A complete and internally consistent document contract is a prerequisite for dependent implementation work and user review.
+
+### Request, scope and constraints
+
+Complete the remaining claim-level GDD/TDD audit on this PR's exact current development baseline. Preserve user decisions and append-only review history. Apply the already-confirmed match-tie decision from the user's 2026-12-20 review message: exact equality ends in a draw and earns a rare achievement. The current documents still expose `ExtraRounds` as a configurable alternative, so reconcile that stale contract.
+
+Scope:
+- Review the remaining active GDD/TDD questions and their linked review records, related formulas, parameter definitions, units, ranges, authority/lifecycle, state transitions, protocol fields, verification statements, illustrations and captions.
+- Apply only corrections supported by explicit user decisions or unambiguous cross-document evidence.
+- Retire GDD #58 after documenting the fixed draw rule, exact integer-score comparison and rare draw achievement. Preserve the review card and message records unchanged.
+- Refresh the quality backlog's current-state section from the exact source tree, including the latest TOI and poison-transfer work and the remaining implementation gaps.
+- Version the paired GDD/TDD release and add its concise changelog entry.
+- Refresh the PR body after exact-head validation, preserving the full original scope and current handoff.
+
+Constraints:
+- GDD owns gameplay semantics and tester-facing configuration; TDD owns technical algorithms and verification.
+- Exact score equality uses authoritative integer `ScoreUnits`; display percentages and floating-point tolerances do not decide a draw.
+- Keep unresolved questions #17, #61, #93, #103, #106–#109, #113 and TDD #80–#83, #114 open unless the source contains a later explicit user decision.
+- Do not change review-card statuses, rewrite append-only records, invent missing gameplay rules, or claim runtime behavior before a runtime implementation exists.
+- Keep PR #36's five-window implementation scope independent and untouched.
+
+### Dependencies
+
+- Exact PR head and current target base.
+- Current paired Harness/target work-context package and mandatory instruction sets.
+- Canonical GDD/TDD, review-card/message/event records, retired-question registry, quality backlog, project manifest, changelog and diagram sources.
+- DesignDocs build/validation, diagram reproducibility, editor/host tests, browser integration and Harness consumer validation.
+
+### Acceptance criteria
+
+- Every remaining active issue and cross-document contract is classified as confirmed, unresolved user decision, or future implementation/runtime dependency.
+- GDD/TDD use one fixed draw rule: compare exact integer `ScoreUnits`; equal scores end the match with no winner or crown; a rare draw achievement is documented; `ExtraRounds` and its configuration fields are removed.
+- GDD #58 is moved to the retired-question registry with its user-confirmed replacement; review records remain byte-for-byte unchanged.
+- The backlog's current-state section accurately lists 9 active GDD questions, 5 active TDD questions and the remaining documented implementation gaps.
+- GDD/TDD/project metadata, README release label, changelog index and release note agree on the new paired revision.
+- All local document links and illustration references resolve; every JSON scene has a reproducible referenced SVG; diagram geometry and captions remain semantically aligned.
+- Focused and full exact-head validation pass; PR description reports current evidence and semantic overlap review.
+
+### Implementation subtasks
+
+- [ ] Audit remaining open questions and linked review records | Classify all 14 active questions and preserve user-owned decisions.
+- [ ] Reconcile confirmed match-tie decision | Remove ExtraRounds configuration, document exact Draw and rare achievement, retire GDD #58.
+- [ ] Complete cross-document contract audit | Verify formulas, parameters, units, ranges, state transitions, protocols, tests and illustrations.
+- [ ] Refresh current quality backlog | Recount active questions and update latest TOI, poison and runtime gaps.
+- [ ] Version the paired document release | Update project/document metadata, README, changelog and release index.
+- [ ] Run focused and full validation | Fix actionable findings and repeat checks on each new exact head.
+- [ ] Refresh PR description and handoff | Record exact-head evidence, remaining decisions and overlap review.
