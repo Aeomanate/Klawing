@@ -311,3 +311,35 @@ Constraints:
 - [ ] Version the paired document release | Update project/document metadata, README, changelog and release index.
 - [ ] Run focused and full validation | Fix actionable findings and repeat checks on each new exact head.
 - [ ] Refresh PR description and handoff | Record exact-head evidence, remaining decisions and overlap review.
+
+### Additional review-card reconciliation — visual and document-order requests (2026-12-30)
+
+The remaining user messages on this review branch include specific visual and document-structure requests. They are part of this audit and must be classified against the current source before the PR handoff.
+
+Confirmed in-scope corrections:
+- Keep match-start and first-player selection in the early round/gameplay chapter; remove the duplicated gameplay/configuration paragraph from the final development chapter.
+- Constrain document illustrations to content-proportional dimensions; keep their aspect ratio and prevent small figures from expanding to viewport size.
+- Require explicit legends or callouts for every meaningful colour, symbol, arrow and stage in a schematic.
+- Rework the central-window mockup into a recognizable UI composition, the confirmed-shot diagram into four real presentation stages, and the All-In liquid diagram to distinguish remaining reserve, desaturated volume and selected shot.
+- Depict fuel as a gently moving liquid surface; reserve bubbling for infection on the character and allow it on poisoned surfaces alongside colour inversion.
+- Add the generated third character-icon concept as a clearly marked candidate. Keep final icon approval pending user selection.
+- Inspect all remaining illustrations and captions; retain only claims supported by the canonical mechanics.
+
+Deferred or unresolved items:
+- The spatial split of contact paint between platform and territory, including the absence of a continuous trail beneath the platform, has no complete canonical distribution rule. The misleading earlier figure is absent from the current GDD; do not invent a replacement until the rule is specified.
+- The complete interactive parameter-to-scene visualization core is a separate P2 task.
+- The full achievement catalogue is a separate P3 polish task; the rare draw achievement remains one candidate entry.
+- The final mascot/icon selection remains pending user review of the generated candidate.
+
+Additional acceptance criteria:
+- The final development chapter contains only development, testing and tool concerns; core match-start rules are located in the early gameplay chapter.
+- The central-window, shot-presentation and All-In figures visibly communicate the mechanics named by their captions.
+- Poison and fuel visuals follow the user's distinction between wave-like liquid and bubbling infection.
+- Every figure has a useful caption and no unexplained visual encoding.
+- Deferred tasks are captured as canonical task records in this PR, with implementation left for their own task branches.
+
+Additional subtasks:
+- [ ] Reconcile visual review requests | Fix confirmed figure, sizing, legend and visual-language defects.
+- [ ] Remove late gameplay duplication | Keep match-start and tester configuration claims in their owning early sections.
+- [ ] Capture deferred design work | Add separate P2 interactive-scene and P3 achievement-catalogue task records.
+- [ ] Verify all remaining illustrations | Review scene source, generated SVG, caption and adjacent mechanics.
