@@ -1,6 +1,6 @@
 stateDiagram-v2
     [*] --> Clean
     Clean --> Stage_1: fresh poison mark / first-stage time remains
-    Clean --> Stage_2: aged source
+    Clean --> Stage_2: inherited mark / remaining time <= InfectionSecondStageRounds
     Stage_1 --> Stage_2: 2 rounds elapsed
     Stage_2 --> Clean: source PoisonExpiresAt reached
